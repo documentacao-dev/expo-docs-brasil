@@ -10,7 +10,7 @@ import { BoxLink } from '~/ui/components/BoxLink';
 import { NoIcon } from '~/ui/components/DocIcons';
 import { Terminal } from '~/ui/components/Snippet';
 
-A nova API do `expo-contacts`, baseada em classes, agora é estável. A API legada está disponível em `expo-contacts/legacy`. Migre para o import raiz `expo-contacts` para se beneficiar da nova API e das correções futuras.
+A nova API do `expo-contacts`, baseada em classes, agora é estável. A API legada está disponível em `expo-contacts/legacy`. Migre para o import raiz `expo-contacts` para aproveitar a nova API e das correções futuras.
 
 A nova API substitui a API baseada em funções por uma classe `Contact`. Contatos são representados como instâncias de classes que guardam apenas o ID do contato nativo. Principais mudanças:
 
@@ -129,7 +129,7 @@ Todas as propriedades escalares do contato agora são getters e setters assíncr
 
 | Campo                    | Getter                  | Setter                  |
 | ------------------------ | ----------------------- | ----------------------- |
-| Nome                     | `getGivenName`          | `setGivenName`          |
+| Primeiro nome            | `getGivenName`          | `setGivenName`          |
 | Sobrenome                | `getFamilyName`         | `setFamilyName`         |
 | Nome do meio             | `getMiddleName`         | `setMiddleName`         |
 | Nome completo            | `getFullName`           | <NoIcon />              |
@@ -177,7 +177,7 @@ Os subregistros não são mais gerenciados reescrevendo o array inteiro com `upd
 | Endereços                  | `addAddress`, `getAddresses`, `updateAddress`, `deleteAddress`                        |
 | URLs                       | `addUrlAddress`, `getUrlAddresses`, `updateUrlAddress`, `deleteUrlAddress`            |
 | Perfis sociais             | `addSocialProfile`, `getSocialProfiles`, `updateSocialProfile`, `deleteSocialProfile` |
-| Endereços de mensagens     | `addImAddress`, `getImAddresses`, `updateImAddress`, `deleteImAddress`                |
+| Endereços de mensagem instantânea | `addImAddress`, `getImAddresses`, `updateImAddress`, `deleteImAddress`                |
 | Datas                      | `addDate`, `getDates`, `updateDate`, `deleteDate`                                     |
 | Nomes extras (somente Android) | `addExtraName`, `getExtraNames`, `updateExtraName`, `deleteExtraName`             |
 

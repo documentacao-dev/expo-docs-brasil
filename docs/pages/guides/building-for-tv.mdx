@@ -13,7 +13,7 @@ import { Tab, Tabs } from '~/ui/components/Tabs';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **Warning** Nem todos os recursos do Expo e as bibliotecas do SDK estão disponíveis na TV. Para mais detalhes, veja [Veja quais bibliotecas são suportadas](#see-which-libraries-are-supported).
+> **Warning** Nem todos os recursos do Expo nem todas as bibliotecas do SDK estão disponíveis na TV. Para mais detalhes, consulte a seção [Veja quais bibliotecas são suportadas](#see-which-libraries-are-supported).
 
 O React Native tem suporte para Android TV e Apple TV por meio do [projeto React Native TV](https://github.com/react-native-tvos/react-native-tvos). Essa tecnologia vai além da TV: é um fork completo do repositório principal, com suporte para alvos de celular e de TV, incluindo Hermes e Fabric.
 
@@ -49,7 +49,7 @@ As alterações necessárias nos arquivos nativos de Android e iOS são mínimas
   </Requirement>
   <Requirement title="Imagem de sistema do Android TV">
     No SDK manager do Android Studio, selecione o dropdown do Android SDK que você está usando (API
-    versão 31 ou posterior) e certifique-se de que uma imagem de sistema do Android TV esteja
+    versão 31 ou posterior) e confirme que uma imagem de sistema do Android TV esteja
     selecionada para instalação. Para Apple silicon, escolha a imagem ARM 64. Caso contrário, escolha
     a imagem Intel x86_64.
   </Requirement>
@@ -96,7 +96,7 @@ Você também pode começar com o [exemplo TV Router](https://github.com/expo/ex
   }}
 />
 
-Isso cria um novo projeto que usa o [Expo Router](/router/introduction/) para navegação baseada em arquivos, no modelo do [template padrão do **create-expo-app**](/get-started/create-a-project/).
+Isso cria um novo projeto que usa o [Expo Router](/router/introduction/) para navegação baseada em arquivos, baseado no [template padrão do **create-expo-app**](/get-started/create-a-project/).
 
 <Collapsible summary="Veja quais bibliotecas são suportadas">
 
@@ -142,7 +142,7 @@ Atualmente, os apps para TV funcionam com as seguintes bibliotecas e APIs listad
 - [Video](/versions/latest/sdk/video/)
 - [VideoThumbnails](/versions/latest/sdk/video-thumbnails/)
 
-A TV também funciona com [React Navigation](https://reactnavigation.org/), [React Native Skia](https://shopify.github.io/react-native-skia/) e muitas outras bibliotecas React Native de terceiros comumente usadas. Veja o [diretório do React Native](https://reactnative.directory/?tvos=true) para saber mais sobre as bibliotecas de terceiros suportadas.
+A TV também funciona com [React Navigation](https://reactnavigation.org/), [React Native Skia](https://shopify.github.io/react-native-skia/) e muitas outras bibliotecas React Native de terceiros comumente usadas. Veja o [React Native Directory](https://reactnative.directory/?tvos=true) para saber mais sobre as bibliotecas de terceiros suportadas.
 
 ### Limitações \{#limitations}
 
@@ -376,8 +376,8 @@ O tvOS usa os mesmos bundle IDs e certificados de distribuição do iOS e de out
 
 Como o dashboard do Expo e o EAS CLI criam apenas provisioning profiles para iOS, algumas etapas extras são necessárias para projetos tvOS. Há duas formas de seguir:
 
-1. Se o projeto tiver como alvo apenas o tvOS, você pode armazenar suas credenciais no Expo Services. Crie o bundle ID e envie o certificado de distribuição no site do projeto, como faria para um projeto iOS. Depois, acesse o site de desenvolvedor da Apple, crie ali um provisioning profile para tvOS usando o bundle ID criado pelo Expo Services, baixe esse profile para o seu computador e envie-o ao projeto em [o site do seu projeto no Expo Services](https://expo.dev/accounts/[account]/projects/[project]/credentials/). Veja o [guia de credenciais do app](/app-signing/app-credentials/).
-2. Se o projeto tiver como alvo tvOS e iOS, use [credenciais locais](/app-signing/local-credentials/) para o tvOS, já que as credenciais armazenadas no Expo Services serão necessárias para os seus builds iOS.
+1. Se o projeto tiver como alvo apenas o tvOS, você pode armazenar suas credenciais no Expo Services. Crie o bundle ID e envie o certificado de distribuição no site do projeto, como faria para um projeto iOS. Depois, acesse o site da Apple para desenvolvedores, crie ali um provisioning profile para tvOS usando o bundle ID criado pelo Expo Services, baixe esse profile para o computador e envie-o ao projeto no [site do seu projeto no Expo Services](https://expo.dev/accounts/[account]/projects/[project]/credentials/). Veja o [guia de credenciais do app](/app-signing/app-credentials/).
+2. Se o projeto tiver como alvo tvOS e iOS, use [credenciais locais](/app-signing/local-credentials/) para o tvOS, já que as credenciais armazenadas no Expo Services serão necessárias para os builds iOS.
 
 </Step>
 

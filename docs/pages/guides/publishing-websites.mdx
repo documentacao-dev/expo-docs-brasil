@@ -51,7 +51,7 @@ Para a saída `server`, faça o deploy dos assets do client e do código do serv
 
 No SDK 58 e posteriores, defina `apiRoutes: true` no config plugin `expo-router` para habilitar API routes com a saída `static`. As API routes são habilitadas por padrão com a saída `server`. Defina `apiRoutes: false` para desabilitá-las em qualquer um dos modos. Veja [API routes](/router/web/api-routes/#create-an-api-route) para a configuração e os requisitos de deploy.
 
-> **info** **Note**: Para os modos de saída `static` e `server`, você pode configurar [cabeçalhos HTTP globais](/router/web/server-headers) aplicados a todas as respostas de rota pelo plugin `expo-router`.
+> **info** **Observação**: Para os modos de saída `static` e `server`, você pode configurar [cabeçalhos HTTP globais](/router/web/server-headers) aplicados a todas as respostas de rota pelo plugin `expo-router`.
 
 ## Criar um build \{#create-a-build}
 
@@ -215,7 +215,7 @@ O [AWS Amplify Console](https://console.amplify.aws) oferece um workflow baseado
 
 <Step label="1">
 
-Adicione o arquivo [**amplify-explicit.yml**](https://github.com/expo/amplify-demo/blob/master/amplify-explicit.yml) à raiz do seu repositório. Garanta que você removeu o diretório **dist** gerado do arquivo **.gitignore** e que commitou essas alterações.
+Adicione o arquivo [**amplify-explicit.yml**](https://github.com/expo/amplify-demo/blob/master/amplify-explicit.yml) à raiz do seu repositório. Confirme que você removeu o diretório **dist** do **.gitignore** e fez o commit dessas alterações.
 
 </Step>
 
@@ -273,7 +273,7 @@ Em seguida, inicialize o seu projeto do Firebase para hospedagem executando o co
 
 As configurações dependem de como você gerou o seu site Expo:
 
-1. Quando perguntado sobre o caminho público, certifique-se de informar o diretório **dist**.
+1. Quando perguntado sobre o caminho público, informe o diretório **dist**.
 2. Quando aparecer a pergunta **Configure as a single-page app (rewrite all urls to /index.html)**, selecione **Yes** apenas se você usou `web.output: "single"` (padrão). Caso contrário, selecione **No**.
 
 </Step>

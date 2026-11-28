@@ -12,7 +12,7 @@ import { Step } from '~/ui/components/Step';
 
 [Next.js](https://nextjs.org/) é um framework React que oferece roteamento simples baseado em páginas, além de renderização no servidor. Para usar o Next.js com o Expo SDK, recomendamos a biblioteca [`@expo/next-adapter`](https://github.com/expo/expo-cli/tree/main/packages/next-adapter) para cuidar da configuração.
 
-Usar o Expo com o Next.js significa que você pode compartilhar alguns dos seus componentes e APIs existentes entre o seu app mobile e o seu app web. O Next.js tem sua própria CLI, que você precisará usar ao desenvolver para a plataforma web, então **você precisa iniciar seus projetos web com a CLI do Next.js, e não com `npx expo start`**.
+Usar o Expo com o Next.js significa que você pode compartilhar alguns dos seus componentes e APIs existentes entre seu app mobile e seu app web. O Next.js tem sua própria CLI, que você precisará usar ao desenvolver para a plataforma web, então **você precisa iniciar seus projetos web com a CLI do Next.js, e não com `npx expo start`**.
 
 > O Next.js só pode ser usado com o Expo para web, já que não há suporte a Server-Side Rendering (SSR) em apps nativos.
 
@@ -53,7 +53,7 @@ Configure o Next.js para transformar recursos da linguagem:
 
 <Collapsible summary={<>Next.js com swc. (Recomendado)</>}>
 
-Recomendamos usar o Next.js com o SWC. Você pode configurar o [**babel.config.js**](/versions/latest/config/babel/) para atuar apenas no native:
+Recomendamos usar o Next.js com o SWC. Você pode configurar o [**babel.config.js**](/versions/latest/config/babel/) para atuar apenas nas plataformas nativas:
 
 ```js babel.config.js
 module.exports = function (api) {
@@ -118,7 +118,7 @@ module.exports = withExpo({
 });
 ```
 
-A configuração completa do Next.js pode ter esta aparência:
+A configuração completa do Next.js pode ser assim:
 
 ```js next.config.js
 const { withExpo } = require('@expo/next-adapter');

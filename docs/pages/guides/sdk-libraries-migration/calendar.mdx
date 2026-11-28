@@ -9,7 +9,7 @@ import { DocsLogo } from '@expo/styleguide';
 import { BoxLink } from '~/ui/components/BoxLink';
 import { Terminal } from '~/ui/components/Snippet';
 
-A nova API orientada a objetos do `expo-calendar` agora é estável. A API legada está disponível em `expo-calendar/legacy`. Migre para o import raiz `expo-calendar` para se beneficiar da nova API e das correções futuras.
+A nova API orientada a objetos do `expo-calendar` agora é estável. A API legada está disponível em `expo-calendar/legacy`. Migre para o import raiz `expo-calendar` para aproveitar a nova API e das correções futuras.
 
 A nova API substitui funções livres que recebiam IDs por métodos em instâncias de classes. Calendários, eventos, lembretes e participantes agora são representados como instâncias de classes, cada uma com os próprios métodos. Principais mudanças:
 
@@ -171,7 +171,7 @@ await Calendar.updateEventAsync(eventId, { title: 'Lunch with Alex' });
 await event.update({ title: 'Lunch with Alex' });
 ```
 
-A `updateEventAsync` legada aceitava `recurringEventOptions` (somente iOS) para direcionar uma única ocorrência ou as ocorrências futuras de um evento recorrente. Isso não é suportado na nova API. O `update()` sempre modifica a série inteira do evento recorrente.
+A `updateEventAsync` legada aceitava `recurringEventOptions` (somente iOS) para direcionar uma única ocorrência ou as ocorrências futuras de um evento recorrente. A nova API não oferece isso. O `update()` sempre modifica a série inteira do evento recorrente.
 
 ### Excluir um evento \{#delete-an-event}
 
@@ -183,7 +183,7 @@ await Calendar.deleteEventAsync(eventId);
 await event.delete();
 ```
 
-A `deleteEventAsync` legada aceitava `recurringEventOptions` (somente iOS) para direcionar uma única ocorrência ou as ocorrências futuras de um evento recorrente. Isso não é suportado na nova API. O `delete()` sempre exclui a série inteira do evento recorrente.
+A `deleteEventAsync` legada aceitava `recurringEventOptions` (somente iOS) para direcionar uma única ocorrência ou as ocorrências futuras de um evento recorrente. A nova API não oferece isso. O `delete()` sempre exclui a série inteira do evento recorrente.
 
 ### Abrir evento no calendário \{#open-event-in-calendar}
 
@@ -326,7 +326,7 @@ await Calendar.deleteReminderAsync(reminderId);
 await reminder.delete();
 ```
 
-## Fontes \{#sources}
+## Origens \{#sources}
 
 ```ts
 // Before

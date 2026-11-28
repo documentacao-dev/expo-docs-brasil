@@ -16,13 +16,13 @@ Ao usar a API `AuthSession`, as regras a seguir valem para todos os provedores d
 - Monte as requisições com `AuthSession.useAuthRequest()`. O hook permite configuração assíncrona, o que significa que navegadores mobile não bloqueiam a autenticação.
 - Desabilite o prompt até que `request` esteja definido.
 - Você só pode invocar `promptAsync` em uma interação do usuário na web.
-- O Expo Go não pode ser usado para desenvolvimento e testes locais de apps com OAuth ou OpenID Connect, porque não é possível personalizar o esquema (scheme) do app. Em vez disso, use um [development build](/develop/development-builds/introduction/), que oferece uma experiência de desenvolvimento parecida com a do Expo Go e suporta redirecionamentos OAuth de volta ao app após o login, exatamente como funcionaria em produção.
+- O Expo Go não pode ser usado para desenvolvimento e testes locais de apps com OAuth ou OpenID Connect, porque não é possível personalizar o scheme do app. Em vez disso, use um [development build](/develop/development-builds/introduction/), que oferece uma experiência de desenvolvimento parecida com a do Expo Go e suporta redirecionamentos OAuth de volta ao app após o login, exatamente como funcionaria em produção.
 
 ## Obtendo access tokens \{#obtaining-access-tokens}
 
 A maioria dos provedores usa o padrão [OAuth 2](https://oauth.net/2/) para autenticação e autorização seguras. No authorization code grant, o provedor de identidade retorna um código de uso único. Esse código é então trocado pelo access token do usuário.
 
-[O código da sua aplicação cliente não é um lugar seguro para guardar segredos](https://reactnative.dev/docs/security#storing-sensitive-info). Se o provedor exigir um client secret, troque o authorization code em um servidor, por exemplo com [API routes](/router/web/api-routes) ou [React Server Components](/guides/server-components). O servidor armazena o client secret e o envia para o token endpoint do provedor.
+[O código do seu app cliente não é um lugar seguro para guardar segredos](https://reactnative.dev/docs/security#storing-sensitive-info). Se o provedor exigir um client secret, troque o authorization code em um servidor, por exemplo com [API routes](/router/web/api-routes) ou [React Server Components](/guides/server-components). O servidor armazena o client secret e o envia para o token endpoint do provedor.
 
 Use [`AuthSession.exchangeCodeAsync()`](/versions/latest/sdk/auth-session/#authsessionexchangecodeasyncconfig-discovery) para trocar esse `code` por um access token. Se o provedor aceitar Proof Key for Code Exchange (PKCE) sem client secret, você pode fazer a troca do código no próprio app. Consulte a documentação do provedor para saber se ele exige client secret. Passe `request.codeVerifier` em `extraParams.code_verifier`. O exemplo do Okta abaixo troca o código no app usando PKCE.
 
@@ -207,7 +207,7 @@ export default function App() {
 
 ## Padrões de URI de redirecionamento \{#redirect-uri-patterns}
 
-Veja alguns exemplos de padrões comuns de URI de redirecionamento que você pode acabar usando.
+Veja alguns exemplos de padrões comuns de URI de redirecionamento que você provavelmente vai usar.
 
 ### Standalone/development build \{#standalonedevelopment-build}
 
@@ -228,19 +228,19 @@ Em alguns casos, haverá entre 1 e 3 barras (`/`).
   - `your.app:/authorize` -> `makeRedirectUri({ native: 'your.app:/authorize' })`
   - `your.app://auth?foo=bar` -> `makeRedirectUri({ scheme: 'your.app', path: 'auth', queryParams: { foo: 'bar' } })`
   - `exp://u.expo.dev/[project-id]?channel-name=[channel-name]&runtime-version=[runtime-version]` -> `makeRedirectUri()`
-  - Esse link muitas vezes pode ser criado automaticamente, mas recomendamos que você defina pelo menos a propriedade `scheme`. A URL inteira pode ser sobrescrita nos apps passando a propriedade `native`. Isso costuma ser usado com provedores como Google ou Okta, que exigem um redirecionamento nativo personalizado. Você pode adicionar, listar e abrir esquemas de URI usando `npx uri-scheme`.
-  - Se você alterar o `expo.scheme`, execute `npx expo prebuild --clean` para regenerar os projetos nativos com o novo esquema e, em seguida, faça o build com `npx expo run:android` e `npx expo run:ios`.
+  - Esse link muitas vezes pode ser criado automaticamente, mas recomendamos que você defina pelo menos a propriedade `scheme`. A URL inteira pode ser sobrescrita nos apps passando a propriedade `native`. Isso costuma ser usado com provedores como Google ou Okta, que exigem um redirecionamento nativo personalizado. Você pode adicionar, listar e abrir URI schemes usando `npx uri-scheme`.
+  - Se você alterar o `expo.scheme`, execute `npx expo prebuild --clean` para regenerar os projetos nativos com o novo scheme e, em seguida, faça o build com `npx expo run:android` e `npx expo run:ios`.
 - **Uso:** `promptAsync({ redirectUri })`
 
 ## Melhorando a experiência do usuário \{#improving-user-experience}
 
-O "fluxo de login" é uma parte importante de acertar: em muitos casos, é aqui que o usuário decide _se comprometer_ a usar seu app de novo. Uma experiência ruim pode fazer os usuários desistirem do app antes mesmo de realmente usá-lo.
+O "fluxo de login" é uma parte importante de acertar: em muitos casos, é aqui que o usuário _se compromete_ a usar seu app de novo. Uma experiência ruim pode fazer os usuários desistirem do app antes mesmo de realmente usá-lo.
 
 Aqui estão algumas dicas para tornar a autenticação rápida, fácil e segura para seus usuários:
 
 ### Aquecendo o navegador \{#warming-the-browser}
 
-No Android, você pode, opcionalmente, aquecer o navegador antes de usá-lo. Isso permite que o app do navegador se pré-inicialize em segundo plano. Fazer isso pode acelerar bastante a solicitação de autenticação ao usuário.
+No Android, você pode aquecer o navegador antes de usá-lo. Isso permite que o app do navegador se pré-inicialize em segundo plano. Fazer isso pode acelerar bastante a solicitação de autenticação ao usuário.
 
 {/* prettier-ignore */}
 ```tsx

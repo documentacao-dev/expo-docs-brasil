@@ -131,7 +131,7 @@ O trecho de código acima é então minificado, o que remove a condicional não 
 </Step>
 
 - Esse sistema não se aplica ao código de servidor, pois as variáveis de ambiente não são incorporadas aos bundles de servidor.
-- Autores de bibliotecas não devem usar variáveis de ambiente `EXPO_PUBLIC_`, pois elas só são executadas no código da aplicação por motivos de segurança.
+- Autores de bibliotecas não devem usar variáveis de ambiente `EXPO_PUBLIC_`, pois elas só são executadas no código do app por motivos de segurança.
 
 ## Removendo código de servidor \{#removing-server-code}
 
@@ -281,9 +281,9 @@ Esse sistema escala para otimizar automaticamente toda a sintaxe `import` e `exp
 
 <Step label="1">
 
-Garanta que `experimentalImportSupport` esteja habilitado e que seu app seja compilado e execute como esperado.
+Habilite o `experimentalImportSupport` e confirme que o app compila e roda como esperado.
 
-> **info** **Note**: Habilitado por padrão no SDK 54 e versões posteriores.
+> **info** **Observação**: Habilitado por padrão no SDK 54 e versões posteriores.
 
 <Collapsible summary="Como habilitar o suporte a imports em versões mais antigas do SDK?">
 
@@ -309,7 +309,7 @@ O suporte experimental a imports usa uma versão personalizada do plugin `@babel
 
 <Step label="2">
 
-Ative a variável de ambiente `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` para manter os módulos até que o grafo inteiro seja criado. Garanta que seu app seja compilado e execute como esperado em produção com esse recurso habilitado antes de continuar.
+Ative a variável de ambiente `EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1` para manter os módulos até que o grafo inteiro seja criado. Confirme que o app compila e roda como esperado em produção com esse recurso habilitado antes de continuar.
 
 ```sh .env
 EXPO_UNSTABLE_METRO_OPTIMIZE_GRAPH=1

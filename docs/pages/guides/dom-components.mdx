@@ -155,7 +155,7 @@ export default function App() {
 }
 ```
 
-No seu componente DOM, adicione a prop `dom` para que ela seja reconhecida pelo TypeScript:
+No componente DOM, adicione a prop `dom` para que ela seja reconhecida pelo TypeScript:
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -333,7 +333,7 @@ export default forwardRef<MyRef, object>(function MyComponent(props, ref) {
 
 </Tabs>
 
-O React foi feito para ter um fluxo de dados unidirecional, então a ideia de usar callbacks para subir na árvore não é idiomática. Espere que esse comportamento seja instável e que possa ser descontinuado em versões futuras do React. A forma preferida de enviar dados de volta para cima na árvore é usar ações nativas, que atualizam o state e depois o devolvem ao componente DOM.
+O React foi feito para ter um fluxo de dados unidirecional, então a ideia de usar callbacks para subir na árvore não é o jeito recomendado. Espere que esse comportamento seja instável e que possa ser descontinuado em versões futuras do React. A forma preferida de enviar dados de volta para cima na árvore é usar ações nativas, que atualizam o state e depois o repassam ao componente DOM.
 
 ## Detecção de recursos \{#feature-detection}
 
@@ -343,7 +343,7 @@ Como os componentes DOM são usados para rodar sites, você pode precisar de qua
 import { IS_DOM } from 'expo/dom';
 ```
 
-Embora `process.env.EXPO_OS` sempre seja web em um componente DOM, você pode detectar a plataforma _de nível superior_ com `process.env.EXPO_DOM_HOST_OS`. O valor será `ios` ou `android`, dependendo do sistema operacional da plataforma nativa de nível mais alto, e `undefined` na web.
+Embora `process.env.EXPO_OS` sempre seja `web` em um componente DOM, você pode detectar a plataforma _de nível superior_ com `process.env.EXPO_DOM_HOST_OS`. O valor será `ios` ou `android`, dependendo do sistema operacional da plataforma nativa de nível mais alto, e `undefined` na web.
 
 ## Assets públicos \{#public-assets}
 
@@ -405,7 +405,7 @@ export default function App() {
 
 As funções `router.canGoBack()` e `router.canDismiss()` também não são suportadas e exigem serialização manual. Isso garante que nenhum ciclo de renderização extra seja disparado.
 
-Evite usar elementos `<a />` padrão da web para navegação, pois eles mudam a origem do componente DOM de uma forma que o usuário pode não conseguir voltar. Prefira abrir `WebBrowser`s se quiser apresentar sites externos.
+Evite usar elementos `<a />` padrão da web para navegação, pois eles mudam a origem do componente DOM de uma forma da qual o usuário pode não conseguir voltar. Prefira abrir `WebBrowser`s se quiser apresentar sites externos.
 
 Como componentes DOM não podem renderizar filhos nativos, rotas de layout (`_layout`) nunca podem ser componentes DOM. Você pode renderizar componentes DOM a partir de rotas de layout para criar cabeçalhos, fundos e outros elementos, mas a própria rota de layout deve sempre ser nativa.
 
@@ -523,7 +523,7 @@ export default function App() {
 
 ## Arquitetura \{#architecture}
 
-O suporte nativo a DOM só renderiza sites como single-page applications (sem SSR ou SSG). Isso acontece porque otimização para mecanismos de busca e indexação são desnecessárias para código JS embutido.
+O suporte nativo a DOM só renderiza sites como single-page applications (sem SSR ou SSG). Isso acontece porque a otimização para mecanismos de busca e a indexação são desnecessárias para código JS embutido.
 
 Quando um módulo é marcado com `'use dom'`, ele é substituído por uma referência proxy importada em tempo de execução. Esse recurso é obtido principalmente por meio de uma série de técnicas do bundler e do CLI.
 
@@ -535,7 +535,7 @@ No geral, esse sistema tem muitas semelhanças com a implementação de React Se
 
 ## Considerações \{#considerations}
 
-Recomendamos construir apps realmente nativos usando primitivos universais como `View`, `Image` e `Text`. Componentes DOM suportam apenas JavaScript padrão, que é mais lento para parsear e iniciar do que o bytecode Hermes otimizado.
+Recomendamos construir apps realmente nativos usando primitivas universais como `View`, `Image` e `Text`. Componentes DOM suportam apenas JavaScript padrão, que é mais lento para parsear e iniciar do que o bytecode Hermes otimizado.
 
 Dados só podem ser enviados entre componentes DOM e componentes nativos por meio de um sistema de transporte JSON assíncrono. Evite depender de dados entre motores JS e de deep linking para URLs aninhadas em componentes DOM, já que eles atualmente não oferecem reconciliação completa com o Expo Router.
 
