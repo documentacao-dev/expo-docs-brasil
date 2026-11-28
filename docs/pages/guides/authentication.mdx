@@ -7,7 +7,7 @@ import { ASSETS, Box } from '~/ui/components/Authentication';
 
 [`expo-auth-session`](/versions/latest/sdk/auth-session) oferece uma API unificada para implementar provedores OAuth e OpenID Connect no Android, iOS e web. Este guia mostra como usar a API `AuthSession` com alguns exemplos.
 
-## Regras para todos os provedores de autenticação
+## Regras para todos os provedores de autenticação \{#rules-for-all-authentication-providers}
 
 Ao usar a API `AuthSession`, as regras a seguir valem para todos os provedores de autenticação:
 
@@ -18,7 +18,7 @@ Ao usar a API `AuthSession`, as regras a seguir valem para todos os provedores d
 - Você só pode invocar `promptAsync` em uma interação do usuário na web.
 - O Expo Go não pode ser usado para desenvolvimento e testes locais de apps com OAuth ou OpenID Connect, porque não é possível personalizar o esquema (scheme) do app. Em vez disso, use um [development build](/develop/development-builds/introduction/), que oferece uma experiência de desenvolvimento parecida com a do Expo Go e suporta redirecionamentos OAuth de volta ao app após o login, exatamente como funcionaria em produção.
 
-## Obtendo access tokens
+## Obtendo access tokens \{#obtaining-access-tokens}
 
 A maioria dos provedores usa o padrão [OAuth 2](https://oauth.net/2/) para autenticação e autorização seguras. No authorization code grant, o provedor de identidade retorna um código de uso único. Esse código é então trocado pelo access token do usuário.
 
@@ -46,7 +46,7 @@ if (request?.codeVerifier) {
 }
 ```
 
-## Exemplos
+## Exemplos \{#examples}
 
 Os exemplos a seguir mostram como usar a API `AuthSession` para autenticar com alguns provedores populares.
 
@@ -205,11 +205,11 @@ export default function App() {
 </Box>
 {/* End Okta */}
 
-## Padrões de URI de redirecionamento
+## Padrões de URI de redirecionamento \{#redirect-uri-patterns}
 
 Veja alguns exemplos de padrões comuns de URI de redirecionamento que você pode acabar usando.
 
-### Standalone/development build
+### Standalone/development build \{#standalonedevelopment-build}
 
 > `yourscheme://path`
 
@@ -232,13 +232,13 @@ Em alguns casos, haverá entre 1 e 3 barras (`/`).
   - Se você alterar o `expo.scheme`, execute `npx expo prebuild --clean` para regenerar os projetos nativos com o novo esquema e, em seguida, faça o build com `npx expo run:android` e `npx expo run:ios`.
 - **Uso:** `promptAsync({ redirectUri })`
 
-## Melhorando a experiência do usuário
+## Melhorando a experiência do usuário \{#improving-user-experience}
 
 O "fluxo de login" é uma parte importante de acertar: em muitos casos, é aqui que o usuário decide _se comprometer_ a usar seu app de novo. Uma experiência ruim pode fazer os usuários desistirem do app antes mesmo de realmente usá-lo.
 
 Aqui estão algumas dicas para tornar a autenticação rápida, fácil e segura para seus usuários:
 
-### Aquecendo o navegador
+### Aquecendo o navegador \{#warming-the-browser}
 
 No Android, você pode, opcionalmente, aquecer o navegador antes de usá-lo. Isso permite que o app do navegador se pré-inicialize em segundo plano. Fazer isso pode acelerar bastante a solicitação de autenticação ao usuário.
 
@@ -264,7 +264,7 @@ function App() {
 }
 ```
 
-### Login implícito
+### Login implícito \{#implicit-login}
 
 Como não havia uma forma segura de guardar client secrets no bundle do app, muitos provedores historicamente ofereceram um "Implicit flow", que permite solicitar um access token sem o client secret. **Isso não é mais recomendado** por causa de riscos de segurança inerentes, incluindo o risco de injeção de access token. Hoje, a maioria dos provedores oferece a extensão authorization code com PKCE (Proof Key for Code Exchange), que troca com segurança um authorization code por um access token dentro do código do próprio app. Saiba mais sobre [a transição do Implicit flow para authorization code com PKCE](https://oauth.net/2/grant-types/implicit/).
 
@@ -314,7 +314,7 @@ function App() {
 }
 ```
 
-### Armazenando dados
+### Armazenando dados \{#storing-data}
 
 Em plataformas nativas como Android e iOS, você pode proteger itens como access tokens localmente usando a biblioteca [`expo-secure-store`](/versions/latest/sdk/securestore) (diferente do `AsyncStorage`, que não é seguro). Ela oferece acesso nativo às [`SharedPreferences`](https://developer.android.com/training/basics/data-storage/shared-preferences.html) criptografadas no Android e aos [keychain services](https://developer.apple.com/documentation/security/keychain_services) no iOS. Não existe equivalente para web.
 

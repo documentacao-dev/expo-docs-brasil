@@ -1,7 +1,7 @@
 ---
-title: Using React DOM in Expo native apps
-sidebar_title: DOM components
-description: Learn about rendering React DOM components in Expo native apps using the 'use dom' directive.
+title: Usando React DOM em apps Expo nativos
+sidebar_title: Componentes DOM
+description: Saiba como renderizar componentes React DOM em apps Expo nativos usando a diretiva 'use dom'.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
@@ -11,18 +11,18 @@ import { RelatedSkills } from '~/ui/components/RelatedSkills';
 import { Terminal } from '~/ui/components/Snippet';
 import { Tabs, Tab } from '~/ui/components/Tabs';
 
-Expo offers a novel approach to work with modern web code directly in a native app via the `'use dom'` directive. This enables incremental migration for an entire website to a universal app by moving on a per-component basis.
+O Expo oferece uma abordagem inovadora para trabalhar com código web moderno diretamente em um app nativo, por meio da diretiva `'use dom'`. Isso permite a migração incremental de um site inteiro para um app universal, componente por componente.
 
-While the Expo native runtime generally does not support elements like `<div>` or `<img>`, there may be instances where you need to quickly incorporate web components. In such cases, DOM components provide a useful solution.
+Embora o runtime nativo do Expo geralmente não suporte elementos como `<div>` ou `<img>`, pode haver situações em que você precise incorporar rapidamente componentes web. Nesses casos, os componentes DOM são uma solução útil.
 
 <Prerequisites>
-  <Requirement title="Expo SDK 55 and earlier: react-native-webview">
+  <Requirement title="Expo SDK 55 e anteriores: react-native-webview">
     <Tabs>
-      <Tab label="SDK 56 and later">
-        DOM components use [`@expo/dom-webview`](https://www.npmjs.com/package/@expo/dom-webview) by default and no additional installation is required.
+      <Tab label="SDK 56 e posteriores">
+        Componentes DOM usam o [`@expo/dom-webview`](https://www.npmjs.com/package/@expo/dom-webview) por padrão, e nenhuma instalação adicional é necessária.
 
-        <Collapsible summary="How to opt out of @expo/dom-webview and use react-native-webview instead?">
-        If you want to use `react-native-webview` instead, install it and opt out via the `dom` prop:
+        <Collapsible summary="Como desativar o @expo/dom-webview e usar o react-native-webview?">
+        Se você quiser usar o `react-native-webview`, instale-o e desative o uso padrão pela prop `dom`:
 
         <Terminal
           cmd={{
@@ -43,8 +43,8 @@ While the Expo native runtime generally does not support elements like `<div>` o
         </Collapsible>
 
       </Tab>
-      <Tab label="SDK 55 and earlier">
-        Install `react-native-webview` in your project:
+      <Tab label="SDK 55 e anteriores">
+        Instale o `react-native-webview` no seu projeto:
         <Terminal
           cmd={{
             npm: ['$ npx expo install react-native-webview'],
@@ -57,10 +57,10 @@ While the Expo native runtime generally does not support elements like `<div>` o
     </Tabs>
 
   </Requirement>
-  <Requirement title="Expo CLI and the Expo Metro Config">
-    If you already run your project with `npx expo [command]` (for example, if you created it with `npx create-expo-app`), you're all set.
+  <Requirement title="Expo CLI e Expo Metro Config">
+    Se você já executa seu projeto com `npx expo [command]` (por exemplo, se criou com `npx create-expo-app`), está tudo pronto.
 
-    If you don't have the `expo` package in your project yet, install it by running the command below and [opt in to using Expo CLI and Metro Config](/bare/installing-expo-modules/#configure-expo-cli-for-bundling-on-android-and-ios):
+    Se o pacote `expo` ainda não estiver no seu projeto, instale-o executando o comando abaixo e [ative o uso do Expo CLI e do Metro Config](/bare/installing-expo-modules/#configure-expo-cli-for-bundling-on-android-and-ios):
 
     <Terminal
       cmd={{
@@ -71,11 +71,11 @@ While the Expo native runtime generally does not support elements like `<div>` o
       }}
     />
 
-    If the command fails, refer to the [Installing Expo modules](/bare/installing-expo-modules/#manual-installation) guide.
+    Se o comando falhar, consulte o guia [Instalando módulos Expo](/bare/installing-expo-modules/#manual-installation).
 
   </Requirement>
-  <Requirement title="Expo Metro Runtime, React DOM, and React Native Web">
-    If you are using Expo Router and Expo Web, you can skip this step. Otherwise, install the following packages:
+  <Requirement title="Expo Metro Runtime, React DOM e React Native Web">
+    Se você estiver usando Expo Router e Expo Web, pode pular esta etapa. Caso contrário, instale os pacotes a seguir:
 
     <Terminal
       cmd={{
@@ -89,9 +89,9 @@ While the Expo native runtime generally does not support elements like `<div>` o
   </Requirement>
 </Prerequisites>
 
-## Usage
+## Uso \{#usage}
 
-To render a React component to the DOM, add the `'use dom'` directive to the top of the web component file:
+Para renderizar um componente React no DOM, adicione a diretiva `'use dom'` no topo do arquivo do componente web:
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -105,7 +105,7 @@ export default function DOMComponent({ name }: { name: string }) {
 }
 ```
 
-Inside the native component file, import the web component to use it:
+No arquivo do componente nativo, importe o componente web para usá-lo:
 
 ```tsx App.tsx (native)
 import DOMComponent from './my-component.tsx';
@@ -118,28 +118,28 @@ export default function App() {
 }
 ```
 
-## Expo Skills for AI agents
+## Skills do Expo para agentes de IA \{#expo-skills-for-ai-agents}
 
-If you use an AI agent, install [Expo Skills](/skills/) to teach it when to reach for DOM components and how to migrate web code to native:
+Se você usa um agente de IA, instale as [Expo Skills](/skills/) para ensinar a ele quando usar componentes DOM e como migrar código web para nativo:
 
 <RelatedSkills names={['expo-dom', 'expo-web-to-native']} />
 
-## Features
+## Recursos \{#features}
 
-- Shared bundler config across web, native, and DOM components.
-- React, TypeScript, CSS, and all other Metro features are enabled in DOM components.
-- Logging in the terminal and Safari/Chrome debugging.
-- Fast Refresh and HMR.
-- Embedded exports for offline support.
-- Assets are unified across web and native.
-- DOM component bundles can be introspected in [Expo Atlas](/guides/analyzing-bundles/#analyzing-bundle-size-with-expo-atlas) for debugging.
-- Access to all web functionality without needing a native rebuild.
-- Runtime error overlay in development.
-- Supports Expo Go.
+- Configuração de bundler compartilhada entre componentes web, nativos e DOM.
+- React, TypeScript, CSS e todos os outros recursos do Metro estão habilitados nos componentes DOM.
+- Logs no terminal e debug pelo Safari/Chrome.
+- Fast Refresh e HMR.
+- Exports embutidos para suporte offline.
+- Assets são unificados entre web e nativo.
+- Os bundles dos componentes DOM podem ser inspecionados no [Expo Atlas](/guides/analyzing-bundles/#analyzing-bundle-size-with-expo-atlas) para debug.
+- Acesso a todas as funcionalidades web sem precisar de um novo build nativo.
+- Overlay de erros de runtime em desenvolvimento.
+- Suporta o Expo Go.
 
-## WebView props
+## Props do WebView \{#webview-props}
 
-To pass props to the underlying native **WebView**, use the `dom` prop on the component. This prop is built into every DOM component and accepts an object with any [`WebView` props](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Reference.md) that you would like to change.
+Para passar props para o **WebView** nativo subjacente, use a prop `dom` no componente. Essa prop está presente em todos os componentes DOM e aceita um objeto com quaisquer [props do `WebView`](https://github.com/react-native-webview/react-native-webview/blob/master/docs/Reference.md) que você queira alterar.
 
 ```tsx App.tsx (native)
 import DOMComponent from './my-component';
@@ -155,7 +155,7 @@ export default function App() {
 }
 ```
 
-On your DOM component, add the `dom` prop so it is recognized in TypeScript:
+No seu componente DOM, adicione a prop `dom` para que ela seja reconhecida pelo TypeScript:
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -169,9 +169,9 @@ export default function DOMComponent({}: { dom: import('expo/dom').DOMProps }) {
 }
 ```
 
-## Marshalled props
+## Props serializadas \{#marshalled-props}
 
-You can send data to the DOM component through serializable props (`number`, `string`, `boolean`, `null`, `undefined`, `Array`, `Object`). For example, inside a native component file, you can pass a prop to the DOM component:
+Você pode enviar dados ao componente DOM por meio de props serializáveis (`number`, `string`, `boolean`, `null`, `undefined`, `Array`, `Object`). Por exemplo, dentro do arquivo do componente nativo, você pode passar uma prop para o componente DOM:
 
 ```tsx App.tsx (native)
 import DOMComponent from './my-component';
@@ -181,7 +181,7 @@ export default function App() {
 }
 ```
 
-Inside the web component file, you can receive the prop as shown in the example below:
+No arquivo do componente web, você pode receber a prop como mostrado no exemplo abaixo:
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -191,11 +191,11 @@ export default function DOMComponent({ hello }: { hello: string }) {
 }
 ```
 
-Props are sent over an asynchronous bridge so they are not updated synchronously. They are passed as props to the React root component, which means they re-render the entire React tree.
+As props são enviadas por uma bridge assíncrona, então não são atualizadas de forma síncrona. Elas são passadas como props para o componente raiz do React, o que significa que re-renderizam toda a árvore React.
 
-## Native actions
+## Ações nativas \{#native-actions}
 
-You can send type-safe native functions to DOM components by passing asynchronous functions as top-level props to the DOM component:
+Você pode enviar funções nativas com tipagem segura para componentes DOM, passando funções assíncronas como props de primeiro nível para o componente DOM:
 
 ```tsx App.tsx (native)
 import DomComponent from './my-component';
@@ -219,11 +219,11 @@ export default function MyComponent({ hello }: { hello: (data: string) => Promis
 }
 ```
 
-> You cannot pass functions as nested props to DOM components. They must be top-level props.
+> Você não pode passar funções como props aninhadas para componentes DOM. Elas precisam ser props de primeiro nível.
 
-Native actions are always asynchronous and accept only serializable arguments (meaning no functions) because the data is sent over a bridge to the DOM component's JavaScript engine.
+Ações nativas são sempre assíncronas e aceitam apenas argumentos serializáveis (ou seja, sem funções), porque os dados são enviados por uma bridge para o motor JavaScript do componente DOM.
 
-Native actions can return serializable data to the DOM component, which is useful for getting data back from the native side.
+Ações nativas podem retornar dados serializáveis para o componente DOM, o que é útil para obter dados de volta do lado nativo.
 
 ```tsx
 getDeviceName(): Promise<string> {
@@ -231,11 +231,11 @@ getDeviceName(): Promise<string> {
 }
 ```
 
-Think of these functions like React Server Functions, but instead of residing on the server, they live locally in the native app and communicate with the DOM component. This approach provides a powerful way to add truly native functionality to your DOM components.
+Pense nessas funções como React Server Functions, mas, em vez de ficarem no servidor, elas ficam localmente no app nativo e se comunicam com o componente DOM. Essa abordagem oferece uma forma poderosa de adicionar funcionalidades realmente nativas aos seus componentes DOM.
 
-## Passing refs
+## Passando refs \{#passing-refs}
 
-You can use the `useDOMImperativeHandle` hook inside a DOM component to accept ref calls from the native side. This hook is similar to React's [`useImperativeHandle`](https://react.dev/reference/react/useImperativeHandle) hook, but it does not need a ref object to be passed to it.
+Você pode usar o hook `useDOMImperativeHandle` dentro de um componente DOM para aceitar chamadas de ref do lado nativo. Esse hook é semelhante ao hook [`useImperativeHandle`](https://react.dev/reference/react/useImperativeHandle) do React, mas não precisa que um objeto de ref seja passado para ele.
 
 ```tsx App.tsx (native)
 import { useRef } from 'react';
@@ -262,9 +262,9 @@ export default function App() {
 
 <Tabs>
 
-<Tab label="SDK 53 and later">
+<Tab label="SDK 53 e posteriores">
 
-Expo SDK 53 and later use React 19. This means that the `ref` prop is passed to the component as a prop, and you can use it directly in the component.
+O Expo SDK 53 e posteriores usam React 19. Isso significa que a prop `ref` é passada ao componente como uma prop comum, e você pode usá-la diretamente no componente.
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -298,9 +298,9 @@ export default function MyComponent(props: {
 
 </Tab>
 
-<Tab label="SDK 52 and earlier">
+<Tab label="SDK 52 e anteriores">
 
-In Expo SDK 52 and earlier (React 18), use the legacy `forwardRef` function to access the `ref` handle.
+No Expo SDK 52 e anteriores (React 18), use a função legada `forwardRef` para acessar o handle de `ref`.
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -333,37 +333,37 @@ export default forwardRef<MyRef, object>(function MyComponent(props, ref) {
 
 </Tabs>
 
-React is meant to have a unilateral data flow, so the concept of using callbacks to go back up the tree is not idiomatic. Expect the behavior to be flakey and possibly phased out in the future with newer versions of React. The preferred way to send data back up the tree is to use native actions, which update the state and then pass it back to the DOM component.
+O React foi feito para ter um fluxo de dados unidirecional, então a ideia de usar callbacks para subir na árvore não é idiomática. Espere que esse comportamento seja instável e que possa ser descontinuado em versões futuras do React. A forma preferida de enviar dados de volta para cima na árvore é usar ações nativas, que atualizam o state e depois o devolvem ao componente DOM.
 
-## Feature detection
+## Detecção de recursos \{#feature-detection}
 
-Since DOM components are used to run websites, you might need extra qualifiers to better support certain libraries. You can detect if a component is running in a DOM component with the following code:
+Como os componentes DOM são usados para rodar sites, você pode precisar de qualificadores extras para dar suporte melhor a certas bibliotecas. Você pode detectar se um componente está rodando dentro de um componente DOM com o código a seguir:
 
 ```ts
 import { IS_DOM } from 'expo/dom';
 ```
 
-While `process.env.EXPO_OS` will always be web in a DOM component, you can detect the _top_ platform with `process.env.EXPO_DOM_HOST_OS`. This will be either `ios`, `android`, depending on the OS of the top-most native platform, and `undefined` on web.
+Embora `process.env.EXPO_OS` sempre seja web em um componente DOM, você pode detectar a plataforma _de nível superior_ com `process.env.EXPO_DOM_HOST_OS`. O valor será `ios` ou `android`, dependendo do sistema operacional da plataforma nativa de nível mais alto, e `undefined` na web.
 
-## Public assets
+## Assets públicos \{#public-assets}
 
-> **warning** Public assets are not supported in Expo Update. Use `require()` to load local assets instead.
+> **warning** Assets públicos não são suportados em Expo Update. Use `require()` para carregar assets locais.
 
-The contents of the root **public** directory are copied to the native app's binary to support the use of public assets in DOM components. Since these public assets will be served from the local filesystem, use the `process.env.EXPO_BASE_URL` prefix to reference the correct path. For example:
+O conteúdo da pasta **public** na raiz é copiado para o binário do app nativo para dar suporte ao uso de assets públicos em componentes DOM. Como esses assets públicos são servidos a partir do sistema de arquivos local, use o prefixo `process.env.EXPO_BASE_URL` para referenciar o caminho correto. Por exemplo:
 
 ```tsx
 <img src={`${process.env.EXPO_BASE_URL}img.png`} />
 ```
 
-## Debugging
+## Debug \{#debugging}
 
-By default, all `console.log` methods are extended in WebViews to forward logs to the terminal. This makes it fast and easy to see what's happening in your DOM components.
+Por padrão, todos os métodos `console.log` são estendidos nos WebViews para encaminhar os logs ao terminal. Isso torna rápido e fácil ver o que está acontecendo nos seus componentes DOM.
 
-Expo also enables WebView inspection and debugging when bundling in development mode. You can open **Safari** > **Develop** > **Simulator** > **MyComponent.tsx** to see the WebView's console and inspect elements.
+O Expo também habilita a inspeção e o debug do WebView ao gerar o bundle em modo de desenvolvimento. Você pode abrir **Safari** > **Develop** > **Simulator** > **MyComponent.tsx** para ver o console do WebView e inspecionar elementos.
 
-## Manual WebViews
+## WebViews manuais \{#manual-webviews}
 
-You can create a manual WebView using the `WebView` component from `react-native-webview`. This can be useful for rendering websites from a remote server.
+Você pode criar um WebView manual usando o componente `WebView` do `react-native-webview`. Isso pode ser útil para renderizar sites a partir de um servidor remoto.
 
 ```tsx App.tsx (native)
 import { WebView } from 'react-native-webview';
@@ -373,9 +373,9 @@ export default function App() {
 }
 ```
 
-## Routing
+## Roteamento \{#routing}
 
-Expo Router APIs such as `<Link />`, and `useRouter` can be used in DOM components to navigate between routes.
+APIs do Expo Router, como `<Link />` e `useRouter`, podem ser usadas em componentes DOM para navegar entre rotas.
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -391,7 +391,7 @@ export default function DOMComponent() {
 }
 ```
 
-APIs that synchronously return routing info such as `useLocalSearchParams()`, `useGlobalSearchParams()`, `usePathname()`, `useSegments()`, `useRootNavigation()`, and `useRootNavigationState()` are not automatically supported. Instead, read these values outside of DOM components and supply them as props.
+APIs que retornam informações de roteamento de forma síncrona, como `useLocalSearchParams()`, `useGlobalSearchParams()`, `usePathname()`, `useSegments()`, `useRootNavigation()` e `useRootNavigationState()`, não são suportadas automaticamente. Em vez disso, leia esses valores fora dos componentes DOM e forneça-os como props.
 
 ```tsx App.tsx (native)
 import DOMComponent from './my-component';
@@ -403,19 +403,19 @@ export default function App() {
 }
 ```
 
-The `router.canGoBack()` and `router.canDismiss()` functions are also unsupported and require manual marshalling, this ensures no extraneous render cycles are triggered.
+As funções `router.canGoBack()` e `router.canDismiss()` também não são suportadas e exigem serialização manual. Isso garante que nenhum ciclo de renderização extra seja disparado.
 
-Avoid using standard web `<a />` anchor elements for navigation as these will change the DOM component origin in a way that users may not be able to navigate back from. Prefer launching `WebBrowser`s if you want to present external websites.
+Evite usar elementos `<a />` padrão da web para navegação, pois eles mudam a origem do componente DOM de uma forma que o usuário pode não conseguir voltar. Prefira abrir `WebBrowser`s se quiser apresentar sites externos.
 
-Since DOM components cannot render native children, layout routes (`_layout`) can never be DOM components. You can render DOM components from layout routes to create headers, backgrounds, and more, but the layout route itself should always be native.
+Como componentes DOM não podem renderizar filhos nativos, rotas de layout (`_layout`) nunca podem ser componentes DOM. Você pode renderizar componentes DOM a partir de rotas de layout para criar cabeçalhos, fundos e outros elementos, mas a própria rota de layout deve sempre ser nativa.
 
-## Measuring DOM components
+## Medindo componentes DOM \{#measuring-dom-components}
 
-You may want to measure the size of a DOM component and report it back to the native side (for example, native scrolling). This can be done using a `matchContents` prop or a manual native action:
+Você pode querer medir o tamanho de um componente DOM e informá-lo ao lado nativo (por exemplo, para rolagem nativa). Isso pode ser feito usando a prop `matchContents` ou uma ação nativa manual:
 
-### Automatically with `matchContents` prop
+### Automaticamente com a prop `matchContents` \{#automatically-with-matchcontents-prop}
 
-You can use the `dom={{ matchContents: true }}` prop to measure the size of the DOM component automatically and resize the native view. This is particularly useful for certain layouts where the DOM component must have an intrinsic size to be displayed, such as when the component is centered within a parent view:
+Você pode usar a prop `dom={{ matchContents: true }}` para medir o tamanho do componente DOM automaticamente e redimensionar a view nativa. Isso é especialmente útil em certos layouts em que o componente DOM precisa ter um tamanho intrínseco para ser exibido, como quando o componente está centralizado dentro de uma view pai:
 
 ```tsx App.tsx (native)
 import DOMComponent from './my-component';
@@ -425,9 +425,9 @@ export default function Route() {
 }
 ```
 
-### Manually by specifying a size
+### Manualmente, especificando um tamanho \{#manually-by-specifying-a-size}
 
-You can also manually provide a size by passing it to the `WebView` `style` prop via the `dom` prop:
+Você também pode informar um tamanho manualmente, passando-o para a prop `style` do `WebView` por meio da prop `dom`:
 
 ```tsx App.tsx (native)
 import DOMComponent from './my-component';
@@ -443,9 +443,9 @@ export default function Route() {
 }
 ```
 
-### Observing changes in size
+### Observando mudanças de tamanho \{#observing-changes-in-size}
 
-If you would like to report changes in the size of the DOM component back to the native side, you can add a native action to your DOM component that is called whenever the size is changed:
+Se quiser informar as mudanças de tamanho do componente DOM ao lado nativo, você pode adicionar uma ação nativa ao componente DOM que é chamada sempre que o tamanho mudar:
 
 ```tsx my-component.tsx (web)
 'use dom';
@@ -487,7 +487,7 @@ export default function DOMComponent({
 }
 ```
 
-Then update your native code to set the size in state whenever the DOM component reports a change in size:
+Depois, atualize seu código nativo para definir o tamanho no state sempre que o componente DOM informar uma mudança de tamanho:
 
 ```tsx App.tsx (native)
 import DOMComponent from '@/components/my-component';
@@ -521,63 +521,63 @@ export default function App() {
 }
 ```
 
-## Architecture
+## Arquitetura \{#architecture}
 
-Built-in DOM support only renders websites as single-page applications (no SSR or SSG). This is because search engine optimization and indexing are unnecessary for embedded JS code.
+O suporte nativo a DOM só renderiza sites como single-page applications (sem SSR ou SSG). Isso acontece porque otimização para mecanismos de busca e indexação são desnecessárias para código JS embutido.
 
-When a module is marked with `'use dom'`, it is replaced with a proxy reference imported at runtime. This feature is primarily achieved through a series of bundler and CLI techniques.
+Quando um módulo é marcado com `'use dom'`, ele é substituído por uma referência proxy importada em tempo de execução. Esse recurso é obtido principalmente por meio de uma série de técnicas do bundler e do CLI.
 
-If desired, you can still use a WebView with the standard approach by passing raw HTML to a `WebView` component.
+Se quiser, você ainda pode usar um WebView com a abordagem padrão, passando HTML bruto para um componente `WebView`.
 
-DOM components rendered within websites or other DOM components will behave as regular components, and the `dom` prop will be ignored. This is because web content is passed directly through and not wrapped in an `iframe`.
+Componentes DOM renderizados dentro de sites ou de outros componentes DOM se comportam como componentes comuns, e a prop `dom` é ignorada. Isso acontece porque o conteúdo web é passado diretamente e não é envolvido em um `iframe`.
 
-Overall, this system shares many similarities with Expo's React Server Components implementation.
+No geral, esse sistema tem muitas semelhanças com a implementação de React Server Components do Expo.
 
-## Considerations
+## Considerações \{#considerations}
 
-We recommend building truly native apps using universal primitives such as `View`, `Image`, and `Text`. DOM components only support standard JavaScript, which is slower to parse and start up than optimized Hermes bytecode.
+Recomendamos construir apps realmente nativos usando primitivos universais como `View`, `Image` e `Text`. Componentes DOM suportam apenas JavaScript padrão, que é mais lento para parsear e iniciar do que o bytecode Hermes otimizado.
 
-Data can be sent between DOM components and native components only through an asynchronous JSON transport system. Avoid relying on data across JS engines and deep linking to nested URLs in DOM components, as they do not currently support full reconciliation with Expo Router.
+Dados só podem ser enviados entre componentes DOM e componentes nativos por meio de um sistema de transporte JSON assíncrono. Evite depender de dados entre motores JS e de deep linking para URLs aninhadas em componentes DOM, já que eles atualmente não oferecem reconciliação completa com o Expo Router.
 
-While DOM components are not exclusive to Expo Router, they are developed and tested against Expo Router apps to provide the best experience when used with Expo Router.
+Embora os componentes DOM não sejam exclusivos do Expo Router, eles são desenvolvidos e testados com apps Expo Router para oferecer a melhor experiência quando usados com ele.
 
-If you have a global state for sharing data, it will not be accessible across JS engines.
+Se você tiver um state global para compartilhar dados, ele não será acessível entre motores JS.
 
-While native modules in the Expo SDK can be optimized to support DOM components, this optimization has not been implemented yet. Use native actions and props to share native functionality with DOM components.
+Embora os native modules do Expo SDK possam ser otimizados para suportar componentes DOM, essa otimização ainda não foi implementada. Use ações nativas e props para compartilhar funcionalidades nativas com componentes DOM.
 
-DOM components and websites in general are less optimal than native views but there are some reasonable uses for them. For example, the web is conceptually the best way to render rich-text and markdown. The web also has very good WebGL support, with the caveat that devices in low-power mode will often throttle web frame rates to preserve battery.
+Componentes DOM e sites em geral são menos otimizados do que views nativas, mas há usos razoáveis para eles. Por exemplo, conceitualmente, a web é a melhor forma de renderizar rich text e markdown. A web também tem um suporte muito bom a WebGL, com a ressalva de que dispositivos em modo de economia de energia costumam limitar a taxa de quadros da web para preservar a bateria.
 
-Many large apps also use some web content for auxiliary routes such as blog posts, rich-text (for example, long-form posts on X), settings pages, help pages, and other less frequently visited parts of the app.
+Muitos apps grandes também usam conteúdo web em rotas auxiliares, como posts de blog, rich text (por exemplo, posts longos no X), páginas de configurações, páginas de ajuda e outras partes do app menos acessadas.
 
-## Server Components
+## Server Components \{#server-components}
 
-DOM components currently only render as single-page applications and don't support static rendering or React Server Components (RSC). When the project uses React Server Components, `'use dom'` will work the same as `'use client'` regardless of the platform. RSC Payloads can be passed as properties to DOM components. However, they cannot be hydrated correctly on native platforms as they'll be rendered for a native runtime.
+Componentes DOM atualmente só são renderizados como single-page applications e não oferecem suporte a renderização estática nem a React Server Components (RSC). Quando o projeto usa React Server Components, `'use dom'` funciona igual a `'use client'`, independentemente da plataforma. Payloads de RSC podem ser passados como props para componentes DOM. No entanto, eles não podem ser hidratados corretamente em plataformas nativas, porque serão renderizados para um runtime nativo.
 
-## Limitations
+## Limitações \{#limitations}
 
-- Unlike server components, you cannot pass `children` to DOM components.
-- DOM components are standalone and do not automatically share data between different instances.
-- You cannot add native views to DOM components. While you can attempt to float native views over DOM components, this approach results in a suboptimal user experience.
-- Function props cannot return values synchronously. They must be asynchronous.
+- Diferentemente dos server components, você não pode passar `children` para componentes DOM.
+- Componentes DOM são independentes e não compartilham dados automaticamente entre diferentes instâncias.
+- Você não pode adicionar views nativas a componentes DOM. Embora seja possível tentar sobrepor views nativas aos componentes DOM, essa abordagem resulta em uma experiência de usuário inadequada.
+- Props de função não podem retornar valores de forma síncrona. Elas precisam ser assíncronas.
 
-Ultimately, universal architecture is the most exciting kind. Expo CLI's universal tooling makes this feature possible.
+No fim das contas, a arquitetura universal é a mais empolgante. As ferramentas universais do Expo CLI tornam esse recurso possível.
 
-While DOM components help with migration and moving quickly, we recommend using truly native views whenever possible.
+Embora os componentes DOM ajudem na migração e em avançar rápido, recomendamos usar views realmente nativas sempre que possível.
 
-## Common questions
+## Perguntas frequentes \{#common-questions}
 
 <FAQ>
 
-<Collapsible summary="How to obtain a secure context in DOM components?">
+<Collapsible summary="Como obter um contexto seguro nos componentes DOM?">
 
-Some Web APIs require a [Secure Context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts) function correctly. For example, the [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) is only available in secure contexts. A secure context means that remote resources must be served over HTTPS. [Learn more about features restricted to secure contexts](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts/features_restricted_to_secure_contexts).
+Algumas APIs da web precisam de um [Secure Context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts) para funcionar corretamente. Por exemplo, a [Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API) só está disponível em contextos seguros. Um contexto seguro significa que recursos remotos precisam ser servidos por HTTPS. [Saiba mais sobre recursos restritos a contextos seguros](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts/features_restricted_to_secure_contexts).
 
-To ensure your DOM components run within a secure context, follow these guidelines:
+Para garantir que seus componentes DOM rodem em um contexto seguro, siga estas diretrizes:
 
-- **Release builds**: DOM components served using the `file://` scheme are provided a secure context by default.
-- **Debug builds**: When using development servers (which default to the `http://` protocol), you can use [tunneling](/more/expo-cli/#tunneling) to serve DOM components over HTTPS.
+- **Release builds**: componentes DOM servidos pelo esquema `file://` recebem um contexto seguro por padrão.
+- **Debug builds**: ao usar servidores de desenvolvimento (que usam o protocolo `http://` por padrão), você pode usar o [tunneling](/more/expo-cli/#tunneling) para servir componentes DOM por HTTPS.
 
-**Example commands to tunnel DOM components over HTTPS:**
+**Exemplos de comandos para fazer tunneling de componentes DOM por HTTPS:**
 
 <Terminal
   cmd={{
@@ -643,3 +643,5 @@ To ensure your DOM components run within a secure context, follow these guidelin
 </Collapsible>
 
 </FAQ>
+
+{/* ia-translate: true */}

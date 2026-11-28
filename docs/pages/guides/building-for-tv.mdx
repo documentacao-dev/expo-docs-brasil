@@ -19,26 +19,26 @@ O React Native tem suporte para Android TV e Apple TV por meio do [projeto React
 
 Ao usar a biblioteca React Native TV como dependência `react-native` em um projeto Expo, o projeto passa a poder direcionar tanto dispositivos mobile (Android, iOS) quanto TVs (Android TV, Apple TV).
 
-## Alterações necessárias no projeto nativo
+## Alterações necessárias no projeto nativo \{#native-project-changes-required}
 
 As alterações necessárias nos arquivos nativos de Android e iOS são mínimas e podem ser automatizadas com um [config plugin](https://github.com/react-native-tvos/config-tv/tree/main/packages/config-tv) se você usar o [prebuild](/more/glossary-of-terms/#prebuild). Abaixo está a lista de alterações feitas pelos config plugins, que você também pode aplicar manualmente:
 
-### Android
+### Android \{#android}
 
 - O **AndroidManifest.xml** é modificado:
   - A orientação padrão de celular em retrato é removida
   - O intent exigido por apps de TV é adicionado
 - O **MainApplication.kt** é modificado para remover chamadas ao Flipper que não são suportadas
 
-### iOS
+### iOS \{#ios}
 
 - O **ios/Podfile** é modificado para ter o tvOS como alvo em vez do iOS
 - O projeto do Xcode é modificado para ter o tvOS como alvo em vez do iOS
 - A splash screen (**SplashScreen.storyboard**) é modificada para funcionar no tvOS
 
-## Requisitos de sistema para desenvolvimento para TV
+## Requisitos de sistema para desenvolvimento para TV \{#system-requirements-for-tv-development}
 
-### Android TV
+### Android TV \{#android-tv}
 
 <Prerequisites>
   <Requirement title="Node.js (LTS)">
@@ -59,7 +59,7 @@ As alterações necessárias nos arquivos nativos de Android e iOS são mínimas
   </Requirement>
 </Prerequisites>
 
-### Apple TV
+### Apple TV \{#apple-tv}
 
 <Prerequisites>
   <Requirement title="Node.js (LTS)">
@@ -72,7 +72,7 @@ As alterações necessárias nos arquivos nativos de Android e iOS são mínimas
   </Requirement>
 </Prerequisites>
 
-## Início rápido
+## Início rápido \{#quick-start}
 
 A forma mais rápida de gerar um novo projeto está descrita no [exemplo para TV](https://github.com/expo/examples/tree/master/with-tv) dentro do repositório de exemplos do Expo:
 
@@ -140,10 +140,11 @@ Atualmente, os apps para TV funcionam com as seguintes bibliotecas e APIs listad
 - [TrackingTransparency](/versions/latest/sdk/tracking-transparency/)
 - [Updates](/versions/latest/sdk/updates/)
 - [Video](/versions/latest/sdk/video/)
+- [VideoThumbnails](/versions/latest/sdk/video-thumbnails/)
 
 A TV também funciona com [React Navigation](https://reactnavigation.org/), [React Native Skia](https://shopify.github.io/react-native-skia/) e muitas outras bibliotecas React Native de terceiros comumente usadas. Veja o [diretório do React Native](https://reactnative.directory/?tvos=true) para saber mais sobre as bibliotecas de terceiros suportadas.
 
-### Limitações
+### Limitações \{#limitations}
 
 - A biblioteca [Expo DevClient](/versions/latest/sdk/dev-client/) só é suportada no SDK 54 e posteriores:
   - **Android TV**: todas as operações são suportadas, de forma semelhante a um celular Android.
@@ -151,13 +152,13 @@ A TV também funciona com [React Navigation](https://reactnavigation.org/), [Rea
 
 </Collapsible>
 
-## Integração com um projeto Expo existente
+## Integração com um projeto Expo existente \{#integration-with-an-existing-expo-project}
 
 O passo a passo a seguir descreve as etapas necessárias para modificar um projeto Expo para TV.
 
 <Step label="1">
 
-### Modificar dependências para TV
+### Modificar dependências para TV \{#modify-dependencies-for-tv}
 
 No **package.json**, modifique a dependência `react-native` para usar o repositório da TV.
 
@@ -215,7 +216,7 @@ A versão do `react-native-tvos` precisa corresponder ao SDK do Expo que você e
 
 <Step label="2">
 
-### Adicionar o config plugin de TV
+### Adicionar o config plugin de TV \{#add-the-tv-config-plugin}
 
 <Terminal
   cmd={{
@@ -255,7 +256,7 @@ Para ver informações adicionais sobre as ações do plugin durante o prebuild,
 
 <Step label="3">
 
-### Executar o prebuild
+### Executar o prebuild \{#run-prebuild}
 
 Defina a variável de ambiente `EXPO_TV` e execute o prebuild para aplicar as modificações de TV ao projeto.
 
@@ -267,7 +268,7 @@ Defina a variável de ambiente `EXPO_TV` e execute o prebuild para aplicar as mo
 
 <Step label="4">
 
-### Fazer build para Android TV
+### Fazer build para Android TV \{#build-for-android-tv}
 
 Inicie um emulador do Android TV e use o comando a seguir para iniciar o app no emulador:
 
@@ -283,7 +284,7 @@ Inicie um emulador do Android TV e use o comando a seguir para iniciar o app no 
 </Step>
 <Step label="5">
 
-### Fazer build para Apple TV
+### Fazer build para Apple TV \{#build-for-apple-tv}
 
 Execute o comando a seguir para fazer o build e rodar o app em um simulador do Apple TV:
 
@@ -299,7 +300,7 @@ Execute o comando a seguir para fazer o build e rodar o app em um simulador do A
 </Step>
 <Step label="6">
 
-### Reverter alterações de TV e fazer build para celular
+### Reverter alterações de TV e fazer build para celular \{#revert-tv-changes-and-build-for-phone}
 
 Você pode reverter as alterações de TV e voltar ao desenvolvimento para celular removendo a definição de `EXPO_TV` e executando o prebuild novamente:
 
@@ -309,7 +310,7 @@ Você pode reverter as alterações de TV e voltar ao desenvolvimento para celul
 
 <Step label="7">
 
-### Criar perfis de Expo Build para TV e celular
+### Criar perfis de Expo Build para TV e celular \{#create-expo-build-profiles-for-both-tv-and-phone}
 
 Como o build para TV pode ser controlado pelo valor de uma variável de ambiente, é fácil configurar perfis de Expo Build que fazem build a partir do mesmo código-fonte, mas tendo a TV como alvo em vez do celular.
 
@@ -369,7 +370,7 @@ O exemplo de **eas.json** a seguir mostra como estender perfis existentes (`deve
 
 <Step label="8">
 
-### Credenciais para builds do tvOS na App Store
+### Credenciais para builds do tvOS na App Store \{#credentials-for-tvos-app-store-builds}
 
 O tvOS usa os mesmos bundle IDs e certificados de distribuição do iOS e de outras plataformas Apple. No entanto, o tvOS não usa os mesmos provisioning profiles do iOS.
 
@@ -380,7 +381,7 @@ Como o dashboard do Expo e o EAS CLI criam apenas provisioning profiles para iOS
 
 </Step>
 
-## Exemplos e projetos de demonstração
+## Exemplos e projetos de demonstração \{#examples-and-demonstration-projects}
 
 <BoxLink
   title="IgniteTV"

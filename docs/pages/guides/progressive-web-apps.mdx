@@ -1,6 +1,6 @@
 ---
 title: Progressive web apps
-description: Learn how to add progressive web app support to Expo websites.
+description: Saiba como adicionar suporte a progressive web apps aos sites Expo.
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
@@ -10,11 +10,11 @@ import { Tab, Tabs, TabsGroup } from '~/ui/components/Tabs';
 
 <TabsGroup>
 
-A progressive web app (or PWA for short) is a website that can be installed on the user's device and used offline. We recommend building native apps whenever possible as they have the best offline support, but PWAs are a great option for desktop users.
+Um progressive web app (ou PWA, para abreviar) é um site que pode ser instalado no dispositivo do usuário e usado offline. Recomendamos criar apps nativos sempre que possível, pois eles oferecem o melhor suporte offline, mas os PWAs são uma ótima opção para usuários de desktop.
 
-## Favicons
+## Favicons \{#favicons}
 
-Expo CLI automatically generates the **favicon.ico** file based on the `web.favicon` field in the **app.json**.
+O Expo CLI gera automaticamente o arquivo **favicon.ico** com base no campo `web.favicon` do **app.json**.
 
 ```json
 {
@@ -24,15 +24,15 @@ Expo CLI automatically generates the **favicon.ico** file based on the `web.favi
 }
 ```
 
-Alternatively, you can create a **favicon.ico** file in the **public** directory to manually specify the icon.
+Como alternativa, você pode criar um arquivo **favicon.ico** no diretório **public** para especificar o ícone manualmente.
 
-## Manifest file
+## Arquivo de manifesto \{#manifest-file}
 
-PWAs can be [configured with a manifest file](https://developer.mozilla.org/en-US/docs/Web/Manifest) that describes the app's name, icon, and other metadata.
+Os PWAs podem ser [configurados com um arquivo de manifesto](https://developer.mozilla.org/en-US/docs/Web/Manifest) que descreve o nome do app, o ícone e outros metadados.
 
 <Step label="1">
 
-Create a PWA manifest in **public/manifest.json**:
+Crie um manifesto de PWA em **public/manifest.json**:
 
 ```json
 {
@@ -66,7 +66,7 @@ Create a PWA manifest in **public/manifest.json**:
 
 <Step label="2">
 
-The files **logo192.png** and **logo512.png** are the icons that will be used when the app is installed on the user's device. These should be added to the **public** directory too.
+Os arquivos **logo192.png** e **logo512.png** são os ícones usados quando o app é instalado no dispositivo do usuário. Eles também devem ser adicionados ao diretório **public**.
 
 <FileTree
   files={[
@@ -80,13 +80,13 @@ The files **logo192.png** and **logo512.png** are the icons that will be used wh
 
 <Step label="3">
 
-Now link the manifest in your HTML file. The method here depends on the output mode of your website (configured with `web.output` in your [app config](/workflow/configuration/)).
+Agora, vincule o manifesto no seu arquivo HTML. O método depende do modo de saída do seu site (configurado com `web.output` na sua [app config](/workflow/configuration/)).
 
 <Tabs>
 
-<Tab label="single">
+<Tab label="Página única">
 
-If you're using a single-page app, you can link the manifest in your HTML file by first creating a template HTML in **public/index.html**:
+Se você estiver usando um single-page app, pode vincular o manifesto no seu arquivo HTML criando primeiro um HTML modelo em **public/index.html**:
 
 <Terminal
   cmd={{
@@ -97,7 +97,7 @@ If you're using a single-page app, you can link the manifest in your HTML file b
   }}
 />
 
-Then add the manifest to the `<head>` tag:
+Depois, adicione o manifesto à tag `<head>`:
 
 ```html
 <link rel="manifest" href="/manifest.json" />
@@ -105,9 +105,9 @@ Then add the manifest to the `<head>` tag:
 
 </Tab>
 
-<Tab label="static & server">
+<Tab label="Estático e servidor">
 
-If you're using static or server rendering, the HTML entry can be dynamically created in **src/app/+html.tsx**. Here we'll link the manifest by adding a `<link>` tag to the `<head>` component:
+Se você estiver usando renderização estática ou de servidor, a entrada HTML pode ser criada dinamicamente em **src/app/+html.tsx**. Aqui, vamos vincular o manifesto adicionando uma tag `<link>` ao componente `<head>`:
 
 ```tsx src/app/+html.tsx
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
@@ -154,17 +154,17 @@ export default function Root({ children }: PropsWithChildren) {
 
 </Step>
 
-## Service workers
+## Service workers \{#service-workers}
 
-Service workers are primarily used to add offline support to websites. Google's Workbox is the best way to add service workers to a website. Follow the guide for [using Workbox CLI](https://developer.chrome.com/docs/workbox/modules/workbox-cli/), and wherever it refers to a "build script" use `npx expo export -p web` instead.
+Service workers são usados principalmente para adicionar suporte offline a sites. O Workbox, do Google, é a melhor forma de adicionar service workers a um site. Siga o guia de [uso do Workbox CLI](https://developer.chrome.com/docs/workbox/modules/workbox-cli/) e, onde ele menciona um "build script", use `npx expo export -p web`.
 
-> **warning** Be careful adding service workers as they are known to cause unexpected behavior on web. If you accidentally ship a service worker that aggressively caches your website, users cannot request updates easily. For the best offline mobile experience, create a native app with Expo. Unlike websites with service workers, native apps can be updated through the app store to clear the cached experience. This would be similar to resetting the user's native browser (which they may have to do if the service worker is aggressive enough). See [why service workers are suboptimal](https://github.com/facebook/create-react-app/issues/2398) for more information.
+> **warning** Tenha cuidado ao adicionar service workers, pois eles são conhecidos por causar comportamentos inesperados na web. Se você enviar acidentalmente um service worker que faça cache agressivo do seu site, os usuários não conseguirão solicitar atualizações facilmente. Para a melhor experiência offline no mobile, crie um app nativo com o Expo. Diferente de sites com service workers, apps nativos podem ser atualizados pela store para limpar a experiência em cache. Isso é semelhante a redefinir o navegador nativo do usuário (o que ele pode ter que fazer se o service worker for agressivo o bastante). Veja [por que os service workers são subótimos](https://github.com/facebook/create-react-app/issues/2398) para mais informações.
 
-For example, here's a possible flow for setting up Workbox:
+Por exemplo, aqui está um possível fluxo para configurar o Workbox:
 
 <Step label="1">
 
-Create a new project with the following command:
+Crie um novo projeto com o seguinte comando:
 
 <Terminal
   cmd={{
@@ -179,15 +179,15 @@ Create a new project with the following command:
 
 <Step label="2">
 
-Now register the service worker in the HTML file. The method here depends on the output mode of your website (configured with `web.output` in your [app config](/workflow/configuration/)).
+Agora, registre o service worker no arquivo HTML. O método depende do modo de saída do seu site (configurado com `web.output` na sua [app config](/workflow/configuration/)).
 
 <Tabs>
 
-<Tab label="single">
+<Tab label="Página única">
 
-Next add a service worker registration script to the root **index.html**.
+Em seguida, adicione um script de registro do service worker ao **index.html** raiz.
 
-First create a template HTML in **public/index.html** if one does not already exist:
+Primeiro, crie um HTML modelo em **public/index.html**, caso ainda não exista:
 
 <Terminal
   cmd={{
@@ -198,7 +198,7 @@ First create a template HTML in **public/index.html** if one does not already ex
   }}
 />
 
-Then create the service worker registration script in the `<head>` tag:
+Depois, crie o script de registro do service worker na tag `<head>`:
 
 ```html
 <script>
@@ -219,9 +219,9 @@ Then create the service worker registration script in the `<head>` tag:
 
 </Tab>
 
-<Tab label="static & server">
+<Tab label="Estático e servidor">
 
-Next, create a root HTML file for the app and add the service worker registration script:
+Em seguida, crie um arquivo HTML raiz para o app e adicione o script de registro do service worker:
 
 ```tsx src/app/+html.tsx
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
@@ -282,7 +282,7 @@ if ('serviceWorker' in navigator) {
 
 <Step label="3">
 
-Now build the website before running the wizard:
+Agora, faça o build do site antes de executar o assistente:
 
 <Terminal
   cmd={{
@@ -297,7 +297,7 @@ Now build the website before running the wizard:
 
 <Step label="4">
 
-Run the wizard command, select `dist` as the root of the app, and the defaults for everything else:
+Execute o comando do assistente, selecione `dist` como raiz do app e mantenha os padrões para o restante:
 
 <Terminal
   cmd={{
@@ -344,9 +344,9 @@ Run the wizard command, select `dist` as the root of the app, and the defaults f
 
 <Step label="5">
 
-Finally, run `npx workbox-cli generateSW workbox-config.js` to generate the service worker config.
+Por fim, execute `npx workbox-cli generateSW workbox-config.js` para gerar a configuração do service worker.
 
-Going forward, you can add a build script in **package.json** to run both scripts in the correct order:
+Daqui em diante, você pode adicionar um build script no **package.json** para executar os dois scripts na ordem correta:
 
 ```json package.json
 {
@@ -360,8 +360,10 @@ Going forward, you can add a build script in **package.json** to run both script
 
 <Step label="6">
 
-If you host your website and visit with Chrome, you can inspect the service worker by going to **Application > Service Workers** in the Chrome DevTools.
+Se você hospedar seu site e acessá-lo pelo Chrome, pode inspecionar o service worker acessando **Application > Service Workers** nas DevTools do Chrome.
 
 </Step>
 
 </TabsGroup>
+
+{/* ia-translate: true */}

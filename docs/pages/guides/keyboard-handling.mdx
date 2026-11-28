@@ -23,11 +23,11 @@ Este guia aborda interações comuns com o teclado e como gerenciá-las de forma
   description="Neste tutorial de tratamento do teclado para apps React Native, você vai aprender a resolver o problema do teclado cobrindo o campo de texto quando tenta digitar no seu app."
 />
 
-## Noções básicas do tratamento do teclado
+## Noções básicas do tratamento do teclado \{#keyboard-handling-basics}
 
 As seções a seguir explicam como lidar com interações do teclado usando APIs comuns.
 
-### View que se ajusta ao teclado
+### View que se ajusta ao teclado \{#keyboard-avoiding-view}
 
 O `KeyboardAvoidingView` é um componente que ajusta automaticamente a altura, a posição ou o padding inferior de uma view de acordo com a altura do teclado, para que ela continue visível enquanto o teclado estiver aberto.
 
@@ -66,7 +66,7 @@ export default function TabLayout() {
 }
 ```
 
-### Eventos do teclado
+### Eventos do teclado \{#keyboard-events}
 
 O módulo `Keyboard` do React Native permite escutar eventos nativos, reagir a eles e fazer alterações no teclado, como fechá-lo.
 
@@ -108,7 +108,7 @@ export default function HomeScreen() {
 }
 ```
 
-## Tratamento avançado do teclado com o Keyboard Controller
+## Tratamento avançado do teclado com o Keyboard Controller \{#advanced-keyboard-handling-with-keyboard-controller}
 
 Para interações de teclado mais complexas, como formulários longos e roláveis com vários campos de texto, considere usar a biblioteca [`react-native-keyboard-controller` (Keyboard Controller)](https://kirillzyusko.github.io/react-native-keyboard-controller). Ela oferece funcionalidades além das APIs de teclado nativas do React Native, com comportamento consistente entre Android e iOS, configuração mínima e a sensação nativa que os usuários esperam.
 
@@ -129,13 +129,13 @@ Para interações de teclado mais complexas, como formulários longos e rolávei
   </Requirement>
 </Prerequisites>
 
-### Instalação
+### Instalação \{#install}
 
 Comece instalando a biblioteca Keyboard Controller no seu projeto Expo:
 
 <Terminal cmd={['$ npx expo install react-native-keyboard-controller']} />
 
-### Configure o provider
+### Configure o provider \{#set-up-provider}
 
 Para finalizar a configuração, adicione o `KeyboardProvider` ao seu app.
 
@@ -155,7 +155,7 @@ export default function RootLayout() {
 }
 ```
 
-### Lidando com múltiplos campos
+### Lidando com múltiplos campos \{#handling-multiple-inputs}
 
 O componente [`KeyboardAvoidingView`](#keyboard-avoiding-view) é excelente para protótipos, mas exige configuração específica para cada plataforma e não é muito personalizável.
 
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
 
 O exemplo acima envolve os campos com o `KeyboardAwareScrollView` para impedir que o teclado os cubra. O componente `KeyboardToolbar` exibe os controles de navegação e um botão para fechar o teclado. Ele funciona sem configuração, mas você pode personalizar o conteúdo da barra, se precisar.
 
-### Animando views em sincronia com a altura do teclado
+### Animando views em sincronia com a altura do teclado \{#animating-views-in-sync-with-keyboard-height}
 
 Para uma abordagem mais avançada e personalizável, você pode usar o [`useKeyboardHandler`](https://kirillzyusko.github.io/react-native-keyboard-controller/docs/api/hooks/keyboard/use-keyboard-handler). Ele dá acesso aos eventos do ciclo de vida do teclado. Permite saber quando o teclado começa a animar e qual é a posição dele em cada quadro da animação.
 
@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Recursos adicionais
+## Recursos adicionais \{#additional-resources}
 
 <BoxLink
   title="Exemplo"

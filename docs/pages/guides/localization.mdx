@@ -10,7 +10,7 @@ Se você quer que seu app seja fácil de usar por pessoas que falam idiomas dife
 
 Este guia usa a biblioteca `expo-localization` para acessar as configurações de idioma do usuário e adicionar suporte a vários idiomas. Ele usa o `i18n-js` como exemplo para adicionar suporte multi-idioma.
 
-## Obtendo o idioma do usuário
+## Obtendo o idioma do usuário \{#getting-the-users-language}
 
 Use a biblioteca [`expo-localization`](/versions/latest/sdk/localization/) para obter o idioma atual do usuário. Instale o pacote executando o seguinte comando:
 
@@ -31,7 +31,7 @@ O método `getLocales` retorna o locale atual com base nas configurações do si
 - Unidades localizadas, se o app fizer uso pelo menos moderado delas (como medidas métricas ou imperiais, moeda, temperatura e outras)
 - Outras preferências, se não houver API para obter o valor padrão nas plataformas que você quer suportar (consulte a documentação da API do [`expo-localization`](/versions/latest/sdk/localization) para mais detalhes)
 
-### Habilitando a seleção de idioma por app nas configurações do sistema
+### Habilitando a seleção de idioma por app nas configurações do sistema \{#enabling-per-app-language-selection-via-system-settings}
 
 Tanto o Android quanto o iOS permitem que o usuário escolha um idioma preferido para cada app nas configurações do sistema. Para oferecer esse recurso, seu app precisa declarar os locales suportados para o sistema.
 
@@ -59,7 +59,7 @@ Para isso, use o config plugin do [`expo-localization`](/versions/latest/sdk/loc
 >
 > No iOS, use o nome do idioma ou o designador ISO do idioma.
 
-## Traduzindo um app
+## Traduzindo um app \{#translating-an-app}
 
 Criar e gerenciar traduções rapidamente se torna uma tarefa grande. Você pode lidar com as traduções manualmente, mas é melhor usar uma biblioteca para cuidar disso para você.
 
@@ -95,7 +95,7 @@ No Android, quando o usuário muda o idioma do dispositivo, o app não é reinic
 
 No iOS, quando o usuário muda o idioma do dispositivo, o app é reiniciado. Isso significa que você pode definir o idioma uma única vez, sem atualizar nenhum componente React para considerar as mudanças de idioma.
 
-### Exemplo completo
+### Exemplo completo \{#complete-example}
 
 <SnackInline label="Localization" dependencies={['expo-localization', 'i18n-js']}>
 
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
 
 </SnackInline>
 
-### Outras bibliotecas de tradução
+### Outras bibliotecas de tradução \{#other-translation-libraries}
 
 Este guia usa o `i18n-js` como exemplo, mas outras bibliotecas também podem ajudar nessa tarefa. Criar traduções é um grande esforço. Alguns pontos a considerar na escolha de uma biblioteca:
 
@@ -166,7 +166,7 @@ Esta é uma lista não exaustiva de outras bibliotecas que você pode considerar
 
 - [Intlayer](https://intlayer.org/doc/environment/react-native-and-expo) é uma biblioteca de i18n por componente, com extrator e ferramentas de IA, com foco em tamanho de bundle e desempenho.
 
-### Traduzindo os metadados do app
+### Traduzindo os metadados do app \{#translating-app-metadata}
 
 Se você pretende lançar seu app em diferentes países ou regiões, ou quer que ele ofereça suporte a vários idiomas, pode fornecer strings [localizadas](/versions/latest/sdk/localization) para itens como o nome de exibição e os diálogos do sistema. Isso é fácil de configurar no arquivo de [app config](/workflow/configuration). Primeiro, defina `ios.infoPlist.CFBundleAllowMixedLocalizations: true` e depois informe uma lista de caminhos de arquivos em `locales`.
 
@@ -210,7 +210,7 @@ Os config plugins definem o valor padrão das descrições de uso do iOS no **In
 
 No SDK 55 e versões posteriores, há uma opção exclusiva para iOS que permite especificar um objeto `Localizable.strings` cujas entradas são usadas para criar os arquivos nativos de localização. As entradas podem ser usadas nas [notificações localizadas do iOS](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification#Localize-your-alert-messages).
 
-## Suporte a RTL
+## Suporte a RTL \{#rtl-support}
 
 Várias regiões do mundo escrevem da direita para a esquerda (RTL, do inglês _right to left_). Para que seu app fique como esperado em idiomas RTL, é preciso garantir que ele trate essas mudanças de layout e de direção do texto de forma adequada.
 
@@ -218,7 +218,7 @@ Várias regiões do mundo escrevem da direita para a esquerda (RTL, do inglês _
 
 O suporte a RTL vem ativado por padrão. A direção do layout segue o [`I18nManager`](https://reactnative.dev/docs/i18nmanager) do React Native. O app é renderizado em RTL quando o dispositivo está configurado com um idioma RTL (como árabe ou hebraico) e em LTR (da esquerda para a direita) nos demais casos. No iOS, o idioma do dispositivo também precisa ser um dos locales suportados pelo app, declarados com a opção [`supportedLocales`](#enabling-per-app-language-selection-via-system-settings). Isso vale no Expo Go, em development builds e em apps gerados com o Expo Build ou com `npx expo prebuild`.
 
-### Desativando o suporte a RTL
+### Desativando o suporte a RTL \{#disabling-rtl-support}
 
 Para desativar o layout RTL, defina a opção `supportsRTL` como `false` no config plugin do `expo-localization`:
 
@@ -237,7 +237,7 @@ Para desativar o layout RTL, defina a opção `supportsRTL` como `false` no conf
 }
 ```
 
-### Forçando o layout RTL
+### Forçando o layout RTL \{#forcing-rtl-layout}
 
 Você pode forçar o layout RTL para testes ou para apps localizados apenas para locales RTL. Para isso, defina a opção `forcesRTL` como `true` no config plugin do `expo-localization`:
 
@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
 
 </Collapsible>
 
-### Alterando a direção do Expo Router em tempo de execução
+### Alterando a direção do Expo Router em tempo de execução \{#changing-expo-router-direction-at-runtime}
 
 Se o seu app permite que o usuário troque de idioma sem reiniciar, envolva o navigator com o `LocaleProvider` no **app/\_layout.tsx** raiz. Passe a direção do locale selecionado para atualizar os headers de navegação, as transições e os gestos.
 
@@ -331,9 +331,9 @@ export default function RootLayout() {
 
 O `LocaleProvider` configura os componentes de navegação do Expo Router. Continue definindo a direção do layout do conteúdo do app separadamente.
 
-## Fazendo o app se comportar corretamente em locales RTL
+## Fazendo o app se comportar corretamente em locales RTL \{#making-an-app-behave-correctly-on-rtl-locales}
 
-### Layouts e views
+### Layouts e views \{#layouts-and-views}
 
 Você não precisa ajustar manualmente as propriedades de estilo do `<View>` de acordo com o locale. Pode usar propriedades como `justifyContent`, `alignItems` e outras. Os valores dessas propriedades mudam de comportamento conforme necessário.
 
@@ -342,7 +342,7 @@ Você não precisa ajustar manualmente as propriedades de estilo do `<View>` de 
 
 > **info** Para mais detalhes sobre como o RTL funciona no React Native, veja o [artigo do blog](https://reactnative.dev/blog/2016/08/19/right-to-left-support-for-react-native-apps) que apresentou o suporte a RTL.
 
-#### Suporte à web
+#### Suporte à web \{#web-support}
 
 O suporte a layouts RTL na web não exige nenhuma mudança na app config.
 
@@ -358,7 +358,7 @@ return <View dir={getLocales()[0].textDirection || 'ltr'}>...</View>;
 
 > **warning** `textDirection` não está disponível no Firefox nem em versões mais antigas de navegadores. [Detecte manualmente](https://stackoverflow.com/a/15726039) se precisar.
 
-### Alinhamento de texto
+### Alinhamento de texto \{#text-alignment}
 
 A propriedade `textAlign` do React Native não aceita os valores `start` ou `end` que você pode usar nas propriedades de flex. Em vez disso, `left` funciona como `start` (alinha à esquerda em LTR e à direita em RTL), e `right` funciona como `end`.
 
@@ -375,7 +375,7 @@ const MobileText = (props: RNTextProps) => {
 export default MobileText;
 ```
 
-#### Suporte à web
+#### Suporte à web \{#web-support-1}
 
 Para cada tag de texto, você precisa adicionar a propriedade `lang` com o identificador do locale atual. É melhor definir isso em um componente personalizado reutilizável.
 
@@ -398,7 +398,7 @@ const Text = Platform.OS === 'web' ? WebText : MobileText;
 export default Text;
 ```
 
-### Selecionando assets de acordo com a direção do locale
+### Selecionando assets de acordo com a direção do locale \{#selecting-assets-based-on-locale-direction}
 
 Se você precisar usar ícones diferentes para LTR e RTL, ou mudar estilos de acordo com essa configuração, pode usar o [`I18nManager.isRTL`](https://reactnative.dev/docs/next/i18nmanager#isrtl) para obter a direção atual do layout.
 
@@ -407,7 +407,7 @@ import { I18nManager } from 'react-native';
 const isRTL = I18nManager.isRTL;
 ```
 
-## Configurações de locale e unidades
+## Configurações de locale e unidades \{#locale-settings-and-units}
 
 O Expo oferece a biblioteca `expo-localization` para permitir que você leia o locale e outras preferências do usuário. Você pode usar os métodos síncronos `getLocales()` e `getCalendars()` para obter as configurações de locale atuais do dispositivo do usuário:
 
@@ -437,11 +437,11 @@ const { calendar, timeZone, uses24hourClock, firstWeekday } = getCalendars()[0];
 Há algumas limitações a considerar ao depender das preferências de locale detectadas automaticamente pelo `expo-localization`.
 
 - Ainda não há uma forma de ler as unidades de temperatura das preferências do usuário. No Android, você pode usar uma tabela de consulta baseada no locale. No entanto, no iOS, o usuário pode alterá-la nas preferências do dispositivo.
-- Algumas propriedades podem ser `null` quando não estão disponíveis na plataforma atual.
+- Algumas propriedades podem ser null quando não estão disponíveis na plataforma atual.
 
 </Collapsible>
 
-## Intl API
+## Intl API \{#intl-api}
 
 Se você está usando o Hermes no seu app, pode usar a API [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) em todas as plataformas.
 
