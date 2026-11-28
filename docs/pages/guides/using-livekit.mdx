@@ -21,7 +21,7 @@ Este guia usa o [template do Expo LiveKit](https://github.com/expo/expo-livekit-
     gratuito funciona para este guia.
   </Requirement>
   <Requirement title="LiveKit CLI">
-    Instale a [LiveKit CLI](https://docs.livekit.io/reference/developer-tools/livekit-cli/). Este
+    Instale o [LiveKit CLI](https://docs.livekit.io/reference/developer-tools/livekit-cli/). Este
     guia a usa para fazer login e gravar as suas credenciais.
   </Requirement>
   <Requirement title="Um development build">
@@ -77,7 +77,7 @@ O agente de voz é um projeto Node.js separado, no diretório **agent**. Instale
 
 ### Conecte seu projeto no LiveKit Cloud \{#connect-your-livekit-cloud-project}
 
-Faça login com a LiveKit CLI e depois grave as suas credenciais no **.env.local**:
+Faça login com o LiveKit CLI e depois grave as suas credenciais no **.env.local**:
 
 <Terminal cmd={['$ lk cloud auth', '$ lk app env -w']} />
 
@@ -321,11 +321,11 @@ Veja [Deploy nativo](/router/web/api-routes/#native-deployment) para mais inform
 
 ### Faça o deploy do agente \{#deploy-the-agent}
 
-Faça o deploy do agente no diretório **agent** para o LiveKit Cloud com a LiveKit CLI:
+Faça o deploy do agente no diretório **agent** para o LiveKit Cloud com o LiveKit CLI:
 
 <Terminal cmd={['$ cd agent', '$ lk agent create']} />
 
-O `lk agent create` registra o agente no LiveKit Cloud, faz o build e o publica. Para fazer o deploy de uma nova versão depois, rode `lk agent deploy`.
+O `lk agent create` registra o agente no LiveKit Cloud, faz o build e o deploy. Para fazer o deploy de uma nova versão depois, rode `lk agent deploy`.
 
 </Step>
 

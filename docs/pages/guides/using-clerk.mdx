@@ -263,7 +263,7 @@ O `<AuthView />` aceita `mode="signIn" | "signUp" | "signInOrUp"` (o padrão), u
 
 O `<UserButton />` não recebe props. Ele exibe a imagem de perfil ou as iniciais do usuário autenticado e abre o `<UserProfileView />` nativo ao ser tocado, onde os usuários podem gerenciar informações pessoais, configurações de segurança e sair da conta.
 
-O `<AuthView />` mostra automaticamente botões de login para qualquer conexão social habilitada no Clerk Dashboard e trata os fluxos internamente, então você não precisa de `expo-crypto` nem dos hooks de login nativos. O OAuth nativo ainda exige a configuração de credenciais no Clerk Dashboard e nos consoles dos provedores. Caso contrário, os botões aparecem, mas falham ao serem tocados. Siga os guias do Clerk sobre Sign in with Google e Sign in with Apple, linkados no final desta página.
+O `<AuthView />` mostra automaticamente botões de login para qualquer conexão social habilitada no Clerk Dashboard e trata os fluxos internamente, então você não precisa de `expo-crypto` nem dos hooks de login nativos. O OAuth nativo ainda exige a configuração de credenciais no Clerk Dashboard e nos consoles dos provedores. Caso contrário, os botões aparecem, mas falham ao serem tocados. Siga os guias do Clerk sobre Sign in with Google e Sign in with Apple, com links no final desta página.
 
 Essa abordagem exige um development build, porque os components são baseados em native modules:
 

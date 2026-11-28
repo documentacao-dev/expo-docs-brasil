@@ -118,7 +118,7 @@ export async function Pokemon() {
 }
 ```
 
-Para renderizar isso como server component, você precisa retorná-lo de uma Server Function.
+Para renderizar isso como server component, retorne-o de uma Server Function.
 
 ### Pontos principais \{#key-points}
 
@@ -347,7 +347,7 @@ Se você remover o wrapper `Suspense` ao redor de `<ExpensiveTask>`, verá que o
 
 ## Segredos \{#secrets}
 
-Server Components podem acessar segredos e APIs do lado do servidor. Você pode usar o objeto `process.env` para acessar variáveis de ambiente. Você pode garantir que um módulo nunca rode no cliente importando o módulo `server-only` no seu projeto.
+Server Components podem acessar segredos e APIs do lado do servidor. Você pode usar o objeto `process.env` para acessar variáveis de ambiente. Para impedir que um módulo rode no cliente, importe o módulo `server-only` no seu projeto.
 
 ```tsx actions/renderData.tsx
 // This will assert if the module runs on the client.
@@ -460,7 +460,7 @@ Com isso habilitado, todas as rotas vão renderizar como Server Components por p
 
 > Isto é limitado ao modo completo de React Server Components.
 
-Server Components são recarregados a cada requisição em desenvolvimento. Isso significa que você pode fazer alterações nos seus server components e vê-las refletidas imediatamente no runtime do cliente. Você pode querer disparar programaticamente um evento de recarregamento para buscar os dados novamente ou renderizar o component de novo. Isso pode ser feito usando a função `router.reload()` do hook `useRouter`.
+Server Components são recarregados a cada requisição em desenvolvimento. Isso significa que você pode fazer alterações nos seus server components e vê-las refletidas imediatamente no runtime do cliente. Talvez seja necessário disparar programaticamente um evento de recarregamento para buscar os dados novamente ou renderizar o component de novo. Isso pode ser feito usando a função `router.reload()` do hook `useRouter`.
 
 ```tsx components/button.tsx
 'use client';
