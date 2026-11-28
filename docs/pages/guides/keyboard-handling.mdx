@@ -1,6 +1,6 @@
 ---
-title: Keyboard handling
-description: A guide for handling common keyboard interactions on an Android or iOS device.
+title: Tratamento do teclado
+description: Um guia para lidar com interações comuns do teclado em dispositivos Android e iOS.
 hasVideoLink: true
 ---
 
@@ -13,25 +13,25 @@ import { Terminal } from '~/ui/components/Snippet';
 import { CODE } from '~/ui/components/Text';
 import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
-Keyboard handling affects the user experience of your Expo app. React Native provides [`Keyboard`](https://reactnative.dev/docs/keyboard) and [`KeyboardAvoidingView`](https://reactnative.dev/docs/keyboardavoidingview), which are commonly used to handle keyboard events. For more complex or custom keyboard interactions, you can consider using [`react-native-keyboard-controller`](https://kirillzyusko.github.io/react-native-keyboard-controller), which is a library that offers advanced keyboard handling capabilities.
+O tratamento do teclado afeta a experiência do usuário no seu app Expo. O React Native oferece [`Keyboard`](https://reactnative.dev/docs/keyboard) e [`KeyboardAvoidingView`](https://reactnative.dev/docs/keyboardavoidingview), que são comumente usados para tratar eventos do teclado. Para interações mais complexas ou personalizadas, você pode considerar o uso do [`react-native-keyboard-controller`](https://kirillzyusko.github.io/react-native-keyboard-controller), uma biblioteca que oferece recursos avançados de tratamento do teclado.
 
-This guide covers common keyboard interactions and how to manage them effectively.
+Este guia aborda interações comuns com o teclado e como gerenciá-las de forma eficiente.
 
 <VideoBoxLink
   videoId="Y51mDfAhd4E"
-  title="Keyboard Handling tutorial for React Native apps"
-  description="In this keyboard handling tutorial for React Native apps, you'll learn how to solve the problem of the keyboard covering your input when you try to type on your app."
+  title="Tutorial de tratamento do teclado para apps React Native"
+  description="Neste tutorial de tratamento do teclado para apps React Native, você vai aprender a resolver o problema do teclado cobrindo o campo de texto quando tenta digitar no seu app."
 />
 
-## Keyboard handling basics
+## Noções básicas do tratamento do teclado
 
-The following sections explain how to handle keyboard interactions with common APIs.
+As seções a seguir explicam como lidar com interações do teclado usando APIs comuns.
 
-### Keyboard avoiding view
+### View que se ajusta ao teclado
 
-The `KeyboardAvoidingView` is a component that automatically adjusts a view's height, position, or bottom padding based on the keyboard height to remain visible while it is displayed.
+O `KeyboardAvoidingView` é um componente que ajusta automaticamente a altura, a posição ou o padding inferior de uma view de acordo com a altura do teclado, para que ela continue visível enquanto o teclado estiver aberto.
 
-Set a `behavior` on both platforms. On Android, Expo apps are edge-to-edge, so the window no longer resizes for the keyboard. A view without a `behavior` stays under the keyboard. On iOS, the keyboard covers the app. `padding` usually works best. If the view is under a navigation header, pass `useHeaderHeight()` from `expo-router/react-navigation` as `keyboardVerticalOffset`. The value includes the status bar height.
+Defina um `behavior` nas duas plataformas. No Android, os apps Expo são edge-to-edge, então a janela não é mais redimensionada pelo teclado. Uma view sem `behavior` fica embaixo do teclado. No iOS, o teclado cobre o app. O `padding` geralmente funciona melhor. Se a view estiver abaixo de um header de navegação, passe `useHeaderHeight()` de `expo-router/react-navigation` como `keyboardVerticalOffset`. O valor inclui a altura da barra de status.
 
 ```tsx home-screen.tsx
 import { KeyboardAvoidingView, TextInput } from 'react-native';
@@ -45,11 +45,11 @@ export default function HomeScreen() {
 }
 ```
 
-In the above example, the `KeyboardAvoidingView` adds bottom padding equal to the keyboard height, which keeps the input visible.
+No exemplo acima, o `KeyboardAvoidingView` adiciona padding inferior igual à altura do teclado, o que mantém o campo visível.
 
-On Android, do not set `softwareKeyboardLayoutMode` to `pan` with `behavior="padding"`. The window pans and the view adds padding, so the input moves up twice.
+No Android, não defina `softwareKeyboardLayoutMode` como `pan` junto com `behavior="padding"`. A janela se desloca e a view adiciona padding, então o campo sobe duas vezes.
 
-To hide the bottom tab bar while the keyboard is open, set the Bottom Tab Navigator's [`tabBarHideOnKeyboard`](https://reactnavigation.org/docs/bottom-tab-navigator/#tabbarhideonkeyboard) option to `true`.
+Para ocultar a barra de abas inferior enquanto o teclado estiver aberto, defina a opção [`tabBarHideOnKeyboard`](https://reactnavigation.org/docs/bottom-tab-navigator/#tabbarhideonkeyboard) do Bottom Tab Navigator como `true`.
 
 ```tsx src/app/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -66,13 +66,13 @@ export default function TabLayout() {
 }
 ```
 
-### Keyboard events
+### Eventos do teclado
 
-The `Keyboard` module from React Native allows you to listen for native events, react to them, and make changes to the keyboard, such as dismissing it.
+O módulo `Keyboard` do React Native permite escutar eventos nativos, reagir a eles e fazer alterações no teclado, como fechá-lo.
 
-To listen for keyboard events, use the `Keyboard.addListener` method. This method accepts an event name and a callback function as arguments. When the keyboard is shown or hidden, the callback function is called with the event data.
+Para escutar eventos do teclado, use o método `Keyboard.addListener`. Esse método recebe como argumentos o nome do evento e uma função de callback. Quando o teclado é exibido ou ocultado, a função de callback é chamada com os dados do evento.
 
-The following example illustrates a use case for adding a keyboard listener. The state variable `isKeyboardVisible` is toggled each time the keyboard shows or hides. Based on this variable, a button allows the user to dismiss the keyboard only if the keyboard is active. Also, notice that the button uses the `Keyboard.dismiss` method.
+O exemplo a seguir ilustra um caso de uso para adicionar um listener de teclado. A variável de estado `isKeyboardVisible` é alternada sempre que o teclado aparece ou some. Com base nessa variável, um botão permite que o usuário feche o teclado somente quando ele estiver ativo. Observe também que o botão usa o método `Keyboard.dismiss`.
 
 ```tsx home-screen.tsx
 import { useEffect, useState } from 'react';
@@ -108,36 +108,36 @@ export default function HomeScreen() {
 }
 ```
 
-## Advanced keyboard handling with Keyboard Controller
+## Tratamento avançado do teclado com o Keyboard Controller
 
-For more complex keyboard interactions, such as larger scrollable entry forms with several text input fields, consider using the [`react-native-keyboard-controller` (Keyboard Controller)](https://kirillzyusko.github.io/react-native-keyboard-controller) library. It offers additional functionality beyond the built-in React Native keyboard APIs, providing consistency across Android and iOS with minimal configuration and offering the native feel users expect.
+Para interações de teclado mais complexas, como formulários longos e roláveis com vários campos de texto, considere usar a biblioteca [`react-native-keyboard-controller` (Keyboard Controller)](https://kirillzyusko.github.io/react-native-keyboard-controller). Ela oferece funcionalidades além das APIs de teclado nativas do React Native, com comportamento consistente entre Android e iOS, configuração mínima e a sensação nativa que os usuários esperam.
 
 <Prerequisites>
-  <Requirement title="A development build">
-    The Keyboard Controller library is not included in Expo Go. See [Create a development
+  <Requirement title="Um development build">
+    A biblioteca Keyboard Controller não está incluída no Expo Go. Veja [Crie um development
     build](/develop/development-builds/introduction/#how-would-you-like-to-build-your-development-build)
-    for more information.
+    para mais informações.
   </Requirement>
   <Requirement
     title={
       <>
-        <CODE>react-native-reanimated</CODE> installed
+        <CODE>react-native-reanimated</CODE> instalado
       </>
     }>
-    Keyboard Controller requires `react-native-reanimated` to work correctly. Follow the
-    [installation instructions](/versions/latest/sdk/reanimated/#installation).
+    O Keyboard Controller requer o `react-native-reanimated` para funcionar corretamente. Siga as
+    [instruções de instalação](/versions/latest/sdk/reanimated/#installation).
   </Requirement>
 </Prerequisites>
 
-### Install
+### Instalação
 
-Start by installing the Keyboard Controller library in your Expo project:
+Comece instalando a biblioteca Keyboard Controller no seu projeto Expo:
 
 <Terminal cmd={['$ npx expo install react-native-keyboard-controller']} />
 
-### Set up provider
+### Configure o provider
 
-To finalize the setup, add the `KeyboardProvider` to your app.
+Para finalizar a configuração, adicione o `KeyboardProvider` ao seu app.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -155,13 +155,13 @@ export default function RootLayout() {
 }
 ```
 
-### Handling multiple inputs
+### Lidando com múltiplos campos
 
-The [`KeyboardAvoidingView`](#keyboard-avoiding-view) component is excellent for prototyping, but it requires platform-specific configuration and is not very customizable.
+O componente [`KeyboardAvoidingView`](#keyboard-avoiding-view) é excelente para protótipos, mas exige configuração específica para cada plataforma e não é muito personalizável.
 
-As a more powerful alternative, you can use the [`KeyboardAwareScrollView`](https://kirillzyusko.github.io/react-native-keyboard-controller/docs/api/components/keyboard-aware-scroll-view) component. It automatically scrolls to a focused `TextInput` and provides native-like performance. For simple screens with only a few elements, using `KeyboardAwareScrollView` is a great approach.
+Como alternativa mais poderosa, você pode usar o componente [`KeyboardAwareScrollView`](https://kirillzyusko.github.io/react-native-keyboard-controller/docs/api/components/keyboard-aware-scroll-view). Ele rola automaticamente até um `TextInput` em foco e oferece desempenho nativo. Para telas simples, com apenas alguns elementos, usar o `KeyboardAwareScrollView` é uma ótima abordagem.
 
-For screens with multiple inputs, the Keyboard Controller library also provides a `KeyboardToolbar` component to use alongside `KeyboardAwareScrollView`. Together, these components handle input navigation and prevent the keyboard from covering the screen without custom configuration:
+Para telas com vários campos, a biblioteca Keyboard Controller também oferece o componente `KeyboardToolbar`, para usar junto com o `KeyboardAwareScrollView`. Juntos, esses componentes cuidam da navegação entre campos e impedem que o teclado cubra a tela, sem configuração personalizada:
 
 ```tsx form-screen.tsx
 import { TextInput, View, StyleSheet } from 'react-native';
@@ -212,13 +212,13 @@ const styles = StyleSheet.create({
 });
 ```
 
-The above example wraps the inputs with `KeyboardAwareScrollView` to prevent the keyboard from covering them. The `KeyboardToolbar` component displays navigation controls and a dismiss button. While it works without configuration, you can customize the toolbar content if needed.
+O exemplo acima envolve os campos com o `KeyboardAwareScrollView` para impedir que o teclado os cubra. O componente `KeyboardToolbar` exibe os controles de navegação e um botão para fechar o teclado. Ele funciona sem configuração, mas você pode personalizar o conteúdo da barra, se precisar.
 
-### Animating views in sync with keyboard height
+### Animando views em sincronia com a altura do teclado
 
-For a more advanced and customizable approach, you can use [`useKeyboardHandler`](https://kirillzyusko.github.io/react-native-keyboard-controller/docs/api/hooks/keyboard/use-keyboard-handler). It provides access to keyboard lifecycle events. It allows us to determine when the keyboard starts animating and its position in every frame of the animation.
+Para uma abordagem mais avançada e personalizável, você pode usar o [`useKeyboardHandler`](https://kirillzyusko.github.io/react-native-keyboard-controller/docs/api/hooks/keyboard/use-keyboard-handler). Ele dá acesso aos eventos do ciclo de vida do teclado. Permite saber quando o teclado começa a animar e qual é a posição dele em cada quadro da animação.
 
-Using the `useKeyboardHandler` hook, you can create a custom hook to access the height of the keyboard at each frame. It uses `useSharedValue` from reanimated to return the height, as shown below.
+Usando o hook `useKeyboardHandler`, você pode criar um hook personalizado para acessar a altura do teclado a cada quadro. Ele usa `useSharedValue` do reanimated para retornar a altura, como mostrado abaixo.
 
 ```tsx chat-screen.tsx
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
@@ -240,9 +240,9 @@ const useGradualAnimation = () => {
 };
 ```
 
-You can use the `useGradualAnimation` hook to animate a view and give it a smooth animation when the keyboard is active or dismissed, for example, in a chat screen component (shown in the example below). This component gets the keyboard height from the hook. It then creates an animated style called `fakeView` using the `useAnimatedStyle` hook from reanimated. This style only contains one property: `height`, which is set to the keyboard's height.
+Você pode usar o hook `useGradualAnimation` para animar uma view e criar uma animação suave quando o teclado é exibido ou ocultado, por exemplo, em um componente de tela de chat (mostrado no exemplo abaixo). Esse componente obtém a altura do teclado a partir do hook. Em seguida, cria um estilo animado chamado `fakeView` usando o hook `useAnimatedStyle` do reanimated. Esse estilo tem apenas uma propriedade: `height`, definida como a altura do teclado.
 
-The `fakeView` animated style is used in an animated view after the `TextInput`. This view's height will animate based on the keyboard's height at each frame, which effectively pushes the content above the keyboard with a smooth animation. It also decreases its height to zero when the keyboard is dismissed.
+O estilo animado `fakeView` é usado em uma view animada depois do `TextInput`. A altura dessa view acompanha a altura do teclado a cada quadro, o que empurra o conteúdo para cima do teclado com uma animação suave. Ela também reduz a altura para zero quando o teclado é fechado.
 
 ```tsx chat-screen.tsx
 import { StyleSheet, Platform, FlatList, View, StatusBar, TextInput } from 'react-native';
@@ -303,18 +303,20 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Additional resources
+## Recursos adicionais
 
 <BoxLink
-  title="Example"
-  description="See the source code for the example project on GitHub."
+  title="Exemplo"
+  description="Veja o código-fonte do projeto de exemplo no GitHub."
   Icon={GithubIcon}
   href="https://github.com/betomoedano/keyboard-guide"
 />
 
 <BoxLink
   title={<CODE>react-native-keyboard-controller</CODE>}
-  description="For more details on the Keyboard Controller library, see the documentation."
+  description="Para mais detalhes sobre a biblioteca Keyboard Controller, veja a documentação."
   Icon={BookOpen02Icon}
   href="https://kirillzyusko.github.io/react-native-keyboard-controller"
 />
+
+{/* ia-translate: true */}

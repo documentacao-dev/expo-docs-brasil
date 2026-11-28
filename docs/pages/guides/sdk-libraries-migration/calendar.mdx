@@ -1,7 +1,7 @@
 ---
-title: Migrate to the new expo-calendar API
+title: Migrar para a nova API do expo-calendar
 sidebar_title: expo-calendar/legacy
-description: Migrate from the legacy expo-calendar API to the new class-based expo-calendar API with ExpoCalendar, ExpoCalendarEvent, and hooks.
+description: Migre da API legada do expo-calendar para a nova API do expo-calendar baseada em classes, com ExpoCalendar, ExpoCalendarEvent e hooks.
 ---
 
 import { DocsLogo } from '@expo/styleguide';
@@ -9,22 +9,22 @@ import { DocsLogo } from '@expo/styleguide';
 import { BoxLink } from '~/ui/components/BoxLink';
 import { Terminal } from '~/ui/components/Snippet';
 
-The new object-oriented `expo-calendar` API is now stable. The legacy API is available from `expo-calendar/legacy`. Migrate to the root `expo-calendar` import to benefit from the new API and future fixes.
+A nova API orientada a objetos do `expo-calendar` agora é estável. A API legada está disponível em `expo-calendar/legacy`. Migre para o import raiz `expo-calendar` para se beneficiar da nova API e das correções futuras.
 
-The new API replaces free functions that accepted IDs with methods on class instances. Calendars, events, reminders, and attendees are now represented as class instances with their own methods. Key changes:
+A nova API substitui funções livres que recebiam IDs por métodos em instâncias de classes. Calendários, eventos, lembretes e participantes agora são representados como instâncias de classes, cada uma com os próprios métodos. Principais mudanças:
 
-- Operations on calendars, events, reminders, and attendees are now methods on the corresponding instance instead of free functions that accept an ID.
-- `createCalendar`, `createEvent`, and `createReminder` return class instances instead of string IDs.
+- As operações em calendários, eventos, lembretes e participantes agora são métodos da instância correspondente, em vez de funções livres que recebem um ID.
+- `createCalendar`, `createEvent` e `createReminder` retornam instâncias de classes em vez de IDs em string.
 
-## Installation
+## Instalação \{#installation}
 
-Install the SDK-compatible package that includes the new `expo-calendar` API:
+Instale o pacote compatível com o SDK que inclui a nova API do `expo-calendar`:
 
 <Terminal cmd={['$ npx expo install expo-calendar']} />
 
-## Importing the new API
+## Importando a nova API \{#importing-the-new-api}
 
-Import the legacy API from `expo-calendar/legacy` while you migrate, and import the new API from `expo-calendar`:
+Importe a API legada de `expo-calendar/legacy` enquanto você migra, e importe a nova API de `expo-calendar`:
 
 ```ts
 // Before
@@ -34,9 +34,9 @@ import * as Calendar from 'expo-calendar/legacy';
 import { ExpoCalendar, ExpoCalendarEvent } from 'expo-calendar';
 ```
 
-## Calendars
+## Calendários \{#calendars}
 
-### Create a calendar
+### Criar um calendário \{#create-a-calendar}
 
 ```ts
 // Before
@@ -46,9 +46,9 @@ const calendarId = await Calendar.createCalendarAsync({ title: 'My Calendar', co
 const calendar = await createCalendar({ title: 'My Calendar', color: '#ff0000' });
 ```
 
-`createCalendar` returns an `ExpoCalendar` instance, not just an ID.
+`createCalendar` retorna uma instância de `ExpoCalendar`, não apenas um ID.
 
-### List calendars
+### Listar calendários \{#list-calendars}
 
 ```ts
 // Before
@@ -58,7 +58,7 @@ const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
 const calendars = await getCalendars(EntityTypes.EVENT);
 ```
 
-### Get a calendar by ID
+### Obter um calendário pelo ID \{#get-a-calendar-by-id}
 
 ```ts
 // Before
@@ -68,7 +68,7 @@ const calendars = await getCalendars(EntityTypes.EVENT);
 const calendar = await ExpoCalendar.get(calendarId);
 ```
 
-### Update a calendar
+### Atualizar um calendário \{#update-a-calendar}
 
 ```ts
 // Before
@@ -78,7 +78,7 @@ await Calendar.updateCalendarAsync(calendarId, { title: 'Renamed' });
 await calendar.update({ title: 'Renamed' });
 ```
 
-### Delete a calendar
+### Excluir um calendário \{#delete-a-calendar}
 
 ```ts
 // Before
@@ -88,7 +88,7 @@ await Calendar.deleteCalendarAsync(calendarId);
 await calendar.delete();
 ```
 
-### Get default calendar (iOS only)
+### Obter o calendário padrão (somente iOS) \{#get-default-calendar-ios-only}
 
 ```ts
 // Before
@@ -98,7 +98,7 @@ const calendar = await Calendar.getDefaultCalendarAsync();
 const calendar = getDefaultCalendarSync();
 ```
 
-### Show a calendar picker (iOS only)
+### Exibir um seletor de calendário (somente iOS) \{#show-a-calendar-picker-ios-only}
 
 ```ts
 // Before
@@ -111,11 +111,11 @@ if (calendar) {
 }
 ```
 
-`presentPicker` returns `null` if the app user dismisses the picker without selecting a calendar.
+`presentPicker` retorna `null` se o usuário do app fechar o seletor sem selecionar um calendário.
 
-## Events
+## Eventos \{#events}
 
-### Create an event
+### Criar um evento \{#create-an-event}
 
 ```ts
 // Before
@@ -129,9 +129,9 @@ const eventId = await Calendar.createEventAsync(calendarId, {
 const event = await calendar.createEvent({ title: 'Lunch', startDate, endDate });
 ```
 
-`createEvent` returns an `ExpoCalendarEvent` instance, not just an ID.
+`createEvent` retorna uma instância de `ExpoCalendarEvent`, não apenas um ID.
 
-### List events in a calendar
+### Listar eventos de um calendário \{#list-events-in-a-calendar}
 
 ```ts
 // Before
@@ -141,7 +141,7 @@ const events = await Calendar.getEventsAsync([calendarId], startDate, endDate);
 const events = await calendar.listEvents(startDate, endDate);
 ```
 
-### List events across multiple calendars
+### Listar eventos de vários calendários \{#list-events-across-multiple-calendars}
 
 ```ts
 // Before
@@ -151,7 +151,7 @@ const events = await Calendar.getEventsAsync([id1, id2], startDate, endDate);
 const events = await listEvents([calendar1, calendar2], startDate, endDate);
 ```
 
-### Get an event by ID
+### Obter um evento pelo ID \{#get-an-event-by-id}
 
 ```ts
 // Before
@@ -161,7 +161,7 @@ const event = await Calendar.getEventAsync(eventId);
 const event = await ExpoCalendarEvent.get(eventId);
 ```
 
-### Update an event
+### Atualizar um evento \{#update-an-event}
 
 ```ts
 // Before
@@ -171,9 +171,9 @@ await Calendar.updateEventAsync(eventId, { title: 'Lunch with Alex' });
 await event.update({ title: 'Lunch with Alex' });
 ```
 
-The legacy `updateEventAsync` accepted `recurringEventOptions` (iOS only) to target a single occurrence or future occurrences of a recurring event. This is not supported in the new API — `update()` always modifies the entire recurring event series.
+A `updateEventAsync` legada aceitava `recurringEventOptions` (somente iOS) para direcionar uma única ocorrência ou as ocorrências futuras de um evento recorrente. Isso não é suportado na nova API. O `update()` sempre modifica a série inteira do evento recorrente.
 
-### Delete an event
+### Excluir um evento \{#delete-an-event}
 
 ```ts
 // Before
@@ -183,9 +183,9 @@ await Calendar.deleteEventAsync(eventId);
 await event.delete();
 ```
 
-The legacy `deleteEventAsync` accepted `recurringEventOptions` (iOS only) to target a single occurrence or future occurrences of a recurring event. This is not supported in the new API — `delete()` always deletes the entire recurring event series.
+A `deleteEventAsync` legada aceitava `recurringEventOptions` (somente iOS) para direcionar uma única ocorrência ou as ocorrências futuras de um evento recorrente. Isso não é suportado na nova API. O `delete()` sempre exclui a série inteira do evento recorrente.
 
-### Open event in calendar
+### Abrir evento no calendário \{#open-event-in-calendar}
 
 ```ts
 // Before
@@ -195,9 +195,9 @@ await Calendar.openEventInCalendarAsync(params);
 await event.openInCalendar(params);
 ```
 
-The `id` field is no longer part of params — it comes from the event instance. Presentation options (`allowsEditing`, `allowsCalendarPreview`, `startNewActivityTask`) are now passed in the same params object instead of as a separate argument.
+O campo `id` não faz mais parte dos params, ele vem da instância do evento. As opções de apresentação (`allowsEditing`, `allowsCalendarPreview`, `startNewActivityTask`) agora são passadas no mesmo objeto de params, em vez de como um argumento separado.
 
-### Edit event with native form
+### Editar evento com o formulário nativo \{#edit-event-with-native-form}
 
 ```ts
 // Before
@@ -211,9 +211,9 @@ await event.editInCalendar(params);
 await calendar.addEventWithForm({ title, startDate, endDate });
 ```
 
-The `id` field is no longer part of params — it comes from the event instance. Presentation options (`startNewActivityTask`) are now passed in the same params object instead of as a separate argument.
+O campo `id` não faz mais parte dos params, ele vem da instância do evento. As opções de apresentação (`startNewActivityTask`) agora são passadas no mesmo objeto de params, em vez de como um argumento separado.
 
-### Get recurring event occurrence
+### Obter uma ocorrência de evento recorrente \{#get-recurring-event-occurrence}
 
 ```ts
 // Before
@@ -224,9 +224,9 @@ const event = await ExpoCalendarEvent.get(eventId);
 const occurrence = event.getOccurrenceSync({ instanceStartDate });
 ```
 
-## Attendees
+## Participantes \{#attendees}
 
-### Get attendees of an event
+### Obter os participantes de um evento \{#get-attendees-of-an-event}
 
 ```ts
 // Before
@@ -236,7 +236,7 @@ const attendees = await Calendar.getAttendeesForEventAsync(eventId);
 const attendees = await event.getAttendees();
 ```
 
-### Add an attendee
+### Adicionar um participante \{#add-an-attendee}
 
 ```ts
 // Before
@@ -252,7 +252,7 @@ const attendeeId = await Calendar.createAttendeeAsync(eventId, {
 const attendee = await event.createAttendee({ email: 'alex@example.com', name: 'Alex' });
 ```
 
-### Update an attendee (Android only)
+### Atualizar um participante (somente Android) \{#update-an-attendee-android-only}
 
 ```ts
 // Before
@@ -262,7 +262,7 @@ await Calendar.updateAttendeeAsync(attendeeId, { name: 'Alexander' });
 await attendee.update({ name: 'Alexander' });
 ```
 
-### Delete an attendee (Android only)
+### Excluir um participante (somente Android) \{#delete-an-attendee-android-only}
 
 ```ts
 // Before
@@ -272,9 +272,9 @@ await Calendar.deleteAttendeeAsync(attendeeId);
 await attendee.delete();
 ```
 
-## Reminders (iOS only)
+## Lembretes (somente iOS) \{#reminders-ios-only}
 
-### Create a reminder
+### Criar um lembrete \{#create-a-reminder}
 
 ```ts
 // Before
@@ -284,9 +284,9 @@ const reminderId = await Calendar.createReminderAsync(calendarId, { title: 'Buy 
 const reminder = await calendar.createReminder({ title: 'Buy milk' });
 ```
 
-`createReminder` returns an `ExpoCalendarReminder` instance, not just an ID.
+`createReminder` retorna uma instância de `ExpoCalendarReminder`, não apenas um ID.
 
-### List reminders
+### Listar lembretes \{#list-reminders}
 
 ```ts
 // Before
@@ -296,7 +296,7 @@ const reminders = await Calendar.getRemindersAsync([calendarId], status, startDa
 const reminders = await calendar.listReminders(startDate, endDate, status);
 ```
 
-### Get a reminder by ID
+### Obter um lembrete pelo ID \{#get-a-reminder-by-id}
 
 ```ts
 // Before
@@ -306,7 +306,7 @@ const reminder = await Calendar.getReminderAsync(reminderId);
 const reminder = await ExpoCalendarReminder.get(reminderId);
 ```
 
-### Update a reminder
+### Atualizar um lembrete \{#update-a-reminder}
 
 ```ts
 // Before
@@ -316,7 +316,7 @@ await Calendar.updateReminderAsync(reminderId, { title: 'Buy oat milk' });
 await reminder.update({ title: 'Buy oat milk' });
 ```
 
-### Delete a reminder
+### Excluir um lembrete \{#delete-a-reminder}
 
 ```ts
 // Before
@@ -326,7 +326,7 @@ await Calendar.deleteReminderAsync(reminderId);
 await reminder.delete();
 ```
 
-## Sources
+## Fontes \{#sources}
 
 ```ts
 // Before
@@ -336,9 +336,9 @@ const sources = await Calendar.getSourcesAsync();
 const sources = getSourcesSync();
 ```
 
-`getSourcesAsync` is replaced by the synchronous `getSourcesSync`. Fetching a single source by ID has no direct equivalent in the new API.
+`getSourcesAsync` é substituído pelo `getSourcesSync`, que é síncrono. Buscar uma única fonte pelo ID não tem equivalente direto na nova API.
 
-## Permissions
+## Permissões \{#permissions}
 
 ```ts
 // Before
@@ -354,23 +354,25 @@ await requestRemindersPermissions();
 await getRemindersPermissions();
 ```
 
-`useCalendarPermissions` and `useRemindersPermissions` hooks are unchanged.
+Os hooks `useCalendarPermissions` e `useRemindersPermissions` não mudaram.
 
-## Breaking semantic changes
+## Mudanças semânticas incompatíveis \{#breaking-semantic-changes}
 
-- Calendars, events, reminders, and attendees are now class instances. Operations are methods on the instance instead of free functions that accept an ID. Use the corresponding `.get(id)` static method to obtain an instance if you only have an ID.
-- `createCalendar`, `createEvent`, and `createReminder` return class instances instead of string IDs.
-- The `Async` suffix is dropped. The majority of the library is asynchronous — only synchronous functions use a `Sync` suffix (for example, `getDefaultCalendarSync`, `getSourcesSync`, `getOccurrenceSync`).
-- `getSourcesAsync` is replaced by the synchronous `getSourcesSync`. Fetching a single source by ID has no direct equivalent.
-- `createEventInCalendarAsync` is renamed to `calendar.addEventWithForm`.
-- `openEventInCalendar` (the fire-and-forget sync variant) is removed. Use `event.openInCalendar()` instead.
-- Attendee operations are now instance methods: creating an attendee is done via `event.createAttendee()` on an `ExpoCalendarEvent` instance; updating and deleting are methods on the resulting `ExpoCalendarAttendee` instance.
+- Calendários, eventos, lembretes e participantes agora são instâncias de classes. As operações são métodos da instância, em vez de funções livres que recebem um ID. Use o método estático `.get(id)` correspondente para obter uma instância se você tiver apenas o ID.
+- `createCalendar`, `createEvent` e `createReminder` retornam instâncias de classes em vez de IDs em string.
+- O sufixo `Async` foi removido. A maior parte da biblioteca é assíncrona, e apenas funções síncronas usam o sufixo `Sync` (por exemplo, `getDefaultCalendarSync`, `getSourcesSync`, `getOccurrenceSync`).
+- `getSourcesAsync` é substituído pelo `getSourcesSync`, que é síncrono. Buscar uma única fonte pelo ID não tem equivalente direto.
+- `createEventInCalendarAsync` foi renomeado para `calendar.addEventWithForm`.
+- `openEventInCalendar` (a variante síncrona de disparar e esquecer) foi removida. Use `event.openInCalendar()` no lugar.
+- As operações de participantes agora são métodos de instância: a criação de um participante é feita com `event.createAttendee()` em uma instância de `ExpoCalendarEvent`, e atualizar ou excluir são métodos da instância `ExpoCalendarAttendee` resultante.
 
-## Reference
+## Referência \{#reference}
 
 <BoxLink
   title="Calendar"
-  description="See the full API reference for expo-calendar."
+  description="Veja a referência completa da API do expo-calendar."
   href="/versions/latest/sdk/calendar/"
   Icon={DocsLogo}
 />
+
+{/* ia-translate: true */}

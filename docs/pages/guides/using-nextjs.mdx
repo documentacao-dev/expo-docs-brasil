@@ -1,24 +1,24 @@
 ---
-title: Using Next.js with Expo for web
-sidebar_title: Using Next.js
-description: A guide for integrating Next.js with Expo for the web.
+title: Usando Next.js com Expo para web
+sidebar_title: Usando Next.js
+description: Um guia para integrar o Next.js com o Expo para web.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **warning** Using Next.js is not an official part of Expo's universal app development workflow.
+> **warning** Usar o Next.js não faz parte oficialmente do fluxo de desenvolvimento de apps universais do Expo.
 
-[Next.js](https://nextjs.org/) is a React framework that provides simple page-based routing as well as server-side rendering. To use Next.js with the Expo SDK, we recommend using [`@expo/next-adapter`](https://github.com/expo/expo-cli/tree/main/packages/next-adapter) library to handle the configuration.
+[Next.js](https://nextjs.org/) é um framework React que oferece roteamento simples baseado em páginas, além de renderização no servidor. Para usar o Next.js com o Expo SDK, recomendamos a biblioteca [`@expo/next-adapter`](https://github.com/expo/expo-cli/tree/main/packages/next-adapter) para cuidar da configuração.
 
-Using Expo with Next.js means you can share some of your existing components and APIs across your mobile and web app. Next.js has its own CLI that you'll need to use when developing for the web platform, so **you'll need to start your web projects with the Next.js CLI and not with `npx expo start`**.
+Usar o Expo com o Next.js significa que você pode compartilhar alguns dos seus componentes e APIs existentes entre o seu app mobile e o seu app web. O Next.js tem sua própria CLI, que você precisará usar ao desenvolver para a plataforma web, então **você precisa iniciar seus projetos web com a CLI do Next.js, e não com `npx expo start`**.
 
-> Next.js can only be used with Expo for web as there is no support for Server-Side Rendering (SSR) for native apps.
+> O Next.js só pode ser usado com o Expo para web, já que não há suporte a Server-Side Rendering (SSR) em apps nativos.
 
-## Automatic setup
+## Configuração automática \{#automatic-setup}
 
-To quickly get started, create a new project using [with-nextjs](https://github.com/expo/examples/tree/master/with-nextjs) template:
+Para começar rapidamente, crie um novo projeto usando o template [with-nextjs](https://github.com/expo/examples/tree/master/with-nextjs):
 
 <Terminal
   cmd={{
@@ -29,14 +29,14 @@ To quickly get started, create a new project using [with-nextjs](https://github.
   }}
 />
 
-- **Native**: `npx expo start` — start the Expo project
-- **Web**: `npx next dev` — start the Next.js project
+- **Nativo**: execute `npx expo start` para iniciar o projeto Expo
+- **Web**: execute `npx next dev` para iniciar o projeto Next.js
 
-## Manual setup
+## Configuração manual \{#manual-setup}
 
-### Install dependencies
+### Instalar dependências \{#install-dependencies}
 
-Ensure you have `expo`, `next`, `@expo/next-adapter` installed in your project:
+Garanta que `expo`, `next` e `@expo/next-adapter` estejam instalados no seu projeto:
 
 <Terminal
   cmd={{
@@ -47,13 +47,13 @@ Ensure you have `expo`, `next`, `@expo/next-adapter` installed in your project:
   }}
 />
 
-### Transpilation
+### Transpilação \{#transpilation}
 
-Configure Next.js to transform language features:
+Configure o Next.js para transformar recursos da linguagem:
 
-<Collapsible summary={<>Next.js with swc. (Recommended)</>}>
+<Collapsible summary={<>Next.js com swc. (Recomendado)</>}>
 
-Using Next.js with SWC is recommended. You can configure the [**babel.config.js**](/versions/latest/config/babel/) to only account for native:
+Recomendamos usar o Next.js com o SWC. Você pode configurar o [**babel.config.js**](/versions/latest/config/babel/) para atuar apenas no native:
 
 ```js babel.config.js
 module.exports = function (api) {
@@ -64,7 +64,7 @@ module.exports = function (api) {
 };
 ```
 
-You will also have to [force Next.js to use SWC](https://nextjs.org/docs/messages/swc-disabled) by adding the following to your **next.config.js**:
+Você também precisará [forçar o Next.js a usar o SWC](https://nextjs.org/docs/messages/swc-disabled) adicionando o seguinte ao seu **next.config.js**:
 
 ```js next.config.js
 module.exports = {
@@ -76,9 +76,9 @@ module.exports = {
 
 </Collapsible>
 
-<Collapsible summary={<>Next.js with Babel. (Not recommended)</>}>
+<Collapsible summary={<>Next.js com Babel. (Não recomendado)</>}>
 
-Adjust your **babel.config.js** to conditionally add `next/babel` when bundling with webpack for web:
+Ajuste seu **babel.config.js** para adicionar `next/babel` condicionalmente ao empacotar com o webpack para web:
 
 ```js babel.config.js
 module.exports = function (api) {
@@ -99,9 +99,9 @@ module.exports = function (api) {
 
 </Collapsible>
 
-### Next.js configuration
+### Configuração do Next.js \{#nextjs-configuration}
 
-Add the following to your **next.config.js**:
+Adicione o seguinte ao seu **next.config.js**:
 
 ```js next.config.js
 const { withExpo } = require('@expo/next-adapter');
@@ -118,7 +118,7 @@ module.exports = withExpo({
 });
 ```
 
-The fully qualified Next.js config may look like:
+A configuração completa do Next.js pode ter esta aparência:
 
 ```js next.config.js
 const { withExpo } = require('@expo/next-adapter');
@@ -141,9 +141,9 @@ const nextConfig = withExpo({
 module.exports = nextConfig;
 ```
 
-### React Native Web styling
+### Estilização do React Native Web \{#react-native-web-styling}
 
-The package `react-native-web` builds on the assumption of reset CSS styles. Here's how you reset styles in Next.js using the **pages** directory.
+O pacote `react-native-web` é construído com a premissa de estilos CSS de reset. Veja como fazer o reset de estilos no Next.js usando o diretório **pages**.
 
 ```jsx pages/_document.js
 import { Children } from 'react';
@@ -220,9 +220,9 @@ export default function App({ Component, pageProps }) {
 }
 ```
 
-## Transpiling modules
+## Transpilando módulos \{#transpiling-modules}
 
-By default, modules in the React Native ecosystem are not transpiled to run in web browsers. React Native relies on advanced caching in Metro to reload quickly. Next.js uses webpack, which does not have the same level of caching, so no node modules are transpiled by default. You will have to manually mark every module you want to transpile with the `transpilePackages` option in **next.config.js**:
+Por padrão, os módulos do ecossistema React Native não são transpilados para rodar em navegadores web. O React Native depende de um cache avançado no Metro para recarregar rapidamente. O Next.js usa o webpack, que não tem o mesmo nível de cache, então nenhum módulo do Node.js é transpilado por padrão. Você precisará marcar manualmente cada módulo que quer transpilar com a opção `transpilePackages` no **next.config.js**:
 
 ```js next.config.js
 const { withExpo } = require('@expo/next-adapter');
@@ -242,13 +242,13 @@ module.exports = withExpo({
 });
 ```
 
-## Deploy to Vercel
+## Deploy na Vercel \{#deploy-to-vercel}
 
-This is Vercel's preferred method for deploying Next.js projects to production.
+Esse é o método preferido da Vercel para fazer o deploy de projetos Next.js em produção.
 
 <Step label="1">
 
-Add a `build` script to your **package.json**:
+Adicione um script `build` ao seu **package.json**:
 
 ```json package.json
 {
@@ -262,7 +262,7 @@ Add a `build` script to your **package.json**:
 
 <Step label="2">
 
-Install the Vercel CLI:
+Instale a CLI da Vercel:
 
 <Terminal
   cmd={{
@@ -277,30 +277,30 @@ Install the Vercel CLI:
 
 <Step label="3">
 
-Deploy to Vercel:
+Faça o deploy na Vercel:
 
 <Terminal cmd={['$ vercel']} />
 
 </Step>
 
-## Limitations or differences compared to the default Expo for Web
+## Limitações ou diferenças em relação ao Expo para web padrão \{#limitations-or-differences-compared-to-the-default-expo-for-web}
 
-Using Next.js for the web means you will be bundling with the Next.js webpack config. This will lead to some core differences in how you develop your app vs your website.
+Usar o Next.js para a web significa que você fará o empacotamento com a configuração de webpack do Next.js. Isso leva a algumas diferenças essenciais em como você desenvolve seu app em relação ao seu site.
 
-- Expo Next.js adapter does not support the experimental **app** directory.
-- For file-based routing on native, we recommend using [Expo Router](https://github.com/expo/router).
+- O adaptador do Expo para Next.js não oferece suporte ao diretório **app** experimental.
+- Para roteamento baseado em arquivos no nativo, recomendamos usar o [Expo Router](https://github.com/expo/router).
 
-## Contributing
+## Contribuindo \{#contributing}
 
-If you would like to help make Next.js support in Expo better, feel free to open a PR or submit an issue:
+Se você quiser ajudar a melhorar o suporte ao Next.js no Expo, sinta-se à vontade para abrir um PR ou enviar uma issue:
 
 - [@expo/next-adapter](https://github.com/expo/expo-cli/tree/main/packages/next-adapter)
 
-## Troubleshooting
+## Solução de problemas \{#troubleshooting}
 
-### Cannot use import statement outside a module
+### Não é possível usar a instrução import fora de um módulo \{#cannot-use-import-statement-outside-a-module}
 
-Figure out which module has the import statement and add it to the `transpilePackages` option in **next.config.js**:
+Descubra qual módulo tem a instrução import e adicione-o à opção `transpilePackages` no **next.config.js**:
 
 ```js next.config.js
 const { withExpo } = require('@expo/next-adapter');
@@ -316,3 +316,5 @@ module.exports = withExpo({
   },
 });
 ```
+
+{/* ia-translate: true */}

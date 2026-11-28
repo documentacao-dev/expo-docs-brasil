@@ -1,6 +1,6 @@
 ---
-title: Using TypeScript
-description: An in-depth guide on configuring an Expo project with TypeScript.
+title: Usando TypeScript
+description: Um guia completo sobre como configurar um projeto Expo com TypeScript.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
@@ -11,13 +11,13 @@ import { CODE } from '~/ui/components/Text';
 
 <TabsGroup>
 
-Expo has first-class support for [TypeScript](https://www.typescriptlang.org/). The JavaScript interface of Expo SDK is written in TypeScript.
+O Expo tem suporte de primeira classe ao [TypeScript](https://www.typescriptlang.org/). A interface JavaScript do Expo SDK é escrita em TypeScript.
 
-This guide provides a quick way to get started for a new project and also steps to migrate your existing JavaScript based Expo project to use TypeScript.
+Este guia oferece um jeito rápido de começar um novo projeto e também os passos para migrar um projeto Expo existente, escrito em JavaScript, para TypeScript.
 
-## Quick start
+## Início rápido \{#quick-start}
 
-To create a new project, use the default template which includes base TypeScript configuration, example code, and basic navigation structure:
+Para criar um novo projeto, use o template padrão, que inclui a configuração base do TypeScript, código de exemplo e uma estrutura básica de navegação:
 
 <Terminal
   cmd={{
@@ -28,32 +28,32 @@ To create a new project, use the default template which includes base TypeScript
   }}
 />
 
-After you create a new project using the command above, make sure to follow instructions from:
+Depois de criar um novo projeto com o comando acima, siga as instruções de:
 
-- [Set up your environment](/get-started/set-up-your-environment/) which provides required steps for setting local development environment.
-- [Start developing](/get-started/start-developing/) which provides information on triggering a development server, file structure, and details about other features.
+- [Configure seu ambiente](/get-started/set-up-your-environment/), que traz os passos necessários para preparar o ambiente local de desenvolvimento.
+- [Comece a desenvolver](/get-started/start-developing/), que traz informações sobre como iniciar o servidor de desenvolvimento, a estrutura de arquivos e detalhes sobre outros recursos.
 
-## Migrating existing JavaScript project
+## Migrando um projeto JavaScript existente \{#migrating-existing-javascript-project}
 
-To migrate your existing JavaScript based project to use TypeScript, follow the instructions below:
+Para migrar seu projeto JavaScript existente para TypeScript, siga as instruções abaixo:
 
 <Step label="1">
 
-### Rename files to use .tsx or .ts extension
+### Renomeie os arquivos para usar a extensão .tsx ou .ts \{#rename-files-to-use-tsx-or-ts-extension}
 
-Rename files to convert them to TypeScript. For example, start with the root component file such as **App.js** and rename it to **App.tsx**:
+Renomeie os arquivos para convertê-los em TypeScript. Por exemplo, comece pelo arquivo de componente raiz, como o **App.js**, e renomeie-o para **App.tsx**:
 
 <Terminal cmd={['$ mv App.js App.tsx']} />
 
-> **info** **Tip:** Use the **.tsx** extension if the file includes React components (JSX). If the file does not include any JSX, you can use the **.ts** file extension.
+> **info** **Tip:** Use a extensão **.tsx** se o arquivo incluir componentes React (JSX). Se o arquivo não incluir nenhum JSX, você pode usar a extensão **.ts**.
 
 </Step>
 
 <Step label="2">
 
-### Install required development dependencies
+### Instale as dependências de desenvolvimento necessárias \{#install-required-development-dependencies}
 
-To install required `devDependencies` such as `typescript` and `@types/react` in **package.json**:
+Para instalar as `devDependencies` necessárias, como `typescript` e `@types/react`, no **package.json**:
 
 <Tabs>
 
@@ -85,11 +85,11 @@ To install required `devDependencies` such as `typescript` and `@types/react` in
 
 </Tabs>
 
-> **info** Alternatively, run `npx expo start` command to install `typescript` and `@types/react` dev dependencies.
+> **info** Alternativamente, execute o comando `npx expo start` para instalar as dependências de desenvolvimento `typescript` e `@types/react`.
 
-<Collapsible summary={<>Type checking project files with <CODE>tsc</CODE></>}>
+<Collapsible summary={<>Verificando os arquivos do projeto com <CODE>tsc</CODE></>}>
 
-To type check your project's files run `tsc` command within the root of your project directory:
+Para verificar os tipos dos arquivos do seu projeto, execute o comando `tsc` na raiz do diretório do projeto:
 
 <Terminal
   cmd={{
@@ -106,9 +106,9 @@ To type check your project's files run `tsc` command within the root of your pro
 
 <Step label="3">
 
-### Add base configuration with tsconfig.json
+### Adicione a configuração base com o tsconfig.json \{#add-base-configuration-with-tsconfigjson}
 
-A project's **tsconfig.json** should extend `expo/tsconfig.base` by default. You can automatically generate a **tsconfig.json** file by running the command:
+O **tsconfig.json** de um projeto deve estender o `expo/tsconfig.base` por padrão. Você pode gerar automaticamente um arquivo **tsconfig.json** executando o comando:
 
 <Terminal
   cmd={{
@@ -119,7 +119,7 @@ A project's **tsconfig.json** should extend `expo/tsconfig.base` by default. You
   }}
 />
 
-The default configuration in **tsconfig.json** is user-friendly and encourages adoption. If you prefer **strict type checking** and reduce the chances of runtime errors, enable `strict` under [`compilerOptions`](https://www.typescriptlang.org/docs/handbook/compiler-options.html):
+A configuração padrão do **tsconfig.json** é amigável e incentiva a adoção. Se você preferir **verificação de tipos estrita** e quiser reduzir as chances de erros em tempo de execução, habilite `strict` em [`compilerOptions`](https://www.typescriptlang.org/docs/handbook/compiler-options.html):
 
 ```json tsconfig.json
 {
@@ -134,11 +134,11 @@ The default configuration in **tsconfig.json** is user-friendly and encourages a
 
 <Step label="4">
 
-### Path aliases (Optional)
+### Aliases de caminho (opcional) \{#path-aliases-optional}
 
-Expo CLI supports [path aliases](https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping) in **tsconfig.json** automatically. It allows importing modules with custom aliases instead of relative paths.
+O Expo CLI oferece suporte automático a [aliases de caminho](https://www.typescriptlang.org/docs/handbook/module-resolution.html#path-mapping) no **tsconfig.json**. Isso permite importar módulos com aliases personalizados em vez de caminhos relativos.
 
-For example, to import `Button` component from **src/components/Button.tsx** using the alias **@/components/Button**, add the alias `@/*` in **tsconfig.json** and set it to the **src** directory:
+Por exemplo, para importar o componente `Button` do arquivo **src/components/Button.tsx** usando o alias **@/components/Button**, adicione o alias `@/*` no **tsconfig.json** e aponte-o para o diretório **src**:
 
 ```json tsconfig.json
 {
@@ -152,9 +152,9 @@ For example, to import `Button` component from **src/components/Button.tsx** usi
 }
 ```
 
-<Collapsible summary="Disable path aliases">
+<Collapsible summary="Desabilitar aliases de caminho">
 
-`tsconfigPaths` is enabled by default which allows you to set path aliases. You can disable it by setting `tsconfigPaths` to `false` in the project's [app config](/workflow/configuration/):
+`tsconfigPaths` vem habilitado por padrão, o que permite definir aliases de caminho. Você pode desabilitá-lo definindo `tsconfigPaths` como `false` na [app config](/workflow/configuration/) do projeto:
 
 ```json app.json
 {
@@ -168,23 +168,23 @@ For example, to import `Button` component from **src/components/Button.tsx** usi
 
 </Collapsible>
 
-#### Considerations
+#### Considerações \{#considerations}
 
-When using path aliases, consider the following:
+Ao usar aliases de caminho, considere o seguinte:
 
-- Restart Expo CLI after modifying **tsconfig.json** to update path aliases. You don't need to clear the Metro cache when the aliases change.
-- If not using TypeScript, **jsconfig.json** can serve as an alternative to **tsconfig.json**.
-- Path aliases add additional resolution time when defined.
-- Path aliases are only supported by Metro (including Metro web) and not by the deprecated `@expo/webpack-config`.
-- [Existing React Native projects](/bare/overview/) require additional setup for this feature. See the [Metro setup guide](/versions/latest/config/metro#existing-react-native-apps) for more information.
+- Reinicie o Expo CLI depois de modificar o **tsconfig.json** para atualizar os aliases de caminho. Você não precisa limpar o cache do Metro quando os aliases mudarem.
+- Se você não usa TypeScript, o **jsconfig.json** pode servir como alternativa ao **tsconfig.json**.
+- Aliases de caminho adicionam tempo extra de resolução quando são definidos.
+- Aliases de caminho são compatíveis apenas com o Metro (incluindo o Metro web) e não com o obsoleto `@expo/webpack-config`.
+- [Projetos React Native existentes](/bare/overview/) exigem configuração adicional para este recurso. Veja o [guia de configuração do Metro](/versions/latest/config/metro#existing-react-native-apps) para mais informações.
 
 </Step>
 
 <Step label="5">
 
-### Absolute imports (Optional)
+### Importações absolutas (opcional) \{#absolute-imports-optional}
 
-To enable absolute imports from a project's root directory, define [`compilerOptions.baseUrl`](https://www.typescriptlang.org/docs/handbook/module-resolution.html#base-url) the **tsconfig.json** file:
+Para habilitar importações absolutas a partir do diretório raiz do projeto, defina [`compilerOptions.baseUrl`](https://www.typescriptlang.org/docs/handbook/module-resolution.html#base-url) no arquivo **tsconfig.json**:
 
 ```json tsconfig.json
 {
@@ -195,34 +195,34 @@ To enable absolute imports from a project's root directory, define [`compilerOpt
 }
 ```
 
-For example, setting the above configuration allows importing `Button` component from the path **src/components/Button**:
+Por exemplo, com a configuração acima, é possível importar o componente `Button` a partir do caminho **src/components/Button**:
 
 ```tsx
 import Button from 'src/components/Button';
 ```
 
-#### Considerations
+#### Considerações \{#considerations-1}
 
-When using absolute imports, consider the following:
+Ao usar importações absolutas, considere o seguinte:
 
-- `compilerOptions.paths` are resolved relative to the `compilerOptions.baseUrl` if it is defined, otherwise they're resolved against the project root directory.
-- `compilerOptions.baseUrl` is resolved before node modules. This means if you have a file named `./path.ts`, it can be imported instead of a node module named `path`.
-- Restarting Expo CLI is necessary to update [`compilerOptions.baseUrl`](https://www.typescriptlang.org/docs/handbook/module-resolution.html#base-url) after modifying the **tsconfig.json**.
-- If you're not using TypeScript, **jsconfig.json** can serve as an alternative to **tsconfig.json**.
-- Absolute imports are only supported by Metro (including Metro web) and not by `@expo/webpack-config`.
-- Existing React Native projects require additional setup for this feature. See the [versioned Metro setup guide](/versions/latest/config/metro#existing-react-native-apps) for more information.
+- `compilerOptions.paths` são resolvidos em relação ao `compilerOptions.baseUrl`, se ele estiver definido. Caso contrário, são resolvidos a partir da raiz do projeto.
+- `compilerOptions.baseUrl` é resolvido antes dos módulos do Node. Isso significa que, se você tiver um arquivo chamado `./path.ts`, ele poderá ser importado no lugar de um módulo do Node chamado `path`.
+- É necessário reiniciar o Expo CLI para atualizar o [`compilerOptions.baseUrl`](https://www.typescriptlang.org/docs/handbook/module-resolution.html#base-url) depois de modificar o **tsconfig.json**.
+- Se você não usa TypeScript, o **jsconfig.json** pode servir como alternativa ao **tsconfig.json**.
+- Importações absolutas são compatíveis apenas com o Metro (incluindo o Metro web) e não com o `@expo/webpack-config`.
+- Projetos React Native existentes exigem configuração adicional para este recurso. Veja o [guia de configuração do Metro versionado](/versions/latest/config/metro#existing-react-native-apps) para mais informações.
 
 </Step>
 
-## Type generation
+## Geração de tipos \{#type-generation}
 
-Some Expo libraries provide both static types and type generation capabilities. These types are automatically generated when the project builds or by running the `npx expo customize tsconfig.json` command.
+Algumas bibliotecas do Expo oferecem tipos estáticos e também recursos de geração de tipos. Esses tipos são gerados automaticamente quando o projeto é compilado ou ao executar o comando `npx expo customize tsconfig.json`.
 
-## TypeScript for project's config files
+## TypeScript para os arquivos de configuração do projeto \{#typescript-for-projects-config-files}
 
-### Metro config
+### Metro config \{#metro-config}
 
-In SDK 57 and later, Expo CLI loads **metro.config.ts** without extra setup. Rename **metro.config.js** to **metro.config.ts**, because Expo CLI uses **metro.config.js** when both exist:
+A partir do SDK 57, o Expo CLI carrega o **metro.config.ts** sem configuração extra. Renomeie o **metro.config.js** para **metro.config.ts**, porque o Expo CLI usa o **metro.config.js** quando os dois existem:
 
 ```ts metro.config.ts
 import { getDefaultConfig } from 'expo/metro-config';
@@ -232,11 +232,11 @@ const config = getDefaultConfig(import.meta.dirname);
 export default config;
 ```
 
-### App config
+### App config \{#app-config}
 
-**app.config.ts** works without extra setup. However, it doesn't support external TypeScript modules or **tsconfig.json** customization.
+O **app.config.ts** funciona sem configuração extra. No entanto, ele não oferece suporte a módulos TypeScript externos nem à personalização do **tsconfig.json**.
 
-For a more comprehensive TypeScript setup, install [`tsx`](https://tsx.is/) as a dev dependency:
+Para uma configuração mais completa de TypeScript, instale o [`tsx`](https://tsx.is/) como dependência de desenvolvimento:
 
 <Tabs>
 
@@ -268,7 +268,7 @@ For a more comprehensive TypeScript setup, install [`tsx`](https://tsx.is/) as a
 
 </Tabs>
 
-Then utilize its [`tsx/cjs` require hook](https://tsx.is/dev-api/entry-point#commonjs-mode-only) in your app config to enable importing external TypeScript modules.
+Depois, use o [hook de require `tsx/cjs`](https://tsx.is/dev-api/entry-point#commonjs-mode-only) na sua app config para habilitar a importação de módulos TypeScript externos.
 
 ```ts app.config.ts
 import 'tsx/cjs'; // Add this to import TypeScript files
@@ -282,11 +282,11 @@ const config: ExpoConfig = {
 export default config;
 ```
 
-### Webpack config
+### Webpack config \{#webpack-config}
 
-<Collapsible summary="Deprecated: webpack.config.js">
+<Collapsible summary="Obsoleto: webpack.config.js">
 
-Install the `@expo/webpack-config` package.
+Instale o pacote `@expo/webpack-config`.
 
 ```js webpack.config.js
 require('tsx/cjs'); // Add this to import TypeScript files
@@ -306,14 +306,16 @@ module.exports = async function (env: Environment, argv: Arguments) {
 
 </Collapsible>
 
-## Other TypeScript features
+## Outros recursos do TypeScript \{#other-typescript-features}
 
-Some language features may require additional configuration. For example, if you want to use decorators you'll need to add the `experimentalDecorators` option. For more information on the available properties see the [TypeScript compiler options](https://www.typescriptlang.org/docs/handbook/compiler-options.html) documentation.
+Alguns recursos da linguagem podem exigir configuração adicional. Por exemplo, se você quiser usar decorators, precisará adicionar a opção `experimentalDecorators`. Para mais informações sobre as propriedades disponíveis, veja a documentação das [opções do compilador TypeScript](https://www.typescriptlang.org/docs/handbook/compiler-options.html).
 
-## Learn how to use TypeScript
+## Aprenda a usar o TypeScript \{#learn-how-to-use-typescript}
 
-A good place to start learning TypeScript is the official [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html).
+Um bom lugar para começar a aprender TypeScript é o [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) oficial.
 
-**For TypeScript and React components,** we recommend referring to the [React TypeScript CheatSheet](https://github.com/typescript-cheatsheets/react) to learn how to type your React components in a variety of common situations.
+**Para TypeScript e componentes React,** recomendamos consultar o [React TypeScript CheatSheet](https://github.com/typescript-cheatsheets/react) para aprender a tipar seus componentes React em diversas situações comuns.
 
 </TabsGroup>
+
+{/* ia-translate: true */}

@@ -1,6 +1,6 @@
 ---
-title: Publish websites
-description: Learn how to deploy Expo websites for production.
+title: Publicar sites
+description: Saiba como fazer o deploy de sites Expo para produção.
 ---
 
 import { Cloud01Icon } from '@expo/styleguide-icons/outline/Cloud01Icon';
@@ -11,20 +11,20 @@ import { YesIcon, NoIcon } from '~/ui/components/DocIcons';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-An Expo web app can be served locally for testing the production behavior, and deployed to a hosting service. We recommend deploying to [Expo Hosting](/eas/hosting) for the best feature support. You can also self-host or use a third-party service.
+Um app web Expo pode ser servido localmente para testar o comportamento de produção e publicado em um serviço de hospedagem. Recomendamos fazer o deploy no [Expo Hosting](/eas/hosting) para ter o melhor suporte a recursos. Você também pode hospedar por conta própria ou usar um serviço de terceiros.
 
 <BoxLink
-  title="Deploying instantly with Expo Hosting"
-  description="Expo Hosting is the best way to deploy your web app with support for custom domains, SSL, and more."
+  title="Fazendo deploy instantâneo com o Expo Hosting"
+  description="O Expo Hosting é a melhor forma de fazer o deploy do seu app web, com suporte a domínios personalizados, SSL e muito mais."
   href="/eas/hosting/get-started"
   Icon={Cloud01Icon}
 />
 
-> For SDK 49 and earlier, you may need the [guide for publishing `webpack` builds](/archive/publishing-websites-webpack/).
+> Para SDK 49 e anteriores, você pode precisar do [guia para publicar builds com `webpack`](/archive/publishing-websites-webpack/).
 
-## Output targets
+## Destinos de saída \{#output-targets}
 
-The [`web.output`](/versions/latest/config/app/#output) target can be configured in the [app config](/workflow/configuration/) to set the export method for the web app:
+O destino [`web.output`](/versions/latest/config/app/#output) pode ser configurado no [app config](/workflow/configuration/) para definir o método de exportação do app web:
 
 ```json app.json
 {
@@ -37,27 +37,27 @@ The [`web.output`](/versions/latest/config/app/#output) target can be configured
 }
 ```
 
-Expo Router supports three output targets for web apps.
+O Expo Router oferece suporte a três destinos de saída para apps web.
 
-The default and tabs templates configure `web.output: "server"` in SDK 58 and later. If you omit `web.output`, the fallback remains `single`. Choose `static` explicitly when deploying prerendered pages to a static host.
+Os templates default e tabs configuram `web.output: "server"` no SDK 58 e posteriores. Se você omitir `web.output`, o valor padrão continua sendo `single`. Escolha `static` explicitamente ao fazer o deploy de páginas pré-renderizadas em um host estático.
 
-| Output             | Expo Router | API Routes         | Description                                                                                                                                                    |
-| ------------------ | ----------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `single` (default) | <YesIcon /> | <NoIcon />         | Outputs a Single Page Application (SPA) with a single **index.html** in the output directory and has no statically indexable HTML.                             |
-| `server`           | <YesIcon /> | Enabled by default | Creates **client** and **server** directories. In SDK 58 and later, HTML is rendered on each request. Requires a deployed server for rendering and API routes. |
-| `static`           | <YesIcon /> | Opt-in             | Outputs separate HTML files for every route in the **app** directory.                                                                                          |
+| Saída              | Expo Router | API Routes         | Descrição                                                                                                                                                                                       |
+| ------------------ | ----------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `single` (default) | <YesIcon /> | <NoIcon />         | Gera uma Single Page Application (SPA) com um único **index.html** no diretório de saída e não tem HTML indexável estaticamente.                                                                |
+| `server`           | <YesIcon /> | Habilitadas por padrão | Cria os diretórios **client** e **server**. No SDK 58 e posteriores, o HTML é renderizado a cada requisição. Exige um servidor implantado para renderização e API routes.                    |
+| `static`           | <YesIcon /> | Opcional           | Gera arquivos HTML separados para cada rota no diretório **app**.                                                                                                                              |
 
-For server output, deploy both the client assets and the server code to a provider that supports Expo Router server rendering, such as [Expo Hosting](/eas/hosting/introduction/). Uploading only the **client** directory to a static host does not provide server rendering.
+Para a saída `server`, faça o deploy dos assets do client e do código do server em um provedor que suporte renderização de servidor do Expo Router, como o [Expo Hosting](/eas/hosting/introduction/). Enviar apenas o diretório **client** para um host estático não oferece renderização de servidor.
 
-In SDK 58 and later, set `apiRoutes: true` in the `expo-router` config plugin to enable API routes with `static` output. API routes are enabled by default with `server` output. Set `apiRoutes: false` to disable them in either mode. See [API routes](/router/web/api-routes/#create-an-api-route) for configuration and deployment requirements.
+No SDK 58 e posteriores, defina `apiRoutes: true` no config plugin `expo-router` para habilitar API routes com a saída `static`. As API routes são habilitadas por padrão com a saída `server`. Defina `apiRoutes: false` para desabilitá-las em qualquer um dos modos. Veja [API routes](/router/web/api-routes/#create-an-api-route) para a configuração e os requisitos de deploy.
 
-> **info** **Note**: For `static` and `server` output modes, you can configure [global HTTP headers](/router/web/server-headers) that are applied to all route responses via the `expo-router` plugin.
+> **info** **Note**: Para os modos de saída `static` e `server`, você pode configurar [cabeçalhos HTTP globais](/router/web/server-headers) aplicados a todas as respostas de rota pelo plugin `expo-router`.
 
-## Create a build
+## Criar um build \{#create-a-build}
 
-Creating a build of the project is the first step to publishing a web app. Whether you want to serve it locally or deploy to a hosting service, you'll need to export all JavaScript and assets of a project. This is known as a static bundle. It can be exported by running the following command:
+Criar um build do projeto é o primeiro passo para publicar um app web. Seja para servi-lo localmente ou para fazer o deploy em um serviço de hospedagem, você precisará exportar todo o JavaScript e os assets do projeto. Isso é conhecido como static bundle. Ele pode ser exportado executando o comando a seguir:
 
-Run the universal export command to compile the project for web:
+Execute o comando de exportação universal para compilar o projeto para web:
 
 <Terminal
   cmd={{
@@ -68,13 +68,13 @@ Run the universal export command to compile the project for web:
   }}
 />
 
-The resulting project files are located in the **dist** directory. Any files inside the **public** directory are also copied to the **dist** directory.
+Os arquivos resultantes ficam no diretório **dist**. Quaisquer arquivos dentro do diretório **public** também são copiados para o diretório **dist**.
 
-> **warning** Some paths such as `/assets` are reserved by Metro. Avoid placing files in **public/assets/** or other reserved paths. See [Reserved paths](/router/reference/reserved-paths/) for the complete list.
+> **warning** Alguns caminhos, como `/assets`, são reservados pelo Metro. Evite colocar arquivos em **public/assets/** ou em outros caminhos reservados. Veja [Caminhos reservados](/router/reference/reserved-paths/) para a lista completa.
 
-## Serve locally
+## Servir localmente \{#serve-locally}
 
-Use `npx expo serve` to quickly test locally how your website will be hosted in production. Run the following command to serve the static bundle:
+Use `npx expo serve` para testar rapidamente, localmente, como o seu site será hospedado em produção. Execute o comando a seguir para servir o static bundle:
 
 <Terminal
   cmd={{
@@ -85,30 +85,30 @@ Use `npx expo serve` to quickly test locally how your website will be hosted in 
   }}
 />
 
-Open [`http://localhost:8081`](http://localhost:8081) to see your project in action. This is **HTTP only**, so permissions, camera, location, and many other secure features may not work as expected.
+Abra [`http://localhost:8081`](http://localhost:8081) para ver o seu projeto em funcionamento. Isso funciona **apenas com HTTP**, então permissões, câmera, localização e muitos outros recursos seguros podem não funcionar como esperado.
 
-## Expo Hosting
+## Expo Hosting \{#expo-hosting}
 
-When you're ready to go to production, you can instantly deploy your website with EAS CLI.
+Quando estiver pronto para ir para produção, você pode fazer o deploy do seu site instantaneamente com o EAS CLI.
 
 <BoxLink
-  title="Deploying instantly with Expo Hosting"
-  description="Expo Hosting is the best way to deploy your web app with support for custom domains, SSL, and more."
+  title="Fazendo deploy instantâneo com o Expo Hosting"
+  description="O Expo Hosting é a melhor forma de fazer o deploy do seu app web, com suporte a domínios personalizados, SSL e muito mais."
   href="/eas/hosting/get-started"
   Icon={Cloud01Icon}
 />
 
-## Hosting on third-party services
+## Hospedagem em serviços de terceiros \{#hosting-on-third-party-services}
 
-### Netlify
+### Netlify \{#netlify}
 
-[Netlify](https://www.netlify.com/) is a mostly-unopinionated platform for deploying web apps. This has the highest compatibility with Expo web apps as it makes few assumptions about the framework.
+A [Netlify](https://www.netlify.com/) é uma plataforma pouco opinativa para fazer o deploy de apps web. Ela tem a maior compatibilidade com apps web do Expo, já que faz poucas suposições sobre o framework.
 
-#### Manual deployment with the Netlify CDN
+#### Deploy manual com a CDN da Netlify \{#manual-deployment-with-the-netlify-cdn}
 
 <Step label="1">
 
-Install the Netlify CLI by running the following command:
+Instale o Netlify CLI executando o comando a seguir:
 
 <Terminal
   cmd={{
@@ -123,45 +123,45 @@ Install the Netlify CLI by running the following command:
 
 <Step label="2">
 
-Configure redirects for single-page applications.
+Configure os redirecionamentos para single-page applications.
 
-> If your app uses [static rendering](/router/web/static-rendering), then you can skip this step.
+> Se o seu app usa [renderização estática](/router/web/static-rendering), você pode pular esta etapa.
 
-`expo.web.output: 'single'` generates a single-page application. It means there's only one **dist/index.html** file to which all requests must be redirected. This can be done in Netlify by creating a **./public/\_redirects** file and redirecting all requests to **/index.html**.
+`expo.web.output: 'single'` gera uma single-page application. Isso significa que existe apenas um arquivo **dist/index.html** para o qual todas as requisições devem ser redirecionadas. Na Netlify, isso pode ser feito criando um arquivo **./public/\_redirects** e redirecionando todas as requisições para **/index.html**.
 
 ```sh public/_redirects
 /*    /index.html   200
 ```
 
-If you modify this file, you must rebuild your project with `npx expo export -p web` to have it safely copied into the **dist** directory.
+Se você modificar este arquivo, precisa gerar o build do projeto novamente com `npx expo export -p web` para que ele seja copiado com segurança para o diretório **dist**.
 
 </Step>
 
 <Step label="3">
 
-Deploy the web build directory by running the following command:
+Faça o deploy do diretório do build web executando o comando a seguir:
 
 <Terminal cmd={['$ netlify deploy --dir dist']} />
 
-You'll see a URL that you can use to view your project online.
+Você verá uma URL para acessar o seu projeto online.
 
 </Step>
 
-#### Continuous delivery
+#### Entrega contínua \{#continuous-delivery}
 
-Netlify can also build and deploy when you push to git or open a new pull request:
+A Netlify também pode fazer o build e o deploy quando você faz push no git ou abre um novo pull request:
 
-- [Start a new Netlify project](https://app.netlify.com/signup).
-- Pick your Git hosting service and select your repository.
-- Click **Build your site**.
+- [Crie um novo projeto na Netlify](https://app.netlify.com/signup).
+- Escolha seu serviço de hospedagem Git e selecione o repositório.
+- Clique em **Build your site**.
 
-### Vercel
+### Vercel \{#vercel}
 
-[Vercel](https://vercel.com/) has a single-command deployment flow.
+A [Vercel](https://vercel.com/) tem um fluxo de deploy com um único comando.
 
 <Step label="1">
 
-Install the [Vercel CLI](https://vercel.com/docs/cli).
+Instale a [Vercel CLI](https://vercel.com/docs/cli).
 
 <Terminal
   cmd={{
@@ -174,9 +174,9 @@ Install the [Vercel CLI](https://vercel.com/docs/cli).
 
 </Step>
 <Step label="2">
-  Configure redirects for single-page applications.
+  Configure os redirecionamentos para single-page applications.
 
-Create a **vercel.json** file at the root of your app and add the following configuration:
+Crie um arquivo **vercel.json** na raiz do seu app e adicione a seguinte configuração:
 
 ```json vercel.json
 {
@@ -194,72 +194,72 @@ Create a **vercel.json** file at the root of your app and add the following conf
 }
 ```
 
-If your app uses [static rendering](/router/web/static-rendering), then you may want to add additional [dynamic route configuration](/router/web/static-rendering#dynamic-routes).
+Se o seu app usa [renderização estática](/router/web/static-rendering), talvez você queira adicionar [configuração de rotas dinâmicas](/router/web/static-rendering#dynamic-routes) extra.
 
 </Step>
 
 <Step label="3">
-  Deploy the website.
+  Faça o deploy do site.
 
 {' '}
 
 <Terminal cmd={['$ vercel']} />
 
-You'll now see a URL that you can use to view your project online. Paste that URL into your browser when the build is complete, and you'll see your deployed app.
+Agora você verá uma URL para acessar o seu projeto online. Cole essa URL no navegador quando o build for concluído e você verá o seu app publicado.
 
 </Step>
 
-### AWS Amplify Console
+### AWS Amplify Console \{#aws-amplify-console}
 
-The [AWS Amplify Console](https://console.amplify.aws) provides a Git-based workflow for continuously deploying and hosting full-stack serverless web apps. Amplify deploys your PWA from a repository instead of from your computer. In this guide, we'll use a GitHub repository. Before starting, [create a new repo on GitHub](https://github.com/new).
+O [AWS Amplify Console](https://console.amplify.aws) oferece um workflow baseado em Git para fazer o deploy contínuo e hospedar apps web full-stack serverless. O Amplify faz o deploy do seu PWA a partir de um repositório, e não do seu computador. Neste guia, vamos usar um repositório do GitHub. Antes de começar, [crie um novo repositório no GitHub](https://github.com/new).
 
 <Step label="1">
 
-Add the [**amplify-explicit.yml**](https://github.com/expo/amplify-demo/blob/master/amplify-explicit.yml) file to the root of your repository. Ensure you have removed the generated **dist** directory from the **.gitignore** file and committed those changes.
+Adicione o arquivo [**amplify-explicit.yml**](https://github.com/expo/amplify-demo/blob/master/amplify-explicit.yml) à raiz do seu repositório. Garanta que você removeu o diretório **dist** gerado do arquivo **.gitignore** e que commitou essas alterações.
 
 </Step>
 
 <Step label="2">
 
-Push your local Expo project to a GitHub repository. If you haven't pushed to GitHub yet, follow [GitHub's guide to add an existing project to GitHub](https://docs.github.com/en/get-started/importing-your-projects-to-github/importing-source-code-to-github/adding-locally-hosted-code-to-github).
+Envie seu projeto Expo local para um repositório no GitHub. Se você ainda não enviou para o GitHub, siga o [guia do GitHub para adicionar um projeto existente ao GitHub](https://docs.github.com/en/get-started/importing-your-projects-to-github/importing-source-code-to-github/adding-locally-hosted-code-to-github).
 
 </Step>
 
 <Step label="3">
 
-Login to the [Amplify Console](https://console.aws.amazon.com/amplify/home) and select an existing app or create a new app. Grant Amplify permission to read from your GitHub account or the organization that owns your repo.
+Faça login no [Amplify Console](https://console.aws.amazon.com/amplify/home) e selecione um app existente ou crie um novo. Conceda ao Amplify permissão para ler da sua conta do GitHub ou da organização que é dona do seu repositório.
 
 </Step>
 
 <Step label="4">
 
-Add your repo, select the branch, and select **Connecting a monorepo?** to enter the path to your app's **dist** directory and choose **Next**.
+Adicione seu repositório, selecione a branch e marque **Connecting a monorepo?** para informar o caminho do diretório **dist** do seu app, depois escolha **Next**.
 
-The Amplify Console will detect the **amplify.yml** file in your project. Select **Allow AWS Amplify to automatically deploy all files hosted in your project root directory** and choose **Next**.
+O Amplify Console vai detectar o arquivo **amplify.yml** no seu projeto. Selecione **Allow AWS Amplify to automatically deploy all files hosted in your project root directory** e escolha **Next**.
 
 </Step>
 
 <Step label="5">
 
-Review your settings and choose **Save and deploy**. Your app will now be deployed to a `https://branchname.xxxxxx.amplifyapp.com` URL. You can now visit your web app, deploy another branch, or add a unified backend environment across your Expo mobile and web apps.
+Revise suas configurações e escolha **Save and deploy**. Seu app agora será publicado em uma URL `https://branchname.xxxxxx.amplifyapp.com`. Agora você pode acessar seu app web, fazer o deploy de outra branch ou adicionar um ambiente de backend unificado entre seus apps Expo para mobile e web.
 
-Follow the steps in the **Learn how to get the most out of Amplify Hosting** drop-down to **Add a custom domain with a free SSL certificate** and more information.
+Siga as etapas no menu suspenso **Learn how to get the most out of Amplify Hosting** para ver como **Add a custom domain with a free SSL certificate** e mais informações.
 
 </Step>
 
-### Firebase hosting
+### Hospedagem no Firebase \{#firebase-hosting}
 
-[Firebase Hosting](https://console.firebase.google.com/) is production-grade web content hosting for web projects.
+O [Firebase Hosting](https://console.firebase.google.com/) é uma hospedagem de conteúdo web de nível de produção para projetos web.
 
 <Step label="1">
 
-Create a firebase project with the [Firebase Console](https://console.firebase.google.com) and install the Firebase CLI by following these [instructions](https://firebase.google.com/docs/hosting).
+Crie um projeto no Firebase pelo [Firebase Console](https://console.firebase.google.com) e instale o Firebase CLI seguindo estas [instruções](https://firebase.google.com/docs/hosting).
 
 </Step>
 
 <Step label="2">
 
-Using the CLI, login to your Firebase account by running the command:
+Usando a CLI, faça login na sua conta do Firebase executando o comando:
 
 <Terminal cmd={['$ firebase login']} />
 
@@ -267,20 +267,20 @@ Using the CLI, login to your Firebase account by running the command:
 
 <Step label="3">
 
-Then, initialize your firebase project to host by running the command:
+Em seguida, inicialize o seu projeto do Firebase para hospedagem executando o comando:
 
 <Terminal cmd={['$ firebase init']} />
 
-The settings will depend on how you built your Expo website:
+As configurações dependem de como você gerou o seu site Expo:
 
-1. When asked about the public path, make sure to specify the **dist** directory.
-2. When prompted **Configure as a single-page app (rewrite all urls to /index.html)**, only select **Yes** if you used `web.output: "single"` (default). Otherwise, select **No**.
+1. Quando perguntado sobre o caminho público, certifique-se de informar o diretório **dist**.
+2. Quando aparecer a pergunta **Configure as a single-page app (rewrite all urls to /index.html)**, selecione **Yes** apenas se você usou `web.output: "single"` (padrão). Caso contrário, selecione **No**.
 
 </Step>
 
 <Step label="4">
 
-In the existing `scripts` property of **package.json**, add `predeploy` and `deploy` properties. Each has the following values:
+Na propriedade `scripts` existente do **package.json**, adicione as propriedades `predeploy` e `deploy`. Cada uma tem os valores a seguir:
 
 {/* prettier-ignore */}
 ```json package.json
@@ -295,7 +295,7 @@ In the existing `scripts` property of **package.json**, add `predeploy` and `dep
 
 <Step label="5">
 
-To deploy, run the following command:
+Para fazer o deploy, execute o comando a seguir:
 
 <Terminal
   cmd={{
@@ -306,9 +306,9 @@ To deploy, run the following command:
   }}
 />
 
-Open the URL from the console output to check your deployment, for example: `https://project-name.firebaseapp.com`.
+Abra a URL exibida na saída do console para conferir o deploy, por exemplo: `https://project-name.firebaseapp.com`.
 
-In case you want to change the header for hosting add the following config for `hosting` section in **firebase.json**:
+Caso queira alterar os cabeçalhos da hospedagem, adicione a seguinte configuração na seção `hosting` do **firebase.json**:
 
 {/* prettier-ignore */}
 ```json firebase.json
@@ -341,27 +341,27 @@ In case you want to change the header for hosting add the following config for `
 
 </Step>
 
-### GitHub Pages
+### GitHub Pages \{#github-pages}
 
-[GitHub Pages](https://pages.github.com/) allows you to publish a website directly from a GitHub repository.
+O [GitHub Pages](https://pages.github.com/) permite publicar um site diretamente de um repositório do GitHub.
 
 <Step label="1">
 
-Start by initializing a new git repository in your project and configuring it to push to a GitHub repository. If you are already syncing your changes with a GitHub repository, skip this step.
+Comece inicializando um novo repositório git no seu projeto e configurando-o para enviar para um repositório no GitHub. Se você já sincroniza suas alterações com um repositório no GitHub, pule esta etapa.
 
-Create a repository on the GitHub website. Then, run the following commands in your project's root directory:
+Crie um repositório no site do GitHub. Depois, execute os comandos a seguir na raiz do diretório do seu projeto:
 
 <Terminal
   cmd={['$ git init', '', '$ git remote add origin https://github.com/username/expo-gh-pages.git']}
 />
 
-The above commands initialize a new Git repository and configure it to push your source code to the specified GitHub repository.
+Os comandos acima inicializam um novo repositório Git e o configuram para enviar o seu código-fonte ao repositório do GitHub especificado.
 
 </Step>
 
 <Step label="2">
 
-Install the `gh-pages` package as a development dependency in your project:
+Instale o pacote `gh-pages` como dependência de desenvolvimento no seu projeto:
 
 <Terminal
   cmd={{
@@ -376,9 +376,9 @@ Install the `gh-pages` package as a development dependency in your project:
 
 <Step label="3">
 
-To deploy the project, configure it to a subdomain with the [`baseUrl`](/versions/latest/config/app/#baseurl) property in [app config](/workflow/configuration/). Set its value to the string `/repo-name`.
+Para fazer o deploy do projeto, configure-o para um subdomínio com a propriedade [`baseUrl`](/versions/latest/config/app/#baseurl) no [app config](/workflow/configuration/). Defina o valor como a string `/repo-name`.
 
-For example, if the GitHub repository is `expo-gh-pages`, the following will be the value of the [experimental `baseUrl` property](/more/expo-cli/#hosting-with-sub-paths):
+Por exemplo, se o repositório do GitHub for `expo-gh-pages`, o valor da [propriedade experimental `baseUrl`](/more/expo-cli/#hosting-with-sub-paths) será o seguinte:
 
 {/* prettier-ignore */}
 ```json app.json
@@ -395,7 +395,7 @@ For example, if the GitHub repository is `expo-gh-pages`, the following will be 
 
 <Step label="4">
 
-Modify the `scripts` in the **package.json** file by adding `predeploy` and `deploy` scripts. Each has its own value:
+Modifique o `scripts` do arquivo **package.json** adicionando os scripts `predeploy` e `deploy`. Cada um tem seu próprio valor:
 
 {/* prettier-ignore */}
 ```json package.json
@@ -406,13 +406,13 @@ Modify the `scripts` in the **package.json** file by adding `predeploy` and `dep
 }
 ```
 
-Since Expo uses underscores in generated files, you need to disable Jekyll with the `--nojekyll` flag.
+Como o Expo usa underscores nos arquivos gerados, você precisa desabilitar o Jekyll com a flag `--nojekyll`.
 
 </Step>
 
 <Step label="5">
 
-To generate a production build of the web app and deploy it to GitHub Pages, run the following command:
+Para gerar um build de produção do app web e fazer o deploy no GitHub Pages, execute o comando a seguir:
 
 <Terminal
   cmd={{
@@ -423,22 +423,22 @@ To generate a production build of the web app and deploy it to GitHub Pages, run
   }}
 />
 
-This publishes a build of the web app to the `gh-pages` branch of your GitHub repository. This branch only contains build artifacts from the **dist** directory, plus the **.nojekyll** file generated by `gh-pages`. It does not include development source code.
+Isso publica um build do app web na branch `gh-pages` do seu repositório do GitHub. Essa branch contém apenas os artefatos de build do diretório **dist**, além do arquivo **.nojekyll** gerado pelo `gh-pages`. Ela não inclui o código-fonte de desenvolvimento.
 
 </Step>
 
 <Step label="6">
 
-Now that the web app is published to the `gh-pages` branch, configure GitHub Pages to serve the app from that branch.
+Agora que o app web está publicado na branch `gh-pages`, configure o GitHub Pages para servir o app a partir dessa branch.
 
-- Navigate to the **Settings** tab of the GitHub repository.
-- Scroll down to **Pages** section.
-- Ensure the **Source** is set to **Deploy from a branch**.
-- Under **Branch** section, select **gh-pages** and the **root** directory.
-- Click **Save**.
+- Acesse a aba **Settings** do repositório no GitHub.
+- Role até a seção **Pages**.
+- Garanta que o **Source** esteja definido como **Deploy from a branch**.
+- Na seção **Branch**, selecione **gh-pages** e o diretório **root**.
+- Clique em **Save**.
 
 <ContentSpotlight
-  alt="GitHub Pages configuration in repository settings"
+  alt="Configuração do GitHub Pages nas configurações do repositório"
   src="/static/images/distribution/publishing-websites-github-pages-config.webp"
   className="max-w-[480px]"
 />
@@ -447,8 +447,10 @@ Now that the web app is published to the `gh-pages` branch, configure GitHub Pag
 
 <Step label="7">
 
-Once the web app is published and the GitHub Pages configuration is set, a GitHub Action will deploy your website. You can monitor its progress by navigating to your repository's **Actions** tab. Upon completion, your web app will be available at the URL `http://username-on-github.github.io/repo-name`.
+Depois que o app web estiver publicado e a configuração do GitHub Pages estiver definida, uma GitHub Action fará o deploy do seu site. Você pode acompanhar o progresso acessando a aba **Actions** do seu repositório. Ao final, seu app web estará disponível na URL `http://username-on-github.github.io/repo-name`.
 
-For subsequent deployments and updates, run the `deploy` command and the GitHub Action will start automatically to update your web app.
+Para os próximos deploys e atualizações, execute o comando `deploy` e a GitHub Action será iniciada automaticamente para atualizar seu app web.
 
 </Step>
+
+{/* ia-translate: true */}

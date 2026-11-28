@@ -1,22 +1,22 @@
 ---
-title: Localization
-description: Learn about getting started and configuring localization in an Expo project using expo-localization.
+title: Localização
+description: Saiba como começar e configurar a localização em um projeto Expo usando o expo-localization.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
 import { SnackInline, Terminal } from '~/ui/components/Snippet';
 
-If you want your app to be easy to use for users who speak different languages or come from different cultures, you should localize it. Localizing an app makes it adapt to the locale of the user's device. The app will show translations and currencies that the user knows and understands. Numbers, lists, and more will be formatted in a way that the user is used to.
+Se você quer que seu app seja fácil de usar por pessoas que falam idiomas diferentes ou vêm de culturas diferentes, deve localizá-lo. Localizar um app faz com que ele se adapte ao locale do dispositivo do usuário. O app vai mostrar traduções e moedas que o usuário conhece e entende. Números, listas e outros elementos serão formatados da maneira a que o usuário está acostumado.
 
-This guide uses the `expo-localization` library for accessing user language settings and adding support for multiple languages. It uses `i18n-js` as an example to add multi-language support.
+Este guia usa a biblioteca `expo-localization` para acessar as configurações de idioma do usuário e adicionar suporte a vários idiomas. Ele usa o `i18n-js` como exemplo para adicionar suporte multi-idioma.
 
-## Getting the user's language
+## Obtendo o idioma do usuário
 
-Use the [`expo-localization`](/versions/latest/sdk/localization/) library to get the user's current language. Install the package by running the following command:
+Use a biblioteca [`expo-localization`](/versions/latest/sdk/localization/) para obter o idioma atual do usuário. Instale o pacote executando o seguinte comando:
 
 <Terminal cmd={['$ npx expo install expo-localization']} />
 
-Then, you will be able to access localization methods and data in your app:
+Depois disso, você poderá acessar os métodos e dados de localização no seu app:
 
 ```tsx
 import { getLocales } from 'expo-localization';
@@ -24,19 +24,18 @@ import { getLocales } from 'expo-localization';
 const deviceLanguage = getLocales()[0].languageCode;
 ```
 
-The `getLocales` method returns the current locale based on the system settings of the device. On newer Android and iOS versions, app language can be set per app, so you usually don't need to build a custom UI to allow users to change the current locale inside of your app.
+O método `getLocales` retorna o locale atual com base nas configurações do sistema do dispositivo. Em versões mais recentes do Android e do iOS, o idioma do app pode ser definido por app, então geralmente você não precisa criar uma interface personalizada para o usuário trocar o locale dentro do seu app.
 
-Sometimes, it makes sense to build a UI to allow the user to set other localization preferences on a per-app basis. As a general rule, you should allow the user to change the following:
+Às vezes, faz sentido criar uma interface para o usuário definir outras preferências de localização em cada app. Como regra geral, você deve permitir que o usuário altere o seguinte:
 
-- Localized units if your app makes at least a moderate use of them (such as metric/imperial measurements, currency, temperature, and more)
-- Other preferences if there's no API to get the default value on platforms you want to support (check [`expo-localization`](/versions/latest/sdk/localization) API documentation for details)
+- Unidades localizadas, se o app fizer uso pelo menos moderado delas (como medidas métricas ou imperiais, moeda, temperatura e outras)
+- Outras preferências, se não houver API para obter o valor padrão nas plataformas que você quer suportar (consulte a documentação da API do [`expo-localization`](/versions/latest/sdk/localization) para mais detalhes)
 
-### Enabling per-app language selection via system settings
+### Habilitando a seleção de idioma por app nas configurações do sistema
 
-Both Android and iOS allow users to choose a preferred language for individual apps via the system settings. To support this feature, your app must declare its supported locales to the system.
+Tanto o Android quanto o iOS permitem que o usuário escolha um idioma preferido para cada app nas configurações do sistema. Para oferecer esse recurso, seu app precisa declarar os locales suportados para o sistema.
 
-To do so, use the [`expo-localization`](/versions/latest/sdk/localization/#installation) config plugin and pass the `supportedLocales` property to the `expo-localization` config plugin.
-You can either provide an array of supported locales directly, or use the `supportedLocales.ios` and `supportedLocales.android` fields to specify platform-specific values:
+Para isso, use o config plugin do [`expo-localization`](/versions/latest/sdk/localization/#installation) e passe a propriedade `supportedLocales` para ele. Você pode fornecer um array de locales suportados diretamente ou usar os campos `supportedLocales.ios` e `supportedLocales.android` para especificar valores por plataforma:
 
 ```json app.json
 {
@@ -56,21 +55,21 @@ You can either provide an array of supported locales directly, or use the `suppo
 }
 ```
 
-> On Android, refer to the [locale naming guidelines](https://developer.android.com/guide/topics/resources/app-languages#locale-names) and the [list of most commonly used locales](https://developer.android.com/guide/topics/resources/app-languages#sample-config).
+> No Android, consulte as [diretrizes de nomenclatura de locales](https://developer.android.com/guide/topics/resources/app-languages#locale-names) e a [lista dos locales mais usados](https://developer.android.com/guide/topics/resources/app-languages#sample-config).
 >
-> On iOS, use the language name or ISO language designator.
+> No iOS, use o nome do idioma ou o designador ISO do idioma.
 
-## Translating an app
+## Traduzindo um app
 
-Creating and managing translations quickly becomes a large task. You can handle translations manually, but it's best to use a library to handle this for you.
+Criar e gerenciar traduções rapidamente se torna uma tarefa grande. Você pode lidar com as traduções manualmente, mas é melhor usar uma biblioteca para cuidar disso para você.
 
-Let's make the app support English and Japanese. To achieve that, this guide uses the `i18n-js` package:
+Vamos fazer o app oferecer suporte a inglês e japonês. Para isso, este guia usa o pacote `i18n-js`:
 
 <Terminal cmd={['$ npx expo install i18n-js']} />
 
-Take a look at [other translation libraries](#other-translation-libraries) to find one that best suits your needs.
+Confira [outras bibliotecas de tradução](#other-translation-libraries) para encontrar a que melhor atende às suas necessidades.
 
-Then, configure the languages for your app:
+Em seguida, configure os idiomas do seu app:
 
 ```tsx
 import { getLocales } from 'expo-localization';
@@ -88,15 +87,15 @@ i18n.locale = getLocales().at(0)?.languageCode ?? 'en'; // you can also do getLo
 console.log(i18n.t('welcome'));
 ```
 
-Now, you can use the `i18n.t` function to translate strings throughout your application.
+Agora, você pode usar a função `i18n.t` para traduzir strings em todo o seu app.
 
-You can refrain from localizing text for certain things, for example, names. In this case, you can define them _once_ in your default language and reuse them with `i18n.enableFallback = true;`.
+Você pode deixar de localizar textos de certas coisas, por exemplo, nomes. Nesse caso, pode defini-los _uma vez_ no seu idioma padrão e reutilizá-los com `i18n.enableFallback = true;`.
 
-On Android, when a user changes the device's language, the app will not reset. You can use the [`AppState`](https://reactnative.dev/docs/appstate#basic-usage) API to listen for changes to the app's state and call the `getLocales()` function each time the app's state changes.
+No Android, quando o usuário muda o idioma do dispositivo, o app não é reiniciado. Você pode usar a API [`AppState`](https://reactnative.dev/docs/appstate#basic-usage) para escutar mudanças no estado do app e chamar a função `getLocales()` sempre que o estado do app mudar.
 
-On iOS, when a user changes the device's language, the app will reset. This means you can set the language once without updating any of your React components to account for the language changes.
+No iOS, quando o usuário muda o idioma do dispositivo, o app é reiniciado. Isso significa que você pode definir o idioma uma única vez, sem atualizar nenhum componente React para considerar as mudanças de idioma.
 
-### Complete example
+### Exemplo completo
 
 <SnackInline label="Localization" dependencies={['expo-localization', 'i18n-js']}>
 
@@ -148,28 +147,28 @@ const styles = StyleSheet.create({
 
 </SnackInline>
 
-### Other translation libraries
+### Outras bibliotecas de tradução
 
-This guide uses `i18n-js` as an example, but other libraries can also help you with the task. Creating translations is a major effort. Some pointers to consider when choosing a library:
+Este guia usa o `i18n-js` como exemplo, mas outras bibliotecas também podem ajudar nessa tarefa. Criar traduções é um grande esforço. Alguns pontos a considerar na escolha de uma biblioteca:
 
-- Integration with translation management tools for easier strings management and automations.
-- Ability to provide context to strings, so that AI translation tools and/or human reviewers can understand the context of the string and provide better translations.
-- Developer experience - usage in the context of React / JSX. Some libraries come with ESLint plugins and other tools to help in development.
-- Don't worry about localizing dates or numbers - use standardized `Intl` APIs for that.
+- Integração com ferramentas de gerenciamento de traduções, para facilitar o gerenciamento de strings e automatizar processos.
+- Possibilidade de fornecer contexto às strings, para que ferramentas de tradução com IA e/ou revisores humanos entendam o contexto da string e façam traduções melhores.
+- Experiência de desenvolvimento, com uso no contexto de React e JSX. Algumas bibliotecas vêm com plugins de ESLint e outras ferramentas que ajudam durante o desenvolvimento.
+- Não se preocupe em localizar datas ou números: use as APIs padronizadas `Intl` para isso.
 
-Here is a non-exhaustive list of other libraries you can consider:
+Esta é uma lista não exaustiva de outras bibliotecas que você pode considerar:
 
-- [Lingui](https://lingui.dev/) is a mature library with first-class React (including React Server Components (RSC)) support and integrates well with translation management tools.
+- [Lingui](https://lingui.dev/) é uma biblioteca madura, com suporte de primeira classe ao React (incluindo React Server Components (RSC)) e que integra bem com ferramentas de gerenciamento de traduções.
 
-- [fbtee](https://fbtee.dev/) is an internationalization framework for JavaScript and React designed to be powerful, flexible, and intuitive.
+- [fbtee](https://fbtee.dev/) é um framework de internacionalização para JavaScript e React, pensado para ser poderoso, flexível e intuitivo.
 
-- [React i18next](https://react.i18next.com/) is a stable, well-maintained library based on `i18next`.
+- [React i18next](https://react.i18next.com/) é uma biblioteca estável e bem mantida, baseada no `i18next`.
 
-- [Intlayer](https://intlayer.org/doc/environment/react-native-and-expo) is per-component i18n library, with extractor, AI tools, focusing on bundle size and performance.
+- [Intlayer](https://intlayer.org/doc/environment/react-native-and-expo) é uma biblioteca de i18n por componente, com extrator e ferramentas de IA, com foco em tamanho de bundle e desempenho.
 
-### Translating app metadata
+### Traduzindo os metadados do app
 
-If you plan on shipping your app to different countries or regions or want it to support various languages, you can provide [localized](/versions/latest/sdk/localization) strings for things like the display name and system dialogs. This is easily set up [in the app config](/workflow/configuration) file. First, set `ios.infoPlist.CFBundleAllowMixedLocalizations: true`, then provide a list of file paths to `locales`.
+Se você pretende lançar seu app em diferentes países ou regiões, ou quer que ele ofereça suporte a vários idiomas, pode fornecer strings [localizadas](/versions/latest/sdk/localization) para itens como o nome de exibição e os diálogos do sistema. Isso é fácil de configurar no arquivo de [app config](/workflow/configuration). Primeiro, defina `ios.infoPlist.CFBundleAllowMixedLocalizations: true` e depois informe uma lista de caminhos de arquivos em `locales`.
 
 ```json app.json
 {
@@ -186,7 +185,7 @@ If you plan on shipping your app to different countries or regions or want it to
 }
 ```
 
-The keys provided to `locales` should be the [language identifier](https://developer.apple.com/documentation/xcode/choosing-localization-regions-and-scripts), made up of a [2-letter language code](https://www.loc.gov/standards/iso639-2/php/code_list.php) of your desired language, with an optional region code (for example, `en-US` or `en-GB`), and the value should point to a JSON file that looks something like below:
+As chaves informadas em `locales` devem ser o [identificador de idioma](https://developer.apple.com/documentation/xcode/choosing-localization-regions-and-scripts), formado por um [código de idioma de 2 letras](https://www.loc.gov/standards/iso639-2/php/code_list.php) do idioma desejado, com um código de região opcional (por exemplo, `en-US` ou `en-GB`). O valor deve apontar para um arquivo JSON parecido com o abaixo:
 
 ```json japanese.json
 {
@@ -205,23 +204,23 @@ The keys provided to `locales` should be the [language identifier](https://devel
 }
 ```
 
-Now, the display name of your app is set to `こんにちは` whenever it's installed on a device with the language set to Japanese.
+Agora, o nome de exibição do seu app será `こんにちは` sempre que ele estiver instalado em um dispositivo com o idioma definido como japonês.
 
-Config plugins set the default value for iOS usage descriptions in **Info.plist**. To show a translated system permission message, add the matching usage-description key to the `ios` object in each locale file. During prebuild, Expo writes those values to **InfoPlist.strings** for the corresponding locale.
+Os config plugins definem o valor padrão das descrições de uso do iOS no **Info.plist**. Para mostrar uma mensagem de permissão do sistema traduzida, adicione a chave de descrição de uso correspondente ao objeto `ios` em cada arquivo de locale. Durante o prebuild, o Expo grava esses valores em **InfoPlist.strings** para o locale correspondente.
 
-In SDK 55 and later, there is an iOS-only option to specify a `Localizable.strings` object whose entries are used to create native localization files. The entries can be used in [iOS localized notifications](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification#Localize-your-alert-messages).
+No SDK 55 e versões posteriores, há uma opção exclusiva para iOS que permite especificar um objeto `Localizable.strings` cujas entradas são usadas para criar os arquivos nativos de localização. As entradas podem ser usadas nas [notificações localizadas do iOS](https://developer.apple.com/documentation/usernotifications/generating-a-remote-notification#Localize-your-alert-messages).
 
-## RTL support
+## Suporte a RTL
 
-Several regions around the world write text from right to left (RTL). To make your app look as expected in RTL languages, you need to make sure it handles these layout and text direction changes accordingly.
+Várias regiões do mundo escrevem da direita para a esquerda (RTL, do inglês _right to left_). Para que seu app fique como esperado em idiomas RTL, é preciso garantir que ele trate essas mudanças de layout e de direção do texto de forma adequada.
 
-> **info** This section describes the behavior in **SDK 58 and later**. On previous versions, RTL support was enabled by default, except in Expo Go where it was disabled.
+> **info** Esta seção descreve o comportamento no **SDK 58 e versões posteriores**. Nas versões anteriores, o suporte a RTL vinha ativado por padrão, exceto no Expo Go, onde estava desativado.
 
-RTL support is enabled by default. Layout direction follows React Native's [`I18nManager`](https://reactnative.dev/docs/i18nmanager). The app renders in RTL when the device is set to an RTL language (such as Arabic or Hebrew), and in left-to-right (LTR) otherwise. On iOS, the device language must also be one of your app's supported locales, declared with the [`supportedLocales`](#enabling-per-app-language-selection-via-system-settings) option. This applies in Expo Go, in development builds, and in apps built with Expo Build or `npx expo prebuild`.
+O suporte a RTL vem ativado por padrão. A direção do layout segue o [`I18nManager`](https://reactnative.dev/docs/i18nmanager) do React Native. O app é renderizado em RTL quando o dispositivo está configurado com um idioma RTL (como árabe ou hebraico) e em LTR (da esquerda para a direita) nos demais casos. No iOS, o idioma do dispositivo também precisa ser um dos locales suportados pelo app, declarados com a opção [`supportedLocales`](#enabling-per-app-language-selection-via-system-settings). Isso vale no Expo Go, em development builds e em apps gerados com o Expo Build ou com `npx expo prebuild`.
 
-### Disabling RTL support
+### Desativando o suporte a RTL
 
-To opt out of RTL layout, set the `supportsRTL` option to `false` on the `expo-localization` config plugin:
+Para desativar o layout RTL, defina a opção `supportsRTL` como `false` no config plugin do `expo-localization`:
 
 ```json app.json
 {
@@ -238,9 +237,9 @@ To opt out of RTL layout, set the `supportsRTL` option to `false` on the `expo-l
 }
 ```
 
-### Forcing RTL layout
+### Forçando o layout RTL
 
-You can force the RTL layout for testing, or for applications that are only localized for RTL locales. To do so, set the `forcesRTL` option to `true` on the `expo-localization` config plugin:
+Você pode forçar o layout RTL para testes ou para apps localizados apenas para locales RTL. Para isso, defina a opção `forcesRTL` como `true` no config plugin do `expo-localization`:
 
 ```json app.json
 {
@@ -257,14 +256,14 @@ You can force the RTL layout for testing, or for applications that are only loca
 }
 ```
 
-<Collapsible summary="Dynamically overriding RTL settings">
+<Collapsible summary="Substituindo dinamicamente as configurações de RTL">
 
-If you want to override the default RTL detection from your application code dynamically, you cannot use the static configuration in app config. Instead, apply these changes dynamically from your application code.
+Se você quiser substituir dinamicamente a detecção padrão de RTL pelo código do seu app, não pode usar a configuração estática na app config. Em vez disso, aplique essas mudanças dinamicamente pelo código do app.
 
-This does not work in Expo Go, as Expo Go resets RTL preferences when opening the launcher or individual projects.
+Isso não funciona no Expo Go, pois o Expo Go redefine as preferências de RTL ao abrir o launcher ou projetos individuais.
 
 <SnackInline
-label="Overriding RTL settings"
+label="Substituindo as configurações de RTL"
 dependencies={['expo-updates', 'expo-constants']}
 >
 
@@ -310,9 +309,9 @@ const styles = StyleSheet.create({
 
 </Collapsible>
 
-### Changing Expo Router direction at runtime
+### Alterando a direção do Expo Router em tempo de execução
 
-If your app lets users change languages without restarting, wrap the navigator in `LocaleProvider` in the root **app/\_layout.tsx**. Pass the direction for the selected locale to update navigation headers, transitions, and gestures.
+Se o seu app permite que o usuário troque de idioma sem reiniciar, envolva o navigator com o `LocaleProvider` no **app/\_layout.tsx** raiz. Passe a direção do locale selecionado para atualizar os headers de navegação, as transições e os gestos.
 
 ```tsx app/_layout.tsx
 import { LocaleProvider, Stack } from 'expo-router';
@@ -330,24 +329,24 @@ export default function RootLayout() {
 }
 ```
 
-`LocaleProvider` configures Expo Router's navigation components. Continue to set the layout direction for your app content separately.
+O `LocaleProvider` configura os componentes de navegação do Expo Router. Continue definindo a direção do layout do conteúdo do app separadamente.
 
-## Making an app behave correctly on RTL locales
+## Fazendo o app se comportar corretamente em locales RTL
 
-### Layouts and views
+### Layouts e views
 
-You don't need to manually adjust `<View>` styling properties based on locale. You can use properties like `justifyContent`, `alignItems`, and others. Their property values change behavior as required.
+Você não precisa ajustar manualmente as propriedades de estilo do `<View>` de acordo com o locale. Pode usar propriedades como `justifyContent`, `alignItems` e outras. Os valores dessas propriedades mudam de comportamento conforme necessário.
 
-- On LTR locales, `start` and `end` are the same as `left` and `right`.
-- On RTL locales, `start` and `end` are the same as `right` and `left`.
+- Em locales LTR, `start` e `end` são iguais a `left` e `right`.
+- Em locales RTL, `start` e `end` são iguais a `right` e `left`.
 
-> **info** For more details on how RTL works in React Native check out the React Native [blog article](https://reactnative.dev/blog/2016/08/19/right-to-left-support-for-react-native-apps) introducing RTL support.
+> **info** Para mais detalhes sobre como o RTL funciona no React Native, veja o [artigo do blog](https://reactnative.dev/blog/2016/08/19/right-to-left-support-for-react-native-apps) que apresentou o suporte a RTL.
 
-#### Web support
+#### Suporte à web
 
-Web support for RTL layouts requires no app config changes.
+O suporte a layouts RTL na web não exige nenhuma mudança na app config.
 
-Expo uses `react-native-web` for running Expo projects in the browser. To make `react-native-web` automatically adapt to locale direction, add a `dir` property to your root `<View>` component.
+O Expo usa o `react-native-web` para executar projetos Expo no navegador. Para que o `react-native-web` se adapte automaticamente à direção do locale, adicione a propriedade `dir` à `<View>` raiz.
 
 ```tsx App.tsx
 import { View } from 'react-native';
@@ -357,15 +356,15 @@ import { getLocales } from 'expo-localization';
 return <View dir={getLocales()[0].textDirection || 'ltr'}>...</View>;
 ```
 
-> **warning** `textDirection` is not available on Firefox and older browser versions. [Detect it manually](https://stackoverflow.com/a/15726039) if needed.
+> **warning** `textDirection` não está disponível no Firefox nem em versões mais antigas de navegadores. [Detecte manualmente](https://stackoverflow.com/a/15726039) se precisar.
 
-### Text alignment
+### Alinhamento de texto
 
-The React Native's `textAlign` property does not accept `start` or `end` values that you can use in flex properties. Instead, `left` effectively works as `start` (aligns to the left on LTR and the right on RTL), and `right` works as `end`.
+A propriedade `textAlign` do React Native não aceita os valores `start` ou `end` que você pode usar nas propriedades de flex. Em vez disso, `left` funciona como `start` (alinha à esquerda em LTR e à direita em RTL), e `right` funciona como `end`.
 
-However, the default unset value of `textAlign` property signifies the actual left (aligns to the left both on LTR and RTL). This means each `<Text>` tag should have the `textAlign: left` or `textAlign: right` style set if you want it to be aligned correctly.
+No entanto, o valor padrão de `textAlign`, quando não definido, é a esquerda real (alinha à esquerda tanto em LTR quanto em RTL). Isso significa que cada `<Text>` deve ter o estilo `textAlign: left` ou `textAlign: right` definido se você quiser que ele fique alinhado corretamente.
 
-It's best to define this style in your custom reusable `<Text>` component that you can then import everywhere you need to render text strings.
+É melhor definir esse estilo no seu componente `<Text>` reutilizável personalizado, que você pode importar em todos os lugares em que precisar renderizar strings de texto.
 
 ```tsx mobile-text.tsx
 import { Text as RNText, TextProps as RNTextProps } from 'react-native';
@@ -376,9 +375,9 @@ const MobileText = (props: RNTextProps) => {
 export default MobileText;
 ```
 
-#### Web support
+#### Suporte à web
 
-For each text tag, you need to add the `lang` property with the current locale identifier. It's best to define this style in a custom reusable component.
+Para cada tag de texto, você precisa adicionar a propriedade `lang` com o identificador do locale atual. É melhor definir isso em um componente personalizado reutilizável.
 
 ```tsx web-text.tsx
 import { getLocales } from 'expo-localization';
@@ -392,29 +391,29 @@ const WebText = (props: RNTextProps) => {
 export default WebText;
 ```
 
-You can then pick either the mobile or web Text component based on the current platform.
+Você pode então escolher o componente Text para mobile ou para web, de acordo com a plataforma atual.
 
 ```tsx Text.tsx
 const Text = Platform.OS === 'web' ? WebText : MobileText;
 export default Text;
 ```
 
-### Selecting assets based on locale direction
+### Selecionando assets de acordo com a direção do locale
 
-If you need to use different icons for LTR/RTL or change styles based on this setting, you can use [`I18nManager.isRTL`](https://reactnative.dev/docs/next/i18nmanager#isrtl) to get the current layout direction.
+Se você precisar usar ícones diferentes para LTR e RTL, ou mudar estilos de acordo com essa configuração, pode usar o [`I18nManager.isRTL`](https://reactnative.dev/docs/next/i18nmanager#isrtl) para obter a direção atual do layout.
 
 ```tsx
 import { I18nManager } from 'react-native';
 const isRTL = I18nManager.isRTL;
 ```
 
-## Locale settings and units
+## Configurações de locale e unidades
 
-Expo provides the `expo-localization` library to allow you to read the user's locale and other preferences. You can use synchronous `getLocales()` and `getCalendars()` methods to get the current locale settings of the user device:
+O Expo oferece a biblioteca `expo-localization` para permitir que você leia o locale e outras preferências do usuário. Você pode usar os métodos síncronos `getLocales()` e `getCalendars()` para obter as configurações de locale atuais do dispositivo do usuário:
 
-- `getLocales()` returns a list of locales based on the order in which the user prefers them. There will always be at least one locale in the list.
+- `getLocales()` retorna uma lista de locales na ordem de preferência do usuário. Sempre há pelo menos um locale na lista.
 
-- `getCalendars()` returns a list of calendars based on the order in which the user prefers them. There will always be at least one calendar on the list.
+- `getCalendars()` retorna uma lista de calendários na ordem de preferência do usuário. Sempre há pelo menos um calendário na lista.
 
 ```ts
 import { getLocales, getCalendars } from 'expo-localization';
@@ -434,28 +433,30 @@ const {
 const { calendar, timeZone, uses24hourClock, firstWeekday } = getCalendars()[0];
 ```
 
-<Collapsible summary="Limitations">
-There are a few limitations to keep in mind when relying on auto-detected locale preferences from `expo-localization`.
+<Collapsible summary="Limitações">
+Há algumas limitações a considerar ao depender das preferências de locale detectadas automaticamente pelo `expo-localization`.
 
-- There is yet to be a way to read temperature units from user preferences. On Android, you can use a lookup table based on locale. However, on iOS, the user can change it in device preferences.
-- Some properties can be null when they are unavailable on the current platform.
+- Ainda não há uma forma de ler as unidades de temperatura das preferências do usuário. No Android, você pode usar uma tabela de consulta baseada no locale. No entanto, no iOS, o usuário pode alterá-la nas preferências do dispositivo.
+- Algumas propriedades podem ser `null` quando não estão disponíveis na plataforma atual.
 
 </Collapsible>
 
 ## Intl API
 
-If you're using Hermes in your app, you can use the [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) API on all platforms.
+Se você está usando o Hermes no seu app, pode usar a API [`Intl`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl) em todas as plataformas.
 
-It provides a set of utilities you can use to format lists, dates, numbers, monetary amounts, units, plural forms, and more.
+Ela oferece um conjunto de utilitários para formatar listas, datas, números, valores monetários, unidades, formas plurais e muito mais.
 
-If you pass `default` as the locale string, the `Intl` API will use the device's locale, so you don't need to rely on `expo-localization` to get the current locale (such as `"en-US"`).
+Se você passar `default` como string de locale, a API `Intl` usará o locale do dispositivo. Assim, você não precisa depender do `expo-localization` para obter o locale atual (como `"en-US"`).
 
 ```ts
 new Intl.NumberFormat('default', { style: 'currency', currency: 'EUR' }).format(5.0);
 ```
 
-> You can use `Intl` APIs to format strings and values once you know what the user expects to see.
+> Você pode usar as APIs `Intl` para formatar strings e valores depois de saber o que o usuário espera ver.
 >
-> `Intl` APIs do not provide information about the device or current locale, so you can't use the `Intl` APIs to get current locale units, currencies, or measurement systems.
+> As APIs `Intl` não fornecem informações sobre o dispositivo nem sobre o locale atual, então você não pode usá-las para obter unidades, moedas ou sistemas de medida do locale atual.
 >
-> For this you need to use `expo-localization`, JS code on the web, or third-party or custom native code on Android and iOS.
+> Para isso, use o `expo-localization`, código JS na web, ou bibliotecas de terceiros ou código nativo personalizado no Android e no iOS.
+
+{/* ia-translate: true */}

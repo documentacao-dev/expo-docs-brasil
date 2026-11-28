@@ -1,6 +1,6 @@
 ---
-title: Using ESLint and Prettier
-description: A guide on configuring ESLint and Prettier to format Expo apps.
+title: Usando ESLint e Prettier
+description: Um guia para configurar o ESLint e o Prettier para formatar apps Expo.
 ---
 
 import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon';
@@ -9,17 +9,17 @@ import { BoxLink } from '~/ui/components/BoxLink';
 import { Terminal } from '~/ui/components/Snippet';
 import { Tabs, Tab } from '~/ui/components/Tabs';
 
-[ESLint](https://eslint.org/) is a JavaScript linter that helps you find and fix errors in your code. It's a great tool to help you write better code and catch mistakes before they make it to production. In conjunction, you can use [Prettier](https://prettier.io/docs/en/), a code formatter that ensures all the code files follow a consistent styling.
+[ESLint](https://eslint.org/) é um linter de JavaScript que ajuda você a encontrar e corrigir erros no seu código. É uma ótima ferramenta para escrever um código melhor e pegar erros antes que eles cheguem à produção. Em conjunto, você pode usar o [Prettier](https://prettier.io/docs/en/), um formatador de código que garante que todos os arquivos sigam um estilo consistente.
 
-This guide provides steps to set up and configure ESLint and Prettier.
+Este guia traz os passos para configurar o ESLint e o Prettier.
 
-## ESLint
+## ESLint \{#eslint}
 
-### Setup
+### Configuração \{#setup}
 
-> **info** **From SDK 53 onwards**, the default ESLint config file uses the [Flat config](https://eslint.org/blog/2022/08/new-config-system-part-2/) format. It also supports legacy config. **For SDK 52 and earlier**, the default ESLint config file uses legacy config and does not support Flat config.
+> **info** **A partir do SDK 53**, o arquivo de configuração padrão do ESLint usa o formato [Flat config](https://eslint.org/blog/2022/08/new-config-system-part-2/). Ele também oferece suporte à configuração legada. **Para o SDK 52 e versões anteriores**, o arquivo de configuração padrão do ESLint usa a configuração legada e não oferece suporte ao Flat config.
 
-To set up ESLint in your Expo project, you can use the Expo CLI to install the necessary dependencies. Running this command also creates an **eslint.config.js** file at the root of your project which extends configuration from [`eslint-config-expo`](https://github.com/expo/expo/tree/main/packages/eslint-config-expo).
+Para configurar o ESLint no seu projeto Expo, você pode usar o Expo CLI para instalar as dependências necessárias. Executar esse comando também cria um arquivo **eslint.config.js** na raiz do projeto, que estende a configuração do [`eslint-config-expo`](https://github.com/expo/expo/tree/main/packages/eslint-config-expo).
 
 <Terminal
   cmd={{
@@ -30,11 +30,11 @@ To set up ESLint in your Expo project, you can use the Expo CLI to install the n
   }}
 />
 
-### Usage
+### Uso \{#usage}
 
-> **info** **Recommended:** If you're using VS Code, install the [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) to lint your code as you type.
+> **info** **Recomendado:** se você usa o VS Code, instale a [extensão do ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) para analisar seu código enquanto você digita.
 
-You can lint your code manually from the command line with the `npx expo lint` script:
+Você pode analisar seu código manualmente pela linha de comando com o script `npx expo lint`:
 
 <Terminal
   cmd={{
@@ -57,7 +57,7 @@ You can lint your code manually from the command line with the `npx expo lint` s
   }}
 />
 
-Running the above command will run the `lint` script from **package.json**.
+Executar o comando acima vai rodar o script `lint` do **package.json**.
 
 <Terminal
   cmd={[
@@ -71,17 +71,17 @@ Running the above command will run the `lint` script from **package.json**.
   ]}
 />
 
-### Environment configuration
+### Configuração de ambiente \{#environment-configuration}
 
-ESLint is generally configured for a single environment. However, the source code is written in JavaScript in an Expo app that runs in multiple different environments. For example, the **app.config.js**, **metro.config.js**, **babel.config.js**, and **src/app/+html.tsx** files are run in a Node.js environment. It means they have access to the global `__dirname` variable and can use Node.js modules such as `path`. Standard Expo project files like **src/app/index.js** can be run in Hermes, Node.js, or the web browser.
+O ESLint normalmente é configurado para um único ambiente. No entanto, o código-fonte de um app Expo é escrito em JavaScript e roda em vários ambientes diferentes. Por exemplo, os arquivos **app.config.js**, **metro.config.js**, **babel.config.js** e **src/app/+html.tsx** rodam em um ambiente Node.js. Isso significa que eles têm acesso à variável global `__dirname` e podem usar módulos do Node.js, como `path`. Arquivos padrão de um projeto Expo, como **src/app/index.js**, podem rodar no Hermes, no Node.js ou no navegador web.
 
-The approach to configure environment-specific globals differs between Flat config and legacy config:
+A forma de configurar globais específicas de ambiente é diferente entre o Flat config e a configuração legada:
 
 <Tabs>
 
 <Tab label="Flat config">
 
-For Flat config, **metro.config.js** files already work with Node.js globals because of the built-in support in `eslint-config-expo`. For other configuration files that might need Node.js globals, use [`languageOptions.globals`](https://eslint.org/docs/latest/use/configure/language-options#predefined-global-variables) in your **eslint.config.js**:
+Para o Flat config, os arquivos **metro.config.js** já funcionam com os globais do Node.js por causa do suporte integrado no `eslint-config-expo`. Para outros arquivos de configuração que possam precisar dos globais do Node.js, use [`languageOptions.globals`](https://eslint.org/docs/latest/use/configure/language-options#predefined-global-variables) no seu **eslint.config.js**:
 
 ```js eslint.config.js
 const { defineConfig, globalIgnores } = require('eslint/config');
@@ -99,7 +99,7 @@ module.exports = defineConfig([
 ]);
 ```
 
-For example, with this setup, you can now use Node.js globals in **babel.config.js**:
+Com essa configuração, você já pode usar os globais do Node.js no **babel.config.js**:
 
 ```js babel.config.js
 import path from 'path';
@@ -117,7 +117,7 @@ module.exports = function (api) {
 
 <Tab label="Legacy config">
 
-For legacy config, you can add the `eslint-env` comment to the top of a file to tell ESLint which environment the file is running in:
+Para a configuração legada, você pode adicionar o comentário `eslint-env` no topo de um arquivo para informar ao ESLint em qual ambiente o arquivo roda:
 
 ```js metro.config.js
 /* eslint-env node */
@@ -135,11 +135,11 @@ module.exports = config;
 
 </Tabs>
 
-## Prettier
+## Prettier \{#prettier}
 
-### Installation
+### Instalação \{#installation}
 
-To install Prettier in your project:
+Para instalar o Prettier no seu projeto:
 
 <Tabs>
 
@@ -171,13 +171,13 @@ To install Prettier in your project:
 
 </Tabs>
 
-### Setup
+### Configuração \{#setup-1}
 
 <Tabs>
 
 <Tab label="Flat config">
 
-To integrate Prettier with ESLint, update your **eslint.config.js**:
+Para integrar o Prettier ao ESLint, atualize o seu **eslint.config.js**:
 
 ```js eslint.config.js
 const { defineConfig } = require('eslint/config');
@@ -197,7 +197,7 @@ module.exports = defineConfig([
 
 <Tab label="Legacy config">
 
-To integrate Prettier with ESlint, update your **.eslintrc.js**:
+Para integrar o Prettier ao ESLint, atualize o seu **.eslintrc.js**:
 
 ```js .eslintrc.js
 module.exports = {
@@ -210,32 +210,32 @@ module.exports = {
 };
 ```
 
-> **Note:** In the above configuration, you can use `"prettier/prettier": "warn"` if you prefer these formatting issues as warnings instead of errors.
+> **Note:** Na configuração acima, você pode usar `"prettier/prettier": "warn"` se preferir que esses problemas de formatação apareçam como avisos em vez de erros.
 
 </Tab>
 
 </Tabs>
 
-Now, when you run `npx expo lint`, anything that is not aligned with Prettier formatting will be caught as an error.
+Agora, quando você executar `npx expo lint`, tudo que não estiver alinhado com a formatação do Prettier será apontado como erro.
 
-To customize Prettier settings, create a **.prettierrc** file at the root of your project and add your configuration.
+Para personalizar as configurações do Prettier, crie um arquivo **.prettierrc** na raiz do projeto e adicione a sua configuração.
 
 <BoxLink
-  title="Custom Prettier configuration"
-  description="Learn more about customizing Prettier configuration."
+  title="Configuração personalizada do Prettier"
+  description="Saiba mais sobre como personalizar a configuração do Prettier."
   href="https://github.com/expo/expo/tree/main/packages/eslint-config-universe#customizing-prettier"
   Icon={BookOpen02Icon}
 />
 
-## Troubleshooting
+## Solução de problemas \{#troubleshooting}
 
-### ESLint is not updating in VS Code
+### O ESLint não atualiza no VS Code \{#eslint-is-not-updating-in-vs-code}
 
-If you're using VS Code, install the [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) to lint your code as you type. You can try restarting the ESLint server by running the command `ESLint: Restart ESLint Server` from the [command palette](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
+Se você usa o VS Code, instale a [extensão do ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) para analisar seu código enquanto digita. Você pode tentar reiniciar o servidor do ESLint executando o comando `ESLint: Restart ESLint Server` na [paleta de comandos](https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette).
 
-### ESLint is slow
+### O ESLint está lento \{#eslint-is-slow}
 
-ESLint can be slow to run on large projects. The easiest way to speed up the process is to lint fewer files. Add a **.eslintignore** file to your project root to ignore certain files and directories such as:
+O ESLint pode ser lento para rodar em projetos grandes. A forma mais fácil de acelerar o processo é analisar menos arquivos. Adicione um arquivo **.eslintignore** na raiz do projeto para ignorar certos arquivos e diretórios, como:
 
 ```sh .eslintignore
 # @info Ignore the root **.expo** directory. #
@@ -244,11 +244,11 @@ ESLint can be slow to run on large projects. The easiest way to speed up the pro
 node_modules
 ```
 
-## Migration to Flat config
+## Migração para o Flat config \{#migration-to-flat-config}
 
-> **info** **Note:** Flat config is supported in Expo SDK 53 and later.
+> **info** **Note:** O Flat config é compatível com o Expo SDK 53 e versões posteriores.
 
-Upgrade ESLint and `eslint-config-expo`:
+Atualize o ESLint e o `eslint-config-expo`:
 
 <Tabs>
 
@@ -280,7 +280,7 @@ Upgrade ESLint and `eslint-config-expo`:
 
 </Tabs>
 
-If you haven't customized your ESLint config at all, delete your **.eslintrc.js** and generate the new config with:
+Se você não personalizou sua configuração do ESLint, exclua o **.eslintrc.js** e gere a nova configuração com:
 
 <Terminal
   cmd={{
@@ -291,4 +291,6 @@ If you haven't customized your ESLint config at all, delete your **.eslintrc.js*
   }}
 />
 
-Alternatively, migrate your config based on the [ESLint's migration guide](https://eslint.org/docs/latest/use/configure/migration-guide). `npx expo lint` supports both legacy and flat config, so the new config will automatically be picked up by the CLI.
+Como alternativa, migre sua configuração seguindo o [guia de migração do ESLint](https://eslint.org/docs/latest/use/configure/migration-guide). O `npx expo lint` oferece suporte à configuração legada e ao Flat config, então a nova configuração será detectada automaticamente pela CLI.
+
+{/* ia-translate: true */}
