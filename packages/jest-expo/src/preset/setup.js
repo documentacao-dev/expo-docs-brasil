@@ -53,6 +53,18 @@ Object.defineProperty(mockNativeModules, 'LinkingManager', {
   get: () => mockNativeModules.Linking,
 });
 
+// React Native's preset mock lacks the emitter methods `useVerticalBarEdgeIOS` subscribes through.
+const mockStatusBarManager = {
+  ...mockNativeModules.StatusBarManager,
+  addListener: jest.fn(),
+  removeListeners: jest.fn(),
+};
+Object.defineProperty(mockNativeModules, 'StatusBarManager', {
+  configurable: true,
+  enumerable: true,
+  get: () => mockStatusBarManager,
+});
+
 const expoModules = merge(publicExpoModules, merge(thirdPartyModules, internalExpoModules));
 
 function mock(property, customMock) {
@@ -285,11 +297,24 @@ jest.doMock('expo-modules-core', () => {
   // NOTE: The adapter validates the number of arguments, which we don't do in the mocked functions.
   // This means the mock functions will not throw validation errors the way they would in an app.
 
+  const defaultNativeMethodMockImplementation = async () => {};
+
+  function addListenerMockImplementation(eventName, listener) {
+    if (this instanceof EventEmitter && typeof listener === 'function') {
+      return NativeModule.prototype.addListener.call(this, eventName, listener);
+    }
+    return defaultNativeMethodMockImplementation();
+  }
+
   for (const moduleName of Object.keys(NativeModulesProxy)) {
     const nativeModule = NativeModulesProxy[moduleName];
     for (const propertyName of Object.keys(nativeModule)) {
       if (typeof nativeModule[propertyName] === 'function') {
-        nativeModule[propertyName] = jest.fn(async () => {});
+        nativeModule[propertyName] = jest.fn(
+          propertyName === 'addListener'
+            ? addListenerMockImplementation
+            : defaultNativeMethodMockImplementation
+        );
       }
     }
   }
@@ -397,6 +422,20 @@ globalThis.expo.modules.ExpoUI = {
     setWorklet() {}
   },
 };
+
+// `@expo/ui` reads its views of the Expo Modules API 2.0 from its package object, which only iOS has.
+// Like native, the mock creates the component of a view with `expo.__createNativeViewComponent`.
+globalThis.expo.packages['@expo/ui'] = new Proxy(
+  {},
+  {
+    get(_target, viewName) {
+      if (typeof viewName !== 'string') {
+        return undefined;
+      }
+      return globalThis.expo.__createNativeViewComponent(`expo_ui_${viewName}`, viewName, {}, {});
+    },
+  }
+);
 
 jest.doMock('expo/src/winter/FormData', () => ({
   // The `installFormDataPatch` function is for native runtime only,

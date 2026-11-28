@@ -47,6 +47,12 @@ inline jsi::Object objectFromFunction(jsi::IRuntime &runtime, const jsi::Functio
   return jsi::Value(runtime, function).getObject(runtime);
 }
 
+// Clones the array's handle into an object. The intermediate value is a C++ temporary, so its
+// rvalue `getObject` moves the handle on instead of cloning it a second time.
+inline jsi::Object objectFromArray(jsi::IRuntime &runtime, const jsi::Array &array) {
+  return jsi::Value(runtime, array).getObject(runtime);
+}
+
 // `jsi::Object::create` takes the prototype as a value, so the prototype's handle is cloned into one.
 inline jsi::Object createObjectWithPrototype(jsi::IRuntime &runtime, const jsi::Object &prototype) {
   return jsi::Object::create(runtime, jsi::Value(runtime, prototype));
@@ -180,15 +186,25 @@ inline jsi::Value takeValueFromSymbol(jsi::Symbol &symbol) noexcept {
   return jsi::Value(std::move(symbol));
 }
 
-// Clones a value's handle into a function or an array buffer. `value.getObject(runtime)` clones the
-// handle once, and the rvalue `getFunction` and `getArrayBuffer` move it on. Calling the two steps
-// from Swift clones it twice, since Swift only calls the `const&` overloads.
+// Clones a value's handle into an array, a function, or an array buffer. `value.getObject(runtime)`
+// clones the handle once, and the rvalue `getArray`, `getFunction`, and `getArrayBuffer` move it on.
+// Calling the two steps from Swift clones it twice, since Swift only calls the `const&` overloads.
+inline jsi::Array arrayFromValue(jsi::IRuntime &runtime, const jsi::Value &value) {
+  return value.getObject(runtime).getArray(runtime);
+}
+
 inline jsi::Function functionFromValue(jsi::IRuntime &runtime, const jsi::Value &value) {
   return value.getObject(runtime).getFunction(runtime);
 }
 
 inline jsi::ArrayBuffer arrayBufferFromValue(jsi::IRuntime &runtime, const jsi::Value &value) {
   return value.getObject(runtime).getArrayBuffer(runtime);
+}
+
+// Moves the `jsi::String` out of the temporary value returned by `getValueAtIndex`, skipping the
+// handle clone that Swift's `const&` call to `getString` performs.
+inline jsi::String stringAtIndex(jsi::IRuntime &runtime, const jsi::Array &array, size_t index) {
+  return array.getValueAtIndex(runtime, index).getString(runtime);
 }
 
 inline const jsi::Value valueFromError(jsi::IRuntime &runtime, const jsi::JSError &error) {
@@ -470,7 +486,191 @@ class PointerValueAccess : public jsi::Runtime {
   static jsi::String borrowString(const jsi::Value &value) noexcept {
     return make<jsi::String>(const_cast<PointerValue *>(getPointerValue(value)));
   }
+
+  /**
+   A `jsi::BigInt` holding the pointer of the given bigint value without cloning it. Must live in
+   raw storage that is never destroyed, like `borrowString`.
+   */
+  static jsi::BigInt borrowBigInt(const jsi::Value &value) noexcept {
+    return make<jsi::BigInt>(const_cast<PointerValue *>(getPointerValue(value)));
+  }
+
+  /**
+   A `jsi::Object` holding the pointer of the given object value without cloning it. Must live in
+   raw storage that is never destroyed, like `borrowString`.
+   */
+  static jsi::Object borrowObject(const jsi::Value &value) noexcept {
+    return make<jsi::Object>(const_cast<PointerValue *>(getPointerValue(value)));
+  }
+
+#if EXPO_JSI_HAS_RN_086
+  static jsi::TypedArray borrowTypedArray(const jsi::Object &object) noexcept {
+    return make<jsi::TypedArray>(const_cast<PointerValue *>(getPointerValue(object)));
+  }
+#endif
 } __attribute__((availability(swift, unavailable)));
+
+inline bool isTypedArrayValue([[maybe_unused]] jsi::IRuntime &runtime, [[maybe_unused]] const jsi::Value &value) noexcept {
+#if EXPO_JSI_HAS_RN_086
+  if (!value.isObject()) {
+    return false;
+  }
+  alignas(jsi::Object) unsigned char storage[sizeof(jsi::Object)];
+  const jsi::Object *object = new (storage) jsi::Object(PointerValueAccess::borrowObject(value));
+  try {
+    return runtime.isTypedArray(*object);
+  } catch (const jsi::JSIException &) {
+    return false;
+  }
+#else
+  abortUnsupportedRNVersion(__func__);
+#endif
+}
+
+/**
+ * Reads `byteLength`, `byteOffset`, and `length` from a TypedArray object using JSI's RN 0.86+
+ * `IRuntime` TypedArray accessors. Only call when `hasNativeTypedArraySupport()` is `true` and
+ * `jsObj` has been verified as a TypedArray.
+ */
+inline TypedArrayProperties getNativeTypedArrayProperties(
+  [[maybe_unused]] jsi::IRuntime &runtime,
+  [[maybe_unused]] const jsi::Object &jsObj
+) {
+#if EXPO_JSI_HAS_RN_086
+  alignas(jsi::TypedArray) unsigned char storage[sizeof(jsi::TypedArray)];
+  const jsi::TypedArray *ta = new (storage) jsi::TypedArray(PointerValueAccess::borrowTypedArray(jsObj));
+  return {
+    runtime.byteLength(*ta),
+    runtime.byteOffset(*ta),
+    runtime.length(*ta),
+  };
+#else
+  abortUnsupportedRNVersion(__func__);
+#endif
+}
+
+/**
+ * Returns the backing `ArrayBuffer` of a TypedArray using JSI's RN 0.86+ accessor.
+ * Only call when `hasNativeTypedArraySupport()` is `true` and `jsObj` has been verified as a TypedArray.
+ */
+inline jsi::ArrayBuffer getNativeTypedArrayBuffer(
+  [[maybe_unused]] jsi::IRuntime &runtime,
+  [[maybe_unused]] const jsi::Object &jsObj
+) {
+#if EXPO_JSI_HAS_RN_086
+  alignas(jsi::TypedArray) unsigned char storage[sizeof(jsi::TypedArray)];
+  const jsi::TypedArray *ta = new (storage) jsi::TypedArray(PointerValueAccess::borrowTypedArray(jsObj));
+  return runtime.buffer(*ta);
+#else
+  abortUnsupportedRNVersion(__func__);
+#endif
+}
+
+/**
+ * If `value` is a `Uint8Array` (RN 0.86+), invokes `callback` with its raw data pointer and byte
+ * length while keeping its backing `ArrayBuffer` alive, and returns `true`. Otherwise returns `false`
+ * without calling `callback`. Avoids handle clones and JS property lookups on Hermes V1, and catches
+ * `jsi::JSIException` so engines using `jsi::Runtime`'s default fallbacks return `false` safely.
+ */
+inline bool withUint8ArrayBytes(
+  [[maybe_unused]] jsi::IRuntime &runtime,
+  [[maybe_unused]] const jsi::Value &value,
+  [[maybe_unused]] void *ctx,
+  [[maybe_unused]] void (*callback)(void *_Nonnull ctx, const uint8_t *_Nullable data, size_t byteLength)
+) noexcept {
+#if EXPO_JSI_HAS_RN_086
+  if (!value.isObject()) {
+    return false;
+  }
+  alignas(jsi::Object) unsigned char objStorage[sizeof(jsi::Object)];
+  const jsi::Object *object = new (objStorage) jsi::Object(PointerValueAccess::borrowObject(value));
+  try {
+    if (!runtime.isUint8Array(*object)) {
+      return false;
+    }
+    alignas(jsi::TypedArray) unsigned char taStorage[sizeof(jsi::TypedArray)];
+    const jsi::TypedArray *ta = new (taStorage) jsi::TypedArray(PointerValueAccess::borrowTypedArray(*object));
+    size_t byteLength = runtime.byteLength(*ta);
+    if (byteLength == 0) {
+      callback(ctx, nullptr, 0);
+      return true;
+    }
+    size_t byteOffset = runtime.byteOffset(*ta);
+    jsi::ArrayBuffer buffer = runtime.buffer(*ta);
+    uint8_t *base = buffer.data(runtime);
+    callback(ctx, base != nullptr ? base + byteOffset : nullptr, byteLength);
+    return true;
+  } catch (const jsi::JSIException &) {
+    return false;
+  }
+#else
+  abortUnsupportedRNVersion(__func__);
+#endif
+}
+
+/**
+ Reads a signed 64-bit integer from a BigInt `jsi::Value` without cloning its handle.
+ Returns `false` when the BigInt is outside `int64_t` range.
+ */
+inline bool getBigIntInt64(jsi::IRuntime &runtime, const jsi::Value &value, int64_t *_Nonnull out) {
+  alignas(jsi::BigInt) unsigned char storage[sizeof(jsi::BigInt)];
+  const jsi::BigInt *bigInt = new (storage) jsi::BigInt(PointerValueAccess::borrowBigInt(value));
+  if (!bigInt->isInt64(runtime)) {
+    return false;
+  }
+  *out = bigInt->getInt64(runtime);
+  return true;
+}
+
+/**
+ Reads an unsigned 64-bit integer from a BigInt `jsi::Value` without cloning its handle.
+ Returns `false` when the BigInt is outside `uint64_t` range.
+ */
+inline bool getBigIntUint64(jsi::IRuntime &runtime, const jsi::Value &value, uint64_t *_Nonnull out) {
+  alignas(jsi::BigInt) unsigned char storage[sizeof(jsi::BigInt)];
+  const jsi::BigInt *bigInt = new (storage) jsi::BigInt(PointerValueAccess::borrowBigInt(value));
+  if (!bigInt->isUint64(runtime)) {
+    return false;
+  }
+  *out = bigInt->getUint64(runtime);
+  return true;
+}
+
+/**
+ Checks whether `value` is a JavaScript `Array` without cloning its object handle.
+ */
+inline bool isArrayValue(jsi::IRuntime &runtime, const jsi::Value &value) {
+  if (!value.isObject()) {
+    return false;
+  }
+  alignas(jsi::Object) unsigned char storage[sizeof(jsi::Object)];
+  const jsi::Object *object = new (storage) jsi::Object(PointerValueAccess::borrowObject(value));
+  return object->isArray(runtime);
+}
+
+/**
+ Checks whether `value` is a JavaScript `Function` without cloning its object handle.
+ */
+inline bool isFunctionValue(jsi::IRuntime &runtime, const jsi::Value &value) {
+  if (!value.isObject()) {
+    return false;
+  }
+  alignas(jsi::Object) unsigned char storage[sizeof(jsi::Object)];
+  const jsi::Object *object = new (storage) jsi::Object(PointerValueAccess::borrowObject(value));
+  return object->isFunction(runtime);
+}
+
+/**
+ Checks whether `value` is a JavaScript `ArrayBuffer` without cloning its object handle.
+ */
+inline bool isArrayBufferValue(jsi::IRuntime &runtime, const jsi::Value &value) {
+  if (!value.isObject()) {
+    return false;
+  }
+  alignas(jsi::Object) unsigned char storage[sizeof(jsi::Object)];
+  const jsi::Object *object = new (storage) jsi::Object(PointerValueAccess::borrowObject(value));
+  return object->isArrayBuffer(runtime);
+}
 
 /**
  Same as `getStringData`, but reads the string straight from a string `jsi::Value`. `value.getString(runtime)`
@@ -488,6 +688,24 @@ inline void getStringDataFromValue(
   alignas(jsi::String) unsigned char storage[sizeof(jsi::String)];
   const jsi::String *string = new (storage) jsi::String(PointerValueAccess::borrowString(value));
   getStringData(runtime, *string, ctx, callback);
+}
+
+/**
+ Returns the enumerable property names of an object `jsi::Value` without cloning its object handle.
+ */
+inline jsi::Array getPropertyNamesOfObjectValue(jsi::IRuntime &runtime, const jsi::Value &value) {
+  alignas(jsi::Object) unsigned char storage[sizeof(jsi::Object)];
+  const jsi::Object *object = new (storage) jsi::Object(PointerValueAccess::borrowObject(value));
+  return object->getPropertyNames(runtime);
+}
+
+/**
+ Reads property `name` from an object `jsi::Value` without cloning its object handle.
+ */
+inline jsi::Value getPropertyOfObjectValue(jsi::IRuntime &runtime, const jsi::Value &value, const jsi::String &name) {
+  alignas(jsi::Object) unsigned char storage[sizeof(jsi::Object)];
+  const jsi::Object *object = new (storage) jsi::Object(PointerValueAccess::borrowObject(value));
+  return object->getProperty(runtime, name);
 }
 
 // MARK: - Memory pressure
@@ -512,6 +730,13 @@ inline void setExternalMemoryPressure(jsi::IRuntime &runtime, const jsi::Object 
  */
 inline jsi::Value valueFromArrayBuffer(jsi::IRuntime &runtime, const jsi::ArrayBuffer &arrayBuffer) {
   return jsi::Value(runtime, arrayBuffer);
+}
+
+/**
+ * Clones an existing `jsi::ArrayBuffer` handle without going through a JS property lookup.
+ */
+inline jsi::ArrayBuffer cloneArrayBuffer(jsi::IRuntime &runtime, const jsi::ArrayBuffer &arrayBuffer) {
+  return jsi::Value(runtime, arrayBuffer).getObject(runtime).getArrayBuffer(runtime);
 }
 
 /**
@@ -558,16 +783,6 @@ inline jsi::Value createUint8Array(
   uint8_t *_Nullable *_Nonnull data
 ) {
   return expo::CppError::tryCatch(runtime, [&] {
-#if defined(REACT_NATIVE_VERSION_MAJOR) && defined(REACT_NATIVE_VERSION_MINOR) && \
-    (REACT_NATIVE_VERSION_MAJOR > 0 || REACT_NATIVE_VERSION_MINOR >= 86)
-    // Up to 8 KB, an array that the runtime allocates is faster: it needs no native buffer, finalizer or
-    // memory report. The runtime zeroes the memory first, though, and above that size this costs more.
-    if (size <= 8 * 1024) {
-      jsi::Uint8Array array(runtime, size);
-      *data = array.buffer(runtime).data(runtime);
-      return jsi::Value(std::move(array));
-    }
-#endif
     // The memory is reported only after the `Uint8Array` exists. A report can start a young-generation
     // collection at the next allocation, and the buffer that this function holds would survive it and
     // move to the old generation, which a slower collection frees.
@@ -579,6 +794,27 @@ inline jsi::Value createUint8Array(
     }
     return array;
   });
+}
+
+/**
+ * Fast path for creating a small `Uint8Array` (<= 8 KB) directly via JSI without looking up the
+ * global `Uint8Array` constructor. Only call when `hasNativeTypedArraySupport()` is `true` and
+ * `size <= 8 * 1024`.
+ */
+inline jsi::Value createNativeSmallUint8Array(
+  [[maybe_unused]] jsi::IRuntime &runtime,
+  [[maybe_unused]] size_t size,
+  [[maybe_unused]] uint8_t *_Nullable *_Nonnull data
+) {
+#if EXPO_JSI_HAS_RN_086
+  return expo::CppError::tryCatch(runtime, [&] {
+    jsi::Uint8Array array(runtime, size);
+    *data = array.buffer(runtime).data(runtime);
+    return jsi::Value(std::move(array));
+  });
+#else
+  abortUnsupportedRNVersion(__func__);
+#endif
 }
 
 /**
@@ -656,6 +892,19 @@ inline void setNativeState(jsi::IRuntime &runtime, const jsi::Object &object, co
 }
 
 /**
+ Sets the native state of the object. Returns `false` when the engine refuses, for example when the object is
+ frozen, a Proxy or a host object. A C++ exception can't cross into Swift, so it's caught here.
+ */
+inline bool trySetNativeState(jsi::IRuntime &runtime, const jsi::Object &object, const expo::NativeStateShared &nativeState) {
+  try {
+    object.setNativeState(runtime, nativeState);
+    return true;
+  } catch (const jsi::JSIException &) {
+    return false;
+  }
+}
+
+/**
  Removes the native state from the object. Returns `false` when the engine refuses, for example when the
  object is frozen. A C++ exception can't cross into Swift, so it's caught here.
  */
@@ -691,9 +940,9 @@ inline expo::NativeState *_Nullable getExpoNativeState(jsi::IRuntime &runtime, c
 }
 
 /**
- Factory used by the default `JavaScriptNativeState` initializer. Builds a fresh
- `expo::NativeState` with the given context/deallocator and returns it wrapped in
- the `expo::NativeStateShared` typedef so Swift can hold it as a single value.
+ Builds the C++ state of a `JavaScriptNativeState`: a fresh `expo::NativeState` with
+ the given context/deallocator, wrapped in the `expo::NativeStateShared` typedef so
+ Swift can hold it as a single value.
  */
 inline expo::NativeStateShared makeExpoNativeStateShared(expo::NativeState::Context context,
                                                          expo::NativeState::ContextDeallocator deallocator) {
@@ -707,19 +956,6 @@ inline expo::NativeStateShared makeExpoNativeStateShared(expo::NativeState::Cont
  */
 inline expo::NativeStateWeak makeNativeStateWeak(const expo::NativeStateShared &shared) {
   return expo::NativeStateWeak(shared);
-}
-
-/**
- Moves the heap-allocated `expo::NativeStateShared` at `ptr` into a returned
- by-value `NativeStateShared`, then `delete`s the heap allocation. Pairs with
- `new expo::NativeStateShared(...)` performed by no-interop C++ consumers
- (e.g. `EXSharedObjectUtils.mm`) — using Swift's `UnsafeMutablePointer.deallocate()`
- on a pointer obtained from C++ `new` would be an allocator mismatch.
- */
-inline expo::NativeStateShared consumeNativeStateSharedPtr(expo::NativeStateShared *ptr) {
-  expo::NativeStateShared shared = std::move(*ptr);
-  delete ptr;
-  return shared;
 }
 
 } // namespace expo

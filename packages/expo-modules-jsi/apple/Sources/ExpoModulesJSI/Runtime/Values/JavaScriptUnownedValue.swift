@@ -89,6 +89,16 @@ public struct JavaScriptUnownedValue: ~Copyable {
 
   // MARK: - Type checks
 
+  @usableFromInline
+  internal func isNullOrUndefined() -> Bool {
+    return pointer.pointee.isNull() || pointer.pointee.isUndefined()
+  }
+
+  @usableFromInline
+  internal func numberIfPresent() -> Double? {
+    return pointer.pointee.isNumber() ? pointer.pointee.getNumber() : nil
+  }
+
   public func isUndefined() -> Bool {
     return pointer.pointee.isUndefined()
   }
@@ -167,7 +177,7 @@ public struct JavaScriptUnownedValue: ~Copyable {
 
   /// Whether the value is an array. The zero-copy counterpart of ``JavaScriptValue/isArray()``.
   public func isArray() -> Bool {
-    return pointer.pointee.isObject() && pointer.pointee.getObject(runtime).isArray(runtime)
+    return expo.isArrayValue(runtime, pointer.pointee)
   }
 
   /// Returns the value as a ``JavaScriptArray``, or asserts if it is not an array. The zero-copy
@@ -179,12 +189,12 @@ public struct JavaScriptUnownedValue: ~Copyable {
       belongs(to: runtime),
       "`getArray(in:)` must be passed the runtime that owns the borrowed value"
     )
-    return JavaScriptArray(runtime, pointer.pointee.getObject(self.runtime).getArray(self.runtime))
+    return JavaScriptArray(runtime, expo.arrayFromValue(self.runtime, pointer.pointee))
   }
 
   /// Whether the value is a function. The zero-copy counterpart of ``JavaScriptValue/isFunction()``.
   public func isFunction() -> Bool {
-    return pointer.pointee.isObject() && pointer.pointee.getObject(runtime).isFunction(runtime)
+    return expo.isFunctionValue(runtime, pointer.pointee)
   }
 
   /// Returns the value as a ``JavaScriptFunction``, or asserts if it is not a function. The zero-copy
@@ -197,12 +207,21 @@ public struct JavaScriptUnownedValue: ~Copyable {
 
   /// Whether the value is a typed array. The zero-copy counterpart of ``JavaScriptValue/isTypedArray()``.
   public func isTypedArray() -> Bool {
-    return pointer.pointee.isObject() && expo.isTypedArray(runtime, pointer.pointee.getObject(runtime))
+    guard pointer.pointee.isObject() else {
+      return false
+    }
+    if expo.hasNativeTypedArraySupport() {
+      return expo.isTypedArrayValue(runtime, pointer.pointee)
+    }
+    guard let runtime = JavaScriptRuntime.for(unsafePointer: rawRuntime) else {
+      return expo.isTypedArray(runtime, pointer.pointee.getObject(runtime))
+    }
+    return JavaScriptTypedArray.isTypedArrayFallback(pointer.pointee.getObject(runtime.pointee), in: runtime)
   }
 
   /// Whether the value is an `ArrayBuffer`. The zero-copy counterpart of ``JavaScriptValue/isArrayBuffer()``.
   public func isArrayBuffer() -> Bool {
-    return pointer.pointee.isObject() && pointer.pointee.getObject(runtime).isArrayBuffer(runtime)
+    return expo.isArrayBufferValue(runtime, pointer.pointee)
   }
 
   /// Returns the value as a ``JavaScriptTypedArray``, or asserts if it is not a typed array. The
@@ -265,8 +284,39 @@ public struct JavaScriptUnownedValue: ~Copyable {
   }
 
   /// Whether the borrowed value belongs to `runtime`: the runtime that owns the value it borrows.
-  private func belongs(to runtime: JavaScriptRuntime) -> Bool {
+  internal func belongs(to runtime: borrowing JavaScriptRuntime) -> Bool {
     return unsafeBitCast(runtime.pointee, to: UnsafeRawPointer.self) == rawRuntime
+  }
+
+  /// Iterates over each enumerable property of this object, borrowing the underlying `jsi::Object`
+  /// without cloning its handle or retaining `JavaScriptRuntimeHandle`.
+  /// Throws `JavaScriptValue.TypeError` when this value is not an object.
+  @usableFromInline
+  internal func forEachProperty(
+    in runtime: borrowing JavaScriptRuntime,
+    reserveCapacity: (Int) -> Void,
+    body: (String, borrowing JavaScriptUnownedValue) throws -> Void
+  ) throws {
+    guard pointer.pointee.isObject() else {
+      throw JavaScriptValue.TypeError(type: JavaScriptObject.self)
+    }
+    assert(
+      belongs(to: runtime),
+      "`forEachProperty` must be passed the runtime that owns the borrowed value"
+    )
+    let jsiRuntime = self.runtime
+    let propertyNames = expo.getPropertyNamesOfObjectValue(jsiRuntime, pointer.pointee)
+    let count = propertyNames.size(jsiRuntime)
+    reserveCapacity(count)
+
+    for i in 0..<count {
+      let name = expo.stringAtIndex(jsiRuntime, propertyNames, i)
+      let property = expo.getPropertyOfObjectValue(jsiRuntime, pointer.pointee, name)
+      let swiftName = String(jsiString: name, in: jsiRuntime)
+      try withUnowned(property, in: jsiRuntime) { value in
+        try body(swiftName, value)
+      }
+    }
   }
 
   // MARK: - Pointer access
@@ -386,5 +436,23 @@ public struct JavaScriptUnownedValue: ~Copyable {
       throw JavaScriptValue.TypeError(type: JavaScriptSymbol.self)
     }
     return getSymbol(in: runtime)
+  }
+}
+
+/// Lends a local `jsi::Value` as a `JavaScriptUnownedValue` for the duration of `body`.
+internal func withUnowned<R>(
+  _ value: borrowing facebook.jsi.Value,
+  in jsiRuntime: facebook.jsi.IRuntime,
+  _ body: (borrowing JavaScriptUnownedValue) throws -> R
+) rethrows -> R {
+  // `withUnsafeBytes(of:)` rather than `withUnsafePointer(to:)`; see `JavaScriptValue.withUnsafePointee(_:)`.
+  return try withUnsafeBytes(of: value) { bytes in
+    guard let baseAddress = bytes.baseAddress else {
+      preconditionFailure(
+        "withUnsafeBytes(of:) gave an empty buffer for a jsi::Value, which can't happen for a non-zero-sized type"
+      )
+    }
+    let pointer = baseAddress.assumingMemoryBound(to: facebook.jsi.Value.self)
+    return try body(JavaScriptUnownedValue(jsiRuntime, pointer))
   }
 }

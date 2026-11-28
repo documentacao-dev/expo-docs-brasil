@@ -202,7 +202,9 @@ it('only runs on macOS', async () => {
 
   await expect(expoCompileIos([])).rejects.toThrow(/EXIT_CALLED/);
 
-  expect(Log.exit).toHaveBeenCalledWith(expect.stringMatching(/eas build -p ios/));
+  expect(Log.exit).toHaveBeenCalledWith(
+    expect.objectContaining({ message: expect.stringMatching(/eas build -p ios/) })
+  );
   expect(spawnAsync).not.toHaveBeenCalled();
 });
 
@@ -228,4 +230,42 @@ it('reports a failed build', async () => {
     error: expect.objectContaining({ message: expect.stringContaining('error code 65') }),
   });
   expect(Log.log).not.toHaveBeenCalledWith(expect.stringContaining('Build complete'));
+});
+
+it('reports when xcodebuild cannot start', async () => {
+  jest
+    .mocked(spawnAsync)
+    .mockImplementation(
+      (command) =>
+        (command === 'xcodebuild'
+          ? Promise.reject(Object.assign(new Error(), { code: 'ENOENT', status: null }))
+          : Promise.resolve({ stdout: '' })) as any
+    );
+
+  await expect(expoCompileIos(['--dev'])).rejects.toThrow(/EXIT_CALLED/);
+
+  expect(Log.exit).toHaveBeenCalledWith(
+    expect.objectContaining({
+      message: 'Failed to build iOS project. Could not run "xcodebuild" (ENOENT).',
+    })
+  );
+});
+
+it('reports when xcodebuild is stopped by a signal', async () => {
+  jest
+    .mocked(spawnAsync)
+    .mockImplementation(
+      (command) =>
+        (command === 'xcodebuild'
+          ? Promise.reject(Object.assign(new Error(), { signal: 'SIGKILL', status: null }))
+          : Promise.resolve({ stdout: '' })) as any
+    );
+
+  await expect(expoCompileIos(['--dev'])).rejects.toThrow(/EXIT_CALLED/);
+
+  expect(Log.exit).toHaveBeenCalledWith(
+    expect.objectContaining({
+      message: 'Failed to build iOS project. "xcodebuild" was stopped by SIGKILL.',
+    })
+  );
 });

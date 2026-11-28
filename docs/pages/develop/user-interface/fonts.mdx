@@ -417,7 +417,7 @@ import { Platform } from 'react-native';
 
 > **Note:** Carregar uma Google Font com o hook `useFonts` tem os mesmos benefícios e limitações de incorporar uma fonte personalizada por conta própria. Veja [usando um arquivo de fonte local com o hook `useFonts`](#with-usefonts-hook) para mais informações.
 
-Cada pacote de Google Fonts fornece o hook `useFonts` para carregar as fontes de forma assíncrona. Esse hook acompanha o estado de carregamento e carrega a fonte quando o app é inicializado. O pacote de fonte também importa o arquivo da fonte, então você não precisa importá-lo explicitamente.
+Use the [`useFonts`](/versions/latest/sdk/font/#usefonts) hook from `expo-font` to load a Google Font asynchronously. This hook keeps track of the loading state and loads the font when an app is initialized. The font package also imports the font file so you don't have to explicitly import it.
 
 <Step label="1">
 
@@ -442,8 +442,11 @@ Depois de instalar o pacote de fonte, mapeie a fonte usando o hook `useFonts` em
 
 ```tsx src/app/_layout.tsx
 // Rest of the import statements
-/* @info Import `Inter_900Black` and `useFonts` hook from `@expo-google-fonts/inter`*/
-import { Inter_900Black, useFonts } from '@expo-google-fonts/inter';
+/* @info Import `useFonts` hook from `expo-font`. */
+import { useFonts } from 'expo-font';
+/* @end */
+/* @info Import `Inter_900Black` from its own subpath. The package root requires every font file of the family. */
+import { Inter_900Black } from '@expo-google-fonts/inter/900Black';
 /* @end */
 /* @info Import `SplashScreen` so that when the fonts are not loaded, we can continue to show `SplashScreen`. */
 import * as SplashScreen from 'expo-splash-screen';
