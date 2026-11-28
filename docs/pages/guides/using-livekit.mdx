@@ -1,6 +1,6 @@
 ---
-title: Using LiveKit
-description: Add a realtime voice agent to your app with LiveKit.
+title: Usando o LiveKit
+description: Adicione um agente de voz em tempo real ao seu app com o LiveKit.
 ---
 
 import { GithubIcon } from '@expo/styleguide-icons/custom/GithubIcon';
@@ -11,33 +11,33 @@ import { Prerequisites, Requirement } from '~/ui/components/Prerequisites';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-[LiveKit](https://livekit.io/) is an open source platform for realtime voice and video. With [LiveKit Agents](https://docs.livekit.io/agents/), you can build an AI agent that joins a conversation and talks with your users.
+[LiveKit](https://livekit.io/) é uma plataforma open source para voz e vídeo em tempo real. Com o [LiveKit Agents](https://docs.livekit.io/agents/), você pode criar um agente de IA que entra em uma conversa e fala com os seus usuários.
 
-This guide uses the [Expo LiveKit template](https://github.com/expo/expo-livekit-template) to create a voice agent app for Android and iOS. The template has one screen with a live audio visualizer and a streaming transcript, a token endpoint in an [API route](/router/web/api-routes/), and a voice agent written in TypeScript.
+Este guia usa o [template do Expo LiveKit](https://github.com/expo/expo-livekit-template) para criar um app de agente de voz para Android e iOS. O template tem uma tela com um visualizador de áudio ao vivo e uma transcrição em streaming, um endpoint de token em uma [API route](/router/web/api-routes/) e um agente de voz escrito em TypeScript.
 
 <Prerequisites>
-  <Requirement title="LiveKit Cloud project">
-    Sign up for [LiveKit Cloud](https://cloud.livekit.io/) and create a project. A free project
-    works for this guide.
+  <Requirement title="Projeto no LiveKit Cloud">
+    Cadastre-se no [LiveKit Cloud](https://cloud.livekit.io/) e crie um projeto. Um projeto
+    gratuito funciona para este guia.
   </Requirement>
   <Requirement title="LiveKit CLI">
-    Install the [LiveKit CLI](https://docs.livekit.io/reference/developer-tools/livekit-cli/). This
-    guide uses it to sign in and to write your credentials.
+    Instale a [LiveKit CLI](https://docs.livekit.io/reference/developer-tools/livekit-cli/). Este
+    guia a usa para fazer login e gravar as suas credenciais.
   </Requirement>
-  <Requirement title="A development build">
-    The app uses WebRTC, which Expo Go does not include, so it runs in a [development
-    build](/develop/development-builds/introduction/). This guide creates one with [Expo
-    Build](/build/introduction/) or on your computer.
+  <Requirement title="Um development build">
+    O app usa WebRTC, que o Expo Go não inclui, então ele roda em um [development
+    build](/develop/development-builds/introduction/). Este guia cria um com o [Expo
+    Build](/build/introduction/) ou no seu computador.
   </Requirement>
 </Prerequisites>
 
-## Create a voice agent app
+## Crie um app de agente de voz \{#create-a-voice-agent-app}
 
 <Step label="1">
 
-### Create a project from the template
+### Crie um projeto a partir do template \{#create-a-project-from-the-template}
 
-Create a new project with `create-expo-app`:
+Crie um novo projeto com o `create-expo-app`:
 
 <Terminal
   cmd={{
@@ -60,7 +60,7 @@ Create a new project with `create-expo-app`:
   }}
 />
 
-The voice agent is a separate Node.js project in the **agent** directory. Install its dependencies:
+O agente de voz é um projeto Node.js separado, no diretório **agent**. Instale as dependências dele:
 
 <Terminal
   cmd={{
@@ -75,31 +75,31 @@ The voice agent is a separate Node.js project in the **agent** directory. Instal
 
 <Step label="2">
 
-### Connect your LiveKit Cloud project
+### Conecte seu projeto no LiveKit Cloud \{#connect-your-livekit-cloud-project}
 
-Sign in with the LiveKit CLI, then write your credentials to **.env.local**:
+Faça login com a LiveKit CLI e depois grave as suas credenciais no **.env.local**:
 
 <Terminal cmd={['$ lk cloud auth', '$ lk app env -w']} />
 
-`lk cloud auth` opens a browser window to link your LiveKit Cloud project to the CLI. `lk app env -w` writes `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET` to **.env.local**. The token endpoint and the agent read these values.
+`lk cloud auth` abre uma janela do browser para vincular o seu projeto do LiveKit Cloud à CLI. `lk app env -w` grava `LIVEKIT_URL`, `LIVEKIT_API_KEY` e `LIVEKIT_API_SECRET` no **.env.local**. O endpoint de token e o agente leem esses valores.
 
 </Step>
 
 <Step label="3">
 
-### Start the agent
+### Inicie o agente \{#start-the-agent}
 
 <Terminal cmd={['$ npm run agent']} />
 
-The agent connects to LiveKit Cloud and waits for a conversation. It uses a speech-to-speech model from [LiveKit Inference](https://docs.livekit.io/agents/models/inference/), so you do not need an API key from a model provider. Keep this terminal open.
+O agente se conecta ao LiveKit Cloud e aguarda uma conversa. Ele usa um modelo speech-to-speech do [LiveKit Inference](https://docs.livekit.io/agents/models/inference/), então você não precisa de uma API key de um provedor de modelos. Mantenha este terminal aberto.
 
 </Step>
 
 <Step label="4">
 
-### Run the app
+### Rode o app \{#run-the-app}
 
-The app runs in a development build. To create one in the cloud, use [Expo Build](/build/introduction/) with [EAS CLI](/eas/cli/). You do not need Android Studio or Xcode. In a second terminal, run:
+O app roda em um development build. Para criar um na nuvem, use o [Expo Build](/build/introduction/) com o [EAS CLI](/eas/cli/). Você não precisa do Android Studio nem do Xcode. Em um segundo terminal, rode:
 
 <Terminal
   cmd={[
@@ -111,36 +111,36 @@ The app runs in a development build. To create one in the cloud, use [Expo Build
   ]}
 />
 
-When the build finishes, install it on your device. Then start the development server:
+Quando o build terminar, instale-o no seu dispositivo. Depois, inicie o servidor de desenvolvimento:
 
 <Terminal cmd={['$ npm start']} />
 
-To create the development build on your computer instead, you need Android Studio or Xcode. See [Set up your environment](/get-started/set-up-your-environment/). These commands create the build and start the development server:
+Para criar o development build no seu computador, você precisa do Android Studio ou do Xcode. Veja [Configure seu ambiente](/get-started/set-up-your-environment/). Estes comandos criam o build e iniciam o servidor de desenvolvimento:
 
 <Terminal cmd={['# Run on Android', '$ npm run android', '', '# Run on iOS', '$ npm run ios']} />
 
-To compare the two methods, see [Introduction to development builds](/develop/development-builds/introduction/#how-would-you-like-to-build-your-development-build).
+Para comparar os dois métodos, veja [Introdução aos development builds](/develop/development-builds/introduction/#how-would-you-like-to-build-your-development-build).
 
-Tap **Start conversation** and allow microphone access. The agent greets you, and the transcript appears while you talk.
+Toque em **Start conversation** e permita o acesso ao microfone. O agente vai cumprimentar você, e a transcrição aparece enquanto você fala.
 
-> **info** An Android Emulator or iOS Simulator has no echo cancellation, so the agent can hear its own voice from your computer's speakers. Mute the microphone in the app while the agent speaks, or use headphones.
+> **info** Um Android Emulator ou um iOS Simulator não tem cancelamento de eco, então o agente pode ouvir a própria voz pelos alto-falantes do seu computador. Desligue o microfone no app enquanto o agente fala, ou use fones de ouvido.
 
 </Step>
 
 <BoxLink
-  title="Expo LiveKit template"
-  description="The source code of the template, with notes on how to change the agent, the visualizer, and the colors."
+  title="Template do Expo LiveKit"
+  description="O código-fonte do template, com notas sobre como alterar o agente, o visualizador e as cores."
   href="https://github.com/expo/expo-livekit-template"
   Icon={GithubIcon}
 />
 
-## How the template works
+## Como o template funciona \{#how-the-template-works}
 
-The template has three parts: a token endpoint, a hook that holds the LiveKit session code, and the voice agent.
+O template tem três partes: um endpoint de token, um hook que concentra o código da sessão do LiveKit e o agente de voz.
 
-### Token endpoint
+### Endpoint de token \{#token-endpoint}
 
-The app needs a token to join a LiveKit room. **src/app/token+api.ts** is an [API route](/router/web/api-routes/) that creates a token for a new room and dispatches the agent to that room. The route runs on the server, so the API secret never reaches the app.
+O app precisa de um token para entrar em uma sala do LiveKit. O **src/app/token+api.ts** é uma [API route](/router/web/api-routes/) que cria um token para uma nova sala e despacha o agente para essa sala. A rota roda no servidor, então a API secret nunca chega ao app.
 
 ```ts src/app/token+api.ts
 import { AccessToken, RoomAgentDispatch, RoomConfiguration } from 'livekit-server-sdk';
@@ -176,13 +176,13 @@ export async function POST() {
 }
 ```
 
-API routes need `web.output` set to `server` in **app.json**, which the template already does. In development, the Expo development server runs the route.
+As API routes precisam de `web.output` definido como `server` no **app.json**, o que o template já faz. Em desenvolvimento, o servidor de desenvolvimento do Expo roda a rota.
 
-### Voice session hook
+### Hook de sessão de voz \{#voice-session-hook}
 
-All LiveKit session code is in **src/hooks/use-voice-session.ts**. The `useVoiceSession` hook uses `useSession` from `@livekit/components-react` with the token endpoint as its token source. It asks for microphone access before it connects, so the agent does not greet the user behind the permission dialog.
+Todo o código de sessão do LiveKit está em **src/hooks/use-voice-session.ts**. O hook `useVoiceSession` usa o `useSession` de `@livekit/components-react` com o endpoint de token como fonte de tokens. Ele pede acesso ao microfone antes de conectar, para que o agente não cumprimente o usuário enquanto a caixa de permissão ainda está aberta.
 
-The hook returns the state of the conversation and the functions to control it. You can build your own screen on top of it:
+O hook retorna o estado da conversa e as funções para controlá-la. Você pode criar a sua própria tela sobre ele:
 
 ```tsx src/app/index.tsx
 import { Button, Text, View } from 'react-native';
@@ -213,11 +213,11 @@ export default function VoiceScreen() {
 }
 ```
 
-The template's own screen also shows an audio visualizer from [LiveKit Agents UI](https://livekit.com/products/agents-ui). The visualizers are React components for the web, and they run in a [DOM component](/guides/dom-components/).
+A tela do próprio template também mostra um visualizador de áudio da [LiveKit Agents UI](https://livekit.com/products/agents-ui). Os visualizadores são components React para a web, e eles rodam em um [DOM component](/guides/dom-components/).
 
-### Voice agent
+### Agente de voz \{#voice-agent}
 
-**agent/agent.ts** is the voice agent. It joins the room, starts a session with a realtime model, and greets the user:
+O **agent/agent.ts** é o agente de voz. Ele entra na sala, inicia uma sessão com um modelo em tempo real e cumprimenta o usuário:
 
 ```ts agent/agent.ts
 import { Agent, AgentSession, ServerOptions, cli, defineAgent, inference } from '@livekit/agents';
@@ -257,44 +257,44 @@ cli.runApp(
 );
 ```
 
-To change how the agent behaves, edit its instructions, voice, and model in this file. The `agentName` must match `AGENT_NAME` in the token endpoint.
+Para mudar o comportamento do agente, edite as instruções, a voz e o modelo neste arquivo. O `agentName` precisa ser igual ao `AGENT_NAME` do endpoint de token.
 
 <BoxLink
-  title="LiveKit Agents documentation"
-  description="Learn how to add tools, change models, and design the conversation of your voice agent."
+  title="Documentação do LiveKit Agents"
+  description="Saiba como adicionar ferramentas, trocar modelos e desenhar a conversa do seu agente de voz."
   href="https://docs.livekit.io/agents/"
   Icon={BookOpen02Icon}
 />
 
-## Deploy to production
+## Deploy em produção \{#deploy-to-production}
 
-In development, the app gets tokens from the Expo development server and the agent runs on your computer. Before you ship, protect and deploy the token endpoint, then deploy the agent.
+Em desenvolvimento, o app recebe tokens do servidor de desenvolvimento do Expo e o agente roda no seu computador. Antes de publicar, proteja e faça o deploy do endpoint de token e, depois, faça o deploy do agente.
 
 <Step label="1">
 
-### Protect the token endpoint
+### Proteja o endpoint de token \{#protect-the-token-endpoint}
 
-The token endpoint in the template issues a token to anyone who calls it. Before you deploy it, add a check to **src/app/token+api.ts** that the request comes from a signed-in user. See [Authentication](/develop/authentication/) for the options.
+O endpoint de token do template emite um token para qualquer pessoa que o chamar. Antes de fazer o deploy, adicione ao **src/app/token+api.ts** uma verificação de que a requisição vem de um usuário autenticado. Veja [Autenticação](/develop/authentication/) para as opções.
 
 </Step>
 
 <Step label="2">
 
-### Deploy the token endpoint
+### Faça o deploy do endpoint de token \{#deploy-the-token-endpoint}
 
-Export the server and deploy it to [Expo Hosting](/eas/hosting/get-started/) with [EAS CLI](/eas/cli/):
+Exporte o servidor e faça o deploy no [Expo Hosting](/eas/hosting/get-started/) com o [EAS CLI](/eas/cli/):
 
 <Terminal cmd={['$ npx expo export --platform web', '$ eas deploy --prod']} />
 
-`eas deploy` uploads the LiveKit credentials in **.env.local** with the deployment. See [environment variables in Expo Hosting](/eas/environment-variables/usage/#using-environment-variables-with-expo-hosting) for other ways to provide them.
+O `eas deploy` envia as credenciais do LiveKit no **.env.local** junto com o deploy. Veja [variáveis de ambiente no Expo Hosting](/eas/environment-variables/usage/#using-environment-variables-with-expo-hosting) para outras formas de fornecê-las.
 
 </Step>
 
 <Step label="3">
 
-### Set the origin
+### Defina a origin \{#set-the-origin}
 
-A production build has no development server, so tell the app where the token endpoint is. Set the deployed URL as the `origin` of the `expo-router` config plugin in **app.json**, then create a new build:
+Um build de produção não tem servidor de desenvolvimento, então informe ao app onde está o endpoint de token. Defina a URL do deploy como `origin` do config plugin `expo-router` no **app.json** e depois crie um novo build:
 
 ```json app.json
 {
@@ -313,49 +313,51 @@ A production build has no development server, so tell the app where the token en
 }
 ```
 
-See [Native deployment](/router/web/api-routes/#native-deployment) for more information about API routes in native apps.
+Veja [Deploy nativo](/router/web/api-routes/#native-deployment) para mais informações sobre API routes em apps nativos.
 
 </Step>
 
 <Step label="4">
 
-### Deploy the agent
+### Faça o deploy do agente \{#deploy-the-agent}
 
-Deploy the agent in the **agent** directory to LiveKit Cloud with the LiveKit CLI:
+Faça o deploy do agente no diretório **agent** para o LiveKit Cloud com a LiveKit CLI:
 
 <Terminal cmd={['$ cd agent', '$ lk agent create']} />
 
-`lk agent create` registers the agent with LiveKit Cloud, builds it, and deploys it. To deploy a new version later, run `lk agent deploy`.
+O `lk agent create` registra o agente no LiveKit Cloud, faz o build e o publica. Para fazer o deploy de uma nova versão depois, rode `lk agent deploy`.
 
 </Step>
 
 <BoxLink
-  title="LiveKit agent deployment quickstart"
-  description="Learn how LiveKit Cloud builds and runs your agent, and how to check its status and logs."
+  title="Guia de deploy do agente no LiveKit"
+  description="Saiba como o LiveKit Cloud faz o build e executa o seu agente, e como verificar o status e os logs."
   href="https://docs.livekit.io/deploy/agents/quickstart/"
   Icon={BookOpen02Icon}
 />
 
-## Troubleshooting
+## Solução de problemas \{#troubleshooting}
 
-### The app does not open in Expo Go
+### O app não abre no Expo Go \{#the-app-does-not-open-in-expo-go}
 
-LiveKit uses WebRTC, which needs native code that Expo Go does not include. Run the app in a [development build](/develop/development-builds/introduction/). See [Run the app](#run-the-app).
+O LiveKit usa WebRTC, que precisa de código nativo que o Expo Go não inclui. Rode o app em um [development build](/develop/development-builds/introduction/). Veja [Rode o app](#run-the-app).
 
-### The app stays on "Connecting"
+### O app fica preso em "Connecting" \{#the-app-stays-on-connecting}
 
-The app waits for the agent to join the room. Check that `npm run agent` is still running and that it uses the same LiveKit Cloud project as the app. Also check that `agentName` in **agent/agent.ts** matches `AGENT_NAME` in **src/app/token+api.ts**.
+O app aguarda o agente entrar na sala. Confirme que o `npm run agent` ainda está rodando e que ele usa o mesmo projeto do LiveKit Cloud que o app. Confirme também que o `agentName` em **agent/agent.ts** é igual ao `AGENT_NAME` em **src/app/token+api.ts**.
 
-### The agent does not hear you on an Android Emulator
+### O agente não ouve você no Android Emulator \{#the-agent-does-not-hear-you-on-an-android-emulator}
 
-The Android Emulator does not use your computer's microphone by default. After the emulator starts, turn on the microphone input:
+O Android Emulator não usa o microfone do seu computador por padrão. Depois que o emulador iniciar, ative a entrada do microfone:
 
 <Terminal cmd={['$ adb emu avd hostmicon']} />
 
-### A production build shows "No token server"
+### Um build de produção mostra "No token server" \{#a-production-build-shows-no-token-server}
 
-The app has no `origin` for the token endpoint. See [Set the origin](#set-the-origin).
+O app não tem um `origin` para o endpoint de token. Veja [Defina a origin](#set-the-origin).
 
-### A production build fails with "requireNativeComponent is not a function"
+### Um build de produção falha com "requireNativeComponent is not a function" \{#a-production-build-fails-with-requirenativecomponent-is-not-a-function}
 
-Expo loads the root layout in Node.js when it exports the token endpoint, and the LiveKit native modules cannot load there. The template has **src/app/\_layout.web.tsx** for this case. Keep this file, and do not import `@livekit/react-native` in a layout file without a web version.
+O Expo carrega o layout raiz no Node.js quando exporta o endpoint de token, e os native modules do LiveKit não podem ser carregados ali. O template tem o **src/app/\_layout.web.tsx** para esse caso. Mantenha este arquivo e não importe `@livekit/react-native` em um arquivo de layout sem uma versão web.
+
+{/* ia-translate: true */}

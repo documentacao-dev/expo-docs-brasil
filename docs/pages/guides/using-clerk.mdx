@@ -1,6 +1,6 @@
 ---
-title: Using Clerk
-description: Learn how to add Clerk authentication and user management in your Expo and React Native projects.
+title: Usando o Clerk
+description: Aprenda a adicionar autenticação e gerenciamento de usuários com o Clerk nos seus projetos Expo e React Native.
 platforms: ['android', 'ios', 'web']
 ---
 
@@ -14,46 +14,46 @@ import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon';
 
 <TabsGroup>
 
-[Clerk](https://clerk.com/expo-authentication) is an authentication and user management platform that provides sign-up, sign-in, multi-factor authentication, social sign-in, organizations, and a hosted user database. The [`@clerk/expo`](https://www.npmjs.com/package/@clerk/expo) SDK gives you React hooks, control components, hosted authentication, and prebuilt native UI components that render with Jetpack Compose on Android and SwiftUI on iOS.
+[Clerk](https://clerk.com/expo-authentication) é uma plataforma de autenticação e gerenciamento de usuários que oferece cadastro, login, autenticação multifator, login com redes sociais, organizações e um banco de dados de usuários hospedado. O SDK [`@clerk/expo`](https://www.npmjs.com/package/@clerk/expo) oferece hooks do React, components de controle, autenticação hospedada e components de UI nativos prontos, que são renderizados com Jetpack Compose no Android e SwiftUI no iOS.
 
-This guide shows you how to install `@clerk/expo`, wrap your app in `<ClerkProvider>`, and choose the integration approach that fits your project. It targets `@clerk/expo` 4.x, which supports Expo SDK 54 and later.
+Este guia mostra como instalar o `@clerk/expo`, envolver seu app em `<ClerkProvider>` e escolher a abordagem de integração que combina com o seu projeto. Ele usa como referência o `@clerk/expo` 4.x, que oferece suporte ao Expo SDK 54 e versões posteriores.
 
-## Choose your integration approach
+## Escolha sua abordagem de integração \{#choose-your-integration-approach}
 
-`@clerk/expo` supports three approaches. Pick the one that matches your needs. You can change later without rewriting your app.
+O `@clerk/expo` oferece três abordagens. Escolha a que atende às suas necessidades. Você pode trocar depois sem reescrever o seu app.
 
-| Approach              | What you build                                                                                | Runs in Expo Go | Best for                                                       |
+| Abordagem             | O que você constrói                                                                           | Roda no Expo Go | Ideal para                                                       |
 | --------------------- | --------------------------------------------------------------------------------------------- | --------------- | -------------------------------------------------------------- |
-| Hosted authentication | A button that opens Clerk's Account Portal in a browser authentication session                | <YesIcon />     | The fastest setup, with every method enabled in your dashboard |
-| Native UI components  | Drop in `<AuthView />`, `<UserButton />`, and `<UserProfileView />` from `@clerk/expo/native` | <NoIcon />      | A complete native sign-in and account management UI            |
-| Custom flow           | Your own React Native screens that call hooks such as `useSignUp()` and `useSignIn()`         | <YesIcon />     | Maximum UI control                                             |
+| Autenticação hospedada | Um botão que abre o Account Portal do Clerk em uma sessão de autenticação no browser         | <YesIcon />     | A configuração mais rápida, com todos os métodos habilitados no seu dashboard |
+| Components de UI nativos | Adicione `<AuthView />`, `<UserButton />` e `<UserProfileView />` de `@clerk/expo/native` | <NoIcon />      | Uma interface nativa completa de login e gerenciamento de conta |
+| Fluxo personalizado   | Suas próprias telas React Native que chamam hooks como `useSignUp()` e `useSignIn()`         | <YesIcon />     | Controle máximo da UI                                          |
 
-> **info** The native UI components in `@clerk/expo/native` are currently in beta. They render with Jetpack Compose on Android and SwiftUI on iOS and they synchronize the signed-in session back to the JavaScript SDK so all `@clerk/expo` hooks (such as `useAuth()` and `useUser()`) stay in sync.
+> **info** Os components de UI nativos em `@clerk/expo/native` estão atualmente em beta. Eles são renderizados com Jetpack Compose no Android e SwiftUI no iOS e sincronizam a sessão autenticada de volta para o SDK JavaScript, para que todos os hooks do `@clerk/expo` (como `useAuth()` e `useUser()`) continuem sincronizados.
 
-## Prerequisites
+## Pré-requisitos \{#prerequisites}
 
 <Prerequisites>
-  <Requirement title="Create a Clerk account and application">
-    Sign up at the [Clerk Dashboard](https://dashboard.clerk.com/) and create an application.
+  <Requirement title="Crie uma conta e um app no Clerk">
+    Cadastre-se no [Clerk Dashboard](https://dashboard.clerk.com/) e crie um app.
   </Requirement>
-  <Requirement title="Enable the Native API">
-    Open the [Native applications](https://dashboard.clerk.com/last-active?path=native-applications) page in the Clerk Dashboard and ensure **Native API** is on. This is required for any Expo integration that uses `@clerk/expo`.
+  <Requirement title="Habilite a Native API">
+    Abra a página [Native applications](https://dashboard.clerk.com/last-active?path=native-applications) no Clerk Dashboard e confirme que a **Native API** está ativada. Isso é obrigatório para qualquer integração do Expo que use `@clerk/expo`.
   </Requirement>
-  <Requirement title="Use Expo SDK 53 or later">
-    `@clerk/expo` Core 3 has a peer dependency of `expo: >=53 <56`.
+  <Requirement title="Use o Expo SDK 53 ou mais recente">
+    `@clerk/expo` Core 3 tem uma peer dependency de `expo: >=53 <56`.
   </Requirement>
-  <Requirement title="Use a development build for native features">
-    The native UI components and the native sign-in hooks require a development build. The hosted authentication and custom flow approaches also work in Expo Go.
+  <Requirement title="Use um development build para recursos nativos">
+    Os components de UI nativos e os hooks de login nativos exigem um development build. As abordagens de autenticação hospedada e de fluxo personalizado também funcionam no Expo Go.
   </Requirement>
 </Prerequisites>
 
-## Install and configure Clerk
+## Instale e configure o Clerk \{#install-and-configure-clerk}
 
 <Step label="1">
 
-### Install `@clerk/expo` and `expo-secure-store`
+### Instale `@clerk/expo` e `expo-secure-store` \{#install-clerkexpo-and-expo-secure-store}
 
-Use `npx expo install` so versions match your Expo SDK:
+Use `npx expo install` para que as versões combinem com o seu Expo SDK:
 
 <Terminal
   cmd={{
@@ -64,9 +64,9 @@ Use `npx expo install` so versions match your Expo SDK:
   }}
 />
 
-`expo-secure-store` is a peer dependency. Clerk uses it through `@clerk/expo/token-cache` to encrypt session tokens with the iOS Keychain and the Android Keystore.
+O `expo-secure-store` é uma peer dependency. O Clerk o usa por meio de `@clerk/expo/token-cache` para criptografar os tokens de sessão com o Keychain do iOS e o Android Keystore.
 
-For hosted authentication, also install the packages Clerk uses to open the browser authentication session:
+Para a autenticação hospedada, também instale os pacotes que o Clerk usa para abrir a sessão de autenticação no browser:
 
 <Terminal
   cmd={{
@@ -77,7 +77,7 @@ For hosted authentication, also install the packages Clerk uses to open the brow
   }}
 />
 
-If you plan to add native Sign in with Google buttons to a custom flow, install `@clerk/expo-google-signin` and `expo-crypto`:
+Se você pretende adicionar botões nativos de Sign in with Google a um fluxo personalizado, instale `@clerk/expo-google-signin` e `expo-crypto`:
 
 <Terminal
   cmd={{
@@ -88,7 +88,7 @@ If you plan to add native Sign in with Google buttons to a custom flow, install 
   }}
 />
 
-For native Sign in with Apple buttons, install both `expo-apple-authentication` and `expo-crypto`:
+Para botões nativos de Sign in with Apple, instale `expo-apple-authentication` e `expo-crypto`:
 
 <Terminal
   cmd={{
@@ -99,15 +99,15 @@ For native Sign in with Apple buttons, install both `expo-apple-authentication` 
   }}
 />
 
-You do not need any of these extra packages if you only use `<AuthView />` from `@clerk/expo/native`, since the component handles social sign-in flows internally.
+Você não precisa de nenhum desses pacotes extras se usar apenas o `<AuthView />` de `@clerk/expo/native`, já que o component trata os fluxos de login com redes sociais internamente.
 
 </Step>
 
 <Step label="2">
 
-### Verify the config plugins
+### Verifique os config plugins \{#verify-the-config-plugins}
 
-Add `@clerk/expo` and `expo-secure-store` to the `plugins` array in your [app config](/workflow/configuration/). If your project uses a static **app.json** and you installed the packages with `npx expo install`, Expo has already added them:
+Adicione `@clerk/expo` e `expo-secure-store` ao array `plugins` na sua [app config](/workflow/configuration/). Se o seu projeto usa um **app.json** estático e você instalou os pacotes com `npx expo install`, o Expo já os adicionou:
 
 ```json app.json
 {
@@ -117,31 +117,31 @@ Add `@clerk/expo` and `expo-secure-store` to the `plugins` array in your [app co
 }
 ```
 
-The `@clerk/expo` plugin adds the Apple Sign In entitlement (disable it with the `appleSignIn: false` plugin option if your app doesn't use it), registers the Android intent filter for the hosted authentication callback, and applies the Android packaging fixes required by the underlying `clerk-android` SDK. If you use the native Sign in with Google buttons, also add the `@clerk/expo-google-signin` plugin alongside it.
+O plugin `@clerk/expo` adiciona o entitlement do Apple Sign In (desative-o com a opção de plugin `appleSignIn: false` se o seu app não o usar), registra o intent filter do Android para o callback da autenticação hospedada e aplica as correções de empacotamento do Android exigidas pelo SDK `clerk-android` subjacente. Se você usar os botões nativos de Sign in with Google, adicione também o plugin `@clerk/expo-google-signin` junto com ele.
 
-Hosted authentication derives its default callback from the `android.package` and `ios.bundleIdentifier` values in your app config. Before you create a production build, add the app on the [Native applications](https://dashboard.clerk.com/last-active?path=native-applications) page in the Clerk Dashboard with the same Android package name and iOS bundle identifier, since production instances validate the callback against the registered values.
+A autenticação hospedada define o callback padrão a partir dos valores `android.package` e `ios.bundleIdentifier` da sua app config. Antes de criar um build de produção, adicione o app na página [Native applications](https://dashboard.clerk.com/last-active?path=native-applications) do Clerk Dashboard, com o mesmo nome de pacote Android e o mesmo bundle identifier do iOS, já que as instâncias de produção validam o callback contra os valores registrados.
 
 </Step>
 
 <Step label="3">
 
-### Add your Clerk Publishable Key
+### Adicione sua Publishable Key do Clerk \{#add-your-clerk-publishable-key}
 
-Copy your Publishable Key from the [API keys](https://dashboard.clerk.com/last-active?path=api-keys) page in the Clerk Dashboard, then add it to a **.env** file in the root of your project:
+Copie sua Publishable Key da página [API keys](https://dashboard.clerk.com/last-active?path=api-keys) do Clerk Dashboard e adicione-a a um arquivo **.env** na raiz do projeto:
 
 ```text .env
 EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_your-key-here
 ```
 
-The `EXPO_PUBLIC_` prefix is required because [Expo inlines these values at build time](/guides/environment-variables/#reading-environment-variables-from-env-files) so they are available in your JavaScript bundle. Clerk's Publishable Key is safe to expose. **Do not** put Secret Keys behind the `EXPO_PUBLIC_` prefix.
+O prefixo `EXPO_PUBLIC_` é obrigatório porque o [Expo insere esses valores no momento do build](/guides/environment-variables/#reading-environment-variables-from-env-files), para que fiquem disponíveis no bundle JavaScript. A Publishable Key do Clerk pode ser exposta sem problemas. **Não** coloque Secret Keys atrás do prefixo `EXPO_PUBLIC_`.
 
 </Step>
 
 <Step label="4">
 
-### Wrap your app in `<ClerkProvider>`
+### Envolva seu app em `<ClerkProvider>` \{#wrap-your-app-in-clerkprovider}
 
-In your root layout file (**src/app/\_layout.tsx** with Expo Router), wrap your app in `<ClerkProvider>` and pass the Publishable Key. Passing `tokenCache` explicitly is recommended:
+No seu arquivo de layout raiz (**src/app/\_layout.tsx** com o Expo Router), envolva seu app em `<ClerkProvider>` e passe a Publishable Key. Recomenda-se passar `tokenCache` explicitamente:
 
 ```tsx src/app/_layout.tsx
 import { ClerkProvider } from '@clerk/expo';
@@ -163,21 +163,21 @@ export default function RootLayout() {
 }
 ```
 
-In Core 3, `publishableKey` is required on `<ClerkProvider>` for Expo apps. Environment variables inside **node_modules** are not inlined during production React Native builds, so the prop must be passed explicitly.
+No Core 3, `publishableKey` é obrigatório no `<ClerkProvider>` para apps Expo. Variáveis de ambiente dentro de **node_modules** não são inseridas durante os builds de produção do React Native, então a prop precisa ser passada explicitamente.
 
-`tokenCache` from `@clerk/expo/token-cache` persists the user's session across app restarts using `expo-secure-store`. Passing it explicitly makes the dependency clear and lets you swap in a custom cache implementation later.
+O `tokenCache` de `@clerk/expo/token-cache` mantém a sessão do usuário entre reinícios do app usando `expo-secure-store`. Passá-lo explicitamente deixa a dependência clara e permite trocar depois por uma implementação de cache personalizada.
 
 </Step>
 
-## Add authentication
+## Adicione autenticação \{#add-authentication}
 
-The next step depends on which approach you chose. The tabs below show the minimum code for each.
+O próximo passo depende da abordagem que você escolheu. As abas abaixo mostram o código mínimo de cada uma.
 
 <Tabs tabs={['Hosted authentication', 'Native UI components', 'Custom flow']}>
 
 <Tab>
 
-Hosted authentication opens Clerk's [Account Portal](https://clerk.com/docs/guides/account-portal/overview) in a browser authentication session over your app. Users can complete any sign-in or sign-up method enabled for your Clerk application, and the SDK activates the resulting session in your app. Call `startHostedAuth()` from the `useHostedAuth()` hook:
+A autenticação hospedada abre o [Account Portal](https://clerk.com/docs/guides/account-portal/overview) do Clerk em uma sessão de autenticação no browser, sobre o seu app. Os usuários podem concluir qualquer método de login ou cadastro habilitado para o seu app no Clerk, e o SDK ativa a sessão resultante no seu app. Chame `startHostedAuth()` a partir do hook `useHostedAuth()`:
 
 ```tsx src/app/index.tsx
 import { useAuth } from '@clerk/expo';
@@ -212,19 +212,19 @@ export default function MainScreen() {
 }
 ```
 
-After authentication completes, the SDK closes the browser session, activates the new session, and updates `useAuth()` with the signed-in state. The browser doesn't retain a separate active session.
+Depois que a autenticação é concluída, o SDK fecha a sessão do browser, ativa a nova sessão e atualiza o `useAuth()` com o estado de usuário autenticado. O browser não mantém uma sessão ativa separada.
 
-`startHostedAuth()` opens the sign-in page by default and accepts `mode: 'sign-in' | 'sign-up'`. It resolves with a `null` `createdSessionId` when the user dismisses the browser without finishing, and throws when authentication fails.
+O `startHostedAuth()` abre a página de login por padrão e aceita `mode: 'sign-in' | 'sign-up'`. Ele resolve com `createdSessionId` igual a `null` quando o usuário fecha o browser sem concluir, e lança um erro quando a autenticação falha.
 
-This approach works in Expo Go, where Expo supplies a development callback. In a development or production build, the callback is derived from your iOS bundle identifier or Android package name, so keep the `@clerk/expo` config plugin in your app config and rebuild the native project after changing either identifier.
+Essa abordagem funciona no Expo Go, onde o Expo fornece um callback de desenvolvimento. Em um development build ou build de produção, o callback é derivado do seu bundle identifier do iOS ou do nome de pacote Android, então mantenha o config plugin do `@clerk/expo` na sua app config e recompile o projeto nativo sempre que alterar um desses identificadores.
 
-Account Portal runs in a browser, so social sign-in uses each provider's web OAuth flow rather than the native one. See the [hosted authentication guide](https://clerk.com/docs/expo/guides/account-portal/hosted-auth) for production credential requirements and troubleshooting.
+O Account Portal roda no browser, então o login com redes sociais usa o fluxo OAuth web de cada provedor, e não o nativo. Veja o [guia de autenticação hospedada](https://clerk.com/docs/expo/guides/account-portal/hosted-auth) para os requisitos de credenciais de produção e a solução de problemas.
 
 </Tab>
 
 <Tab>
 
-`<AuthView />` renders a complete native sign-in and sign-up interface that handles email, phone, passkeys, multi-factor authentication, and any social connection enabled in the Clerk Dashboard. It renders inline in your React Native view hierarchy, so you can place it in a modal, a route, or a full-screen view. The following example opens it in a modal:
+O `<AuthView />` renderiza uma interface completa de login e cadastro nativa, que cuida de e-mail, telefone, passkeys, autenticação multifator e qualquer conexão social habilitada no Clerk Dashboard. Ele é renderizado inline na hierarquia de views do React Native, então você pode colocá-lo em um modal, em uma rota ou em uma view de tela cheia. O exemplo a seguir o abre em um modal:
 
 ```tsx src/app/index.tsx
 import { useAuth } from '@clerk/expo';
@@ -255,17 +255,17 @@ export default function MainScreen() {
 }
 ```
 
-After the user signs in, the native session is synchronized back to the JavaScript SDK, so `useAuth()` and `useUser()` reflect the signed-in state. Pass `treatPendingAsSignedOut: false` to `useAuth()` so pending [session tasks](https://clerk.com/docs/guides/development/custom-flows/authentication/session-tasks) are not treated as signed out.
+Depois que o usuário faz login, a sessão nativa é sincronizada de volta para o SDK JavaScript, então o `useAuth()` e o `useUser()` refletem o estado autenticado. Passe `treatPendingAsSignedOut: false` para o `useAuth()` para que as [session tasks](https://clerk.com/docs/guides/development/custom-flows/authentication/session-tasks) pendentes não sejam tratadas como deslogadas.
 
-> **warning** Keep the `<Modal>` that contains `<AuthView />` mounted at the same level as your signed-in and signed-out content. If you render it only inside signed-out content, auth state can change while session tasks are still pending, and your conditional render unmounts the modal too early.
+> **warning** Mantenha o `<Modal>` que contém o `<AuthView />` montado no mesmo nível do conteúdo autenticado e do não autenticado. Se você o renderizar apenas dentro do conteúdo não autenticado, o estado de autenticação pode mudar enquanto as session tasks ainda estão pendentes, e a renderização condicional desmontará o modal cedo demais.
 
-`<AuthView />` accepts `mode="signIn" | "signUp" | "signInOrUp"` (the default), an `isDismissible` boolean that controls the native dismiss button, and an `onDismiss` callback. When users must authenticate before continuing, render it as a full-screen view with `isDismissible={false}` instead of in a modal.
+O `<AuthView />` aceita `mode="signIn" | "signUp" | "signInOrUp"` (o padrão), uma prop booleana `isDismissible` que controla o botão nativo de fechar e um callback `onDismiss`. Quando os usuários precisarem se autenticar antes de continuar, renderize-o como uma view de tela cheia com `isDismissible={false}`, em vez de em um modal.
 
-`<UserButton />` takes no props. It displays the signed-in user's profile image or initials and opens the native `<UserProfileView />` when tapped, where users can manage personal information, security settings, and sign out.
+O `<UserButton />` não recebe props. Ele exibe a imagem de perfil ou as iniciais do usuário autenticado e abre o `<UserProfileView />` nativo ao ser tocado, onde os usuários podem gerenciar informações pessoais, configurações de segurança e sair da conta.
 
-`<AuthView />` automatically shows sign-in buttons for any social connections enabled in the Clerk Dashboard and handles the flows internally, so you don't need `expo-crypto` or the native sign-in hooks. Native OAuth still requires credential setup in the Clerk Dashboard and provider consoles. Otherwise, the buttons appear but fail when tapped. Follow the Clerk Sign in with Google and Sign in with Apple guides linked at the bottom of this page.
+O `<AuthView />` mostra automaticamente botões de login para qualquer conexão social habilitada no Clerk Dashboard e trata os fluxos internamente, então você não precisa de `expo-crypto` nem dos hooks de login nativos. O OAuth nativo ainda exige a configuração de credenciais no Clerk Dashboard e nos consoles dos provedores. Caso contrário, os botões aparecem, mas falham ao serem tocados. Siga os guias do Clerk sobre Sign in with Google e Sign in with Apple, linkados no final desta página.
 
-This approach requires a development build because the components are backed by native modules:
+Essa abordagem exige um development build, porque os components são baseados em native modules:
 
 <Terminal
   cmd={{
@@ -312,7 +312,7 @@ This approach requires a development build because the components are backed by 
 
 <Tab>
 
-Build your own screens with the Core 3 hooks. This works in Expo Go. The following example uses `useSignUp()` to build an email and password sign-up form with email code verification:
+Crie suas próprias telas com os hooks do Core 3. Isso funciona no Expo Go. O exemplo a seguir usa `useSignUp()` para criar um formulário de cadastro com e-mail e senha e verificação por código enviado por e-mail:
 
 ```tsx src/app/index.tsx
 import { useAuth, useSignUp } from '@clerk/expo';
@@ -399,9 +399,9 @@ export default function MainScreen() {
 }
 ```
 
-In Core 3, methods such as `signUp.password()` and `signUp.verifications.verifyEmailCode()` return `{ error }` instead of throwing for validation errors. When verification completes the sign-up, `signUp.finalize()` converts it into an active session and updates `useAuth()` with the signed-in state.
+No Core 3, métodos como `signUp.password()` e `signUp.verifications.verifyEmailCode()` retornam `{ error }` em vez de lançar exceções para erros de validação. Quando a verificação conclui o cadastro, `signUp.finalize()` o converte em uma sessão ativa e atualiza o `useAuth()` com o estado autenticado.
 
-The corresponding sign-in flow uses `useSignIn()`, where `finalize()` accepts a `navigate` callback so you can handle [session tasks](https://clerk.com/docs/guides/development/custom-flows/authentication/session-tasks) before redirecting:
+O fluxo de login correspondente usa `useSignIn()`, em que `finalize()` aceita um callback `navigate`, para que você possa tratar as [session tasks](https://clerk.com/docs/guides/development/custom-flows/authentication/session-tasks) antes de redirecionar:
 
 ```tsx
 import { useSignIn } from '@clerk/expo';
@@ -431,17 +431,17 @@ export default function SignInScreen() {
 }
 ```
 
-To add native Sign in with Google and Sign in with Apple buttons to your custom screens, use the `useSignInWithGoogle()` hook from `@clerk/expo/google` and the `useSignInWithApple()` hook from `@clerk/expo/apple`. Both return a start method (`startGoogleAuthenticationFlow()` and `startAppleAuthenticationFlow()`) that resolves with `{ createdSessionId, setActive }`.
+Para adicionar botões nativos de Sign in with Google e Sign in with Apple às suas telas personalizadas, use o hook `useSignInWithGoogle()` de `@clerk/expo/google` e o hook `useSignInWithApple()` de `@clerk/expo/apple`. Ambos retornam um método de início (`startGoogleAuthenticationFlow()` e `startAppleAuthenticationFlow()`) que resolve com `{ createdSessionId, setActive }`.
 
-Both hooks use native modules, so they require a development build and the packages from the install step. `useSignInWithGoogle()` also needs the `@clerk/expo-google-signin` config plugin. On iOS, App Store Guideline 4.8 requires that any app offering third-party social sign-in must also offer Sign in with Apple. Follow the Clerk guides linked at the bottom of this page to register your credentials in the Clerk Dashboard and the provider consoles.
+Os dois hooks usam native modules, então exigem um development build e os pacotes da etapa de instalação. O `useSignInWithGoogle()` também precisa do config plugin `@clerk/expo-google-signin`. No iOS, a Diretriz 4.8 da App Store exige que qualquer app que ofereça login social de terceiros também ofereça Sign in with Apple. Siga os guias do Clerk linkados no final desta página para registrar suas credenciais no Clerk Dashboard e nos consoles dos provedores.
 
 </Tab>
 
 </Tabs>
 
-## Read the signed-in user
+## Leia o usuário autenticado \{#read-the-signed-in-user}
 
-Anywhere in your app, use `useUser()` and `useAuth()` to read user data, plus `<Show>` and `useClerk()` to protect content and sign out:
+Em qualquer lugar do seu app, use `useUser()` e `useAuth()` para ler os dados do usuário, além de `<Show>` e `useClerk()` para proteger conteúdo e sair da conta:
 
 ```tsx
 import { Show, useClerk, useUser } from '@clerk/expo';
@@ -470,15 +470,15 @@ export default function HomeScreen() {
 }
 ```
 
-`<Show>` replaces the legacy `<SignedIn>`, `<SignedOut>`, and `<Protect>` components from earlier versions of the SDK. It also accepts `when={{ role: '...' }}`, `when={{ permission: '...' }}`, and other authorization predicates.
+O `<Show>` substitui os components legados `<SignedIn>`, `<SignedOut>` e `<Protect>` de versões anteriores do SDK. Ele também aceita `when={{ role: '...' }}`, `when={{ permission: '...' }}` e outros predicados de autorização.
 
-## Run the app
+## Rode o app \{#run-the-app}
 
 <Tabs tabs={['Expo Go', 'Android', 'iOS']}>
 
 <Tab>
 
-For the hosted authentication and custom flow approaches, run the following command and open the project in Expo Go:
+Para as abordagens de autenticação hospedada e de fluxo personalizado, rode o comando a seguir e abra o projeto no Expo Go:
 
 <Terminal
   cmd={{
@@ -519,55 +519,57 @@ For the hosted authentication and custom flow approaches, run the following comm
 
 </Tabs>
 
-## Next steps
+## Próximos passos \{#next-steps}
 
 <BoxLink
-  title="Clerk Expo quickstart"
-  description="Step-by-step instructions for setting up each of the three integration approaches, with companion repositories on GitHub."
+  title="Quickstart do Clerk Expo"
+  description="Instruções passo a passo para configurar cada uma das três abordagens de integração, com repositórios de apoio no GitHub."
   href="https://clerk.com/docs/expo/getting-started/quickstart"
   Icon={BookOpen02Icon}
 />
 
 <BoxLink
-  title="Hosted authentication"
-  description="Use Clerk's Account Portal to sign users in and up from your Expo app, with callbacks, cancellation handling, and production setup."
+  title="Autenticação hospedada"
+  description="Use o Account Portal do Clerk para autenticar e cadastrar usuários no seu app Expo, com callbacks, tratamento de cancelamento e configuração de produção."
   href="https://clerk.com/docs/expo/guides/account-portal/hosted-auth"
   Icon={BookOpen02Icon}
 />
 
 <BoxLink
-  title="Native components reference"
-  description="API reference for AuthView, UserButton, and UserProfileView, including configuration, theming, and platform requirements."
+  title="Referência dos components nativos"
+  description="Referência da API de AuthView, UserButton e UserProfileView, incluindo configuração, temas e requisitos de plataforma."
   href="https://clerk.com/docs/reference/expo/native-components/overview"
   Icon={BookOpen02Icon}
 />
 
 <BoxLink
   title="Sign in with Google"
-  description="Set up native Sign in with Google for Android and iOS with the Clerk Dashboard and the Google Cloud Console."
+  description="Configure o Sign in with Google nativo para Android e iOS no Clerk Dashboard e no Google Cloud Console."
   href="https://clerk.com/docs/expo/guides/configure/auth-strategies/sign-in-with-google"
   Icon={BookOpen02Icon}
 />
 
 <BoxLink
   title="Sign in with Apple"
-  description="Set up native Sign in with Apple to satisfy App Store Guideline 4.8."
+  description="Configure o Sign in with Apple nativo para atender à Diretriz 4.8 da App Store."
   href="https://clerk.com/docs/expo/guides/configure/auth-strategies/sign-in-with-apple"
   Icon={BookOpen02Icon}
 />
 
 <BoxLink
-  title="Protect content and read user data"
-  description="Use Clerk's hooks and Show component to protect routes and access user data in your Expo app."
+  title="Proteja conteúdo e leia dados do usuário"
+  description="Use os hooks do Clerk e o component Show para proteger rotas e acessar dados do usuário no seu app Expo."
   href="https://clerk.com/docs/expo/guides/users/reading"
   Icon={BookOpen02Icon}
 />
 
 <BoxLink
-  title="Deploy an Expo app to production with Clerk"
-  description="Configure production credentials, allowlist mobile SSO redirects, and ship with Expo Build."
+  title="Faça o deploy de um app Expo em produção com o Clerk"
+  description="Configure credenciais de produção, libere os redirects de SSO mobile na lista de permitidos e publique com o Expo Build."
   href="https://clerk.com/docs/guides/development/deployment/expo"
   Icon={BookOpen02Icon}
 />
 
 </TabsGroup>
+
+{/* ia-translate: true */}
