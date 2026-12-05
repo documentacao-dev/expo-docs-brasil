@@ -21,7 +21,7 @@ Siga os passos abaixo se você já tem um projeto e quer adicionar o Expo Router
 
 <Step label="1">
 
-### Instale as dependências
+### Instale as dependências \{#install-dependencies}
 
 Você precisará instalar as seguintes dependências:
 
@@ -90,7 +90,7 @@ No SDK 58 e posteriores, `expo-symbols` e `@expo/ui` são peer dependencies opci
 
 <Step label="2">
 
-### Configure o ponto de entrada
+### Configure o ponto de entrada \{#setup-entry-point}
 
 Para a propriedade `main`, use `expo-router/entry` como valor no **package.json**. O arquivo cliente inicial é o [**src/app/\_layout.tsx**](/router/reference/src-directory/) (ou o [**app/\_layout.tsx**](/router/basics/navigation-layouts/#root-layout), se você não usar o diretório **src**).
 
@@ -137,7 +137,7 @@ Você pode criar um ponto de entrada personalizado no seu projeto Expo Router pa
 
 <Step label="3">
 
-### Altere a configuração do projeto
+### Altere a configuração do projeto \{#modify-project-configuration}
 
 Adicione um `scheme` de deep linking, adicione o [plugin de configuração do `expo-router`](/versions/latest/sdk/router/#configuration-in-app-config) e habilite as [typed routes](/router/reference/typed-routes/) na sua [app config](/workflow/configuration/):
 
@@ -157,7 +157,7 @@ Adicione um `scheme` de deep linking, adicione o [plugin de configuração do `e
 
 <Step label="4">
 
-### Altere o babel.config.js
+### Altere o babel.config.js \{#modify-babelconfigjs}
 
 Se o seu projeto tem um arquivo **babel.config.js**, certifique-se de usar o `babel-preset-expo` como `preset`. Se você não precisa de nenhuma configuração personalizada do Babel, pode excluir o arquivo por completo:
 
@@ -174,7 +174,7 @@ module.exports = function (api) {
 
 <Step label="5">
 
-### Configure os aliases de caminho
+### Configure os aliases de caminho \{#configure-path-aliases}
 
 Se você está usando o [diretório `src`](/router/reference/src-directory/), adicione aliases de caminho ao seu **tsconfig.json** para poder usar caminhos de import curtos, como `@/components/button`, em vez de caminhos relativos:
 
@@ -197,7 +197,7 @@ O alias `@/*` aponta para o diretório **src** no exemplo acima.
 
 <Step label="6">
 
-### Limpe o cache do bundler
+### Limpe o cache do bundler \{#clear-bundler-cache}
 
 Depois de atualizar a configuração, execute o comando a seguir para limpar o cache do bundler:
 

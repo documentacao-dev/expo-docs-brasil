@@ -13,7 +13,7 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
 Depois que você tiver algumas páginas no seu app e os layouts configurados, é hora de começar a navegar entre elas. Toda página no Expo Router tem uma URL por padrão, então você pode navegar entre páginas usando links e os mesmos padrões de URL que usa na web.
 
-## Fundamentos da navegação nativa com `useRouter`
+## Fundamentos da navegação nativa com `useRouter` \{#native-navigation-basics-with-userouter}
 
 Assim como no React Navigation, você pode chamar uma função a partir de um handler `onPress` para navegar até outra página. No Expo Router, você pode usar o hook `useRouter` para acessar as funções de navegação:
 
@@ -48,7 +48,7 @@ No Expo Router, você se refere às páginas pela URL ou pela posição relativa
   Icon={DocsLogo}
 />
 
-## Links e botões
+## Links e botões \{#links-and-buttons}
 
 A forma típica de criar um link para uma página no Expo Router é usar links como em apps web. O Expo Router tem um componente `Link` para navegar entre páginas, em que o `href` é a mesma rota que você usaria em `router.navigate`:
 
@@ -104,7 +104,7 @@ export default function Page() {
   Icon={RouterLogo}
 />
 
-## Rotas relativas
+## Rotas relativas \{#relative-routes}
 
 Você nem sempre precisa usar o caminho absoluto para uma rota. Usar caminhos que começam com `./` (para o diretório atual) ou `../` (para o diretório pai) navega em relação à rota atual.
 
@@ -118,7 +118,7 @@ Uma URL relativa é um prefixo de URL com `./`, como `./article` ou `./article/`
 router.navigate('./article');
 ```
 
-## Rotas dinâmicas e parâmetros de URL
+## Rotas dinâmicas e parâmetros de URL \{#dynamic-routes-and-url-parameters}
 
 <VideoBoxLink
   videoId="izZv6a99Roo"
@@ -175,7 +175,7 @@ export default function Page() {
 
 > **info** Alguns parâmetros são reservados para uso interno do Expo Router e do React Navigation. Você pode encontrá-los no guia [Usando parâmetros de URL](/router/reference/url-parameters/#reserved-parameters).
 
-### Passando parâmetros de query
+### Passando parâmetros de query \{#passing-query-parameters}
 
 Você pode especificar parâmetros de query na própria URL do link, ou como parâmetros adicionais no objeto `params`. Qualquer parâmetro que não corresponda ao nome da variável da rota dinâmica é equivalente a um parâmetro de query.
 
@@ -191,7 +191,7 @@ Você pode especificar parâmetros de query na própria URL do link, ou como par
 </Link>
 ```
 
-### Usando variáveis de rota dinâmica e parâmetros de query na página de destino
+### Usando variáveis de rota dinâmica e parâmetros de query na página de destino \{#using-dynamic-route-variables-and-query-parameters-in-the-destination-page}
 
 Todas as variáveis na URL do link ficam acessíveis para a página que recebe por meio do hook `useLocalSearchParams`. Esse hook retorna um objeto com todos os parâmetros da URL, incluindo os passados em `params`.
 
@@ -219,7 +219,7 @@ export default function Users() {
 }
 ```
 
-### Atualizando parâmetros de query sem navegar
+### Atualizando parâmetros de query sem navegar \{#updating-query-parameters-without-navigating}
 
 Parâmetros de query podem ser atualizados sem navegar para uma nova página. Isso pode ser feito com um `Link` que usa a mesma URL da página atual, mas com parâmetros de query atualizados, ou de forma imperativa.
 
@@ -238,7 +238,7 @@ Parâmetros de query podem ser atualizados sem navegar para uma nova página. Is
   Icon={RouterLogo}
 />
 
-## Redirecionamentos
+## Redirecionamentos \{#redirects}
 
 Você pode redirecionar imediatamente para outra rota a partir de uma página ou layout com o componente `Redirect`. Isso funciona como a função de navegação imperativa `replace`. Um redirecionamento navega para a nova rota sem renderizar a página atual.
 
@@ -250,7 +250,7 @@ export default function Page() {
 }
 ```
 
-## Pré-carregamento
+## Pré-carregamento \{#prefetching}
 
 A prop `prefetch` em um componente `<Link />` habilita o pré-carregamento da tela de destino quando o componente é renderizado. Isso permite uma navegação mais rápida, preparando a tela antecipadamente.
 
@@ -273,7 +273,7 @@ Quando uma tela é pré-carregada em um navegador de stack, ela terá algumas li
 - Ela não pode atualizar opções com `useNavigation().setOptions()`.
 - Ela não pode ouvir eventos do navegador (por exemplo, focus, tabPress e assim por diante).
 
-O objeto de navegação será atualizado quando você navegar até a tela. Assim, se você tem um event listener em um hook `useEffect` e depende de `navigation`, ele adicionará os listeners quando a tela for acessada:
+O objeto de navegação será atualizado quando você navegar até a tela. Assim, se você tem um event listener em um hook useEffect e depende de navigation, ele adicionará os listeners quando a tela for acessada:
 
 ```tsx
 const navigation = useNavigation();
@@ -299,7 +299,7 @@ if (navigation.isFocused()) {
 }
 ```
 
-## Deep links
+## Deep links \{#deep-links}
 
 Deep linking é quando uma URL abre uma página específica do seu app. O Expo Router oferece suporte a deep linking por padrão, então você pode criar um link para qualquer página do seu app com uma URL vinda de fora do app, assim como faria dentro do app com `Link`. Isso é especialmente útil para compartilhar links para páginas específicas do seu app.
 
@@ -317,7 +317,7 @@ Supondo que o seu `scheme` seja `myapp`, aqui estão alguns exemplos de como voc
 
 Com app links e universal links, você também pode criar links para o seu app com uma URL `https`. Para mais informações, veja [Universal linking](/linking/overview/#universal-linking).
 
-## Rotas âncora
+## Rotas âncora \{#anchor-routes}
 
 Ao abrir um deep link para uma página do seu app, provavelmente você vai querer que a navegação de volta funcione como se o usuário tivesse chegado à página a partir da sua página inicial. Para isso, você pode especificar uma configuração `anchor`, que define a página de um layout que deve ser carregada antes da página do deep link.
 

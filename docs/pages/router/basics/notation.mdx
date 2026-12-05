@@ -9,21 +9,21 @@ import { FileTree } from '~/ui/components/FileTree';
 
 Quando você olha dentro do diretório **src/app** em um projeto típico do Expo Router, vê muito mais do que simples nomes de arquivos e diretórios. O que significam os parênteses e os colchetes? Vamos entender o significado da notação do roteamento baseado em arquivos e como ela permite definir padrões de navegação complexos.
 
-## Tipos de notação de rota
+## Tipos de notação de rota \{#types-of-route-notation}
 
-### Nomes simples/sem notação
+### Nomes simples/sem notação \{#simple-namesno-notation}
 
 <FileTree files={[['src/app/home.tsx'], ['src/app/feed/favorites.tsx']]} />
 
 Nomes comuns de arquivos e diretórios, sem nenhuma notação, indicam _rotas estáticas_. A URL corresponde exatamente ao que aparece na árvore de arquivos. Assim, um arquivo chamado **favorites.tsx** dentro do diretório **feed** terá a URL `/feed/favorites`.
 
-### Colchetes
+### Colchetes \{#square-brackets}
 
 <FileTree files={[['src/app/[userName].tsx'], ['src/app/products/[productId]/index.tsx']]} />
 
 Se você vir colchetes em um nome de arquivo ou de diretório, está diante de uma _rota dinâmica_. O nome da rota inclui um parâmetro que pode ser usado na hora de renderizar a página. O parâmetro pode estar em um nome de diretório ou de arquivo. Por exemplo, um arquivo chamado **[userName].tsx** vai corresponder a `/evanbacon`, `/expo` ou qualquer outro nome de usuário. Depois, você pode acessar esse parâmetro com o hook `useLocalSearchParams` dentro da página, usando-o para carregar os dados desse usuário específico.
 
-### Parênteses
+### Parênteses \{#parentheses}
 
 <FileTree files={[['src/app/(home)/index.tsx'], ['src/app/(home)/settings.tsx']]} />
 
@@ -31,13 +31,13 @@ Um diretório com o nome entre parênteses indica um _grupo de rotas_. Esses dir
 
 Grupos de rotas podem ser úteis para organização simples, mas costumam se tornar mais importantes para definir relações complexas entre rotas.
 
-### Arquivos index.tsx
+### Arquivos index.tsx \{#indextsx-files}
 
 <FileTree files={[['src/app/(home)/index.tsx'], ['src/app/profile/index.tsx']]} />
 
 Assim como na web, um arquivo **index.tsx** indica a rota padrão de um diretório. Por exemplo, um arquivo chamado **profile/index.tsx** vai corresponder a `/profile`. Um arquivo chamado **(home)/index.tsx** vai corresponder a `/`, tornando-se, efetivamente, a rota padrão de todo o seu app.
 
-### Arquivos \_layout.tsx
+### Arquivos \_layout.tsx \{#_layouttsx-files}
 
 <FileTree
   files={[['src/app/\_layout.tsx'], ['src/app/(home)/\_layout.tsx'], ['src/app/feed/\_layout.tsx']]}
@@ -47,7 +47,7 @@ Os arquivos **\_layout.tsx** são arquivos especiais que não são páginas em s
 
 As rotas de layout são renderizadas antes das rotas de página dentro do seu diretório. Isso significa que o **\_layout.tsx** diretamente dentro do diretório **src/app** é renderizado antes de qualquer outra coisa no app, e é onde você coloca o código de inicialização que antes podia ficar em um arquivo **App.jsx**.
 
-### Sinal de mais
+### Sinal de mais \{#plus-sign}
 
 <FileTree
   files={[
@@ -67,7 +67,7 @@ Rotas que incluem um `+` têm um significado especial para o Expo Router e são 
 
 > **warning** Alguns nomes de caminhos, como `/assets`, são reservados pelo Metro e pelo Expo Router. Evite usá-los em rotas. Veja [Caminhos reservados](/router/reference/reserved-paths/) para a lista completa.
 
-## Notação de rotas aplicada
+## Notação de rotas aplicada \{#route-notation-applied}
 
 Considere a seguinte estrutura de arquivos do projeto para identificar os diferentes tipos de rotas representados:
 

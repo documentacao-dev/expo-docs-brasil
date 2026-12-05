@@ -1,7 +1,7 @@
 ---
-title: Using e2e
-sidebar_title: Using e2e
-description: Learn how to test your Expo app with e2e, an open source end-to-end testing framework, on an Android Emulator or iOS Simulator.
+title: Usando o e2e
+sidebar_title: Usando o e2e
+description: Saiba como testar seu app Expo com o e2e, um framework open source de testes end-to-end, em um Android Emulator ou iOS Simulator.
 hasVideoLink: true
 ---
 
@@ -15,44 +15,45 @@ import { Step } from '~/ui/components/Step';
 import { Tab, Tabs } from '~/ui/components/Tabs';
 import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
-[e2e](https://e2e.com/docs) is an open source end-to-end (E2E) testing framework. It runs tests on an Android Emulator or iOS Simulator through [agent-device](/agents/agent-device/). A test can combine two kinds of steps:
+O [e2e](https://e2e.com/docs) é um framework open source de testes end-to-end (E2E). Ele executa testes em um Android Emulator ou iOS Simulator por meio do [agent-device](/agents/agent-device/). Um teste pode combinar dois tipos de passos:
 
-- **Exact steps** to find an element with a locator, act on it, and assert the result, like other E2E frameworks.
-- **Agent steps** to describe a goal in plain language and an AI model decides what to tap. e2e records the actions and replays them on later runs without a model call.
+- **Passos exatos** para encontrar um elemento com um localizador, interagir com ele e verificar o resultado, como em outros frameworks E2E.
+- **Passos de agente** para descrever um objetivo em linguagem natural, e um modelo de IA decide em que tocar. O e2e registra as ações e as reproduz em execuções posteriores, sem chamar um modelo.
 
-This guide shows how to set up e2e in an Expo project and run it on your computer.
+Este guia mostra como configurar o e2e em um projeto Expo e executá-lo no seu computador.
 
 <VideoBoxLink
   videoId="2OFB4B7Vy10"
-  title="Introduction to Verification Engineering"
-  description="Set up e2e on your computer, then run it on each pull request with Expo Workflows and Expo Simulators."
+  title="Introdução à engenharia de verificação"
+  description="Configure o e2e no seu computador e depois execute-o em cada pull request com Expo Workflows e Expo Simulators."
 />
 
 ---
 
 <Prerequisites>
-  <Requirement title="Node.js 22.22.3 or a later 22.x release, or Node.js 24.8.0 or later">
-    e2e requires Node.js 22.22.3 or a later 22.x release, or Node.js 24.8.0 or later. e2e does not
-    support Node.js 23 or Node.js 24 releases before 24.8.0. On Windows, run e2e in Windows
-    Subsystem for Linux (WSL).
+  <Requirement title="Node.js 22.22.3 ou uma versão 22.x posterior, ou Node.js 24.8.0 ou posterior">
+    O e2e exige Node.js 22.22.3 ou uma versão 22.x posterior, ou Node.js 24.8.0 ou posterior. O
+    e2e não oferece suporte ao Node.js 23 nem às versões 24 anteriores à 24.8.0. No Windows, execute
+    o e2e no Windows Subsystem for Linux (WSL).
   </Requirement>
-  <Requirement title="An Android Emulator or iOS Simulator">
-    Install the Android SDK with an emulator, or Xcode with an iOS Simulator runtime. Run `npx
-    agent-device doctor` to check your setup.
+  <Requirement title="Um Android Emulator ou iOS Simulator">
+    Instale o Android SDK com um emulador, ou o Xcode com um runtime de iOS Simulator. Execute `npx
+    agent-device doctor` para verificar sua configuração.
   </Requirement>
-  <Requirement title="A model for agent steps">
-    A ChatGPT Plus or Pro, GitHub Copilot, or SuperGrok subscription, an API key for a model
-    provider, or a local model. Tests that only use exact steps do not need a model.
+  <Requirement title="Um modelo para passos de agente">
+    Uma assinatura do ChatGPT Plus ou Pro, do GitHub Copilot ou do SuperGrok, uma chave de API de um
+    provedor de modelos, ou um modelo local. Testes que usam apenas passos exatos não precisam de
+    modelo.
   </Requirement>
 </Prerequisites>
 
-## Run E2E tests with the e2e framework
+## Execute testes E2E com o framework e2e \{#run-e2e-tests-with-the-e2e-framework}
 
 <Step label="1">
 
-### Build and install a release build
+### Crie e instale uma release build \{#build-and-install-a-release-build}
 
-Set `android.package` and `ios.bundleIdentifier` in your [app config](/workflow/configuration/). e2e uses these values to open your app.
+Defina `android.package` e `ios.bundleIdentifier` na sua [app config](/workflow/configuration/). O e2e usa esses valores para abrir seu app.
 
 ```json app.json
 {
@@ -67,7 +68,7 @@ Set `android.package` and `ios.bundleIdentifier` in your [app config](/workflow/
 }
 ```
 
-Create a release build and install it on an emulator or simulator. A release build includes the JavaScript bundle, so tests do not need a running development server.
+Crie uma release build e instale-a em um emulador ou simulador. Uma release build inclui o bundle JavaScript, então os testes não precisam de um servidor de desenvolvimento em execução.
 
 <Terminal
   cmd={[
@@ -79,39 +80,39 @@ Create a release build and install it on an emulator or simulator. A release bui
   ]}
 />
 
-The Android build writes the APK to **android/app/build/outputs/apk/release/app-release.apk**. You can use this path to install the build on a new emulator in a later step.
+A build do Android grava o APK em **android/app/build/outputs/apk/release/app-release.apk**. Você pode usar esse caminho para instalar a build em um novo emulador em um passo posterior.
 
 </Step>
 
 <Step label="2">
 
-### Add e2e to your project
+### Adicione o e2e ao seu projeto \{#add-e2e-to-your-project}
 
-In your project directory, run the setup command:
+No diretório do projeto, execute o comando de configuração:
 
 <Terminal cmd={['$ npx e2e init']} />
 
-Then, answer the following prompts:
+Depois, responda às seguintes perguntas:
 
-1. For the engine, select **Mobile (iOS/Android)**.
-2. For the model gateway, select the subscription or provider you use for agent steps. Select **None** to add a model later.
-3. Keep the default locations for the agent skill and the Model Context Protocol (MCP) server configuration.
-4. Confirm the file changes and install the dependencies.
+1. Para o engine, selecione **Mobile (iOS/Android)**.
+2. Para o model gateway, selecione a assinatura ou o provedor que você usa para passos de agente. Selecione **None** para adicionar um modelo depois.
+3. Mantenha os locais padrão para a skill do agente e para a configuração do servidor Model Context Protocol (MCP).
+4. Confirme as alterações nos arquivos e instale as dependências.
 
-The command adds `e2e` and `@e2e-dev/mobile` to your development dependencies and a `test:e2e` script to **package.json**. It also creates these files:
+O comando adiciona `e2e` e `@e2e-dev/mobile` às suas dependências de desenvolvimento e um script `test:e2e` ao **package.json**. Ele também cria estes arquivos:
 
-- **e2e.config.ts**: The test configuration.
-- **tests/example.e2e.ts**: An example test that opens the iOS Settings app. Delete it after you add your own tests.
-- **.agents/skills/e2e/**: A skill that tells coding agents how to write and run e2e tests. **.claude/skills/e2e/** links to it for Claude Code.
-- **.mcp.json** and **.cursor/mcp.json**: The e2e MCP server configuration for coding agents.
+- **e2e.config.ts**: A configuração dos testes.
+- **tests/example.e2e.ts**: Um teste de exemplo que abre o app Ajustes do iOS. Exclua-o depois de adicionar seus próprios testes.
+- **.agents/skills/e2e/**: Uma skill que ensina agentes de código a escrever e executar testes e2e. **.claude/skills/e2e/** aponta para ela para o Claude Code.
+- **.mcp.json** e **.cursor/mcp.json**: A configuração do servidor MCP do e2e para agentes de código.
 
 </Step>
 
 <Step label="3">
 
-### Configure your app
+### Configure seu app \{#configure-your-app}
 
-Open **e2e.config.ts** and add a target for each platform. Set `app.bundleId` to your package name or bundle identifier, and set `device` in `mobile()` to the emulator or simulator to use:
+Abra o **e2e.config.ts** e adicione um target para cada plataforma. Defina `app.bundleId` com o nome do seu package ou o bundle identifier, e defina `device` em `mobile()` com o emulador ou simulador a ser usado:
 
 ```ts e2e.config.ts|collapseHeight=300
 import type { E2EConfig } from 'e2e';
@@ -143,17 +144,17 @@ export default {
 } satisfies E2EConfig;
 ```
 
-> **info** For an Android Emulator, use the name that `npx agent-device devices` shows for the running emulator, such as `Medium Phone`. The Android Virtual Device (AVD) name with underscores, such as `Medium_Phone`, fails after the emulator boots.
+> **info** Para um Android Emulator, use o nome que `npx agent-device devices` mostra para o emulador em execução, como `Medium Phone`. O nome do Android Virtual Device (AVD) com sublinhados, como `Medium_Phone`, falha depois que o emulador inicia.
 
-`app.appPath` names the build to install. e2e does not install it on its own. On a new emulator or simulator, such as on a CI machine, call `await device.installApp()` at the start of a test to install the build from `app.appPath`. When you install the app with `npx expo run:android --variant release` or `npx expo run:ios --configuration Release`, it is already on the emulator or simulator.
+`app.appPath` indica a build a ser instalada. O e2e não a instala sozinho. Em um novo emulador ou simulador, como em uma máquina de CI, chame `await device.installApp()` no início de um teste para instalar a build de `app.appPath`. Quando você instala o app com `npx expo run:android --variant release` ou `npx expo run:ios --configuration Release`, a build já está no emulador ou simulador.
 
 </Step>
 
 <Step label="4">
 
-### Write a test with exact steps
+### Escreva um teste com passos exatos \{#write-a-test-with-exact-steps}
 
-Create **tests/home.e2e.ts**. Each test starts with `app.open()`, which launches the app set in `app.bundleId`. Without it, a test starts on the screen the previous test left open.
+Crie **tests/home.e2e.ts**. Cada teste começa com `app.open()`, que abre o app definido em `app.bundleId`. Sem ele, um teste começa na tela que o teste anterior deixou aberta.
 
 ```ts tests/home.e2e.ts
 import { test } from '@e2e-dev/mobile';
@@ -172,25 +173,25 @@ test('explore tab expands file-based routing', async ({ app, screen }) => {
 });
 ```
 
-In the above example snippet, these tests use the screens from the [default Expo template](/more/create-expo/#--template). For your own app, change the text to match your screens. Then, run the tests on both platforms:
+No exemplo acima, esses testes usam as telas do [template padrão do Expo](/more/create-expo/#--template). Para o seu próprio app, altere o texto para corresponder às suas telas. Depois, execute os testes nas duas plataformas:
 
 <Terminal cmd={['$ npx e2e run']} />
 
-e2e boots the configured emulator or simulator if it is not running, runs each test on each target, and writes the results to **.e2e/report.json**.
+O e2e inicia o emulador ou simulador configurado se ele não estiver em execução, executa cada teste em cada target e grava os resultados em **.e2e/report.json**.
 
 </Step>
 
 <Step label="5">
 
-### Add an agent step
+### Adicione um passo de agente \{#add-an-agent-step}
 
-An agent step needs a model, such as one from the subscriptions and providers listed in the [prerequisites](#prerequisites). If you selected a subscription or provider during setup, **e2e.config.ts** already has a default agent. To use a subscription, sign in and select your provider:
+Um passo de agente precisa de um modelo, como um dos listados nas assinaturas e provedores dos [pré-requisitos](#prerequisites). Se você selecionou uma assinatura ou um provedor durante a configuração, o **e2e.config.ts** já tem um agente padrão. Para usar uma assinatura, faça login e selecione seu provedor:
 
 <Terminal cmd={['$ npx e2e login']} />
 
-To use an API key, set the environment variable that your provider needs. If you selected **None** during setup, add a model to **e2e.config.ts** by following [e2e's model setup](https://e2e.com/docs/models). To see the model IDs that your subscriptions can use, run `npx e2e models`.
+Para usar uma chave de API, defina a variável de ambiente que o seu provedor exige. Se você selecionou **None** durante a configuração, adicione um modelo ao **e2e.config.ts** seguindo a [configuração de modelos do e2e](https://e2e.com/docs/models). Para ver os IDs de modelo que as suas assinaturas podem usar, execute `npx e2e models`.
 
-Then, create **tests/agent.e2e.ts** with one goal per `agent.act()` call, followed by an exact assertion:
+Depois, crie **tests/agent.e2e.ts** com um objetivo por chamada de `agent.act()`, seguido de uma verificação exata:
 
 ```ts tests/agent.e2e.ts
 import { test } from '@e2e-dev/mobile';
@@ -203,34 +204,34 @@ test('agent expands file-based routing on the explore tab', async ({ agent, app,
 });
 ```
 
-Run the test:
+Execute o teste:
 
 <Terminal cmd={['$ npx e2e run tests/agent.e2e.ts']} />
 
-On the first run, the agent calls the model to decide each action. The output shows the token count. e2e saves the actions in **.e2e/cache**. On the next run, e2e replays them without a model call and prints `Cache 2 replayed` for the two targets. When the screen changes, the agent calls the model again.
+Na primeira execução, o agente chama o modelo para decidir cada ação. A saída mostra a contagem de tokens. O e2e salva as ações em **.e2e/cache**. Na execução seguinte, o e2e as reproduz sem chamar o modelo e imprime `Cache 2 replayed` para os dois targets. Quando a tela muda, o agente chama o modelo novamente.
 
 </Step>
 
 <Step label="6">
 
-### Read the results
+### Leia os resultados \{#read-the-results}
 
-When a test fails, the output names the failing locator and links to the files e2e saved for the attempt in **.e2e/artifacts**. Each failure includes a screenshot and **screen.txt**, which lists every element e2e found on the screen with its role and text. Use **screen.txt** to fix a locator.
+Quando um teste falha, a saída informa o localizador que falhou e aponta para os arquivos que o e2e salvou para a tentativa em **.e2e/artifacts**. Cada falha inclui uma captura de tela e o **screen.txt**, que lista todos os elementos que o e2e encontrou na tela, com o papel e o texto de cada um. Use o **screen.txt** para corrigir um localizador.
 
-To record a video of each test, add `--video`:
+Para gravar um vídeo de cada teste, adicione `--video`:
 
 <Terminal cmd={['$ npx e2e run --target ios --video']} />
 
-For more options, see [e2e's debugging guide](https://e2e.com/docs/debugging).
+Para mais opções, veja o [guia de depuração do e2e](https://e2e.com/docs/debugging).
 
 </Step>
 
-<Collapsible summary="Tips for Expo apps">
+<Collapsible summary="Dicas para apps Expo">
 
-- **Native tabs:** The role that Expo Router [native tabs](/router/advanced/native-tabs/) report depends on the platform and the simulator runtime. Use `screen.getByText('Explore')` to find a tab on both platforms.
-- **Pressable elements:** A `Pressable` without an `accessibilityRole` combines the labels of its children. For example, a row with a chevron icon and a title has the label "Forward, File-based routing". Use `{ exact: false }`, or set `accessibilityRole` and `accessibilityLabel` on the `Pressable`.
-- **Text styles:** Tests match the text that the platform reports. With `textTransform: 'uppercase'`, match the uppercase text, such as "GET STARTED".
-- **Deep links:** `device.openLink()` opens a link with your app's `scheme`. On iOS, the system asks "Open in [app name]?" until the link is approved once on that simulator, so a test must handle both cases:
+- **Tabs nativas:** o papel que as [tabs nativas](/router/advanced/native-tabs/) do Expo Router reportam depende da plataforma e do runtime do simulador. Use `screen.getByText('Explore')` para encontrar uma tab nas duas plataformas.
+- **Elementos Pressable:** um `Pressable` sem `accessibilityRole` combina os rótulos dos seus filhos. Por exemplo, uma linha com um ícone de chevron e um título tem o rótulo "Forward, File-based routing". Use `{ exact: false }` ou defina `accessibilityRole` e `accessibilityLabel` no `Pressable`.
+- **Estilos de texto:** os testes comparam o texto que a plataforma reporta. Com `textTransform: 'uppercase'`, compare o texto em maiúsculas, como "GET STARTED".
+- **Deep links:** `device.openLink()` abre um link com o `scheme` do seu app. No iOS, o sistema pergunta "Open in [app name]?" até que o link seja aprovado uma vez naquele simulador, então um teste precisa tratar os dois casos:
 
 <Tabs>
 <Tab label="Android">
@@ -275,21 +276,21 @@ test(
 
 </Collapsible>
 
-<Collapsible summary="Use e2e with a coding agent">
+<Collapsible summary="Use o e2e com um agente de código">
 
-The e2e skill in **.agents/skills/e2e/** tells coding agents such as Claude Code, Codex, and Cursor how to write and run e2e tests. The `e2e mcp` server lets an agent open the app and check a locator before it adds the locator to a test. For more information, see [e2e's coding agents guide](https://e2e.com/docs/coding-agents).
+A skill do e2e em **.agents/skills/e2e/** ensina agentes de código como Claude Code, Codex e Cursor a escrever e executar testes e2e. O servidor `e2e mcp` permite que um agente abra o app e verifique um localizador antes de adicioná-lo a um teste. Para mais informações, veja o [guia de agentes de código do e2e](https://e2e.com/docs/coding-agents).
 
 </Collapsible>
 
-## Run e2e on Expo Workflows
+## Execute o e2e no Expo Workflows \{#run-e2e-on-expo-workflows}
 
-[Expo Workflows](/eas/workflows/introduction/) can run e2e on a macOS worker with an iOS Simulator. The following workflow builds your app, boots a simulator on the worker, installs the app, and runs the tests.
+[Expo Workflows](/eas/workflows/introduction/) pode executar o e2e em um worker macOS com um iOS Simulator. O workflow a seguir compila o seu app, inicia um simulador no worker, instala o app e executa os testes.
 
 <Step label="1">
 
-### Add an iOS Simulator build profile
+### Adicione um perfil de build para o iOS Simulator \{#add-an-ios-simulator-build-profile}
 
-Add an iOS Simulator build profile to **eas.json**:
+Adicione um perfil de build para o iOS Simulator ao **eas.json**:
 
 ```json eas.json
 {
@@ -307,9 +308,9 @@ Add an iOS Simulator build profile to **eas.json**:
 
 <Step label="2">
 
-### Create an e2e configuration for the worker
+### Crie uma configuração do e2e para o worker \{#create-an-e2e-configuration-for-the-worker}
 
-Create **e2e.ci.config.ts** with one iOS target. It does not set `device`, because the worker has one booted simulator:
+Crie **e2e.ci.config.ts** com um target para iOS. Ele não define `device`, porque o worker tem um simulador já iniciado:
 
 ```ts e2e.ci.config.ts
 import type { E2EConfig } from 'e2e';
@@ -331,9 +332,9 @@ export default {
 
 <Step label="3">
 
-### Create the workflow
+### Crie o workflow \{#create-the-workflow}
 
-Create **.eas/workflows/e2e-tests.yml**:
+Crie **.eas/workflows/e2e-tests.yml**:
 
 ```yaml .eas/workflows/e2e-tests.yml|collapseHeight=300
 name: e2e tests
@@ -389,42 +390,42 @@ jobs:
 
 <Step label="4">
 
-### Run the workflow
+### Execute o workflow \{#run-the-workflow}
 
-To start the workflow, run the following command:
+Para iniciar o workflow, execute o comando a seguir:
 
 <Terminal cmd={['$ eas workflow:run .eas/workflows/e2e-tests.yml']} />
 
-The workflow uploads **.e2e/report.json** and the failure files in the **Artifacts** section of the workflow run. To run it on each pull request, add a [`pull_request`](/eas/workflows/syntax/#onpull_request) trigger.
+O workflow envia o **.e2e/report.json** e os arquivos de falha para a seção **Artifacts** da execução do workflow. Para executá-lo em cada pull request, adicione um gatilho [`pull_request`](/eas/workflows/syntax/#onpull_request).
 
 </Step>
 
 <Step label="5">
 
-### Use agent steps on the worker
+### Use passos de agente no worker \{#use-agent-steps-on-the-worker}
 
-Tests with only exact steps need no model.
+Testes com apenas passos exatos não precisam de modelo.
 
-For agent steps:
+Para passos de agente:
 
-- It is recommended to use an API key from your provider instead of a subscription login because the login expires on the worker. e2e can read a subscription login from the `E2E_OAUTH_CREDENTIALS` environment variable, which holds the contents of your local **~/.config/e2e/oauth.json** file. However, e2e does not save refreshed tokens back to the variable. Add an agent for the API key to **e2e.ci.config.ts** by following [e2e's model setup](https://e2e.com/docs/models).
-- The `e2e_ios` job sets `environment: preview`, so it reads variables from the `preview` environment. Store the API key there as an [Expo Services environment variable](/eas/environment-variables/manage/#create-environment-variables) with the visibility set to [Secret](/eas/environment-variables/#visibility-settings-for-environment-variables).
-- `npx e2e init` adds `.e2e/cache/` to **.gitignore**, so the workflow starts without recorded agent steps. To replay them on the worker, remove that line and commit the **.e2e/cache** directory. See [Commit your traces](https://e2e.com/docs/cache#commit-your-traces).
-- A replay needs the recorded elements on the screen. The simulator on the worker can report a different accessibility tree than your own simulator, and then the agent calls the model.
+- Recomenda-se usar uma chave de API do seu provedor em vez de um login por assinatura, porque o login expira no worker. O e2e pode ler um login por assinatura da variável de ambiente `E2E_OAUTH_CREDENTIALS`, que contém o conteúdo do seu arquivo local **~/.config/e2e/oauth.json**. No entanto, o e2e não salva os tokens renovados de volta na variável. Adicione um agente para a chave de API ao **e2e.ci.config.ts** seguindo a [configuração de modelos do e2e](https://e2e.com/docs/models).
+- O job `e2e_ios` define `environment: preview`, então ele lê as variáveis do ambiente `preview`. Armazene a chave de API ali como uma [variável de ambiente do Expo Services](/eas/environment-variables/manage/#create-environment-variables) com a visibilidade definida como [Secret](/eas/environment-variables/#visibility-settings-for-environment-variables).
+- `npx e2e init` adiciona `.e2e/cache/` ao **.gitignore**, então o workflow começa sem os passos de agente gravados. Para reproduzi-los no worker, remova essa linha e faça commit do diretório **.e2e/cache**. Veja [Fazendo commit dos seus traces](https://e2e.com/docs/cache#commit-your-traces).
+- Uma reprodução precisa que os elementos gravados estejam na tela. O simulador no worker pode reportar uma árvore de acessibilidade diferente da do seu próprio simulador, e, nesse caso, o agente chama o modelo.
 
 </Step>
 
-## Run e2e on Expo Simulators
+## Execute o e2e no Expo Simulators \{#run-e2e-on-expo-simulators}
 
-Expo Simulators runs Android Emulators and iOS Simulators on Expo infrastructure. The [`@e2e-dev/eas`](https://e2e.com/docs/integrations/eas) integration starts an Expo Simulators session for each e2e worker when a run starts. It stops the sessions when the run ends. e2e runs on your computer and drives each remote device through agent-device. The following example runs the tests on a remote iOS Simulator.
+O Expo Simulators executa Android Emulators e iOS Simulators na infraestrutura da Expo. A integração [`@e2e-dev/eas`](https://e2e.com/docs/integrations/eas) inicia uma sessão do Expo Simulators para cada worker do e2e quando uma execução começa, e encerra as sessões quando a execução termina. O e2e roda no seu computador e controla cada dispositivo remoto por meio do agent-device. O exemplo a seguir executa os testes em um iOS Simulator remoto.
 
-> **info** Expo Simulators is available on paid plans. For more information, see the [Expo Simulators documentation](/eas/simulators/introduction/).
+> **info** O Expo Simulators está disponível nos planos pagos. Para mais informações, veja a [documentação do Expo Simulators](/eas/simulators/introduction/).
 
 <Step label="1">
 
-### Install the Expo Simulators integration
+### Instale a integração com o Expo Simulators \{#install-the-expo-simulators-integration}
 
-Install `@e2e-dev/eas` as a development dependency:
+Instale o `@e2e-dev/eas` como dependência de desenvolvimento:
 
 <Terminal
   cmd={{
@@ -435,25 +436,25 @@ Install `@e2e-dev/eas` as a development dependency:
   }}
 />
 
-Link your project to Expo Services and check that your account can use Expo Simulators:
+Vincule seu projeto ao Expo Services e verifique se sua conta pode usar o Expo Simulators:
 
 <Terminal cmd={['$ eas init', '$ eas simulator:availability --json']} />
 
-`eas init` sets `extra.eas.projectId` in your app config. The integration uses this project ID to start sessions.
+O `eas init` define `extra.eas.projectId` na sua app config. A integração usa esse ID de projeto para iniciar as sessões.
 
-The integration authenticates with an Expo access token from the `EXPO_TOKEN` environment variable. If `EXPO_TOKEN` is not set, it uses the account that you signed in to with `eas login`. The same behavior applies to share sessions and you can set `EXPO_TOKEN` on these machines to avoid that. Create a [personal access token](/accounts/programmatic-access/#personal-access-tokens) to use when you run the tests.
+A integração se autentica com um access token da Expo a partir da variável de ambiente `EXPO_TOKEN`. Se `EXPO_TOKEN` não estiver definida, ela usa a conta com a qual você fez login com `eas login`. O mesmo comportamento vale para as sessões de compartilhamento, e você pode definir `EXPO_TOKEN` nessas máquinas para evitar isso. Crie um [personal access token](/accounts/programmatic-access/#personal-access-tokens) para usar ao executar os testes.
 
 </Step>
 
 <Step label="2">
 
-### Create an iOS Simulator build
+### Crie uma build para o iOS Simulator \{#create-an-ios-simulator-build}
 
-Expo Simulators installs your app on the remote iOS Simulator from an Expo Build. Create a build with the `e2e-ios-simulator` profile from [Add an iOS Simulator build profile](#add-an-ios-simulator-build-profile):
+O Expo Simulators instala seu app no iOS Simulator remoto a partir de um Expo Build. Crie uma build com o perfil `e2e-ios-simulator` de [Adicione um perfil de build para o iOS Simulator](#add-an-ios-simulator-build-profile):
 
 <Terminal cmd={['$ eas build --platform ios --profile e2e-ios-simulator']} />
 
-Record the build ID from the command output, or find a completed simulator build:
+Anote o ID da build na saída do comando, ou encontre uma build de simulador concluída:
 
 <Terminal
   cmd={['$ eas build:list --platform ios --simulator --status finished --json --non-interactive']}
@@ -463,9 +464,9 @@ Record the build ID from the command output, or find a completed simulator build
 
 <Step label="3">
 
-### Create an e2e configuration for Expo Simulators
+### Crie uma configuração do e2e para o Expo Simulators \{#create-an-e2e-configuration-for-expo-simulators}
 
-Create **e2e.eas.config.ts**. It reuses **e2e.config.ts**, including the agent. It replaces the targets with one iOS target that gets its device from Expo Simulators through `expoSimulators()`:
+Crie **e2e.eas.config.ts**. Ele reutiliza o **e2e.config.ts**, incluindo o agente. Ele substitui os targets por um único target para iOS que obtém o dispositivo do Expo Simulators por meio de `expoSimulators()`:
 
 ```ts e2e.eas.config.ts
 import type { E2EConfig } from 'e2e';
@@ -490,19 +491,19 @@ export default {
 } satisfies E2EConfig;
 ```
 
-Expo Simulators installs and launches the build from `buildId` before each session is ready.
+O Expo Simulators instala e inicia a build a partir do `buildId` antes de cada sessão ficar pronta.
 
-`videoTouches: false` turns off the touch indicator in video recordings. On a remote iOS Simulator, the indicator takes minutes to draw, so e2e saves no video.
+`videoTouches: false` desativa o indicador de toque nas gravações de vídeo. Em um iOS Simulator remoto, o indicador leva minutos para ser desenhado, então o e2e não salva vídeo.
 
-Each session counts toward your Expo Simulators usage. This configuration keeps `workers: 1` from **e2e.config.ts**, so a run uses one session.
+Cada sessão conta para o seu uso do Expo Simulators. Esta configuração mantém o `workers: 1` do **e2e.config.ts**, então uma execução usa uma sessão.
 
 </Step>
 
 <Step label="4">
 
-### Run the tests
+### Execute os testes \{#run-the-tests}
 
-Replace `<your-access-token>` with your personal access token and `<build-id>` with the build ID from step 2. Then, run the tests:
+Substitua `<your-access-token>` pelo seu personal access token e `<build-id>` pelo ID da build do passo 2. Depois, execute os testes:
 
 <Terminal
   cmd={[
@@ -510,19 +511,21 @@ Replace `<your-access-token>` with your personal access token and `<build-id>` w
   ]}
 />
 
-The session is ready after Expo Simulators boots the remote iOS Simulator and installs your build. Boot time varies with device capacity. For each session, the output links to the session page on expo.dev. The page shows a recording of the session and each agent-device action, such as a tap.
+A sessão fica pronta depois que o Expo Simulators inicia o iOS Simulator remoto e instala sua build. O tempo de inicialização varia conforme a capacidade do dispositivo. Para cada sessão, a saída traz um link para a página da sessão no expo.dev. A página mostra uma gravação da sessão e cada ação do agent-device, como um toque.
 
-If the run exits before e2e stops the session, Expo Simulators stops it after 10 minutes without activity. A session also has a maximum duration that depends on your plan, so the run must finish before the session reaches it.
+Se a execução terminar antes de o e2e encerrar a sessão, o Expo Simulators a encerra após 10 minutos sem atividade. Uma sessão também tem uma duração máxima que depende do seu plano, então a execução precisa terminar antes que a sessão atinja esse limite.
 
-Agent steps that you recorded on your own simulator can replay on the remote iOS Simulator without a model call.
+Passos de agente que você gravou no seu próprio simulador podem ser reproduzidos no iOS Simulator remoto sem chamar um modelo.
 
 </Step>
 
-## Additional resources
+## Recursos adicionais \{#additional-resources}
 
 <BoxLink
-  title="e2e documentation"
-  description="Learn about e2e's test API, models, trace cache, and migration guides from Maestro and Detox."
+  title="Documentação do e2e"
+  description="Saiba mais sobre a API de testes do e2e, os modelos, o cache de traces e os guias de migração a partir do Maestro e do Detox."
   href="https://e2e.com/docs"
   Icon={Globe01Icon}
 />
+
+{/* ia-translate: true */}
