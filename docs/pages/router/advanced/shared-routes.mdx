@@ -21,9 +21,9 @@ No exemplo abaixo, **src/app/\_layout.tsx** é a barra de tabs e cada rota tem o
   ]}
 />
 
-Os segmentos de grupo não fazem parte da URL, então cada rota compartilhada corresponde à mesma URL. O Expo Router usa o grupo em que você está para escolher entre elas. A navegação dentro do app mantém o grupo atual. Um reload da página, um favorito, uma URL compartilhada e um deep link são todos links frios. Um link frio não tem grupo atual, então o Expo Router renderiza a primeira correspondência em ordem alfabética. Por isso, a mesma URL pode renderizar uma tela após a navegação dentro do app e outra tela após um reload da página.
+Os segmentos de grupo não fazem parte da URL, então cada rota compartilhada corresponde à mesma URL. O Expo Router usa o grupo em que você está para escolher entre elas. A navegação dentro do app mantém o grupo atual. Um reload da página, um favorito, uma URL compartilhada e um deep link são todos links frios (cold links). Um link frio não tem grupo atual, então o Expo Router renderiza a primeira correspondência em ordem alfabética. Por isso, a mesma URL pode renderizar uma tela após a navegação dentro do app e outra tela após um reload da página.
 
-Rotas compartilhadas podem ser navegadas diretamente incluindo o nome do grupo na rota. Por exemplo, `/(search)/baconbrix` navega até `/baconbrix` no layout "search". Use essa forma quando um link precisar sempre abrir um grupo específico.
+Dá para acessar as rotas compartilhadas diretamente incluindo o nome do grupo na rota. Por exemplo, `/(search)/baconbrix` navega até `/baconbrix` no layout "search". Use essa forma quando um link precisar sempre abrir um grupo específico.
 
 > **warning** Não use rotas compartilhadas para dar a papéis de usuário diferentes uma versão diferente de uma tela. A URL não carrega o papel do usuário, então um link frio não consegue selecionar o grupo correto, e as [rotas protegidas](/router/advanced/protected/) não mudam isso. Declare a tela uma única vez e controle o acesso com `Stack.Protected`.
 

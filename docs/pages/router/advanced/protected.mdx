@@ -22,8 +22,8 @@ As telas protegidas permitem impedir que os usuários acessem determinadas rotas
     'src/app/_layout.tsx',
     'src/app/index.tsx',
     'src/app/about.tsx',
-    ['src/app/login.tsx', 'Should only be available while not authenticated'],
-    ['src/app/private/_layout.tsx', 'Should only be available while authenticated'],
+    ['src/app/login.tsx', 'Disponível apenas enquanto não autenticado'],
+    ['src/app/private/_layout.tsx', 'Disponível apenas enquanto autenticado'],
     'src/app/private/index.tsx',
     'src/app/private/page.tsx',
   ]}
@@ -54,7 +54,7 @@ Neste exemplo, a rota `/private` fica inacessível porque o `guard` é falso. Qu
 
 Além disso, se o usuário estiver em `/private/page` e a condição do `guard` mudar para **false**, ele será redirecionado automaticamente.
 
-Quando o `guard` de uma tela muda de **true** para **false**, todas as entradas do histórico dela são removidas do histórico de navegação.
+Quando o **guard** de uma tela muda de **true** para **false**, todas as entradas do histórico dela são removidas do histórico de navegação.
 
 ## Várias telas protegidas \{#multiple-protected-screens}
 
@@ -112,7 +112,7 @@ Nesse caso:
 
 ## Usar o redirecionamento padrão \{#use-the-default-redirect}
 
-Se o acesso for negado, o navigator redireciona para a sua rota âncora ou para a primeira tela disponível.
+Se o acesso for negado, o navigator redireciona para a rota âncora ou para a primeira tela disponível.
 
 <FileTree
   files={[
@@ -149,7 +149,7 @@ Neste exemplo, a tela **index** está protegida e o `guard` é **false**, então
 
 ## Redirecionar para uma rota específica \{#redirect-to-a-specific-route}
 
-> **info** Disponível no **SDK 58 e superior**.
+> **info** Disponível no **SDK 58 e posterior**.
 
 Use a prop `redirectTo` quando uma rota protegida precisar redirecionar para uma rota específica. Ela aceita o mesmo href, em string ou em objeto, usado pelo [`Link`](/router/basics/navigation/#links-and-buttons).
 
@@ -225,7 +225,7 @@ export default function TabLayout() {
 
 ## Navigators customizados \{#custom-navigators}
 
-> **info** As APIs estáveis de navigators customizados estão disponíveis no **SDK 58 e superior**.
+> **info** As APIs estáveis de navigators customizados estão disponíveis no **SDK 58 e posterior**.
 
 Navigators criados com `createStandardRouterNavigator` ou `integrateWithRouter` incluem um filho `.Protected`. Veja [Navigators customizados](/router/advanced/custom-navigators/) para criar ou integrar um.
 

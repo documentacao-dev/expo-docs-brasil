@@ -12,8 +12,8 @@ O Expo Router traz navigators para os padrões mais comuns: [Stack](/router/adva
 
 Escolha o ponto de entrada que corresponde ao seu objetivo:
 
-- **Desenvolvedores de apps** que criam um navegador para um único app usam [`createStandardRouterNavigator`](#create-a-navigator-in-your-app).
-- **Autores de bibliotecas** que distribuem um navegador reutilizável para o Expo Router e o React Navigation usam [`integrateWithRouter`](#integrate-an-existing-navigator-library-authors).
+- **Desenvolvedores de apps** que criam um navigator para um único app usam [`createStandardRouterNavigator`](#create-a-navigator-in-your-app).
+- **Autores de bibliotecas** que distribuem um navigator reutilizável para o Expo Router e o React Navigation usam [`integrateWithRouter`](#integrate-an-existing-navigator-library-authors).
 
 > **info** As APIs estáveis `createStandardRouterNavigator` e `integrateWithRouter` estão disponíveis no **SDK 58 e versões posteriores**. No SDK 56 e no SDK 57, use `unstable_createStandardRouterNavigator` e `unstable_integrateWithRouter`.
 
@@ -21,7 +21,7 @@ Para um stack navigator que renderiza as rotas como sobreposições de modal na 
 
 ## Criar um navigator no seu app \{#create-a-navigator-in-your-app}
 
-Use `createStandardRouterNavigator` para transformar um componente de conteúdo em um navegador que você pode renderizar como layout. Ele recebe dois argumentos obrigatórios:
+Use `createStandardRouterNavigator` para transformar um componente de conteúdo em um navigator que você pode renderizar como layout. Ele recebe dois argumentos obrigatórios:
 
 - **`NavigatorContent`**: um componente que renderiza a interface do navigator. Ele recebe o `state` de navegação atual, os `descriptors` de cada tela, as `actions` para navegar e um `emitter` para enviar eventos.
 - **`router`**: o comportamento de roteamento a usar. Importe `StackRouter` para navegação em stack ou `TabRouter` para navegação em tabs, ambos de `expo-router`.
@@ -252,7 +252,7 @@ Quem usa a biblioteca importa a integração do framework dele (por exemplo, `im
 <BoxLink
   title="Integração com o React Navigation"
   href="https://reactnavigation.org/docs/standard-navigator/"
-  description="Saiba como integrar o mesmo navegador padrão ao React Navigation."
+  description="Saiba como integrar o mesmo navigator padrão ao React Navigation."
   Icon={BookOpen02Icon}
 />
 

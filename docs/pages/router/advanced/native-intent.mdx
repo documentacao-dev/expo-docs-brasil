@@ -1,19 +1,19 @@
 ---
-title: Personalizando links
+title: Customizando links
 description: Saiba como fazer redirecionamento de links e usar deep links de terceiros com +native-intent ao usar o Expo Router.
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 
-O Expo Router usa uma versão estendida dos padrões da web para navegar pelo app. No entanto, apps nativos nem sempre seguem o roteamento baseado em servidor, o que pode gerar desalinhamentos ao integrar qualquer serviço de terceiros. Por exemplo, um app pode ser aberto com strings arbitrárias ou com objetos de intent em vez de URLs. Há dois cenários comuns em que você pode precisar personalizar um link:
+O Expo Router usa uma versão estendida dos padrões da web para navegar pelo app. No entanto, apps nativos nem sempre seguem o roteamento baseado em servidor, o que pode gerar desalinhamentos ao integrar qualquer serviço de terceiros. Por exemplo, um app pode ser aberto com strings arbitrárias ou com objetos de intent em vez de URLs. Há dois cenários comuns em que você pode precisar customizar um link:
 
 - **App fechado**: quando o app não está aberto, URLs de deep link recebidas podem precisar ser reescritas para garantir uma navegação fluida.
 
-- **App aberto**: quando o app já está aberto, a personalização da URL pode ser necessária com base em regras de negócio específicas ou em interações do usuário. Essa lógica pode ser global para todo o app ou localizada em um conjunto de rotas.
+- **App aberto**: quando o app já está aberto, a customização da URL pode ser necessária com base em regras de negócio específicas ou em interações do usuário. Essa lógica pode ser global para todo o app ou localizada em um conjunto de rotas.
 
 ## Configurar o linking \{#setup-linking}
 
-Veja o guia [Linking no seu app](/linking/into-your-app/) para instruções sobre como configurar e testar o linking no seu app.
+Veja o guia [Linking no app](/linking/into-your-app/) para instruções sobre como configurar e testar o linking no app.
 
 ## Reescrever deep links nativos recebidos \{#rewrite-incoming-native-deep-links}
 
@@ -24,11 +24,11 @@ O Expo Router sempre avalia uma URL presumindo que ela aponta para uma página e
 
 Nesses cenários, a URL precisa ser reescrita para apontar corretamente para uma rota.
 
-Para isso, crie um arquivo especial chamado **+native-intent.tsx** no nível superior do diretório **src/app** do seu projeto. Esse arquivo exporta um método especial, [`redirectSystemPath`](/versions/latest/sdk/router/#nativeintent), criado para processar URLs e caminhos. Quando chamado, ele recebe um objeto `options` com dois atributos: `path` e `initial`.
+Para isso, crie um arquivo especial chamado **+native-intent.tsx** no nível superior do diretório **src/app** do projeto. Esse arquivo exporta um método especial, [`redirectSystemPath`](/versions/latest/sdk/router/#nativeintent), criado para processar URLs e caminhos. Quando chamado, ele recebe um objeto `options` com dois atributos: `path` e `initial`.
 
 <FileTree files={['src/app/+native-intent.tsx']} />
 
-Veja a seguir um exemplo que aplica boas práticas no uso do `redirectSystemPath` dentro do arquivo **+native-intent.tsx**. Seguindo este exemplo, você garante a estabilidade e a confiabilidade da funcionalidade de processamento de URLs do seu app e reduz o risco de erros e falhas inesperadas.
+Veja a seguir um exemplo que aplica boas práticas no uso do `redirectSystemPath` dentro do arquivo **+native-intent.tsx**. Seguindo este exemplo, você garante a estabilidade e a confiabilidade da funcionalidade de processamento de URLs do app e reduz o risco de erros e falhas inesperadas.
 
 ```ts src/app/+native-intent.tsx
 import ThirdPartyService from 'third-party-sdk';
@@ -60,16 +60,16 @@ export function redirectSystemPath({ path, initial }) {
 
 Tratar deep links na web é diferente das plataformas nativas, porque o processo inicial de roteamento acontece de outra forma. O Expo Router não oferece um equivalente direto ao `+native-intent` para a web, já que o roteamento web é resolvido antes de o JavaScript do site ser executado, e varia de acordo com a saída do deploy e com o provedor escolhido.
 
-Por isso, você deve implementar um dos seguintes padrões, o que melhor atender aos seus requisitos:
+Por isso, implemente o padrão mais adequado aos seus requisitos:
 
-- **Redirecionamento no servidor**: como todos os sites, inclusive os estáticos, são hospedados em um servidor, considere usar redirecionamentos no servidor ou as opções de middleware oferecidas pelo seu provedor de deploy. Essa abordagem é bem indicada para deploys com saída **server** ou **static**.
-- **Redirecionamento no cliente**: como alternativa, você pode gerenciar os redirecionamentos de URL no `_layout` raiz do seu app. Essa abordagem é ideal para projetos com um único formato de saída voltado à renderização no lado do cliente.
+- **Redirecionamento no servidor**: como todos os sites, inclusive os estáticos, são hospedados em um servidor, considere usar redirecionamentos no servidor ou as opções de middleware oferecidas pelo provedor de deploy. Essa abordagem é bem indicada para deploys com saída **server** ou **static**.
+- **Redirecionamento no cliente**: como alternativa, você pode gerenciar os redirecionamentos de URL no `_layout` raiz do app. Essa abordagem é ideal para projetos com um único formato de saída voltado à renderização no lado do cliente.
 
-Escolha o padrão que se encaixa na sua estratégia de deploy e nos seus requisitos técnicos para tratar deep links recebidos na plataforma web.
+Escolha o padrão que se encaixa na estratégia de deploy e nos requisitos técnicos para tratar deep links recebidos na plataforma web.
 
 ## Reescrever URLs \{#rewrite-urls}
 
-Enquanto o app está aberto, você pode reagir a mudanças de URL dentro dos seus arquivos `_layout` usando o hook `usePathname()`. A localização do `_layout` define o escopo da assinatura.
+Enquanto o app está aberto, você pode reagir a mudanças de URL dentro dos arquivos `_layout` usando o hook `usePathname()`. A localização do `_layout` define o escopo da assinatura.
 
 - **global**: adicione a lógica ao arquivo `_layout` raiz
 - **localizado**: adicione um arquivo `_layout` a um diretório existente (ou crie um novo [diretório de grupo](/router/basics/notation/#parentheses))
@@ -93,11 +93,11 @@ export default function RootLayout() {
 Em apps nativos, uma forma alternativa de reescrever uma URL é tratá-la dentro do método [`redirectSystemPath`](#using-redirectsystempath). Essa abordagem pode ser mais simples em alguns casos, mas tem algumas desvantagens:
 
 - **Somente nativo**: esse método não funciona na web, pois o `+native-intent` está disponível apenas em apps nativos.
-- **Falta de contexto**: o `+native-intent` é processado fora do contexto do seu app. Isso significa que você não tem acesso a lógicas adicionais, como o status de autenticação do usuário ou o estado da rota atual.
+- **Falta de contexto**: o `+native-intent` é processado fora do contexto do app. Isso significa que você não tem acesso a lógicas adicionais, como o status de autenticação do usuário ou o estado da rota atual.
 
 ## Enviar eventos de navegação para serviços de terceiros \{#sending-navigation-events-to-third-party-services}
 
-Abaixo está um exemplo básico de como enviar eventos de navegação para um serviço externo, como um serviço de analytics ou de logs. Consulte o seu provedor para instruções específicas.
+Abaixo está um exemplo básico de como enviar eventos de navegação para um serviço externo, como um serviço de analytics ou de logs. Consulte o provedor para instruções específicas.
 
 ```tsx src/app/_layout.tsx
 import ThirdPartyService from 'third-party-sdk';
@@ -127,7 +127,7 @@ export default function RootLayout() {
 
 ## Universal Links e múltiplos domínios \{#universal-links-and-multiple-domains}
 
-O Expo Router não exige configuração adicional para Universal Links e múltiplos domínios. Todas as URLs recebidas pelo seu app serão avaliadas. Para personalizar o(s) esquema(s) de URL do seu app, você deve [personalizar o valor de `scheme` na configuração do app](/versions/latest/config/app/#scheme).
+O Expo Router não exige configuração adicional para Universal Links e múltiplos domínios. Todas as URLs recebidas pelo app serão avaliadas. Para customizar o(s) esquema(s) de URL do app, você deve [customizar o valor de `scheme` na configuração do app](/versions/latest/config/app/#scheme).
 
 ## Forçar links web \{#forcing-web-links}
 
@@ -145,6 +145,6 @@ Essa abordagem é eficaz para direcionar usuários a sites externos ou a Univers
 
 Se você usa um provedor de terceiros que não oferece suporte ao Expo Router, mas oferece suporte ao React Navigation por meio da função `Linking.subscribe` em projetos existentes, pode usar `legacy_subscribe` como uma API alternativa.
 
-Não é recomendado usar essa API em projetos ou integrações novos. Seu uso é incompatível com o roteamento no servidor e com a [renderização estática](/router/web/static-rendering/), e pode ser difícil de gerenciar offline ou em conexões de baixa rede.
+Não é recomendado usar essa API em projetos ou integrações novos. Seu uso é incompatível com o roteamento no servidor e com a [renderização estática](/router/web/static-rendering/), e pode ser difícil de gerenciar offline ou em conexões de baixa qualidade.
 
 {/* ia-translate: true */}

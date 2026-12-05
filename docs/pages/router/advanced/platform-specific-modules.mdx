@@ -5,7 +5,7 @@ description: Aprenda a alternar módulos conforme a plataforma no Expo Router us
 
 import { FileTree } from '~/ui/components/FileTree';
 
-Ao construir o seu app, você pode querer mostrar conteúdos específicos para a plataforma atual. As extensões específicas de plataforma e o módulo `Platform` podem deixar a experiência mais nativa para cada plataforma. As seções a seguir descrevem as formas de fazer isso com o Expo Router.
+Ao criar seu app, talvez você precise mostrar conteúdos específicos para a plataforma atual. As extensões específicas de plataforma e o módulo `Platform` podem deixar a experiência mais nativa para cada plataforma. As seções a seguir descrevem as formas de fazer isso com o Expo Router.
 
 ## Extensões específicas de plataforma \{#platform-specific-extensions}
 
@@ -15,7 +15,7 @@ Há duas formas de usar extensões específicas de plataforma:
 
 ### Dentro do diretório src/app \{#within-srcapp-directory}
 
-As extensões específicas de plataforma do bundler Metro (por exemplo, **.android.tsx**, **.ios.tsx**, **.native.tsx** ou **.web.tsx**) são suportadas no diretório **src/app** somente se também existir uma **versão sem plataforma**. Isso garante que as rotas sejam universais em todas as plataformas para o deep linking.
+As extensões específicas de plataforma do bundler Metro (por exemplo, **.android.tsx**, **.ios.tsx**, **.native.tsx** ou **.web.tsx**) têm suporte no diretório **src/app** somente se também existir uma **versão sem plataforma**. Isso garante que as rotas sejam universais em todas as plataformas para o deep linking.
 
 Considere a seguinte estrutura de projeto:
 
@@ -52,7 +52,7 @@ Considere a seguinte estrutura de projeto:
   ]}
 />
 
-Na estrutura de arquivos acima, o design exige que você crie telas `about` diferentes para cada plataforma. Nesse caso, você pode criar um componente para cada plataforma no diretório **src/components**, usando extensões de plataforma. Quando importado, o Metro garante que a versão correta do componente seja usada de acordo com a plataforma atual. Depois, você pode reexportar o componente como uma tela no diretório **src/app**.
+Na estrutura de arquivos acima, os designs exigem que você crie telas `about` diferentes para cada plataforma. Nesse caso, você pode criar um componente para cada plataforma no diretório **src/components**, usando extensões de plataforma. Quando importado, o Metro garante que a versão correta do componente seja usada de acordo com a plataforma atual. Depois, você pode reexportar o componente como uma tela no diretório **src/app**.
 
 ```tsx src/app/about.tsx
 export { default } from '@/components/about';
@@ -60,7 +60,7 @@ export { default } from '@/components/about';
 
 ## Módulo Platform \{#platform-module}
 
-Você pode usar o módulo [`Platform`](https://reactnative.dev/docs/platform-specific-code#platform-module) do React Native para detectar a plataforma atual e renderizar o conteúdo adequado de acordo com o resultado. Por exemplo, você pode renderizar um layout de `Tabs` no nativo e um layout personalizado na web.
+Você pode usar o módulo [`Platform`](https://reactnative.dev/docs/platform-specific-code#platform-module) do React Native para detectar a plataforma atual e renderizar o conteúdo adequado de acordo com o resultado. Por exemplo, você pode renderizar um layout de `Tabs` em plataformas nativas e um layout personalizado na web.
 
 ```tsx src/app/_layout.tsx
 import { Platform } from 'react-native';

@@ -19,7 +19,7 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
   className="mb-6"
 />
 
-Tabs são uma forma comum de navegar entre diferentes seções de um app. O Expo Router oferece um layout de tabs para ajudar você a criar uma barra de tabs na parte inferior do app. A forma mais rápida de começar é usar um template. Consulte a [instalação rápida](/router/introduction/#quick-start) para começar.
+Tabs são uma forma comum de navegar entre diferentes seções de um app. O Expo Router oferece um layout de tabs para ajudar a criar uma barra de tabs na parte inferior do app. A forma mais rápida de começar é usar um template. Consulte a [instalação rápida](/router/introduction/#quick-start) para começar.
 
 ## Vários layouts de tabs \{#multiple-tab-layouts}
 
@@ -27,7 +27,7 @@ O Expo Router oferece três tipos de navigators de tabs:
 
 - **Tabs em JavaScript**: implementado com as bottom tabs do React Navigation e oferece uma API familiar se você já usou o React Navigation.
 - **Tabs nativas**: usa a barra de tabs nativa da plataforma e oferece a aparência e a sensação nativas.
-- **Tabs customizadas**: fornece componentes de tabs sem estilo de `expo-router/ui` para criar um layout de tabs totalmente personalizado e alcançar padrões de interface complexos.
+- **Tabs customizadas**: fornece componentes de tabs headless de `expo-router/ui` para criar um layout de tabs totalmente personalizado e alcançar padrões de interface complexos.
 
 Este guia aborda o layout de **tabs em JavaScript**. Para outros layouts de tabs, veja:
 
@@ -41,7 +41,7 @@ Este guia aborda o layout de **tabs em JavaScript**. Para outros layouts de tabs
 <BoxLink
   title="Tabs customizadas"
   href="/router/advanced/custom-tabs/"
-  description="Veja as tabs customizadas se o seu app precisa de um design totalmente personalizado, que não é possível com as tabs do sistema."
+  description="Veja as tabs customizadas se o app precisa de um design totalmente personalizado, que não é possível com as tabs do sistema."
   Icon={RouterLogo}
 />
 
@@ -66,7 +66,7 @@ Essa estrutura de arquivos produz um layout com uma barra de tabs na parte infer
   className="max-w-[540px]"
 />
 
-Você pode usar o arquivo **src/app/\_layout.tsx** para definir o layout raiz do seu app:
+Você pode usar o arquivo **src/app/\_layout.tsx** para definir o layout raiz do app:
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -136,7 +136,7 @@ O arquivo de tab chamado **index.tsx** é a tab padrão quando o app é carregad
 
 ## Opções da barra de tabs \{#tab-bar-options}
 
-A partir do SDK 56, as tabs em JavaScript vêm incluídas no Expo Router. Use a prop `screenOptions` para personalizar a barra de tabs de todas as tabs, ou defina `options` em um `Tabs.Screen` para personalizar uma tab específica. Por exemplo:
+A partir do SDK 56, as tabs em JavaScript vêm incluídas no Expo Router. Use a prop `screenOptions` para customizar a barra de tabs de todas as tabs, ou defina `options` em um `Tabs.Screen` para personalizar uma tab específica. Por exemplo:
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -162,7 +162,7 @@ export default function TabLayout() {
 }
 ```
 
-As opções suportadas para a barra de tabs estão listadas abaixo:
+As opções compatíveis com a barra de tabs estão listadas abaixo:
 
 <ReactNavigationOptions category="tabBar" />
 
@@ -193,7 +193,7 @@ export default function TabLayout() {
 
 ### Rotas dinâmicas \{#dynamic-routes}
 
-Você pode usar uma rota dinâmica em uma barra de tabs. Por exemplo, você tem uma tab `[user]` que mostra o perfil de um usuário. Você pode usar a opção `href` para linkar para o perfil de um usuário específico.
+Você pode usar uma rota dinâmica em uma barra de tabs. Por exemplo, você tem uma tab `[user]` que mostra o perfil de um usuário. Você pode usar a opção `href` para criar um link para o perfil de um usuário específico.
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -221,6 +221,6 @@ export default function TabLayout() {
 }
 ```
 
-> **Note**: Ao adicionar uma rota dinâmica no seu layout de tabs, garanta que a rota dinâmica definida seja única. Você não pode ter duas telas para a mesma rota dinâmica. Por exemplo, não é possível ter duas tabs `[user]`. Se precisar de várias rotas dinâmicas, crie um navigator customizado.
+> **Note**: Ao adicionar uma rota dinâmica no layout de tabs, verifique se a rota dinâmica definida é única. Você não pode ter duas telas para a mesma rota dinâmica. Por exemplo, não é possível ter duas tabs `[user]`. Se precisar de várias rotas dinâmicas, crie um navigator customizado.
 
 {/* ia-translate: true */}
