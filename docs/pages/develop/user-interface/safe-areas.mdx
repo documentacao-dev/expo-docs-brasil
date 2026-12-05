@@ -44,7 +44,7 @@ Você pode pular a instalação do `react-native-safe-area-context` se criou o p
 
 ### Uso \{#usage}
 
-Você pode usar diretamente o [`SafeAreaView`](https://appandflow.github.io/react-native-safe-area-context/api/safe-area-view) para envolver o conteúdo do componente da tela. Ele é um `<View>` comum com os insets da safe area aplicados como padding ou margin extra.
+Você pode usar diretamente o [`SafeAreaView`](https://rnsac.appandflow.com/docs/api/safe-area-view) para envolver o conteúdo do componente da tela. Ele é um `<View>` comum com os insets da safe area aplicados como padding ou margin extra.
 
 ```tsx src/app/index.tsx
 import { Text } from 'react-native';
@@ -61,7 +61,7 @@ export default function HomeScreen() {
 
 <Collapsible summary="Usando outro template do Expo e sem o Expo Router instalado?">
 
-Importe e adicione o [`SafeAreaProvider`](https://appandflow.github.io/react-native-safe-area-context/api/safe-area-provider) ao arquivo do componente raiz (como o **App.tsx**) antes de usar o `SafeAreaView` no componente da tela.
+Importe e adicione o [`SafeAreaProvider`](https://rnsac.appandflow.com/docs/api/safe-area-provider) ao arquivo do componente raiz (como o **App.tsx**) antes de usar o `SafeAreaView` no componente da tela.
 
 {/* prettier-ignore */}
 ```tsx App.tsx
@@ -80,7 +80,7 @@ export default function App() {
 
 ## Alternativa: hook `useSafeAreaInsets` \{#alternate-usesafeareainsets-hook}
 
-Como alternativa ao `SafeAreaView`, você pode usar o hook [`useSafeAreaInsets`](https://appandflow.github.io/react-native-safe-area-context/api/use-safe-area-insets) no componente da tela. Ele dá acesso direto aos insets da safe area, permitindo aplicar padding em cada borda do `<View>` usando um inset desse hook.
+Como alternativa ao `SafeAreaView`, você pode usar o hook [`useSafeAreaInsets`](https://rnsac.appandflow.com/docs/api/use-safe-area-insets) no componente da tela. Ele dá acesso direto aos insets da safe area, permitindo aplicar padding em cada borda do `<View>` usando um inset desse hook.
 
 O exemplo abaixo usa o hook `useSafeAreaInsets`. Ele aplica padding no topo de um `<View>` usando `insets.top`.
 

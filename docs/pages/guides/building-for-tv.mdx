@@ -359,6 +359,12 @@ O exemplo de **eas.json** a seguir mostra como estender perfis existentes (`deve
         "EXPO_TV": "1"
       },
       "channel": "preview"
+    },
+    "production_tv": {
+      "distribution": "store",
+      "env": {
+        "EXPO_TV": "1"
+      }
     }
   },
   "submit": {}
@@ -371,12 +377,17 @@ O exemplo de **eas.json** a seguir mostra como estender perfis existentes (`deve
 
 ### Credenciais para builds do tvOS na App Store \{#credentials-for-tvos-app-store-builds}
 
-O tvOS usa os mesmos bundle IDs e certificados de distribuição do iOS e de outras plataformas Apple. No entanto, o tvOS não usa os mesmos provisioning profiles do iOS.
+O tvOS usa os mesmos bundle IDs e certificados de distribuição do iOS e de outras plataformas Apple, mas usa provisioning profiles separados para o tvOS (`TVOS_APP_STORE`, `TVOS_APP_ADHOC` e `TVOS_APP_INHOUSE`).
 
-Como o dashboard do Expo e o EAS CLI criam apenas provisioning profiles para iOS, algumas etapas extras são necessárias para projetos tvOS. Há duas formas de seguir:
+O EAS CLI cria e gerencia os provisioning profiles do tvOS automaticamente quando detecta um alvo tvOS:
 
-1. Se o projeto tiver como alvo apenas o tvOS, você pode armazenar suas credenciais no Expo Services. Crie o bundle ID e envie o certificado de distribuição no site do projeto, como faria para um projeto iOS. Depois, acesse o site da Apple para desenvolvedores, crie ali um provisioning profile para tvOS usando o bundle ID criado pelo Expo Services, baixe esse profile para o computador e envie-o ao projeto no [site do seu projeto no Expo Services](https://expo.dev/accounts/[account]/projects/[project]/credentials/). Veja o [guia de credenciais do app](/app-signing/app-credentials/).
-2. Se o projeto tiver como alvo tvOS e iOS, use [credenciais locais](/app-signing/local-credentials/) para o tvOS, já que as credenciais armazenadas no Expo Services serão necessárias para os builds iOS.
+- **Projetos com Geração Nativa Contínua (CNG)** (sem o diretório **ios** versionado): defina `"EXPO_TV": "1"` no `env` do perfil de build no **eas.json** (como no perfil `production_tv` acima), passe `EXPO_TV=1` no shell ao executar `eas build` ou configure `isTV: true` no plugin `@react-native-tvos/config-tv` no **app.json**.
+- **Projetos com o diretório ios versionado**: o EAS CLI detecta o tvOS automaticamente pelo `SDKROOT` (`appletvos`) ou pelo `TARGETED_DEVICE_FAMILY` (`3`) do target do Xcode.
+
+A forma de armazenar as credenciais depende de o projeto ter como alvo apenas o tvOS ou tanto o iOS quanto o tvOS:
+
+1. **Projetos somente tvOS**: deixe o EAS CLI gerenciar e armazenar automaticamente o bundle ID, o certificado de distribuição e o provisioning profile do tvOS no Expo Services, sem precisar criar ou enviar profiles manualmente. Veja o [guia de credenciais do app](/app-signing/app-credentials/).
+2. **Projetos com iOS e tvOS usando o mesmo bundle ID**: o Expo Services armazena um provisioning profile por bundle ID e tipo de distribuição. Use [credenciais locais](/app-signing/local-credentials/) para o tvOS (ou use um bundle ID separado), para que o profile do tvOS não substitua o profile do iOS armazenado no Expo Services.
 
 </Step>
 

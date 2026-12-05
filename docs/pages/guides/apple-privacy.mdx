@@ -56,7 +56,7 @@ Você pode identificar os valores de `NSPrivacyAccessedAPITypes` e `NSPrivacyAcc
 
 Até o momento, a Apple não interpreta corretamente todos os arquivos **PrivacyInfo** incluídos por dependências estáticas do CocoaPods (como os pacotes da Expo SDK e outras bibliotecas do ecossistema). Talvez você precise incluir os motivos exigidos para as APIs usadas por essas dependências no arquivo **PrivacyInfo.xcprivacy** do seu app ou na configuração do **app.json**.
 
-Todos os pacotes da Expo SDK que usam APIs de "required reason" têm um arquivo **PrivacyInfo** incluído no diretório do pacote. Aqui está [um arquivo de exemplo](https://github.com/expo/expo/blob/main/packages/expo-application/ios/PrivacyInfo.xcprivacy) incluído na biblioteca `expo-application`.
+Todos os pacotes da Expo SDK que usam APIs de "required reason" têm um arquivo **PrivacyInfo** incluído no diretório do pacote. Aqui está [um arquivo de exemplo](https://github.com/expo/expo/blob/main/packages/expo-application/ios/ExpoApplication/PrivacyInfo.xcprivacy) incluído na biblioteca `expo-application`.
 
 Normalmente, você consegue identificar os motivos exigidos para as APIs usadas por outras bibliotecas de terceiros verificando se a biblioteca que você pretende usar tem um arquivo **PrivacyInfo.xcprivacy** no diretório **node_modules/nome_do_pacote/ios**. Se tiver, confira os valores de `NSPrivacyAccessedAPITypes` e `NSPrivacyAccessedAPITypeReasons` nesse arquivo e copie esses valores para a sua configuração.
 
