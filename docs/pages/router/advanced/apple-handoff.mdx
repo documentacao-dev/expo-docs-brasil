@@ -6,9 +6,9 @@ platforms: ['ios*', 'web']
 
 import { Terminal } from '~/ui/components/Snippet';
 
-O Apple Handoff é um recurso que permite aos usuários continuar navegando pelo seu app ou site em outro dispositivo. O Expo Router automatiza todo o roteamento em tempo de execução desse recurso. No entanto, a configuração única precisa ser feita manualmente.
+O Apple Handoff é um recurso que permite aos usuários continuar navegando pelo app ou site em outro dispositivo. O Expo Router automatiza todo o roteamento em tempo de execução desse recurso. No entanto, a configuração única precisa ser feita manualmente.
 
-No Expo Router, a API nativa do iOS (`NSUserActivity`) exige um `webpageUrl`, que o sistema recomenda como a URL atual para trocar para o seu app. O componente `expo-router/head` tem um módulo nativo opcional que pode definir automaticamente o `webpageUrl` como a rota em foco no Expo Router.
+No Expo Router, a API nativa do iOS (`NSUserActivity`) exige um `webpageUrl`, que o sistema recomenda como a URL atual para trocar para o app. O componente `expo-router/head` tem um módulo nativo opcional que pode definir automaticamente o `webpageUrl` como a rota em foco no Expo Router.
 
 ## Configuração \{#setup}
 
@@ -19,7 +19,7 @@ As seguintes restrições e considerações são importantes:
 - O Handoff exige que os [universal links](/linking/into-your-app/) estejam configurados, pelo menos no iOS, e que contenham o objeto `activitycontinuation`.
 - O Handoff exige que o componente `expo-router/head` seja usado em cada página que você quer suportar, ou no layout raiz, se quiser que todas as páginas sejam contínuas.
 
-Para garantir que o arquivo **public/.well-known/apple-app-site-association** esteja configurado corretamente, ele deve incluir a chave `activitycontinuation` com um array `apps` que contenha o bundle ID e o Team ID do seu app, no formato `<APPLE_TEAM_ID>.<IOS_BUNDLE_ID>`. Por exemplo, `QQ57RJ5UTD.app.expo.acme`, em que `QQ57RJ5UTD` é o Team ID e `app.expo.acme` é o identificador do bundle.
+Para garantir que o arquivo **public/.well-known/apple-app-site-association** esteja configurado corretamente, ele deve incluir a chave `activitycontinuation` com um array `apps` que contenha o bundle ID e o Team ID do app, no formato `<APPLE_TEAM_ID>.<IOS_BUNDLE_ID>`. Por exemplo, `QQ57RJ5UTD.app.expo.acme`, em que `QQ57RJ5UTD` é o Team ID e `app.expo.acme` é o identificador do bundle.
 
 ```json public/.well-known/apple-app-site-association
 {
@@ -47,7 +47,7 @@ Para garantir que o arquivo **public/.well-known/apple-app-site-association** es
 
 > O objeto `webcredentials` é opcional, mas recomendado.
 
-Você pode usar o comando a seguir para gerar o arquivo **apple-app-site-association** com base no seu [app config](/versions/latest/config/app/):
+Você pode usar o comando a seguir para gerar o arquivo **apple-app-site-association** com base no [app config](/versions/latest/config/app/):
 
 <Terminal
   cmd={{
@@ -62,7 +62,7 @@ Veja o guia [Teste o deep link](/linking/into-your-app/#test-the-deep-link) para
 
 ### Configuração do Expo Head \{#expo-head-setup}
 
-Garanta que você definiu a origem do Handoff no seu arquivo `app.config.tsx` usando o plugin de configuração `expo-router`. Essa é a URL que será usada como `webpageUrl` quando o usuário trocar para o seu app.
+Confirme que você definiu a origem do Handoff no seu arquivo `app.config.tsx` usando o config plugin `expo-router`. Essa é a URL que será usada como `webpageUrl` quando o usuário trocar para o app.
 
 ```tsx app.config.tsx
 // Be sure to change this to be unique to your project.
@@ -102,7 +102,7 @@ module.exports = {
 
 > Não use o sufixo `?mode=developer`, que existe apenas para desenvolvimento, ao testar o handoff para o nativo.
 
-Depois de configurar o app config, gere novamente o seu projeto nativo com o comando a seguir:
+Depois de configurar o app config, gere novamente o projeto nativo com o comando a seguir:
 
 <Terminal
   cmd={{
@@ -113,7 +113,7 @@ Depois de configurar o app config, gere novamente o seu projeto nativo com o com
   }}
 />
 
-Em desenvolvimento, você precisa iniciar o site **antes de instalar o app no seu dispositivo**. Isso acontece porque, ao instalar o app, o sistema faz os servidores da Apple consultarem o seu site para buscar o arquivo **.well-known/apple-app-site-association**. Se o site não estiver em execução, o sistema não encontra o arquivo e o handoff não funciona. Se isso acontecer, recompile o app nativo com `npx expo run:ios -d`.
+Em desenvolvimento, você precisa iniciar o site **antes de instalar o app no seu dispositivo**. Isso acontece porque, ao instalar o app, o sistema faz os servidores da Apple consultarem o site para buscar o arquivo **.well-known/apple-app-site-association**. Se o site não estiver em execução, o sistema não encontra o arquivo e o handoff não funciona. Se isso acontecer, refaça o build do app nativo com `npx expo run:ios -d`.
 
 ## Uso \{#usage}
 
@@ -142,11 +142,11 @@ O componente `expo-router/head` oferece suporte às seguintes meta tags:
 | Meta tags                | Descrição                                                                                                                                                                                                                                             |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `expo:handoff`           | Defina como `true` para habilitar o handoff na rota atual. O padrão é `false`. (somente iOS)                                                                                                                                                         |
-| `og:title` and `<title>` | Define o título do `NSUserActivity`. Não é usado com o handoff.                                                                                                                                                                                       |
+| `og:title` e `<title>`   | Define o título do `NSUserActivity`. Não é usado com o handoff.                                                                                                                                                                                       |
 | `og:description`         | Define a descrição do `NSUserActivity`. Não é usada com o handoff.                                                                                                                                                                                    |
-| `og:url`                 | Define a URL que deve ser aberta quando o usuário trocar para o seu app. O padrão é a URL atual no app, usando o `headOrigin` do plugin de configuração `expo-router` como base. Passar um caminho relativo acrescenta o `headOrigin` ao caminho. |
+| `og:url`                 | Define a URL que deve ser aberta quando o usuário trocar para o app. O padrão é a URL atual no app, usando o `headOrigin` do config plugin `expo-router` como base. Passar um caminho relativo acrescenta o `headOrigin` ao caminho.              |
 
-Você pode querer alternar os valores entre plataformas. Para isso, use o **Platform.select**:
+Talvez você precise alternar os valores entre plataformas. Para isso, use o **Platform.select**:
 
 {/* prettier-ignore */}
 ```tsx src/app/index.tsx
@@ -164,22 +164,22 @@ export default function App() {
 }
 ```
 
-## Debugging \{#debugging}
+## Debug \{#debugging}
 
-Garanta que os seus dispositivos Apple estão com o [Handoff habilitado](https://support.apple.com/en-us/HT209455). Você pode testar isso seguindo os passos abaixo, mas substituindo o seu app pelo Safari.
+Verifique se os dispositivos Apple estão com o [Handoff habilitado](https://support.apple.com/en-us/HT209455). Você pode testar isso seguindo os passos abaixo, mas substituindo o app pelo Safari.
 
 1. Abra o app nativo no seu dispositivo.
 2. Navegue até uma rota do app que suporte o handoff e que renderize o elemento `<Head />` do Expo Router.
-3. Para trocar para o seu Mac, clique no ícone de Handoff do app na Dock.
-4. Para trocar para o seu iPhone ou iPad, abra o App Switcher e toque no banner do app na parte inferior da tela.
+3. Para trocar para o Mac, clique no ícone de Handoff do app na Dock.
+4. Para trocar para o iPhone ou iPad, abra o App Switcher e toque no banner do app na parte inferior da tela.
 
-Se você vir apenas o ícone do Safari no App Switcher do seu iPhone, o handoff não está funcionando.
+Se você vir apenas o ícone do Safari no App Switcher do iPhone, o handoff não está funcionando.
 
 ## Solução de problemas \{#troubleshooting}
 
 Você pode testar o arquivo Apple App Site Association (**public/.well-known/apple-app-site-association**) usando um validador, como o [AASA Validator](https://branch.io/resources/aasa-validator/).
 
-Se tiver problemas, a melhor coisa a fazer é ativar as configurações de handoff mais agressivas no seu app. Isso garante que qualquer rota possível seja linkável. Para isso, garanta que o arquivo **public/.well-known/apple-app-site-association** corresponda a todas as rotas:
+Se tiver problemas, a melhor coisa a fazer é ativar as configurações de handoff mais agressivas no app. Isso garante que qualquer rota possível possa ser aberta por link. Para isso, faça o arquivo **public/.well-known/apple-app-site-association** corresponder a todas as rotas:
 
 ```json public/.well-known/apple-app-site-association
 {
@@ -199,34 +199,34 @@ Se tiver problemas, a melhor coisa a fazer é ativar as configurações de hando
 }
 ```
 
-No app, garanta que você não está renderizando o elemento `<Head />` de forma condicional (por exemplo, em um bloco `if/else`). Ele precisa ser renderizado em cada página que você quer suportar com handoff. Recomendamos adicioná-lo ao componente [Layout raiz](/router/basics/navigation-layouts/#root-layout) para garantir que cada rota seja linkável durante a depuração.
+No app, confirme que você não está renderizando o elemento `<Head />` de forma condicional (por exemplo, em um bloco `if/else`). Ele precisa ser renderizado em cada página que você quer suportar com handoff. Recomendamos adicioná-lo ao componente [Layout raiz](/router/basics/navigation-layouts/#root-layout) para garantir que cada rota possa ser aberta por link durante o debug.
 
-Garanta que você consegue acessar a URL do Ngrok (por exemplo, pelo navegador) antes de instalar o app no seu dispositivo. Se não conseguir acessar a URL, o sistema não encontra o arquivo e o handoff não funciona.
+Verifique se você consegue acessar a URL do Ngrok (por exemplo, pelo navegador) antes de instalar o app no seu dispositivo. Se não conseguir acessar a URL, o sistema não encontra o arquivo e o handoff não funciona.
 
-`npx expo run:ios` e o Xcode vão assinar o código do seu app quando os domínios associados estiverem configurados. Isso é necessário para que o handoff e os universal links funcionem.
+`npx expo run:ios` e o Xcode vão assinar o código do app quando os domínios associados estiverem configurados. Isso é necessário para que o handoff e os universal links funcionem.
 
-O handoff entre o seu Mac e o iPhone/iPad não é suportado no app Expo Go. Você precisa compilar e instalar o seu app no dispositivo.
+O handoff entre o Mac e o iPhone/iPad não é suportado no app Expo Go. Você precisa fazer o build e instalar o app no dispositivo.
 
 **Se você vir o ícone do Safari no App Switcher do iPhone**, significa que o handoff não está funcionando.
 
-- Garanta que não está usando o sufixo `?mode=developer` ao testar o handoff para o nativo.
-- Também certifique-se de não estar usando a URL do servidor de desenvolvimento local. Por exemplo, `http://localhost:8081` não pode ser usado como link válido de associação de app site, então abra a URL do Ngrok em execução no navegador para testar.
-- Garanta que o seu arquivo **public/.well-known/apple-app-site-association** contém o campo `activitycontinuation`.
+- Não use o sufixo `?mode=developer` ao testar o handoff para o nativo.
+- Verifique também se você não está usando a URL do servidor de desenvolvimento local. Por exemplo, `http://localhost:8081` não pode ser usado como link válido de Apple App Site Association, então abra a URL do Ngrok em execução no navegador para testar.
+- Confirme que o arquivo **public/.well-known/apple-app-site-association** contém o campo `activitycontinuation`.
 - Observamos que, no iOS 16.3.1 e no macOS 13.0 (Ventura), identificadores de bundle que começam com `app.` e `io.` às vezes não fazem o app nativo aparecer no alternador de tarefas do iOS. Use `com.` como primeira parte do identificador do bundle.
 
 O arquivo **public/.well-known/apple-app-site-association** precisa ser servido por uma URL segura (HTTPS). Se você estiver usando um túnel de desenvolvimento, precisa usar a variável de ambiente `EXPO_TUNNEL_SUBDOMAIN` para configurar o subdomínio do túnel. O túnel é necessário para testar em desenvolvimento, porque você precisa de SSL para usar universal links. O Expo CLI oferece suporte embutido para isso ao executar `npx expo start --tunnel`.
 
-Confira o arquivo **ios&#x2f;project&#x2f;project.entitlements**, na chave `com.apple.developer.associated-domains`. Ele deve conter os mesmos domínios do seu servidor web ou site. A URL não pode conter protocolo (`https://`), nem caminho adicional, parâmetros de consulta ou fragmentos.
+Confira o arquivo **ios&#x2f;project&#x2f;project.entitlements**, na chave `com.apple.developer.associated-domains`. Ele deve conter os mesmos domínios do servidor web ou site. A URL não pode conter protocolo (`https://`), nem caminho adicional, parâmetros de consulta ou fragmentos.
 
 ### Ainda com problemas \{#still-stuck}
 
-> Este é um recurso importante, mas muito difícil de configurar. O Expo Router automatiza muitas das partes móveis, e o Expo CLI automatiza grande parte da configuração e da hospedagem. No entanto, configurações de hardware ainda podem estar incorretas.
+> Este é um recurso importante, mas muito difícil de configurar. O Expo Router automatiza muitas das peças, e o Expo CLI automatiza grande parte da configuração e da hospedagem. No entanto, configurações de hardware ainda podem estar incorretas.
 
-Se nada der certo, você pode tentar depurar o problema seguindo os passos da [documentação da Apple](https://developer.apple.com/documentation/foundation/task_management/implementing_handoff_in_your_app). Observe que:
+Se nada der certo, você pode tentar fazer o debug do problema seguindo os passos da [documentação da Apple](https://developer.apple.com/documentation/foundation/task_management/implementing_handoff_in_your_app). Observe que:
 
 - "Representing user activities as instances of `NSUserActivity`." é feito pelo módulo nativo do Expo Head.
 - "Updating the activity instances as the user performs actions in your app." é feito ao montar ou renderizar o componente `<Head />` com a meta tag `<meta property="expo:handoff" content="true" />` dentro dele.
-- "Receiving activities from Handoff in your app on other devices." é feito por um [App Delegate Subscriber](/modules/appdelegate-subscribers) no módulo nativo do Expo Head. Ele é usado para redirecionar você à rota correta quando você faz o handoff para o seu app nativo.
+- "Receiving activities from Handoff in your app on other devices." é feito por um [App Delegate Subscriber](/modules/appdelegate-subscribers) no módulo nativo do Expo Head. Ele é usado para redirecionar você à rota correta quando faz o handoff para o app nativo.
 
 ## Problemas conhecidos \{#known-issues}
 

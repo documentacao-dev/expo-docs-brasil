@@ -12,7 +12,7 @@ import { FileTree } from '~/ui/components/FileTree';
 
 <PaddedAPIBox header="anchor">
 
-Ao fazer deep linking para uma rota, você pode querer oferecer ao usuário um botão de "voltar". O `anchor` define a tela padrão da stack e deve corresponder a um nome de arquivo válido (sem a extensão).
+Ao fazer deep linking para uma rota, você pode oferecer ao usuário um botão de "voltar". O `anchor` define a tela padrão da stack e deve corresponder a um nome de arquivo válido (sem a extensão).
 
 <FileTree files={['src/app/_layout.tsx', 'src/app/index.tsx', 'src/app/other.tsx']} />
 
@@ -31,7 +31,7 @@ export default function Layout() {
 
 Agora, ao fazer deep linking direto para `/other` ou recarregar a página, a seta de voltar continuará aparecendo.
 
-> **info** Abas, abas nativas, drawer e abas superiores voltam ao `anchor` somente quando `backBehavior` é `initialRoute`. Se o layout definir `anchor` com um `backBehavior` diferente, o navegador exibe um aviso no log.
+> **info** Tabs, tabs nativas, drawer e tabs superiores voltam ao `anchor` somente quando `backBehavior` é `initialRoute`. Se o layout definir `anchor` com um `backBehavior` diferente, o navigator registra um aviso no log.
 
 Ao usar a [sintaxe de array](/router/advanced/shared-routes/#arrays) `(foo,bar)`, você pode especificar o nome de um grupo no objeto `unstable_settings` para direcionar um segmento específico.
 

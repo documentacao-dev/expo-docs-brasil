@@ -1,13 +1,13 @@
 ---
 title: Gerencie rotas inativas com React Activity
-description: Aprenda a liberar recursos de rotas inativas preservando o estado delas.
+description: Aprenda a liberar recursos de rotas inativas preservando o state delas.
 ---
 
 > **important** Este é um recurso [experimental](/more/release-statuses/#experimental) disponível no **Expo SDK 58** e versões posteriores.
 
-O [`<Activity>` do React](https://react.dev/reference/react/Activity) pode ocultar o conteúdo de rotas inativas preservando o estado delas. O conteúdo oculto limpa seus efeitos e libera recursos até voltar a ficar visível.
+O [`<Activity>` do React](https://react.dev/reference/react/Activity) pode ocultar o conteúdo de rotas inativas preservando o state delas. O conteúdo oculto limpa seus efeitos e libera recursos até voltar a ficar visível.
 
-Ative o tratamento de atividade em um navegador e sobrescreva o comportamento para rotas individuais:
+Ative o tratamento de atividade em um navigator e sobrescreva o comportamento para rotas individuais:
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -30,13 +30,13 @@ export default function RootLayout() {
 
 Em um `Stack`, `activityEnabled` oculta uma tela quando duas telas estão acima dela. Um número positivo altera esse limite. Definir o valor como `1` oculta a tela assim que ela perde o foco.
 
-Abas em JavaScript, abas nativas, abas headless e drawers ocultam uma tela quando ela perde o foco.
+Tabs em JavaScript, tabs nativas, tabs headless e drawers ocultam uma tela quando ela perde o foco.
 
-## Navegadores aninhados \{#nested-navigators}
+## Navigators aninhados \{#nested-navigators}
 
-Quando uma rota que contém um navegador aninhado é ocultada, todas as telas desse navegador também são ocultadas. Por exemplo, quando uma aba de `<NativeTabs activityEnabled>` contém um `Stack`, as telas desse `Stack` são ocultadas ao abrir outra aba. O componente de layout do navegador aninhado não é ocultado, então os efeitos dele continuam rodando.
+Quando uma rota que contém um navigator aninhado é ocultada, todas as telas desse navigator também são ocultadas. Por exemplo, quando uma tab de `<NativeTabs activityEnabled>` contém um `Stack`, as telas desse `Stack` são ocultadas ao abrir outra tab. O componente de layout do navigator aninhado não é ocultado, então os efeitos dele continuam rodando.
 
-Defina `activityEnabled={false}` em um navegador ou tela aninhados para mantê-los ativos. Por exemplo, uma tela de player de mídia em uma aba pode continuar tocando enquanto outra aba está aberta:
+Defina `activityEnabled={false}` em um navigator ou tela aninhados para mantê-los ativos. Por exemplo, uma tela de player de mídia em uma tab pode continuar tocando enquanto outra tab está aberta:
 
 ```tsx src/app/media/_layout.tsx
 import { Stack } from 'expo-router';
@@ -79,7 +79,7 @@ export default function DetailsScreen() {
 }
 ```
 
-A limpeza do efeito é executada quando a tela é ocultada. O React preserva o estado do componente, então o componente não é desmontado.
+A limpeza do efeito é executada quando a tela é ocultada. O React preserva o state do componente, então o componente não é desmontado.
 
 O `<NavigationAwareActivity>` precisa ser renderizado dentro de uma tela de rota. Veja a [referência da API do Expo Router](/versions/latest/sdk/router/) para todas as opções de atividade.
 

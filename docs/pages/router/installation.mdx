@@ -15,7 +15,7 @@ Siga os passos abaixo se você já tem um projeto e quer adicionar o Expo Router
 
 <Prerequisites>
   <Requirement title="Configure seu ambiente de desenvolvimento">
-    Certifique-se de que seu computador está [configurado para executar um app Expo](/get-started/create-a-project/).
+    Confirme que seu computador está [configurado para executar um app Expo](/get-started/create-a-project/).
   </Requirement>
 </Prerequisites>
 
@@ -42,9 +42,9 @@ Você precisará instalar as seguintes dependências:
   }}
 />
 
-O comando acima instala versões dessas bibliotecas compatíveis com a versão do SDK do Expo que o seu projeto usa.
+O comando acima instala versões dessas bibliotecas compatíveis com a versão do Expo SDK que o projeto usa.
 
-Se você está desenvolvendo seu app para web, instale as seguintes dependências:
+Se você está desenvolvendo o app para web, instale as seguintes dependências:
 
 <Terminal
   cmd={{
@@ -55,7 +55,7 @@ Se você está desenvolvendo seu app para web, instale as seguintes dependência
   }}
 />
 
-No SDK 58 e posteriores, `expo-symbols` e `@expo/ui` são peer dependencies opcionais do Expo Router. Instale apenas a dependência exigida pelas APIs que o seu app usa:
+No SDK 58 e posteriores, `expo-symbols` e `@expo/ui` são peer dependencies opcionais do Expo Router. Instale apenas a dependência exigida pelas APIs que o app usa:
 
 <Terminal
   cmd={{
@@ -102,7 +102,7 @@ Para a propriedade `main`, use `expo-router/entry` como valor no **package.json*
 
 <Collapsible summary="Ponto de entrada personalizado para inicializar e carregar efeitos colaterais">
 
-Você pode criar um ponto de entrada personalizado no seu projeto Expo Router para inicializar e carregar efeitos colaterais antes de o app carregar o layout raiz (**src/app/\_layout.tsx**). Abaixo estão alguns casos comuns de um ponto de entrada personalizado:
+Você pode criar um ponto de entrada personalizado no projeto Expo Router para inicializar e carregar efeitos colaterais antes de o app carregar o layout raiz (**src/app/\_layout.tsx**). Abaixo estão alguns casos comuns de um ponto de entrada personalizado:
 
 - Inicializar serviços globais, como analytics, relatórios de erros e assim por diante.
 - Configurar polyfills
@@ -139,7 +139,7 @@ Você pode criar um ponto de entrada personalizado no seu projeto Expo Router pa
 
 ### Altere a configuração do projeto \{#modify-project-configuration}
 
-Adicione um `scheme` de deep linking, adicione o [plugin de configuração do `expo-router`](/versions/latest/sdk/router/#configuration-in-app-config) e habilite as [typed routes](/router/reference/typed-routes/) na sua [app config](/workflow/configuration/):
+Adicione um `scheme` de deep linking, adicione o [config plugin do `expo-router`](/versions/latest/sdk/router/#configuration-in-app-config) e habilite as [typed routes](/router/reference/typed-routes/) na [app config](/workflow/configuration/):
 
 ```json app.json
 {
@@ -159,7 +159,7 @@ Adicione um `scheme` de deep linking, adicione o [plugin de configuração do `e
 
 ### Altere o babel.config.js \{#modify-babelconfigjs}
 
-Se o seu projeto tem um arquivo **babel.config.js**, certifique-se de usar o `babel-preset-expo` como `preset`. Se você não precisa de nenhuma configuração personalizada do Babel, pode excluir o arquivo por completo:
+Se o projeto tem um arquivo **babel.config.js**, use o `babel-preset-expo` como `preset`. Se você não precisa de nenhuma configuração personalizada do Babel, pode excluir o arquivo por completo:
 
 ```js babel.config.js
 module.exports = function (api) {

@@ -1,6 +1,6 @@
 ---
 title: Padrões comuns de navegação no Expo Router
-description: Aplique o básico do Expo Router a padrões de navegação do dia a dia que você pode usar no seu app.
+description: Aplique o básico do Expo Router a padrões de navegação do dia a dia que você pode usar no app.
 sidebar_title: Padrões comuns
 searchRank: 8
 ---
@@ -11,11 +11,11 @@ import { Lock01Icon } from '@expo/styleguide-icons/outline/Lock01Icon';
 import { BoxLink } from '~/ui/components/BoxLink';
 import { FileTree } from '~/ui/components/FileTree';
 
-Agora que você conhece o básico de como os arquivos e diretórios são nomeados e organizados no Expo Router, vamos aplicar esse conhecimento, vendo alguns padrões de navegação do dia a dia que você pode usar no seu app.
+Agora que você conhece o básico de como os arquivos e diretórios são nomeados e organizados no Expo Router, vamos aplicar esse conhecimento, vendo alguns padrões de navegação do dia a dia que você pode usar no app.
 
-## Pilhas dentro de abas: navegadores aninhados \{#stacks-inside-tabs-nested-navigators}
+## Stacks dentro de tabs: navigators aninhados \{#stacks-inside-tabs-nested-navigators}
 
-Se o ponto de partida típico do seu app é um conjunto de abas, mas uma ou mais abas podem ter mais de uma tela associada, aninhar um navegador de pilha dentro de uma aba costuma ser a melhor opção. Esse padrão geralmente resulta em URLs intuitivas e escala bem para apps web de desktop, onde as abas principais costumam estar sempre visíveis.
+Se o ponto de partida típico do app é um conjunto de tabs, mas uma ou mais tabs podem ter mais de uma tela associada, aninhar um navigator de stack dentro de uma tab costuma ser a melhor opção. Esse padrão geralmente resulta em URLs intuitivas e escala bem para apps web de desktop, onde as tabs principais costumam estar sempre visíveis.
 
 Considere a seguinte árvore de navegação:
 
@@ -65,9 +65,9 @@ export default function FeedLayout() {
 }
 ```
 
-Agora, dentro do diretório **src/app/(tabs)/feed**, você pode ter componentes `Link` que apontam para posts diferentes (por exemplo, `/feed/123`). Esses links vão empilhar a rota `feed/[postId]` na pilha, deixando o navegador de abas visível.
+Agora, dentro do diretório **src/app/(tabs)/feed**, você pode ter componentes `Link` que apontam para posts diferentes (por exemplo, `/feed/123`). Esses links vão empilhar a rota `feed/[postId]` na stack, deixando o navigator de tabs visível.
 
-Você também pode navegar de qualquer outra aba até um post na aba Feed com a mesma URL. Use `withAnchor` junto com `anchor` para garantir que a rota `feed/index` seja sempre a primeira tela da pilha:
+Você também pode navegar de qualquer outra tab até um post na tab Feed com a mesma URL. Use `withAnchor` junto com `anchor` para garantir que a rota `feed/index` seja sempre a primeira tela da stack:
 
 ```tsx src/app/(tabs)/feed/index.tsx
 <Link href="/feed/123" withAnchor>
@@ -75,15 +75,15 @@ Você também pode navegar de qualquer outra aba até um post na aba Feed com a 
 </Link>
 ```
 
-Você também pode aninhar abas dentro de um navegador de pilha externo. Isso costuma ser mais útil para exibir modais sobre as abas.
+Você também pode aninhar tabs dentro de um navigator de stack externo. Isso costuma ser mais útil para exibir modais sobre as tabs.
 
-### Voltando para a aba de onde você veio \{#going-back-to-the-tab-you-came-from}
+### Voltando para a tab de onde você veio \{#going-back-to-the-tab-you-came-from}
 
-Um `Link` para uma URL que pertence a outra aba troca de aba, e o botão de voltar então desempilha a pilha dentro dessa aba. No exemplo acima, abrir `/feed/123` a partir da aba Settings leva ao post na aba Feed. Ao voltar, você retorna para `feed/index`, e não para Settings.
+Um `Link` para uma URL que pertence a outra tab troca de tab, e o botão de voltar então remove a tela do topo da stack dessa tab. No exemplo acima, abrir `/feed/123` a partir da tab Settings leva ao post na tab Feed. Ao voltar, você retorna para `feed/index`, e não para Settings.
 
-Com [abas nativas](/router/advanced/native-tabs/), o navegador de abas carrega todas as abas assim que é montado. Uma aba que contém uma pilha já está na primeira tela dessa pilha antes de você navegar para ela. Essa tela acaba ficando por baixo da que você abriu, independentemente de você passar `withAnchor` ou não.
+Com [tabs nativas](/router/advanced/native-tabs/), o navigator de tabs carrega todas as tabs assim que é montado. Uma tab que contém uma stack já está na primeira tela dessa stack antes de você navegar para ela. Essa tela acaba ficando por baixo da que você abriu, independentemente de você passar `withAnchor` ou não.
 
-Se você quer que o botão de voltar retorne para a tela de onde você veio, mantenha a rota de detalhe fora das abas e empilhe-a a partir de um navegador de pilha externo:
+Se você quer que o botão de voltar retorne para a tela de onde você veio, mantenha a rota de detalhe fora das tabs e empilhe-a a partir de um navigator de stack externo:
 
 <FileTree
   files={[
@@ -110,18 +110,18 @@ export default function RootLayout() {
 }
 ```
 
-`/feed/123` agora é uma tela da pilha raiz, e não da aba Feed. O router a empilha por cima da aba que estiver aberta, e ao voltar você retorna para essa aba. É também assim que as telas de detalhe costumam se comportar em apps iOS.
+`/feed/123` agora é uma tela da stack raiz, e não da tab Feed. O roteador a empilha por cima da tab que estiver aberta, e ao voltar você retorna para essa tab. É também assim que as telas de detalhe costumam se comportar em apps iOS.
 
 <BoxLink
-  title="Navegadores aninhados"
-  description="Saiba mais sobre como usar navegadores aninhados no seu app Expo Router."
+  title="Navigators aninhados"
+  description="Saiba mais sobre como usar navigators aninhados no app Expo Router."
   href="/router/advanced/nesting-navigators/"
   Icon={RouterLogo}
 />
 
-## Abas diferentes por plataforma: abas específicas por plataforma \{#different-tabs-per-platform-platform-specific-tabs}
+## Tabs diferentes por plataforma: tabs específicas por plataforma \{#different-tabs-per-platform-platform-specific-tabs}
 
-Ao criar um app multiplataforma, você pode querer usar [abas nativas](/router/advanced/native-tabs/) no Android e no iOS para uma aparência nativa da plataforma, enquanto usa [abas customizadas](/router/advanced/custom-tabs/) na web para ter controle total sobre o estilo. Você pode conseguir isso usando [extensões de arquivo específicas por plataforma](/router/advanced/platform-specific-modules/).
+Ao criar um app multiplataforma, você pode querer usar [tabs nativas](/router/advanced/native-tabs/) no Android e no iOS para uma aparência nativa da plataforma, enquanto usa [tabs customizadas](/router/advanced/custom-tabs/) na web para ter controle total sobre o estilo. Você consegue isso usando [extensões de arquivo específicas por plataforma](/router/advanced/platform-specific-modules/).
 
 <FileTree
   files={[
@@ -134,13 +134,13 @@ Ao criar um app multiplataforma, você pode querer usar [abas nativas](/router/a
   ]}
 />
 
-O layout raiz renderiza um componente `AppTabs`. A resolução de módulos do Expo escolhe automaticamente o **app-tabs.native.tsx** no Android e no iOS, e o **app-tabs.tsx** na web, permitindo que cada plataforma use uma implementação de abas adequada às suas convenções.
+O layout raiz renderiza um componente `AppTabs`. A resolução de módulos do Expo escolhe automaticamente o **app-tabs.native.tsx** no Android e no iOS, e o **app-tabs.tsx** na web, permitindo que cada plataforma use uma implementação de tabs adequada às suas convenções.
 
-Para um exemplo completo desse padrão com código, veja [Abas específicas por plataforma](/router/basics/navigation-layouts/#platform-specific-tabs) no guia de Layout.
+Para um exemplo completo desse padrão com código, veja [Tabs específicas por plataforma](/router/basics/navigation-layouts/#platform-specific-tabs) no guia de Layout.
 
-## Uma tela, duas abas: compartilhando rotas \{#one-screen-two-tabs-sharing-routes}
+## Uma tela, duas tabs: compartilhando rotas \{#one-screen-two-tabs-sharing-routes}
 
-Grupos de rotas podem ser usados para compartilhar uma única tela entre duas abas diferentes. Considere uma árvore de navegação que tem uma aba Feed e uma aba Search, e ambas compartilham páginas para ver o perfil de um usuário:
+Grupos de rotas podem ser usados para compartilhar uma única tela entre duas tabs diferentes. Considere uma árvore de navegação que tem uma tab Feed e uma tab Search, e ambas compartilham páginas para ver o perfil de um usuário:
 
 <FileTree
   files={[
@@ -152,7 +152,7 @@ Grupos de rotas podem ser usados para compartilhar uma única tela entre duas ab
   ]}
 />
 
-Cada uma das abas fica em um grupo, para que você possa definir um terceiro diretório que compartilha rotas entre dois grupos (**src/app/(tabs)/(feed,search)/**). Mesmo com a camada extra, **src/app/(tabs)/(feed)/index.tsx** continua sendo o index mais próximo, então ele será a rota padrão.
+Cada uma das tabs fica em um grupo, para que você possa definir um terceiro diretório que compartilha rotas entre dois grupos (**src/app/(tabs)/(feed,search)/**). Mesmo com a camada extra, **src/app/(tabs)/(feed)/index.tsx** continua sendo o index mais próximo, então ele será a rota padrão.
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -167,7 +167,7 @@ export default function TabLayout() {
 }
 ```
 
-Como os grupos de rotas `(feed)` e `(search)` contêm pilhas, eles também podem compartilhar um único layout:
+Como os grupos de rotas `(feed)` e `(search)` contêm stacks, eles também podem compartilhar um único layout:
 
 ```tsx src/app/(tabs)/(feed,search)/_layout.tsx
 import { Stack } from 'expo-router';
@@ -179,9 +179,9 @@ export default function SharedLayout() {
 
 Também é possível que os grupos compartilhados contenham apenas as páginas compartilhadas, com cada grupo distinto tendo seu próprio arquivo de layout.
 
-Agora, as duas abas podem navegar até `/users/evanbacon` e ver a mesma página de perfil de usuário.
+Agora, as duas tabs podem navegar até `/users/evanbacon` e ver a mesma página de perfil de usuário.
 
-Quando você já está focado em uma aba e navega até um usuário, você permanece no grupo dessa aba atual. Mas ao abrir diretamente a página de perfil de um usuário a partir de fora do app (deep link), o Expo Router precisa escolher um dos dois grupos, então escolhe o primeiro grupo em ordem alfabética. Por isso, um deep link para `/users/evanbacon` mostrará o perfil do usuário na aba Feed.
+Quando você já está focado em uma tab e navega até um usuário, você permanece no grupo dessa tab atual. Mas ao abrir diretamente a página de perfil de um usuário a partir de fora do app, o Expo Router precisa escolher um dos dois grupos, então escolhe o primeiro grupo em ordem alfabética. Por isso, um deep link para `/users/evanbacon` mostrará o perfil do usuário na tab Feed.
 
 <BoxLink
   title="Rotas compartilhadas"
@@ -192,9 +192,9 @@ Quando você já está focado em uma aba e navega até um usuário, você perman
 
 ## Somente para usuários autenticados: rotas protegidas \{#authenticated-users-only-protected-routes}
 
-Para apps móveis que exigem autenticação, você provavelmente terá um conjunto de rotas que devem ser acessíveis somente por usuários autenticados.
+Para apps mobile que exigem autenticação, você provavelmente terá um conjunto de rotas que devem ser acessíveis somente por usuários autenticados.
 
-Por exemplo, considere a seguinte árvore de navegação, na qual você tem um layout com abas inferiores, uma página de login, uma página de criação de conta e um modal que deve ficar visível somente para usuários autenticados:
+Por exemplo, considere a seguinte árvore de navegação, na qual você tem um layout com tabs inferiores, uma página de login, uma página de criação de conta e um modal que deve ficar visível somente para usuários autenticados:
 
 <FileTree
   files={[
@@ -223,7 +223,7 @@ Por exemplo, considere a seguinte árvore de navegação, na qual você tem um l
   ]}
 />
 
-Quando seu app é aberto pela primeira vez, o router tenta abrir o index raiz, **src/app/(tabs)/index.tsx**. Se você envolver essa tela em um `Stack.Protected` com `guard={false}`, a tela ficará inacessível e a próxima tela disponível será aberta. Neste exemplo, a tela `sign-in` será aberta, já que é a próxima rota disponível.
+Quando o app é aberto pela primeira vez, o roteador tenta abrir o index raiz, **src/app/(tabs)/index.tsx**. Se você envolver essa tela em um `Stack.Protected` com `guard={false}`, a tela ficará inacessível e a próxima tela disponível será aberta. Neste exemplo, a tela `sign-in` será aberta, já que é a próxima rota disponível.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -252,7 +252,7 @@ Assim, você pode buscar o estado de autenticação de um store e mostrar as tel
 
 Outro benefício das rotas protegidas é que elas são verificadas mesmo se você abrir uma página diretamente por deep link. Por exemplo, se um usuário não autenticado abrir por deep link a tela de modal acima, ele será redirecionado para a página de login.
 
-Rotas protegidas também podem ser usadas para mostrar condicionalmente abas inferiores. Neste exemplo, a aba `vip` só será mostrada para usuários autenticados que são membros VIP:
+Rotas protegidas também podem ser usadas para mostrar condicionalmente tabs inferiores. Neste exemplo, a tab `vip` só será mostrada para usuários autenticados que são membros VIP:
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Stack } from 'expo-router';
@@ -284,7 +284,7 @@ export default function TabsLayout() {
 
 ## Às vezes, a melhor rota não é uma rota \{#sometimes-the-best-route-isnt-a-route-at-all}
 
-Separar seus estados de navegação em rotas distintas existe para servir a você e ao seu app. Às vezes, o melhor padrão para a tarefa não envolve navegar para outra rota. Como os arquivos de layout são apenas componentes React, você pode usá-los para exibir todo tipo de interface ao redor, além de um navegador ou no lugar dele.
+Separar seus estados de navegação em rotas distintas existe para servir a você e ao app. Às vezes, o melhor padrão para a tarefa não envolve navegar para outra rota. Como os arquivos de layout são apenas componentes React, você pode usá-los para exibir todo tipo de interface ao redor, além de um navigator ou no lugar dele.
 
 Voltando à autenticação, a configuração de rotas protegidas funciona muito bem se o usuário simplesmente não puder visitar certas páginas sem fazer login. Mas e quando usuários não autenticados podem navegar pelo app em modo somente leitura? Nesse caso, você pode querer mostrar um modal de login sobre o app, em vez de redirecionar o usuário para uma página de login:
 

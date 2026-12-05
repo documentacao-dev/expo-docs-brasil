@@ -5,7 +5,7 @@ description: Aprenda a criar sobreposições de modal para web com o Expo Router
 
 O Expo Router não oferece mais uma implementação experimental de modal para web. Na web, telas com `presentation: 'modal'` ou `presentation: 'formSheet'` são renderizadas como rotas de stack comuns.
 
-> **warning** Se você já ativou `EXPO_UNSTABLE_WEB_MODAL`, remova-a do seu ambiente. A opção de tela `webModalStyle` e as variáveis CSS `--expo-router-modal-*` não estão mais disponíveis.
+> **warning** Se você já ativou `EXPO_UNSTABLE_WEB_MODAL`, remova-a do ambiente. A opção de tela `webModalStyle` e as variáveis CSS `--expo-router-modal-*` não estão mais disponíveis.
 
 ## Use uma rota de sobreposição transparente \{#use-a-transparent-overlay-route}
 
@@ -34,7 +34,7 @@ export default function Layout() {
 }
 ```
 
-Use um [componente específico de plataforma](/router/advanced/platform-specific-modules/) para o visual. A implementação web cuida do fundo, da tecla Escape e do fechamento. A implementação nativa retorna `children` sem alterações, então o **modal.tsx** pode envolver o conteúdo em `WebModal` em todas as plataformas.
+Use um [componente específico de plataforma](/router/advanced/platform-specific-modules/) para o tratamento visual. A implementação web cuida do fundo, da tecla Escape e do fechamento. A implementação nativa retorna `children` sem alterações, então o **modal.tsx** pode envolver o conteúdo em `WebModal` em todas as plataformas.
 
 ```tsx src/components/WebModal.web.tsx
 import { router } from 'expo-router';
@@ -86,9 +86,9 @@ export function WebModal({ children }: { children: ReactNode }) {
 }
 ```
 
-## Crie um navegador personalizado \{#build-a-custom-navigator}
+## Crie um navigator personalizado \{#build-a-custom-navigator}
 
-Para apps com vários modais na web, crie um [navegador personalizado](/router/advanced/custom-navigators/) com `StackRouter`. O navegador adiciona uma opção de tela `modal`, renderiza a stack até a última rota não modal e depois sobrepõe cada rota modal. Estilize a sobreposição para combinar com o seu app.
+Para apps com vários modais na web, crie um [navigator personalizado](/router/advanced/custom-navigators/) com `StackRouter`. O navigator adiciona uma opção de tela `modal`, renderiza a stack até a última rota não modal e depois sobrepõe cada rota modal. Estilize a sobreposição para combinar com o app.
 
 > **important** `NativeStackView` está disponível no SDK 58 e versões posteriores.
 

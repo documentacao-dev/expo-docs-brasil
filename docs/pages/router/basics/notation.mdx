@@ -1,7 +1,7 @@
 ---
 title: Notação do Expo Router
-description: Aprenda a usar nomes de arquivos especiais e notação para definir a árvore de navegação do seu app de forma expressiva, dentro da estrutura de arquivos do projeto.
-sidebar_title: Notação do router
+description: Aprenda a usar nomes de arquivos especiais e notação para definir a árvore de navegação do app de forma expressiva, dentro da estrutura de arquivos do projeto.
+sidebar_title: Notação do roteador
 searchRank: 8
 ---
 
@@ -35,7 +35,7 @@ Grupos de rotas podem ser úteis para organização simples, mas costumam se tor
 
 <FileTree files={[['src/app/(home)/index.tsx'], ['src/app/profile/index.tsx']]} />
 
-Assim como na web, um arquivo **index.tsx** indica a rota padrão de um diretório. Por exemplo, um arquivo chamado **profile/index.tsx** vai corresponder a `/profile`. Um arquivo chamado **(home)/index.tsx** vai corresponder a `/`, tornando-se, efetivamente, a rota padrão de todo o seu app.
+Assim como na web, um arquivo **index.tsx** indica a rota padrão de um diretório. Por exemplo, um arquivo chamado **profile/index.tsx** vai corresponder a `/profile`. Um arquivo chamado **(home)/index.tsx** vai corresponder a `/`, tornando-se, efetivamente, a rota padrão de todo o app.
 
 ### Arquivos \_layout.tsx \{#_layouttsx-files}
 
@@ -43,9 +43,9 @@ Assim como na web, um arquivo **index.tsx** indica a rota padrão de um diretór
   files={[['src/app/\_layout.tsx'], ['src/app/(home)/\_layout.tsx'], ['src/app/feed/\_layout.tsx']]}
 />
 
-Os arquivos **\_layout.tsx** são arquivos especiais que não são páginas em si, mas definem como os grupos de rotas dentro de um diretório se relacionam entre si. Se um diretório de rotas está organizado como stack ou tabs, a rota de layout é onde você define essa relação, usando um componente de navegador de stack ou de navegador de tabs.
+Os arquivos **\_layout.tsx** são arquivos especiais que não são páginas em si, mas definem como os grupos de rotas dentro de um diretório se relacionam entre si. Se um diretório de rotas está organizado como stack ou tabs, a rota de layout é onde você define essa relação, usando um componente de navigator de stack ou de navigator de tabs.
 
-As rotas de layout são renderizadas antes das rotas de página dentro do seu diretório. Isso significa que o **\_layout.tsx** diretamente dentro do diretório **src/app** é renderizado antes de qualquer outra coisa no app, e é onde você coloca o código de inicialização que antes podia ficar em um arquivo **App.jsx**.
+As rotas de layout são renderizadas antes das rotas de página dentro do diretório. Isso significa que o **\_layout.tsx** diretamente dentro do diretório **src/app** é renderizado antes de qualquer outra coisa no app, e é onde você coloca o código de inicialização que antes podia ficar em um arquivo **App.jsx**.
 
 ### Sinal de mais \{#plus-sign}
 
@@ -60,9 +60,9 @@ As rotas de layout são renderizadas antes das rotas de página dentro do seu di
 
 Rotas que incluem um `+` têm um significado especial para o Expo Router e são usadas para finalidades específicas. Alguns exemplos:
 
-- [`+not-found`](/router/error-handling/#unmatched-routes), que captura qualquer requisição que não corresponda a uma rota do seu app.
-- [`+html`](/router/web/static-rendering/#root-html) é usada para personalizar o HTML base usado pelo seu app na web.
-- [`+native-intent`](/router/advanced/native-intent/) é usada para tratar deep links para o seu app que não correspondem a uma rota específica, como links gerados por serviços de terceiros.
+- [`+not-found`](/router/error-handling/#unmatched-routes), que captura qualquer requisição que não corresponda a uma rota do app.
+- [`+html`](/router/web/static-rendering/#root-html) é usada para personalizar o HTML base usado pelo app na web.
+- [`+native-intent`](/router/advanced/native-intent/) é usada para tratar deep links para o app que não correspondem a uma rota específica, como links gerados por serviços de terceiros.
 - [`+middleware`](/router/web/middleware/) é usada para executar código antes de uma rota ser renderizada, permitindo realizar tarefas como autenticação ou redirecionamento em cada requisição.
 
 > **warning** Alguns nomes de caminhos, como `/assets`, são reservados pelo Metro e pelo Expo Router. Evite usá-los em rotas. Veja [Caminhos reservados](/router/reference/reserved-paths/) para a lista completa.
@@ -90,6 +90,6 @@ Considere a seguinte estrutura de arquivos do projeto para identificar os difere
 - **src/app/(home)/index.tsx** é a rota padrão do diretório **(home)** e vai corresponder à URL `/`.
 - **src/app/(home)/\_layout.tsx** é um arquivo de layout que define como as páginas dentro de **src/app/(home)/** se relacionam entre si.
 - **src/app/\_layout.tsx** é o arquivo de layout raiz e é renderizado antes de qualquer outra rota do app.
-- **src/app/+not-found.tsx** é uma rota especial que será exibida se o usuário navegar até uma rota que não existe no seu app.
+- **src/app/+not-found.tsx** é uma rota especial que será exibida se o usuário navegar até uma rota que não existe no app.
 
 {/* ia-translate: true */}

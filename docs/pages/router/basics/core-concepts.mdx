@@ -7,23 +7,23 @@ searchRank: 10
 
 import { FileTree } from '~/ui/components/FileTree';
 
-Antes de entrar em como construir a árvore de navegação do seu app com o Expo Router, vamos entender os conceitos principais que formam a base do roteamento baseado em arquivos no Expo Router, e como um projeto do Expo Router pode ter uma estrutura diferente da de outros projetos React Native.
+Antes de entrar em como construir a árvore de navegação do app com o Expo Router, vamos entender os conceitos principais que formam a base do roteamento baseado em arquivos no Expo Router, e como um projeto do Expo Router pode ter uma estrutura diferente da de outros projetos React Native.
 
 ## As regras do Expo Router \{#the-rules-of-expo-router}
 
 ### 1. Todas as telas/páginas são arquivos dentro do diretório src/app \{#1-all-screenspages-are-files-inside-the-srcapp-directory}
 
-Todas as rotas de navegação do seu app são definidas pelos arquivos e subdiretórios dentro do diretório [**src/app**](/router/reference/src-directory/). Cada arquivo dentro de **src/app** tem um export padrão que define uma página distinta do seu app (exceto pelos arquivos especiais **\_layout**).
+Todas as rotas de navegação do app são definidas pelos arquivos e subdiretórios dentro do diretório [**src/app**](/router/reference/src-directory/). Cada arquivo dentro de **src/app** tem um export padrão que define uma página distinta do app (exceto pelos arquivos especiais **\_layout**).
 
 Da mesma forma, os diretórios dentro de **src/app** agrupam telas relacionadas.
 
 ### 2. Todas as páginas têm uma URL \{#2-all-pages-have-a-url}
 
-Todas as páginas têm um caminho de URL que corresponde à localização do arquivo no diretório **src/app**. Esse caminho pode ser usado para navegar até a página na barra de endereços da web ou como um deep link específico do app em um app nativo para celular. É isso que significa o Expo Router oferecer suporte ao [deep linking universal](/linking/overview/). Todas as páginas do seu app podem ser acessadas por uma URL, independentemente da plataforma.
+Todas as páginas têm um caminho de URL que corresponde à localização do arquivo no diretório **src/app**. Esse caminho pode ser usado para navegar até a página na barra de endereços da web ou como um deep link específico do app em um app nativo para celular. É isso que significa o Expo Router oferecer suporte ao [deep linking universal](/linking/overview/). Todas as páginas do app podem ser acessadas por uma URL, independentemente da plataforma.
 
 ### 3. O primeiro index.tsx é a rota inicial \{#3-first-indextsx-is-the-initial-route}
 
-Com o Expo Router, você não define uma rota inicial ou uma primeira tela no código. Em vez disso, quando você abre o app, o Expo Router procura o primeiro arquivo **index.tsx** que corresponda à URL `/`. No [template padrão](/router/introduction/#quick-start), esse arquivo é o **src/app/index.tsx**. Se o usuário deve começar, por padrão, em uma parte mais profunda da árvore de navegação, você pode usar um [grupo de rotas](/router/basics/notation/#parentheses) (um diretório cujo nome está entre parênteses), e ele não contará como parte da URL. Se você quer que a primeira tela seja um grupo de abas, pode colocar todas as páginas de abas dentro do diretório **src/app/(tabs)** e definir a aba padrão como **index.tsx**. Com essa organização, a URL `/` levará o usuário diretamente ao arquivo **src/app/(tabs)/index.tsx**.
+Com o Expo Router, você não define uma rota inicial ou uma primeira tela no código. Em vez disso, quando você abre o app, o Expo Router procura o primeiro arquivo **index.tsx** que corresponda à URL `/`. No [template padrão](/router/introduction/#quick-start), esse arquivo é o **src/app/index.tsx**. Se o usuário deve começar, por padrão, em uma parte mais profunda da árvore de navegação, você pode usar um [grupo de rotas](/router/basics/notation/#parentheses) (um diretório cujo nome está entre parênteses), e ele não contará como parte da URL. Se você quer que a primeira tela seja um grupo de tabs, pode colocar todas as páginas de tabs dentro do diretório **src/app/(tabs)** e definir a tab padrão como **index.tsx**. Com essa organização, a URL `/` levará o usuário diretamente ao arquivo **src/app/(tabs)/index.tsx**.
 
 ### 4. O \_layout.tsx raiz substitui o App.jsx/tsx \{#4-root-_layouttsx-replaces-appjsxtsx}
 
@@ -37,11 +37,11 @@ Isso é feito por meio de [extensões de arquivo específicas de plataforma](/ro
 
 ### 6. Componentes que não são de navegação ficam fora do diretório src/app \{#6-non-navigation-components-live-outside-the-srcapp-directory}
 
-No Expo Router, o diretório **src/app** é exclusivamente para definir as rotas do seu app. Outras partes do app, como componentes, hooks, utilitários e assim por diante, devem ficar em outros diretórios, como **src/components**, **src/hooks** e **src/constants**. Se você colocar um arquivo que não é rota dentro do diretório **src/app**, o Expo Router tentará tratá-lo como uma rota.
+No Expo Router, o diretório **src/app** é exclusivamente para definir as rotas do app. Outras partes do app, como componentes, hooks, utilitários e assim por diante, devem ficar em outros diretórios, como **src/components**, **src/hooks** e **src/constants**. Se você colocar um arquivo que não é rota dentro do diretório **src/app**, o Expo Router tentará tratá-lo como uma rota.
 
-### 7. Personalizando navegadores de stack e de tabs \{#7-customizing-stack-and-tab-navigators}
+### 7. Personalizando navigators de stack e de tabs \{#7-customizing-stack-and-tab-navigators}
 
-Navegadores de stack e de tabs aceitam uma grande variedade de opções de configuração para cabeçalhos, animações, gestos e muito mais. Veja os guias de [Stack](/router/advanced/stack/) e [Tabs](/router/advanced/tabs/) para a lista completa de opções e exemplos.
+Navigators de stack e de tabs aceitam uma grande variedade de opções de configuração para cabeçalhos, animações, gestos e muito mais. Veja os guias de [Stack](/router/advanced/stack/) e [Tabs](/router/advanced/tabs/) para a lista completa de opções e exemplos.
 
 ## As regras do Expo Router aplicadas \{#the-rules-of-expo-router-applied}
 
@@ -60,11 +60,11 @@ Vamos aplicar essas regras fundamentais do Expo Router para identificar rapidame
   ]}
 />
 
-- **src/app/index.tsx** é a rota inicial e será exibida primeiro quando você abrir o app ou navegar até a URL raiz do seu app web.
+- **src/app/index.tsx** é a rota inicial e será exibida primeiro quando você abrir o app ou navegar até a URL raiz do app web.
 - **src/app/home.tsx** é uma página com a rota `/home`, então você pode navegar até ela com uma URL como `yourapp.com/home` no navegador, ou `yourapp://home` em um app nativo.
 - **src/app/\_layout.tsx** é o layout raiz. Qualquer código de inicialização que você tenha colocado antes no **App.jsx** deve ficar aqui.
 - **src/app/profile/friends.tsx** é uma página com a rota `/profile/friends`.
-- **src/components/app-tabs.native.tsx** e **src/components/app-tabs.tsx** são componentes de tabs [específicos de plataforma](/router/advanced/platform-specific-modules/). O arquivo **app-tabs.native.tsx** é usado no Android e no iOS, enquanto o arquivo **app-tabs.tsx** é usado na web. O layout raiz importa esses arquivos para renderizar o navegador de tabs.
+- **src/components/app-tabs.native.tsx** e **src/components/app-tabs.tsx** são componentes de tabs [específicos de plataforma](/router/advanced/platform-specific-modules/). O arquivo **app-tabs.native.tsx** é usado no Android e no iOS, enquanto o arquivo **app-tabs.tsx** é usado na web. O layout raiz importa esses arquivos para renderizar o navigator de tabs.
 - **src/components/text-field.tsx** e **src/components/toolbar.tsx** não estão no diretório **src/app**, então não serão considerados páginas. Eles não terão uma URL e não podem ser alvo de uma ação de navegação. No entanto, podem ser usados como componentes nas páginas dentro do diretório **src/app**.
 
 {/* ia-translate: true */}

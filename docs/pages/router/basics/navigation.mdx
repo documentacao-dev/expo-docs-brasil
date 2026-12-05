@@ -11,7 +11,7 @@ import { BoxLink } from '~/ui/components/BoxLink';
 import { FileTree } from '~/ui/components/FileTree';
 import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
-Depois que você tiver algumas páginas no seu app e os layouts configurados, é hora de começar a navegar entre elas. Toda página no Expo Router tem uma URL por padrão, então você pode navegar entre páginas usando links e os mesmos padrões de URL que usa na web.
+Depois que você tiver algumas páginas no app e os layouts configurados, é hora de começar a navegar entre elas. Toda página no Expo Router tem uma URL por padrão, então você pode navegar entre páginas usando links e os mesmos padrões de URL que usa na web.
 
 ## Fundamentos da navegação nativa com `useRouter` \{#native-navigation-basics-with-userouter}
 
@@ -42,7 +42,7 @@ No Expo Router, você se refere às páginas pela URL ou pela posição relativa
 />
 
 <BoxLink
-  title="Referência da API de navegação imperativa do router"
+  title="Referência da API de navegação imperativa do roteador"
   description="Saiba como usar todas as funções disponíveis para navegação imperativa."
   href="/versions/latest/sdk/router/#imperativerouter"
   Icon={DocsLogo}
@@ -262,16 +262,16 @@ export default function Page() {
 }
 ```
 
-Quando `prefetch` está definido, o Expo Router tenta renderizar a tela de destino fora da tela (off-screen). O comportamento exato depende do tipo de navegador usado:
+Quando `prefetch` está definido, o Expo Router tenta renderizar a tela de destino fora da tela (off-screen). O comportamento exato depende do tipo de navigator usado:
 
-- **Navegadores do Expo Router**: renderizam a tela de destino fora da tela para habilitar o pré-carregamento.
-- **Navegadores customizados**: podem implementar o pré-carregamento de forma diferente ou não oferecer suporte a ele.
+- **Navigators do Expo Router**: renderizam a tela de destino fora da tela para habilitar o pré-carregamento.
+- **Navigators customizados**: podem implementar o pré-carregamento de forma diferente ou não oferecer suporte a ele.
 
-Quando uma tela é pré-carregada em um navegador de stack, ela terá algumas limitações:
+Quando uma tela é pré-carregada em um navigator de stack, ela terá algumas limitações:
 
 - Ela não pode usar a API imperativa `router`.
 - Ela não pode atualizar opções com `useNavigation().setOptions()`.
-- Ela não pode ouvir eventos do navegador (por exemplo, focus, tabPress e assim por diante).
+- Ela não pode ouvir eventos do navigator (por exemplo, focus, tabPress e assim por diante).
 
 O objeto de navegação será atualizado quando você navegar até a tela. Assim, se você tem um event listener em um hook useEffect e depende de navigation, ele adicionará os listeners quando a tela for acessada:
 
@@ -301,11 +301,11 @@ if (navigation.isFocused()) {
 
 ## Deep links \{#deep-links}
 
-Deep linking é quando uma URL abre uma página específica do seu app. O Expo Router oferece suporte a deep linking por padrão, então você pode criar um link para qualquer página do seu app com uma URL vinda de fora do app, assim como faria dentro do app com `Link`. Isso é especialmente útil para compartilhar links para páginas específicas do seu app.
+Deep linking é quando uma URL abre uma página específica do app. O Expo Router oferece suporte a deep linking por padrão, então você pode criar um link para qualquer página do app com uma URL vinda de fora do app, assim como faria dentro do app com `Link`. Isso é especialmente útil para compartilhar links para páginas específicas do app.
 
-Na web, o deep linking é tão simples quanto navegar até a URL específica no navegador. No celular, você define um `scheme` no arquivo de [app config](/workflow/configuration/), e esse valor se torna o prefixo dos deep links para o seu app.
+Na web, o deep linking é tão simples quanto navegar até a URL específica no navegador. No celular, você define um `scheme` no arquivo de [app config](/workflow/configuration/), e esse valor se torna o prefixo dos deep links para o app.
 
-Supondo que o seu `scheme` seja `myapp`, aqui estão alguns exemplos de como você criaria um link para uma página do seu app a partir de uma página web ou de outro app:
+Supondo que o `scheme` seja `myapp`, aqui estão alguns exemplos de como você criaria um link para uma página do app a partir de uma página web ou de outro app:
 
 <FileTree
   files={[
@@ -315,11 +315,11 @@ Supondo que o seu `scheme` seja `myapp`, aqui estão alguns exemplos de como voc
   ]}
 />
 
-Com app links e universal links, você também pode criar links para o seu app com uma URL `https`. Para mais informações, veja [Universal linking](/linking/overview/#universal-linking).
+Com app links e universal links, você também pode criar links para o app com uma URL `https`. Para mais informações, veja [Universal linking](/linking/overview/#universal-linking).
 
 ## Rotas âncora \{#anchor-routes}
 
-Ao abrir um deep link para uma página do seu app, provavelmente você vai querer que a navegação de volta funcione como se o usuário tivesse chegado à página a partir da sua página inicial. Para isso, você pode especificar uma configuração `anchor`, que define a página de um layout que deve ser carregada antes da página do deep link.
+Ao abrir um deep link para uma página do app, provavelmente você vai querer que a navegação de volta funcione como se o usuário tivesse chegado à página a partir da página inicial. Para isso, você pode especificar uma configuração `anchor`, que define a página de um layout que deve ser carregada antes da página do deep link.
 
 Considere a seguinte estrutura de arquivos:
 
@@ -332,7 +332,7 @@ Considere a seguinte estrutura de arquivos:
   ]}
 />
 
-`stack` é um navegador de stack, e `/stack/index` é sempre a primeira rota da stack.
+`stack` é um navigator de stack, e `/stack/index` é sempre a primeira rota da stack.
 
 Para garantir que `/stack/index` seja sempre carregada primeiro, mesmo que o usuário acesse o deep link para `/stack/second`, você pode definir o `anchor` em **src/app/stack/\_layout.tsx**:
 
@@ -343,9 +343,9 @@ export const unstable_settings = {
 };
 ```
 
-Por padrão, o `anchor` só é considerado ao abrir um deep link, e não durante a navegação dentro do app. No entanto, você pode usar a prop `withAnchor` no `Link` para forçar o carregamento da rota âncora ao navegar diretamente para outra stack dentro do seu app.
+Por padrão, o `anchor` só é considerado ao abrir um deep link, e não durante a navegação dentro do app. No entanto, você pode usar a prop `withAnchor` no `Link` para forçar o carregamento da rota âncora ao navegar diretamente para outra stack dentro do app.
 
-Então, se o **src/app/index.tsx** contiver um link para `/stack/second`, adicione a prop `withAnchor` para garantir que `/stack/index` seja carregada primeiro, o que fará o usuário voltar para `/stack/index` ao pressionar o botão voltar a partir de `/stack/second`:
+Então, se o **src/app/index.tsx** contiver um link para `/stack/second`, adicione a prop `withAnchor` para garantir que `/stack/index` seja carregada primeiro, o que fará o usuário voltar para `/stack/index` ao pressionar o botão de voltar a partir de `/stack/second`:
 
 ```tsx
 <Link href="/stack/second" withAnchor>

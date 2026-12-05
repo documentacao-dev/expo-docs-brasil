@@ -5,7 +5,7 @@ description: Aprenda a pedir confirmação de navegação antes que o Expo Route
 
 > **important** `usePreventRemove()` está disponível no **Expo SDK 58** e versões posteriores.
 
-Use `usePreventRemove()` para manter uma tela aberta enquanto ela tiver alterações não salvas. O hook executa o seu callback quando a navegação tenta remover a tela.
+Use `usePreventRemove()` para manter uma tela aberta enquanto ela tiver alterações não salvas. O hook executa seu callback quando a navegação tenta remover a tela.
 
 ```tsx src/app/edit-profile.tsx
 import { usePreventRemove } from 'expo-router';
@@ -43,7 +43,7 @@ export default function EditProfile() {
 }
 ```
 
-Defina o valor passado para `usePreventRemove()` como `false` antes de chamar `repeat()`. Assim, o seu estado fica sincronizado com a prevenção de remoção.
+Defina o valor passado para `usePreventRemove()` como `false` antes de chamar `repeat()`. Assim, o state fica sincronizado com a prevenção de remoção.
 
 ## Desativar a prevenção de remoção \{#disable-removal-prevention}
 

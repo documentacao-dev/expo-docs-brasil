@@ -29,9 +29,9 @@ A integração com a EAS CLI automatiza a configuração padrão do PostHog para
 
 ## O que você vai aprender \{#what-youll-learn}
 
-Este guia mostra como integrar o PostHog ao seu projeto Expo:
+Este guia mostra como integrar o PostHog ao projeto Expo:
 
-- [Instale e configure o PostHog](#install-and-configure-posthog) no seu app React Native
+- [Instale e configure o PostHog](#install-and-configure-posthog) no app React Native
 - [Rastreamento de erros](#error-tracking) com source maps e simbolização de crashes nativos
 - [Marcação de releases](#release-tagging), [propriedades `eas/` padrão](#standard-eas-properties), [feature flags](#feature-flags) e [solução de problemas](#troubleshooting)
 
@@ -41,21 +41,21 @@ Este guia mostra como integrar o PostHog ao seu projeto Expo:
 
 ### Execute o comando `connect` \{#run-the-connect-command}
 
-Execute o comando a seguir no diretório do seu projeto:
+Execute o comando a seguir no diretório do projeto:
 
 <Terminal cmd={['$ eas integrations:posthog:connect']} />
 
 Esse comando:
 
-- Pede uma **região** do PostHog (US ou EU). A região define a residência dos seus dados e não pode ser alterada depois de conectar.
-- Cria uma organização e um projeto no PostHog para você, ou reutiliza os existentes se você já conectou antes. Se o seu e-mail já tiver uma conta no PostHog, o `connect` abre o navegador para você aprovar a vinculação e depois continua.
+- Pede uma **região** do PostHog (US ou EU). A região define a residência dos dados e não pode ser alterada depois de conectar.
+- Cria uma organização e um projeto no PostHog para você, ou reutiliza os existentes se você já conectou antes. Se o e-mail já tiver uma conta no PostHog, o `connect` abre o navegador para você aprovar a vinculação e depois continua.
 - Pergunta quais recursos configurar: uma seleção múltipla com **Analytics**, **Session replay** e **Error tracking**, todos habilitados por padrão.
 - Se você habilitar **error tracking**, pede que você cole uma **chave de API pessoal** do PostHog. Crie uma no PostHog em **Settings → Personal API keys** com o preset "Source map upload". (Em modo não interativo, passe-a com `--posthog-cli-api-key`.)
 - Instala o SDK do PostHog e os módulos do Expo necessários (mais o pacote de session replay, se você mantiver esse recurso).
-- Adiciona o config plugin `posthog-react-native/expo` à sua app config. O plugin configura os módulos nativos de que o SDK do PostHog, o session replay e a simbolização de erros dependem. Ele edita para você um arquivo de [app config](/workflow/configuration/) estático, mas não consegue editar uma [app config dinâmica](/workflow/configuration/#dynamic-configuration), então imprime a entrada do plugin para você adicionar.
-- Grava `EXPO_PUBLIC_POSTHOG_API_KEY` e `EXPO_PUBLIC_POSTHOG_HOST` no **.env.local** e nas suas variáveis de ambiente do Expo Services, nos ambientes Production, Preview e Development. Com o rastreamento de erros habilitado, também armazena a chave de API pessoal como `POSTHOG_CLI_API_KEY` (com [visibilidade sensitive](/eas/environment-variables/#visibility-settings-for-environment-variables)) e as variáveis públicas `POSTHOG_CLI_PROJECT_ID` e `POSTHOG_CLI_HOST`.
+- Adiciona o config plugin `posthog-react-native/expo` à app config. O plugin configura os módulos nativos de que o SDK do PostHog, o session replay e a simbolização de erros dependem. Ele edita para você um arquivo de [app config](/workflow/configuration/) estático, mas não consegue editar uma [app config dinâmica](/workflow/configuration/#dynamic-configuration), então imprime a entrada do plugin para você adicionar.
+- Grava `EXPO_PUBLIC_POSTHOG_API_KEY` e `EXPO_PUBLIC_POSTHOG_HOST` no **.env.local** e nas variáveis de ambiente do Expo Services, nos ambientes Production, Preview e Development. Com o rastreamento de erros habilitado, também armazena a chave de API pessoal como `POSTHOG_CLI_API_KEY` (com [visibilidade sensitive](/eas/environment-variables/#visibility-settings-for-environment-variables)) e as variáveis públicas `POSTHOG_CLI_PROJECT_ID` e `POSTHOG_CLI_HOST`.
 
-Executar o `connect` de novo é seguro: ele reutiliza sua organização e projeto existentes e pede confirmação antes de sobrescrever variáveis de ambiente.
+Executar o `connect` de novo é seguro: ele reutiliza a organização e o projeto existentes e pede confirmação antes de sobrescrever variáveis de ambiente.
 
 <Collapsible summary="Executando no CI ou de forma não interativa">
 
@@ -69,7 +69,7 @@ Passe `--non-interactive` junto com `--region US` ou `--region EU` (obrigatório
 
 ### Envolva seu app em `<PostHogProvider>` \{#wrap-your-app-in-posthogprovider}
 
-No seu arquivo de layout raiz (**src/app/\_layout.tsx** com o Expo Router), envolva seu app em `<PostHogProvider>`, lendo as chaves das variáveis de ambiente que o comando gravou. Veja a [documentação do PostHog para React Native](https://posthog.com/docs/libraries/react-native) para todas as opções, incluindo o [autocapture de erros](https://posthog.com/docs/error-tracking/installation/react-native).
+No arquivo de layout raiz (**src/app/\_layout.tsx** com o Expo Router), envolva o app em `<PostHogProvider>`, lendo as chaves das variáveis de ambiente que o comando gravou. Veja a [documentação do PostHog para React Native](https://posthog.com/docs/libraries/react-native) para todas as opções, incluindo o [autocapture de erros](https://posthog.com/docs/error-tracking/installation/react-native).
 
 ```tsx src/app/_layout.tsx
 import { PostHogProvider } from 'posthog-react-native';
@@ -110,7 +110,7 @@ O session replay e a simbolização de crashes nativos exigem um [development bu
 
 ### Verifique a configuração \{#verify-the-configuration}
 
-Adicione um botão temporário para capturar um evento de teste, execute seu development build e toque nele:
+Adicione um botão temporário para capturar um evento de teste, execute o development build e toque nele:
 
 {/* prettier-ignore */}
 ```tsx
@@ -122,7 +122,7 @@ const posthog = usePostHog();
 <Button title="Send test event" onPress={() => posthog?.capture('test_event')} />
 ```
 
-Abra seu projeto no PostHog (em `https://us.posthog.com` ou `https://eu.posthog.com`, dependendo da sua região) e confirme que o evento chegou.
+Abra o projeto no PostHog (em `https://us.posthog.com` ou `https://eu.posthog.com`, dependendo da região) e confirme que o evento chegou.
 
 </Step>
 
@@ -135,9 +135,9 @@ Se você habilitou o rastreamento de erros, o PostHog simboliza duas coisas sepa
 
 ### Source maps \{#source-maps}
 
-Source maps fazem os stack traces de JavaScript (incluindo bytecode Hermes) apontarem para o seu código original, em vez da saída minificada.
+Source maps fazem os stack traces de JavaScript (incluindo bytecode Hermes) apontarem para o código original, em vez da saída minificada.
 
-Primeiro, configure a injeção para que cada bundle seja marcado para envio. Adicione isto ao **metro.config.js** na raiz do seu projeto (crie o arquivo se ele não existir):
+Primeiro, configure a injeção para que cada bundle seja marcado para envio. Adicione isto ao **metro.config.js** na raiz do projeto (crie o arquivo se ele não existir):
 
 ```js metro.config.js
 const { getPostHogExpoConfig } = require('posthog-react-native/metro');
@@ -147,13 +147,13 @@ const config = getPostHogExpoConfig(__dirname);
 module.exports = config;
 ```
 
-Se você já personaliza sua configuração do Metro (por exemplo, com NativeWind ou em um monorepo), aplique suas mudanças ao objeto `config` que `getPostHogExpoConfig` retorna, em vez de chamar `getDefaultConfig` você mesmo.
+Se você já personaliza a configuração do Metro (por exemplo, com NativeWind ou em um monorepo), aplique suas mudanças ao objeto `config` que `getPostHogExpoConfig` retorna, em vez de chamar `getDefaultConfig` você mesmo.
 
-A CLI do PostHog se autentica com as variáveis de ambiente `POSTHOG_CLI_*` que o `connect` definiu. Para enviar a partir da sua própria máquina, execute `posthog-cli login`.
+A CLI do PostHog se autentica com as variáveis de ambiente `POSTHOG_CLI_*` que o `connect` definiu. Para enviar a partir da própria máquina, execute `posthog-cli login`.
 
 **No Expo Build**, o config plugin `posthog-react-native/expo` envia os source maps automaticamente durante as fases de build do Android (Gradle) e do iOS (Xcode), então não há nenhum comando extra para executar.
 
-**No Expo Update**, atualizações over-the-air enviam apenas JavaScript, então envie só os source maps delas depois de cada atualização (os símbolos nativos são fixados no momento do build). [Instale a CLI do PostHog](https://posthog.com/docs/error-tracking/upload-source-maps/cli) e depois exporte uma plataforma por vez e envie os maps dela:
+**No Expo Update**, updates over-the-air enviam apenas JavaScript, então envie só os source maps deles depois de cada update (os símbolos nativos são fixados no momento do build). [Instale a CLI do PostHog](https://posthog.com/docs/error-tracking/upload-source-maps/cli) e depois exporte uma plataforma por vez e envie os maps dela:
 
 <Terminal
   cmd={['$ eas update --platform ios', '', '$ posthog-cli hermes upload --directory dist']}
@@ -163,11 +163,11 @@ A CLI do PostHog se autentica com as variáveis de ambiente `POSTHOG_CLI_*` que 
 
 <Collapsible summary="Automatize os envios com o Expo Workflows">
 
-O Expo Build envia source maps como parte do build nativo, então um workflow de build não precisa de nada extra. Para atualizações, publique com `eas update` e depois execute a função [`eas/posthog_upload_sourcemaps`](/eas/workflows/syntax/#easposthog_upload_sourcemaps) no diretório **dist** que a atualização exportou.
+O Expo Build envia source maps como parte do build nativo, então um workflow de build não precisa de nada extra. Para updates, publique com `eas update` e depois execute a função [`eas/posthog_upload_sourcemaps`](/eas/workflows/syntax/#easposthog_upload_sourcemaps) no diretório **dist** que o update exportou.
 
 <BoxLink
   title="Envie source maps para rastreamento de erros"
-  description="Um workflow completo que publica uma atualização e envia os source maps da mesma exportação."
+  description="Um workflow completo que publica um update e envia os source maps da mesma exportação."
   href="/guides/using-posthog/recipes#upload-source-maps-for-error-tracking"
   Icon={Dataflow03Icon}
 />
@@ -186,11 +186,11 @@ Opcional. Crashes nativos (em contraste com exceções de JavaScript) precisam q
 }
 ```
 
-São três peças necessárias de ponta a ponta: o envio de símbolos no momento do build (acima), o autocapture de crashes nativos no seu provider e a configuração de autocapture de exceções no seu projeto do PostHog. Veja o [autocapture de crashes nativos do PostHog](https://posthog.com/docs/libraries/react-native#native-crash-autocapture) para a configuração completa.
+São três peças necessárias de ponta a ponta: o envio de símbolos no momento do build (acima), o autocapture de crashes nativos no provider e a configuração de autocapture de exceções no projeto do PostHog. Veja o [autocapture de crashes nativos do PostHog](https://posthog.com/docs/libraries/react-native#native-crash-autocapture) para a configuração completa.
 
 ## Marcação de releases \{#release-tagging}
 
-Associe cada evento capturado à atualização, ao projeto e à conta que o geraram, registrando [super properties](https://posthog.com/docs/libraries/react-native#super-properties) a partir de [`expo-updates`](/versions/latest/sdk/updates/) e [`expo-constants`](/versions/latest/sdk/constants/):
+Associe cada evento capturado ao update, ao projeto e à conta que o geraram, registrando [super properties](https://posthog.com/docs/libraries/react-native#super-properties) a partir de [`expo-updates`](/versions/latest/sdk/updates/) e [`expo-constants`](/versions/latest/sdk/constants/):
 
 ```tsx
 import { useEffect } from 'react';
@@ -215,11 +215,11 @@ function ReleaseTagger() {
 }
 ```
 
-Renderize `<ReleaseTagger />` dentro de `<PostHogProvider>`. Todo `capture()` posterior carrega essas propriedades, então você pode filtrar ou agrupar eventos por `eas/update_id` no PostHog. `eas/account` só tem valor quando sua [app config](/workflow/configuration/) define `owner`. `eas/update_id` e `eas/channel` são definidos apenas em builds de release e de preview. No Expo Go e em development builds eles são `null`, então os eventos desses builds não os carregam.
+Renderize `<ReleaseTagger />` dentro de `<PostHogProvider>`. Todo `capture()` posterior carrega essas propriedades, então você pode filtrar ou agrupar eventos por `eas/update_id` no PostHog. `eas/account` só tem valor quando a [app config](/workflow/configuration/) define `owner`. `eas/update_id` e `eas/channel` são definidos apenas em builds de release e de preview. No Expo Go e em development builds eles são `null`, então os eventos desses builds não os carregam.
 
 ## Propriedades `eas/` padrão \{#standard-eas-properties}
 
-O PostHog reconhece estes nomes `eas/`. Ele mostra o logo da Expo ao lado de cada um e linka os que carregam um identificador para a página deles no expo.dev. De onde vem cada valor depende de o evento disparar no seu app ou em um workflow:
+O PostHog reconhece estes nomes `eas/`. Ele mostra o logo da Expo ao lado de cada um e linka os que carregam um identificador para a página deles no expo.dev. De onde vem cada valor depende de o evento disparar no app ou em um workflow:
 
 | Propriedade           | No app           | Em um workflow          | Abre no PostHog            |
 | --------------------- | ---------------- | ----------------------- | -------------------------- |
@@ -231,7 +231,7 @@ O PostHog reconhece estes nomes `eas/`. Ele mostra o logo da Expo ao lado de cad
 | `eas/account`         | `expo-constants` | `${{ account.name }}`   | `expo.dev/accounts/<name>` |
 | `eas/workflow_id`     | não disponível   | `${{ workflow.id }}`    | `expo.dev/workflows/<id>`  |
 
-O snippet `ReleaseTagger` define os valores do app a partir de `expo-updates` e `expo-constants`. Em um workflow, defina os mesmos nomes em [`eas/posthog_capture_event`](/eas/workflows/syntax/#easposthog_capture_event): `eas/account`, `eas/project_id` e `eas/workflow_id` vêm dos contextos [`account`](/eas/workflows/syntax/#account), [`app`](/eas/workflows/syntax/#app) e [`workflow`](/eas/workflows/syntax/#workflow), que todo job pode ler. Os campos de build e de update vêm das saídas de um job de build ou de update. As [receitas](/guides/using-posthog/recipes) mostram isso em contexto. `eas/update_id` é o ID individual da atualização no app e o ID do grupo de atualizações em um workflow, onde uma publicação gera um grupo de atualizações específicas por plataforma. Os dois abrem a atualização no expo.dev.
+O snippet `ReleaseTagger` define os valores do app a partir de `expo-updates` e `expo-constants`. Em um workflow, defina os mesmos nomes em [`eas/posthog_capture_event`](/eas/workflows/syntax/#easposthog_capture_event): `eas/account`, `eas/project_id` e `eas/workflow_id` vêm dos contextos [`account`](/eas/workflows/syntax/#account), [`app`](/eas/workflows/syntax/#app) e [`workflow`](/eas/workflows/syntax/#workflow), que todo job pode ler. Os campos de build e de update vêm das saídas de um job de build ou de update. As [receitas](/guides/using-posthog/recipes) mostram isso em contexto. `eas/update_id` é o ID individual do update no app e o ID do grupo de updates em um workflow, onde uma publicação gera um grupo de updates específicos por plataforma. Os dois abrem o update no expo.dev.
 
 ## Feature flags \{#feature-flags}
 
@@ -239,11 +239,11 @@ Depois que o provider estiver configurado, as feature flags funcionam sem config
 
 ## Uso com o Expo Workflows \{#usage-with-expo-workflows}
 
-O [Expo Workflows](/eas/workflows/get-started/) pode se comunicar com o PostHog a partir do seu pipeline de CI. Você pode enviar eventos, criar anotações, fazer rollout de feature flags, condicionar um rollout a uma métrica ao vivo e enviar source maps como etapas do workflow. Essas etapas leem automaticamente as variáveis de ambiente `EXPO_PUBLIC_POSTHOG_*` e `POSTHOG_CLI_*` que o `connect` define. Para a referência completa de entradas de cada etapa, veja [funções do PostHog na referência de sintaxe do Expo Workflows](/eas/workflows/syntax/#easposthog_capture_event).
+O [Expo Workflows](/eas/workflows/get-started/) pode se comunicar com o PostHog a partir do pipeline de CI. Você pode enviar eventos, criar anotações, fazer rollout de feature flags, condicionar um rollout a uma métrica ao vivo e enviar source maps como etapas do workflow. Essas etapas leem automaticamente as variáveis de ambiente `EXPO_PUBLIC_POSTHOG_*` e `POSTHOG_CLI_*` que o `connect` define. Para a referência completa de entradas de cada etapa, veja [funções do PostHog na referência de sintaxe do Expo Workflows](/eas/workflows/syntax/#easposthog_capture_event).
 
 <BoxLink
   title="Entrega progressiva com o PostHog"
-  description="Vá de marcar um deploy a rollouts com gates, kill switches automáticos e releases com aprovação humana, com uma referência de receitas para consulta rápida."
+  description="Vá de marcar um deploy a rollouts com gates, kill switches automáticos e releases condicionados a aprovação, com uma referência de receitas para consulta rápida."
   href="/guides/using-posthog/recipes"
   Icon={Dataflow03Icon}
 />
@@ -256,19 +256,19 @@ Use estes comandos para gerenciar a integração depois:
   cmd={['$ eas integrations:posthog:dashboard', '', '$ eas integrations:posthog:disconnect']}
 />
 
-`dashboard` abre seu projeto do PostHog vinculado. `disconnect` remove apenas o vínculo do lado do Expo. Sua organização, seu projeto e seus dados no PostHog permanecem intactos.
+`dashboard` abre seu projeto do PostHog vinculado. `disconnect` remove apenas o vínculo do lado do Expo. A organização, o projeto e os dados no PostHog permanecem intactos.
 
 ## Configuração manual \{#manual-setup}
 
 `connect` é um atalho para a configuração padrão do PostHog para React Native. Para fazer manualmente, siga o [guia de instalação do React Native do PostHog](https://posthog.com/docs/libraries/react-native) e depois defina `EXPO_PUBLIC_POSTHOG_API_KEY` e `EXPO_PUBLIC_POSTHOG_HOST` (além das variáveis `POSTHOG_CLI_*` para source maps). Envolva seu app em `<PostHogProvider>` como mostrado no [Passo 2](#wrap-your-app-in-posthogprovider). Para source maps, veja [Source maps](#source-maps).
 
-Suas configurações de projeto no expo.dev mostram o PostHog como conectado apenas para projetos configurados com `connect`. Depois de uma configuração manual, elas mostram **Not connected**. Isso não afeta sua configuração do PostHog.
+As configurações de projeto no expo.dev mostram o PostHog como conectado apenas para projetos configurados com `connect`. Depois de uma configuração manual, elas mostram **Not connected**. Isso não afeta sua configuração do PostHog.
 
 ## Solução de problemas \{#troubleshooting}
 
 <Collapsible summary="Nenhum evento chegando">
 
-Confirme que `EXPO_PUBLIC_POSTHOG_API_KEY` está definida no perfil de ambiente que o seu build usa. Note que `disabled: __DEV__` impede o envio de eventos de development builds, então teste em um build de preview ou de produção (ou remova a opção temporariamente). Se um servidor de desenvolvimento já estava rodando quando o `connect` gravou suas variáveis de ambiente, faça um reload completo (não Fast Refresh) para que o app pegue os novos valores `EXPO_PUBLIC_*`.
+Confirme que `EXPO_PUBLIC_POSTHOG_API_KEY` está definida no perfil de ambiente que o build usa. Note que `disabled: __DEV__` impede o envio de eventos de development builds, então teste em um build de preview ou de produção (ou remova a opção temporariamente). Se um servidor de desenvolvimento já estava rodando quando o `connect` gravou suas variáveis de ambiente, faça um reload completo (não Fast Refresh) para que o app pegue os novos valores `EXPO_PUBLIC_*`.
 
 </Collapsible>
 
@@ -280,13 +280,13 @@ O session replay exige um development build, já que não funciona com o Expo Go
 
 <Collapsible summary="Os source maps não estão sendo simbolizados">
 
-Confirme que seu **metro.config.js** está envolvido por `getPostHogExpoConfig` (veja [Source maps](#source-maps)) e que as variáveis `POSTHOG_CLI_*` estão definidas (o `connect` as adiciona quando o rastreamento de erros está habilitado). Para atualizações over-the-air, certifique-se de ter executado `posthog-cli hermes upload --directory dist` depois do `eas update`.
+Confirme que o **metro.config.js** está envolvido por `getPostHogExpoConfig` (veja [Source maps](#source-maps)) e que as variáveis `POSTHOG_CLI_*` estão definidas (o `connect` as adiciona quando o rastreamento de erros está habilitado). Para updates over-the-air, confirme que você executou `posthog-cli hermes upload --directory dist` depois do `eas update`.
 
 </Collapsible>
 
 <Collapsible summary="'Você já tem uma conta no PostHog'">
 
-Se o seu e-mail já tiver uma conta no PostHog, o `connect` abre o navegador para você aprovar a vinculação com a Expo e depois continua. Aprove a solicitação na aba do navegador que ela abre. Se você recusou ou fechou a aba, execute o `connect` novamente.
+Se o e-mail já tiver uma conta no PostHog, o `connect` abre o navegador para você aprovar a vinculação com o Expo e depois continua. Aprove a solicitação na aba do navegador que ela abre. Se você recusou ou fechou a aba, execute o `connect` novamente.
 
 </Collapsible>
 

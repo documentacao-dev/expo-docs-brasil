@@ -7,7 +7,7 @@ description: Guia para instalar e configurar o LogRocket para replays de sessão
 import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 import { Terminal } from '~/ui/components/Snippet';
 
-O [LogRocket](https://logrocket.com) grava as sessões dos usuários e identifica bugs enquanto eles usam o seu app. Você pode filtrar as sessões por IDs de update e também conectar sua conta do LogRocket no dashboard da Expo para ter acesso rápido aos dados de sessão do seu app.
+O [LogRocket](https://logrocket.com) grava as sessões dos usuários e identifica bugs enquanto eles usam o app. Você pode filtrar as sessões por IDs de update e também conectar sua conta do LogRocket no dashboard do Expo para ter acesso rápido aos dados de sessão do app.
 
 ## Instalar e configurar o LogRocket \{#install-and-configure-logrocket}
 
@@ -22,7 +22,7 @@ Você pode instalar o SDK do LogRocket com o comando a seguir:
   }}
 />
 
-Depois, no seu [app config](/workflow/configuration/), inclua o config plugin do LogRocket:
+Depois, no [app config](/workflow/configuration/), inclua o config plugin do LogRocket:
 
 ```json app.json
 {
@@ -40,7 +40,7 @@ Depois, no seu [app config](/workflow/configuration/), inclua o config plugin do
 }
 ```
 
-Por fim, inicialize o LogRocket no seu app, em um arquivo de nível superior, como **src/app/\_layout.tsx**:
+Por fim, inicialize o LogRocket no app, em um arquivo de nível superior, como **src/app/\_layout.tsx**:
 
 ```tsx src/app/_layout.tsx
 import { useEffect } from 'react';
@@ -59,9 +59,9 @@ const App = () => {
 
 No código acima, substitua `<App ID>` pelo seu [App ID do LogRocket](https://app.logrocket.com/r/settings/setup).
 
-## Conectar o LogRocket no dashboard da Expo \{#connecting-logrocket-on-the-expo-dashboard}
+## Conectar o LogRocket no dashboard do Expo \{#connecting-logrocket-on-the-expo-dashboard}
 
-Você pode vincular sua conta e seu projeto do LogRocket à sua conta e ao seu projeto da Expo no dashboard da Expo. Depois, você pode ver as últimas sessões do seu app nas páginas de canais e nas páginas de update groups.
+Você pode vincular sua conta e seu projeto do LogRocket à sua conta e ao seu projeto do Expo no dashboard do Expo. Depois, você pode ver as últimas sessões do app nas páginas de canais e nas páginas de update groups.
 
 Acesse **Account settings** > [**Overview**](https://expo.dev/accounts/%5Baccount%5D/settings) > **Connections** e clique em **Connect** para autenticar com o LogRocket:
 
@@ -70,14 +70,14 @@ Acesse **Account settings** > [**Overview**](https://expo.dev/accounts/%5Baccoun
   src="/static/images/monitoring/monitor-your-app/logrocket-connect-account.webp"
 />
 
-Depois, acesse seu projeto, em **Project settings** > [**General**](https://expo.dev/accounts/%5Baccount%5D/projects/%5BprojectName%5D/settings), e clique em **Connect** para vincular seu projeto do LogRocket ao seu projeto na Expo:
+Depois, acesse seu projeto, em **Project settings** > [**General**](https://expo.dev/accounts/%5Baccount%5D/projects/%5BprojectName%5D/settings), e clique em **Connect** para vincular seu projeto do LogRocket ao seu projeto no Expo:
 
 <ContentSpotlight
   alt="Conecte o projeto do LogRocket ao projeto do Expo."
   src="/static/images/monitoring/monitor-your-app/logrocket-connect-project.webp"
 />
 
-Então você vai ver os botões **View on LogRocket** nas páginas de canais e nas páginas de update groups do dashboard da Expo, junto com as últimas sessões do seu app.
+Então você vai ver os botões **View on LogRocket** nas páginas de canais e nas páginas de update groups do dashboard do Expo, junto com as últimas sessões do app.
 
 <ContentSpotlight
   alt="Botão View on LogRocket e sessões do LogRocket"
