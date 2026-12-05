@@ -5,7 +5,7 @@ description: Como implementar autenticação e proteger rotas com o Expo Router.
 hasVideoLink: true
 ---
 
-> **info** O SDK 53 introduziu [Rotas protegidas](/router/advanced/protected/), um método mais poderoso para tratar autenticação. Siga este guia se você estiver usando o SDK 52 ou anteriores.
+> **info** O SDK 53 introduziu [Rotas protegidas](/router/advanced/protected/), um método mais poderoso para tratar autenticação. Siga este guia se você estiver usando o SDK 52 e anteriores.
 
 import { Lock01Icon } from '@expo/styleguide-icons/outline/Lock01Icon';
 import { LockUnlocked01Icon } from '@expo/styleguide-icons/outline/LockUnlocked01Icon';
@@ -18,7 +18,7 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 <VideoBoxLink
   videoId="yNaOaR2kIa0"
   title="Criando um fluxo de autenticação com o Expo Router"
-  description="Aprenda a implementar um fluxo de autenticação no seu projeto Expo Router."
+  description="Aprenda a implementar um fluxo de autenticação no projeto Expo Router."
   className="mb-6"
 />
 
@@ -333,9 +333,9 @@ export default function AppLayout() {
 }
 ```
 
-## Navegação antes da montagem do navegador \{#navigating-without-navigation}
+## Navegação sem navigator montado \{#navigating-without-navigation}
 
-Você pode encontrar o seguinte erro quando o app tenta navegar sem um navegador montado no [layout raiz](/router/basics/navigation-layouts/#root-layout).
+Você pode encontrar o seguinte erro quando o app tenta navegar sem um navigator montado no [layout raiz](/router/basics/navigation-layouts/#root-layout).
 
 ```text
 Error: Attempted to navigate before mounting the Root Layout component. Ensure the Root Layout component is rendering a Slot, or other navigator on the first render.

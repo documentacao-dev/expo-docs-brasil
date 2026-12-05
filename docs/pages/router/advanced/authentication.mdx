@@ -19,7 +19,7 @@ Com o Expo Router, todas as rotas estão sempre definidas e acessíveis. Você p
 
 ## Usando rotas protegidas \{#using-protected-routes}
 
-[Rotas protegidas](/router/advanced/protected/) permitem impedir que os usuários acessem certas rotas usando navegação no cliente. Se um usuário tentar navegar até uma tela protegida, ou se uma tela se tornar protegida enquanto estiver ativa, ele será redirecionado para a rota âncora (geralmente a tela index) ou para a primeira tela disponível na pilha. Considere a seguinte estrutura de projeto, que tem uma rota `/sign-in` sempre acessível e um grupo `(app)` que exige autenticação:
+[Rotas protegidas](/router/advanced/protected/) permitem impedir que os usuários acessem certas rotas usando navegação no cliente. Se um usuário tentar navegar até uma tela protegida, ou se uma tela se tornar protegida enquanto estiver ativa, ele será redirecionado para a rota âncora (geralmente a tela index) ou para a primeira tela disponível na stack. Considere a seguinte estrutura de projeto, que tem uma rota `/sign-in` sempre acessível e um grupo `(app)` que exige autenticação:
 
 <FileTree
   files={[
@@ -194,7 +194,7 @@ export function SplashScreenController() {
 
 <Step label="3">
 
-Adicione o `SessionProvider` ao seu layout raiz. Isso dá a todo o app acesso ao contexto de autenticação. Garanta que o `SplashScreenController` esteja dentro do `SessionProvider`.
+Adicione o `SessionProvider` ao layout raiz. Isso dá a todo o app acesso ao contexto de autenticação. Confirme que o `SplashScreenController` está dentro do `SessionProvider`.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -251,7 +251,7 @@ export default function SignIn() {
 
 <Step label="5">
 
-Agora modifique o `RootNavigator` para proteger rotas com base no seu `SessionProvider`.
+Agora modifique o `RootNavigator` para proteger rotas com base no `SessionProvider`.
 
 ```tsx src/app/_layout.tsx|collapseHeight=400
 // All import statements remain the same except you need to import `useSession` from your `ctx.tsx` file.

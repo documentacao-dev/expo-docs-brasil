@@ -1,11 +1,11 @@
 ---
 title: Tratamento de erros e estados de carregamento
-description: Aprenda a tratar rotas não encontradas, erros e estados de carregamento no seu app ao usar o Expo Router.
+description: Aprenda a tratar rotas não encontradas, erros e estados de carregamento no app ao usar o Expo Router.
 ---
 
 import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 
-Este guia explica como tratar rotas não encontradas, erros e estados de carregamento no seu app ao usar o Expo Router.
+Este guia explica como tratar rotas não encontradas, erros e estados de carregamento no app ao usar o Expo Router.
 
 ## Rotas não encontradas \{#unmatched-routes}
 
@@ -15,7 +15,7 @@ Este guia explica como tratar rotas não encontradas, erros e estados de carrega
   className="max-w-[720px]"
 />
 
-Apps nativos não têm servidor, então tecnicamente não existem erros 404. No entanto, se você estiver implementando um router universal, faz sentido tratar as rotas ausentes. Isso é feito automaticamente em cada app, mas você também pode customizar.
+Apps nativos não têm servidor, então tecnicamente não existem erros 404. No entanto, se você estiver implementando um roteador universal, faz sentido tratar as rotas ausentes. Isso é feito automaticamente em cada app, mas você também pode customizar.
 
 ```tsx src/app/+not-found.tsx
 import { Unmatched } from 'expo-router';
@@ -80,7 +80,7 @@ Quando o `ErrorBoundary` não está presente, o erro é lançado para o `ErrorBo
 
 ### Error boundaries para telas de um layout \{#error-boundaries-for-screens-in-a-layout}
 
-Um error boundary de tela mantém a interface do navegador, como cabeçalhos e barras de abas, montada quando uma tela gera um erro. Configure-o em um layout ou navegador:
+Um error boundary de tela mantém a interface do navigator, como cabeçalhos e barras de tabs, montada quando uma tela gera um erro. Configure-o em um layout ou navigator:
 
 ```tsx src/app/_layout.tsx
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
@@ -100,7 +100,7 @@ export default function Layout() {
 }
 ```
 
-Como alternativa, configure o boundary no navegador:
+Como alternativa, configure o boundary no navigator:
 
 ```tsx src/app/_layout.tsx
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
@@ -119,7 +119,7 @@ export default function Layout() {
 O Expo Router aplica os error boundaries na seguinte ordem:
 
 1. `ErrorBoundary` exportado pela tela
-2. Prop no nível do navegador (por exemplo, `Stack`)
+2. Prop no nível do navigator (por exemplo, `Stack`)
 3. `unstable_settings.screenErrorBoundary` declarado no arquivo **\_layout.tsx**
 
 Layouts aninhados herdam `unstable_settings.screenErrorBoundary`, a menos que definam o próprio error boundary de tela. Defina `screenErrorBoundary` como `null` em um layout aninhado para deixar de herdá-lo.

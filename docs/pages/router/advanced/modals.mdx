@@ -11,16 +11,16 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 <VideoBoxLink
   videoId="gNzuJVRmyDk"
   title="Usando modais com o Expo Router"
-  description="Saiba sobre as diferentes formas de exibir conteúdo sobre o restante do seu app."
+  description="Saiba sobre as diferentes formas de exibir conteúdo sobre o restante do app."
   className="mb-6"
 />
 
-Modais são um padrão de interface comum em apps mobile. Eles são usados para apresentar conteúdo sobre a tela existente e servem a diferentes finalidades, como exibir alertas de confirmação ou formulários independentes. Você pode criar modais no seu app usando os seguintes métodos:
+Modais são um padrão de interface comum em apps mobile. Eles são usados para apresentar conteúdo sobre a tela existente e servem a diferentes finalidades, como exibir alertas de confirmação ou formulários independentes. Você pode criar modais no app usando os seguintes métodos:
 
 - Use o componente [`Modal`](https://reactnative.dev/docs/modal) do React Native.
 - Use a sintaxe especial baseada em arquivos do Expo Router para criar uma tela modal dentro do sistema de navegação do app.
 
-Cada abordagem tem o seu caso de uso específico. Entender quando usar cada método é importante para criar uma boa experiência para o usuário.
+Cada abordagem tem um caso de uso específico. Entender quando usar cada método é importante para criar uma boa experiência para o usuário.
 
 ## Componente Modal do React Native \{#react-natives-modal-component}
 
@@ -29,15 +29,15 @@ O componente `Modal` faz parte da API principal do React Native. Casos de uso co
 - Interações independentes, como tarefas autocontidas que não precisam fazer parte do sistema de navegação.
 - Alertas temporários ou caixas de diálogo de confirmação, ideais para interações rápidas.
 
-Abaixo está um exemplo de um componente `Modal` personalizado que sobrepõe a tela atual em diferentes plataformas:
+Abaixo está um exemplo de um componente `Modal` customizado que sobrepõe a tela atual em diferentes plataformas:
 
 <ContentSpotlight file="expo-router/react-native-modal.mp4" />
 
-Para a maioria dos casos, você pode usar o componente `Modal` e personalizá-lo de acordo com os requisitos da interface do seu app. Para detalhes sobre como usar o componente `Modal` e as suas props, consulte a [documentação do React Native](https://reactnative.dev/docs/modal).
+Para a maioria dos casos, você pode usar o componente `Modal` e customizá-lo de acordo com os requisitos da interface do app. Para detalhes sobre como usar o componente `Modal` e as props, consulte a [documentação do React Native](https://reactnative.dev/docs/modal).
 
 ## Tela modal usando o Expo Router \{#modal-screen-using-expo-router}
 
-Uma tela modal é um arquivo criado dentro do diretório **src/app** e é usada como uma rota dentro da stack existente. Ela serve para interações complexas que precisam fazer parte do sistema de navegação, como formulários de várias etapas em que você pode linkar para uma tela específica após o processo ser concluído.
+Uma tela modal é um arquivo criado dentro do diretório **src/app** e é usada como uma rota dentro da stack existente. Ela serve para interações complexas que precisam fazer parte do sistema de navegação, como formulários de várias etapas em que você pode criar um link para uma tela específica após o processo ser concluído.
 
 Abaixo está um exemplo de como uma tela modal funciona em diferentes plataformas:
 
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
 
 ### Comportamento de apresentação e fechamento do modal \{#modal-presentation-and-dismiss-behavior}
 
-Um modal perde o contexto anterior quando é a tela atual no navegador e é apresentado como uma tela independente. A apresentação e o fechamento dele se comportam de forma diferente em cada plataforma:
+Um modal perde o contexto anterior quando é a tela atual no navigator e é apresentado como uma tela independente. A apresentação e o fechamento dele se comportam de forma diferente em cada plataforma:
 
 - No Android, o modal desliza sobre a tela atual. Para fechá-lo, use o botão voltar para retornar à tela anterior.
 - No iOS, o modal desliza a partir da parte inferior da tela atual. Para fechá-lo, arraste-o para baixo a partir do topo.
@@ -242,7 +242,7 @@ Detents definem as alturas em que a sheet pode parar. Use `sheetAllowedDetents` 
 
 - **Array numérico** (`number[]`): especifique as posições de parada como frações da altura da tela, entre 0 e 1. Por exemplo, `[0.25, 0.5, 1]` cria três pontos de parada em 25%, 50% e na altura total da tela. Os valores devem estar em ordem crescente.
 
-- **Ajustar ao conteúdo** (`'fitToContents'`): a sheet se dimensiona automaticamente com base no próprio conteúdo. Ao usar essa opção, você precisa fornecer um dimensionamento explícito do conteúdo, já que `flex: 1` não é suportado. A sheet precisa conhecer o tamanho real do conteúdo para determinar a sua altura.
+- **Ajustar ao conteúdo** (`'fitToContents'`): a sheet se dimensiona automaticamente com base no próprio conteúdo. Ao usar essa opção, você precisa fornecer um dimensionamento explícito do conteúdo, já que `flex: 1` não é suportado. A sheet precisa conhecer o tamanho real do conteúdo para determinar a altura.
 
 > **info** O Android suporta no máximo 3 detents. O iOS aceita qualquer número de detents.
 
@@ -310,7 +310,7 @@ export default function Layout() {
 
 ### Limitações no Android \{#android-limitations}
 
-No Android, as form sheets usam o comportamento de bottom sheet da plataforma. Headers de stack nativos e stacks aninhadas não são suportados dentro das telas de form sheet. Por isso, opções como `headerShown`, `title` e os botões do header não são exibidos dentro da sheet. Se a sua form sheet precisar de um título ou de ações, renderize-os como parte do conteúdo da sheet.
+No Android, as form sheets usam o comportamento de bottom sheet da plataforma. Headers de stack nativos e stacks aninhadas não são suportados dentro das telas de form sheet. Por isso, opções como `headerShown`, `title` e os botões do header não são exibidos dentro da sheet. Se a form sheet precisar de um título ou de ações, renderize-os como parte do conteúdo da sheet.
 
 ### Rodapé da sheet (Android) \{#sheet-footer-android}
 
