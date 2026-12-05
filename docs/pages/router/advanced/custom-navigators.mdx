@@ -1,6 +1,6 @@
 ---
-title: Navegadores personalizados
-description: Aprenda a criar seu próprio navegador no Expo Router e como autores de bibliotecas podem integrar um navegador existente ao router.
+title: Navigators personalizados
+description: Aprenda a criar seu próprio navigator no Expo Router e como autores de bibliotecas podem integrar um navigator existente ao roteador.
 ---
 
 import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon';
@@ -8,7 +8,7 @@ import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon';
 import { BoxLink } from '~/ui/components/BoxLink';
 import { FileTree } from '~/ui/components/FileTree';
 
-O Expo Router traz navegadores para os padrões mais comuns: [Stack](/router/advanced/stack/), [Abas](/router/advanced/tabs/), [Abas nativas](/router/advanced/native-tabs/) e [Drawer](/router/advanced/drawer/). Quando nenhum deles atende, você pode criar o seu próprio navegador e usá-lo como layout, com roteamento baseado em arquivos, deep linking e rotas tipadas funcionando exatamente como funcionam nos navegadores integrados.
+O Expo Router traz navigators para os padrões mais comuns: [Stack](/router/advanced/stack/), [Tabs](/router/advanced/tabs/), [Tabs nativas](/router/advanced/native-tabs/) e [Drawer](/router/advanced/drawer/). Quando nenhum deles atende, você pode criar seu próprio navigator e usá-lo como layout, com roteamento baseado em arquivos, deep linking e rotas tipadas funcionando exatamente como funcionam nos navigators integrados.
 
 Escolha o ponto de entrada que corresponde ao seu objetivo:
 
@@ -19,14 +19,14 @@ Escolha o ponto de entrada que corresponde ao seu objetivo:
 
 Para um stack navigator que renderiza as rotas como sobreposições de modal na web, veja [Crie modais personalizados para web](/router/advanced/web-modals/).
 
-## Crie um navegador no seu app \{#create-a-navigator-in-your-app}
+## Criar um navigator no seu app \{#create-a-navigator-in-your-app}
 
 Use `createStandardRouterNavigator` para transformar um componente de conteúdo em um navegador que você pode renderizar como layout. Ele recebe dois argumentos obrigatórios:
 
-- **`NavigatorContent`**: um componente que renderiza a interface do seu navegador. Ele recebe o `state` de navegação atual, os `descriptors` de cada tela, as `actions` para navegar e um `emitter` para enviar eventos.
-- **`router`**: o comportamento de roteamento a usar. Importe `StackRouter` para navegação em pilha ou `TabRouter` para navegação em abas, ambos de `expo-router`.
+- **`NavigatorContent`**: um componente que renderiza a interface do navigator. Ele recebe o `state` de navegação atual, os `descriptors` de cada tela, as `actions` para navegar e um `emitter` para enviar eventos.
+- **`router`**: o comportamento de roteamento a usar. Importe `StackRouter` para navegação em stack ou `TabRouter` para navegação em tabs, ambos de `expo-router`.
 
-O exemplo a seguir cria um navegador de abas mínimo:
+O exemplo a seguir cria um navigator de tabs mínimo:
 
 ```tsx components/Tabs.tsx
 import { createStandardRouterNavigator, TabRouter, type NavigatorContentProps } from 'expo-router';
