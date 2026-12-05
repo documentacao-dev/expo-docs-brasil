@@ -27,7 +27,7 @@ A integração com a EAS CLI automatiza a configuração padrão do PostHog para
   </Requirement>
 </Prerequisites>
 
-## O que você vai aprender
+## O que você vai aprender \{#what-youll-learn}
 
 Este guia mostra como integrar o PostHog ao seu projeto Expo:
 
@@ -35,11 +35,11 @@ Este guia mostra como integrar o PostHog ao seu projeto Expo:
 - [Rastreamento de erros](#error-tracking) com source maps e simbolização de crashes nativos
 - [Marcação de releases](#release-tagging), [propriedades `eas/` padrão](#standard-eas-properties), [feature flags](#feature-flags) e [solução de problemas](#troubleshooting)
 
-## Instale e configure o PostHog
+## Instale e configure o PostHog \{#install-and-configure-posthog}
 
 <Step label="1">
 
-### Execute o comando `connect`
+### Execute o comando `connect` \{#run-the-connect-command}
 
 Execute o comando a seguir no diretório do seu projeto:
 
@@ -67,7 +67,7 @@ Passe `--non-interactive` junto com `--region US` ou `--region EU` (obrigatório
 
 <Step label="2">
 
-### Envolva seu app em `<PostHogProvider>`
+### Envolva seu app em `<PostHogProvider>` \{#wrap-your-app-in-posthogprovider}
 
 No seu arquivo de layout raiz (**src/app/\_layout.tsx** com o Expo Router), envolva seu app em `<PostHogProvider>`, lendo as chaves das variáveis de ambiente que o comando gravou. Veja a [documentação do PostHog para React Native](https://posthog.com/docs/libraries/react-native) para todas as opções, incluindo o [autocapture de erros](https://posthog.com/docs/error-tracking/installation/react-native).
 
@@ -98,7 +98,7 @@ export default function RootLayout() {
 
 <Step label="3">
 
-### Crie um development build
+### Crie um development build \{#create-a-development-build}
 
 O session replay e a simbolização de crashes nativos exigem um [development build](/develop/development-builds/introduction/), já que não funcionam no Expo Go. A análise de produto funciona no Expo Go.
 
@@ -108,7 +108,7 @@ O session replay e a simbolização de crashes nativos exigem um [development bu
 
 <Step label="4">
 
-### Verifique a configuração
+### Verifique a configuração \{#verify-the-configuration}
 
 Adicione um botão temporário para capturar um evento de teste, execute seu development build e toque nele:
 
@@ -126,14 +126,14 @@ Abra seu projeto no PostHog (em `https://us.posthog.com` ou `https://eu.posthog.
 
 </Step>
 
-## Rastreamento de erros
+## Rastreamento de erros \{#error-tracking}
 
 Se você habilitou o rastreamento de erros, o PostHog simboliza duas coisas separadas, e você as configura de forma independente:
 
 - **Source maps de JavaScript** para exceções de JS/TS, incluindo bytecode Hermes. Veja [Source maps](#source-maps).
 - **Símbolos de debug nativos** para crashes nativos de Android e iOS (mapeamentos de ProGuard/R8 e dSYMs). Opcional. Veja [Simbolização de crashes nativos](#native-crash-symbolication).
 
-### Source maps
+### Source maps \{#source-maps}
 
 Source maps fazem os stack traces de JavaScript (incluindo bytecode Hermes) apontarem para o seu código original, em vez da saída minificada.
 
@@ -174,7 +174,7 @@ O Expo Build envia source maps como parte do build nativo, então um workflow de
 
 </Collapsible>
 
-### Simbolização de crashes nativos
+### Simbolização de crashes nativos \{#native-crash-symbolication}
 
 Opcional. Crashes nativos (em contraste com exceções de JavaScript) precisam que os símbolos de debug nativos sejam enviados no momento do build. O plugin `posthog-react-native/expo` pode fazer isso durante o Expo Build, depois que você ativar a opção:
 
@@ -188,7 +188,7 @@ Opcional. Crashes nativos (em contraste com exceções de JavaScript) precisam q
 
 São três peças necessárias de ponta a ponta: o envio de símbolos no momento do build (acima), o autocapture de crashes nativos no seu provider e a configuração de autocapture de exceções no seu projeto do PostHog. Veja o [autocapture de crashes nativos do PostHog](https://posthog.com/docs/libraries/react-native#native-crash-autocapture) para a configuração completa.
 
-## Marcação de releases
+## Marcação de releases \{#release-tagging}
 
 Associe cada evento capturado à atualização, ao projeto e à conta que o geraram, registrando [super properties](https://posthog.com/docs/libraries/react-native#super-properties) a partir de [`expo-updates`](/versions/latest/sdk/updates/) e [`expo-constants`](/versions/latest/sdk/constants/):
 
@@ -217,7 +217,7 @@ function ReleaseTagger() {
 
 Renderize `<ReleaseTagger />` dentro de `<PostHogProvider>`. Todo `capture()` posterior carrega essas propriedades, então você pode filtrar ou agrupar eventos por `eas/update_id` no PostHog. `eas/account` só tem valor quando sua [app config](/workflow/configuration/) define `owner`. `eas/update_id` e `eas/channel` são definidos apenas em builds de release e de preview. No Expo Go e em development builds eles são `null`, então os eventos desses builds não os carregam.
 
-## Propriedades `eas/` padrão
+## Propriedades `eas/` padrão \{#standard-eas-properties}
 
 O PostHog reconhece estes nomes `eas/`. Ele mostra o logo da Expo ao lado de cada um e linka os que carregam um identificador para a página deles no expo.dev. De onde vem cada valor depende de o evento disparar no seu app ou em um workflow:
 
@@ -233,11 +233,11 @@ O PostHog reconhece estes nomes `eas/`. Ele mostra o logo da Expo ao lado de cad
 
 O snippet `ReleaseTagger` define os valores do app a partir de `expo-updates` e `expo-constants`. Em um workflow, defina os mesmos nomes em [`eas/posthog_capture_event`](/eas/workflows/syntax/#easposthog_capture_event): `eas/account`, `eas/project_id` e `eas/workflow_id` vêm dos contextos [`account`](/eas/workflows/syntax/#account), [`app`](/eas/workflows/syntax/#app) e [`workflow`](/eas/workflows/syntax/#workflow), que todo job pode ler. Os campos de build e de update vêm das saídas de um job de build ou de update. As [receitas](/guides/using-posthog/recipes) mostram isso em contexto. `eas/update_id` é o ID individual da atualização no app e o ID do grupo de atualizações em um workflow, onde uma publicação gera um grupo de atualizações específicas por plataforma. Os dois abrem a atualização no expo.dev.
 
-## Feature flags
+## Feature flags \{#feature-flags}
 
 Depois que o provider estiver configurado, as feature flags funcionam sem configuração extra. Veja as [feature flags do PostHog para React Native](https://posthog.com/docs/feature-flags/installation/react-native) e o [bootstrapping](https://posthog.com/docs/feature-flags/bootstrapping) para evitar uma ida e volta na rede ao iniciar o app.
 
-## Uso com o Expo Workflows
+## Uso com o Expo Workflows \{#usage-with-expo-workflows}
 
 O [Expo Workflows](/eas/workflows/get-started/) pode se comunicar com o PostHog a partir do seu pipeline de CI. Você pode enviar eventos, criar anotações, fazer rollout de feature flags, condicionar um rollout a uma métrica ao vivo e enviar source maps como etapas do workflow. Essas etapas leem automaticamente as variáveis de ambiente `EXPO_PUBLIC_POSTHOG_*` e `POSTHOG_CLI_*` que o `connect` define. Para a referência completa de entradas de cada etapa, veja [funções do PostHog na referência de sintaxe do Expo Workflows](/eas/workflows/syntax/#easposthog_capture_event).
 
@@ -248,7 +248,7 @@ O [Expo Workflows](/eas/workflows/get-started/) pode se comunicar com o PostHog 
   Icon={Dataflow03Icon}
 />
 
-## Gerencie a integração
+## Gerencie a integração \{#manage-the-integration}
 
 Use estes comandos para gerenciar a integração depois:
 
@@ -258,13 +258,13 @@ Use estes comandos para gerenciar a integração depois:
 
 `dashboard` abre seu projeto do PostHog vinculado. `disconnect` remove apenas o vínculo do lado do Expo. Sua organização, seu projeto e seus dados no PostHog permanecem intactos.
 
-## Configuração manual
+## Configuração manual \{#manual-setup}
 
 `connect` é um atalho para a configuração padrão do PostHog para React Native. Para fazer manualmente, siga o [guia de instalação do React Native do PostHog](https://posthog.com/docs/libraries/react-native) e depois defina `EXPO_PUBLIC_POSTHOG_API_KEY` e `EXPO_PUBLIC_POSTHOG_HOST` (além das variáveis `POSTHOG_CLI_*` para source maps). Envolva seu app em `<PostHogProvider>` como mostrado no [Passo 2](#wrap-your-app-in-posthogprovider). Para source maps, veja [Source maps](#source-maps).
 
 Suas configurações de projeto no expo.dev mostram o PostHog como conectado apenas para projetos configurados com `connect`. Depois de uma configuração manual, elas mostram **Not connected**. Isso não afeta sua configuração do PostHog.
 
-## Solução de problemas
+## Solução de problemas \{#troubleshooting}
 
 <Collapsible summary="Nenhum evento chegando">
 
@@ -290,7 +290,7 @@ Se o seu e-mail já tiver uma conta no PostHog, o `connect` abre o navegador par
 
 </Collapsible>
 
-## Saiba mais
+## Saiba mais \{#learn-more}
 
 - [Biblioteca React Native do PostHog](https://posthog.com/docs/libraries/react-native)
 - [Análise de produto para React Native](https://posthog.com/docs/product-analytics/installation/react-native)

@@ -1,6 +1,6 @@
 ---
-title: Using Supabase
-description: Add a Postgres database and user authentication to your React Native app with Supabase.
+title: Usando o Supabase
+description: Adicione um banco de dados Postgres e autenticação de usuários ao seu app React Native com o Supabase.
 platforms: ['android', 'ios']
 ---
 
@@ -10,62 +10,62 @@ import { Prerequisites, Requirement } from '~/ui/components/Prerequisites';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-[Supabase](https://supabase.com/?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) is a Backend-as-a-Service (BaaS) app development platform built on Postgres. It [generates a REST API](https://supabase.com/docs/guides/api?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) from your database and uses [row level security](https://supabase.com/docs/guides/auth/row-level-security?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) to protect the data, so your React Native app can query that API directly, with no server in between.
+[Supabase](https://supabase.com/?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) é uma plataforma de desenvolvimento de apps do tipo Backend-as-a-Service (BaaS) construída sobre o Postgres. Ela [gera uma API REST](https://supabase.com/docs/guides/api?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) a partir do seu banco de dados e usa [row level security](https://supabase.com/docs/guides/auth/row-level-security?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) para proteger os dados, então seu app React Native pode consultar essa API diretamente, sem nenhum servidor no meio.
 
-The EAS CLI integration automates the standard setup: authorizing your Supabase account, creating or linking a project, installing the SDK, and writing your environment variables. You can also [set it up manually](#manual-setup) and use the rest of this guide unchanged.
+A integração com a EAS CLI automatiza a configuração padrão: autorizar sua conta do Supabase, criar ou vincular um projeto, instalar o SDK e gravar suas variáveis de ambiente. Você também pode [configurar manualmente](#manual-setup) e usar o restante deste guia sem alterações.
 
 <Prerequisites>
-  <Requirement title="Expo account">
-    Sign up for an [Expo account](https://expo.dev/signup).
+  <Requirement title="Conta na Expo">
+    Cadastre-se em uma [conta na Expo](https://expo.dev/signup).
   </Requirement>
-  <Requirement title="EAS CLI">Install EAS CLI globally with `npm install -g eas-cli`.</Requirement>
-  <Requirement title="Expo project linked to Expo Services">
-    Create an Expo project and link it to Expo Services with `eas init`.
+  <Requirement title="EAS CLI">Instale a EAS CLI globalmente com `npm install -g eas-cli`.</Requirement>
+  <Requirement title="Projeto Expo vinculado ao Expo Services">
+    Crie um projeto Expo e vincule-o ao Expo Services com `eas init`.
   </Requirement>
-  <Requirement title="Supabase account">
-    Sign up for a [Supabase
-    account](https://supabase.com/dashboard/sign-up?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
+  <Requirement title="Conta no Supabase">
+    Cadastre-se em uma [conta no
+    Supabase](https://supabase.com/dashboard/sign-up?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
   </Requirement>
 </Prerequisites>
 
-## What you'll learn
+## O que você vai aprender \{#what-youll-learn}
 
-- [Install and configure Supabase](#install-and-configure-supabase) in your React Native app
-- [Add authentication](#add-authentication) with the client you create in Step 2
-- [Set up environments](#set-up-environments) for local development, Production, and Preview
-- [Manage the integration](#manage-the-integration) and [troubleshoot common problems](#troubleshooting)
+- [Instale e configure o Supabase](#install-and-configure-supabase) no seu app React Native
+- [Adicione autenticação](#add-authentication) com o cliente que você cria no Passo 2
+- [Configure os ambientes](#set-up-environments) para desenvolvimento local, Production e Preview
+- [Gerencie a integração](#manage-the-integration) e [solucione problemas comuns](#troubleshooting)
 
-## Install and configure Supabase
+## Instale e configure o Supabase \{#install-and-configure-supabase}
 
 <Step label="1">
 
-### Run the `connect` command
+### Execute o comando `connect` \{#run-the-connect-command}
 
-Run the following command in your project directory:
+Execute o comando a seguir no diretório do seu projeto:
 
 <Terminal cmd={['$ eas integrations:supabase:connect']} />
 
-With no project linked, the command creates a new Supabase project. To use a Supabase project you already have, link it instead:
+Sem nenhum projeto vinculado, o comando cria um novo projeto no Supabase. Para usar um projeto do Supabase que você já tem, vincule-o:
 
 <Terminal cmd={['$ eas integrations:supabase:connect --link <project-ref-or-url>']} />
 
-This command:
+Esse comando:
 
-- Opens your browser to authorize Supabase, then continues after you approve.
-- Asks which Supabase **organization** to use, if your account has more than one.
-- Asks for a **region** from Americas, Europe/Middle East/Africa, and Asia Pacific, then creates the project and waits until it's ready. The region sets your data residency and can't be changed after the project is created.
-- Installs `@supabase/supabase-js` and `expo-sqlite`, which stores the auth session, and adds the `expo-sqlite` config plugin to your [app config](/workflow/configuration/). If you use a [dynamic app config](/workflow/configuration/#dynamic-configuration), the command prints the plugin entry for you to add instead.
-- Writes `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to **.env.local** and to your Expo Services environment variables across the Production, Preview, and Development environments.
+- Abre o navegador para autorizar o Supabase e depois continua quando você aprovar.
+- Pergunta qual **organização** do Supabase usar, se a sua conta tiver mais de uma.
+- Pede uma **região** entre Americas, Europe/Middle East/Africa e Asia Pacific, depois cria o projeto e espera até que ele esteja pronto. A região define a residência dos seus dados e não pode ser alterada depois que o projeto é criado.
+- Instala `@supabase/supabase-js` e `expo-sqlite`, que armazena a sessão de autenticação, e adiciona o config plugin `expo-sqlite` à sua [app config](/workflow/configuration/). Se você usa uma [app config dinâmica](/workflow/configuration/#dynamic-configuration), o comando imprime a entrada do plugin para você adicionar.
+- Grava `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` no **.env.local** e nas suas variáveis de ambiente do Expo Services, nos ambientes Production, Preview e Development.
 
-Both values are meant to be public, so your app can ship them. Anyone who has them can query your database, so row level security is what keeps your data private. Enable it and add policies on every table your app reads or writes.
+Os dois valores são feitos para ser públicos, então seu app pode incluí-los. Quem tiver os dois pode consultar seu banco de dados, por isso é o row level security que mantém seus dados privados. Ative-o e adicione policies em todas as tabelas que seu app lê ou escreve.
 
-> **warning** Never put the database password or a secret key in your app. A secret key bypasses row level security and grants full access to your data.
+> **warning** Nunca coloque a senha do banco de dados ou uma secret key no seu app. Uma secret key ignora o row level security e concede acesso total aos seus dados.
 
-Re-running `connect` is safe: it reuses your existing connection and Supabase project, and prompts before overwriting environment variables.
+Executar o `connect` de novo é seguro: ele reutiliza sua conexão e o projeto do Supabase existentes, e pede confirmação antes de sobrescrever variáveis de ambiente.
 
-<Collapsible summary="Finding your project reference ID">
+<Collapsible summary="Como encontrar o ID de referência do projeto">
 
-`--link` accepts a reference ID, a dashboard URL, or a project API URL. Supabase shows the reference ID under **Project Settings** > **General**. A project name doesn't work.
+`--link` aceita um ID de referência, a URL do dashboard ou a URL da API do projeto. O Supabase mostra o ID de referência em **Project Settings** > **General**. O nome do projeto não funciona.
 
 <Terminal
   cmd={[
@@ -77,20 +77,20 @@ Re-running `connect` is safe: it reuses your existing connection and Supabase pr
 
 </Collapsible>
 
-<Collapsible summary="Running in CI or non-interactively">
+<Collapsible summary="Executando no CI ou de forma não interativa">
 
-Expo Build and Expo Update read the variables from the environment they run in, so run `connect` in CI only when CI creates or links the project:
+O Expo Build e o Expo Update leem as variáveis do ambiente em que rodam, então execute o `connect` no CI somente quando o próprio CI criar ou vincular o projeto:
 
 <Terminal
   cmd={['$ eas integrations:supabase:connect --non-interactive --region us-east-1 --overwrite']}
 />
 
-- `--region` is required when the command creates a project without prompting. It takes `americas`, `emea`, `apac`, or a specific code such as `us-east-1`.
-- `--overwrite` replaces existing environment variables without prompting.
-- `--organization` selects a Supabase organization.
-- `--json` implies `--non-interactive`.
+- `--region` é obrigatório quando o comando cria um projeto sem perguntar. Ele aceita `americas`, `emea`, `apac` ou um código específico, como `us-east-1`.
+- `--overwrite` substitui variáveis de ambiente existentes sem pedir confirmação.
+- `--organization` seleciona uma organização do Supabase.
+- `--json` implica `--non-interactive`.
 
-Authorizing a Supabase account needs a browser, so run `connect` interactively at least once first.
+Autorizar uma conta do Supabase exige um navegador, então execute o `connect` de forma interativa pelo menos uma vez antes.
 
 </Collapsible>
 
@@ -98,9 +98,9 @@ Authorizing a Supabase account needs a browser, so run `connect` interactively a
 
 <Step label="2">
 
-### Create the Supabase client
+### Crie o cliente do Supabase \{#create-the-supabase-client}
 
-Create a helper file that initializes the client from the environment variables `connect` writes. Paths here follow the default Expo template, where `@/` maps to **src**. Check the `paths` field in **tsconfig.json** and put the file where your alias resolves, or use a relative import if your project has no alias.
+Crie um arquivo auxiliar que inicializa o cliente a partir das variáveis de ambiente que o `connect` grava. Os caminhos aqui seguem o template padrão do Expo, em que `@/` aponta para **src**. Confira o campo `paths` no **tsconfig.json** e coloque o arquivo onde o seu alias resolve, ou use um import relativo se o projeto não tiver alias.
 
 ```ts src/lib/supabase.ts
 import 'expo-sqlite/localStorage/install';
@@ -119,15 +119,15 @@ export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
 });
 ```
 
-`expo-sqlite/localStorage/install` provides the `localStorage` that Supabase uses to persist sessions on the device, which keeps users signed in across app launches. `detectSessionInUrl` is `false` because Android and iOS have no URL to read a session from. Supabase's own quickstart also imports `react-native-url-polyfill/auto`, which Expo projects don't need, because Expo installs a `URL` global already.
+`expo-sqlite/localStorage/install` fornece o `localStorage` que o Supabase usa para persistir sessões no dispositivo, o que mantém os usuários conectados entre as aberturas do app. `detectSessionInUrl` é `false` porque Android e iOS não têm uma URL da qual ler uma sessão. O quickstart do próprio Supabase também importa `react-native-url-polyfill/auto`, que projetos Expo não precisam, porque o Expo já instala um global `URL`.
 
 </Step>
 
 <Step label="3">
 
-### Create a table
+### Crie uma tabela \{#create-a-table}
 
-Run `eas integrations:supabase:dashboard` to open your linked project, or open it from the Supabase dashboard. Select **SQL Editor**, then run:
+Execute `eas integrations:supabase:dashboard` para abrir seu projeto vinculado, ou abra-o pelo dashboard do Supabase. Selecione **SQL Editor** e depois execute:
 
 ```sql Supabase SQL Editor
 create table public.todos (
@@ -140,17 +140,17 @@ grant select on public.todos to anon, authenticated;
 insert into public.todos (title) values ('Hello from Supabase');
 ```
 
-Requests use the `anon` role when signed out and `authenticated` after sign-in, and the policy decides which rows those roles can read. Without a policy, a select returns an empty array and no error. To let the app write, add an insert policy.
+As requisições usam a role `anon` quando o usuário está desconectado e `authenticated` depois que ele entra, e a policy decide quais linhas essas roles podem ler. Sem uma policy, um select retorna um array vazio e nenhum erro. Para deixar o app escrever, adicione uma policy de insert.
 
-The grant is a safeguard rather than a requirement. Hosted projects already grant `select`, `insert`, `update`, and `delete` on new tables in `public` to both roles. However, [Supabase is making those grants opt-in](https://supabase.com/docs/guides/database/hardening-data-api?utm_source=expo&utm_medium=referral&utm_term=expo-react-native), and a project with them revoked fails with `permission denied for table todos`. Granting a privilege the table already has changes nothing.
+O grant é uma salvaguarda, não uma exigência. Projetos hospedados já concedem `select`, `insert`, `update` e `delete` em novas tabelas do schema `public` para as duas roles. No entanto, [o Supabase está tornando esses grants opcionais](https://supabase.com/docs/guides/database/hardening-data-api?utm_source=expo&utm_medium=referral&utm_term=expo-react-native), e um projeto com eles revogados falha com `permission denied for table todos`. Conceder um privilégio que a tabela já tem não muda nada.
 
 </Step>
 
 <Step label="4">
 
-### Verify the configuration
+### Verifique a configuração \{#verify-the-configuration}
 
-Replace the contents of your first screen with a query against the table:
+Substitua o conteúdo da sua primeira tela por uma consulta à tabela:
 
 ```tsx src/app/index.tsx
 import { useEffect, useState } from 'react';
@@ -183,29 +183,29 @@ export default function Index() {
 }
 ```
 
-Start your app:
+Inicie o app:
 
 <Terminal cmd={['$ npx expo start']} />
 
-If the screen shows `Hello from Supabase`, your client works. An empty screen means no policy allows the read. An error message means something else, so see [Troubleshooting](#troubleshooting).
+Se a tela mostrar `Hello from Supabase`, seu cliente funciona. Uma tela vazia significa que nenhuma policy permite a leitura. Uma mensagem de erro significa outra coisa, então veja [Solução de problemas](#troubleshooting).
 
-You can test everything in this guide in Expo Go. You need a [development build](/develop/development-builds/introduction/) once you pass options to the `expo-sqlite` plugin or add other native libraries.
+Você pode testar tudo deste guia no Expo Go. Você precisa de um [development build](/develop/development-builds/introduction/) quando passar opções para o plugin `expo-sqlite` ou adicionar outras bibliotecas nativas.
 
 </Step>
 
-For the concepts behind these steps, see the Supabase database overview:
+Para os conceitos por trás destes passos, veja a visão geral do banco de dados do Supabase:
 
 <BoxLink
-  title="Supabase database overview"
-  description="Tables, row level security policies, and realtime updates."
+  title="Visão geral do banco de dados do Supabase"
+  description="Tabelas, policies de row level security e atualizações em tempo real."
   href="https://supabase.com/docs/guides/database/overview?utm_source=expo&utm_medium=referral&utm_term=expo-react-native"
 />
 
-## Add authentication
+## Adicione autenticação \{#add-authentication}
 
-The client from [Step 2](#create-the-supabase-client) already stores sessions, so email and password sign-in needs no extra configuration. New Supabase projects confirm email addresses by default. Your first `signUp` returns `data.user` with `data.session` set to `null` until the address is confirmed or you turn off **Confirm email** in your project's email provider settings.
+O cliente do [Passo 2](#create-the-supabase-client) já armazena sessões, então o login com e-mail e senha não precisa de configuração extra. Novos projetos do Supabase confirmam endereços de e-mail por padrão. Seu primeiro `signUp` retorna `data.user` com `data.session` igual a `null` até que o endereço seja confirmado, ou até que você desative **Confirm email** nas configurações do provedor de e-mail do projeto.
 
-`autoRefreshToken` runs its refresh loop continuously on Android and iOS, so Supabase's [`startAutoRefresh` reference](https://supabase.com/docs/reference/javascript/auth-startautorefresh?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) recommends tying the loop to app state. Add this to your client file:
+`autoRefreshToken` executa seu loop de renovação continuamente no Android e no iOS, então a [referência de `startAutoRefresh`](https://supabase.com/docs/reference/javascript/auth-startautorefresh?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) do Supabase recomenda vincular o loop ao estado do app. Adicione isto ao arquivo do cliente:
 
 ```ts src/lib/supabase.ts
 import { AppState } from 'react-native';
@@ -219,15 +219,15 @@ AppState.addEventListener('change', state => {
 });
 ```
 
-OAuth providers and magic links need a deep link back into your app, covered in [Supabase's mobile deep linking guide](https://supabase.com/docs/guides/auth/native-mobile-deep-linking?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
+Provedores OAuth e magic links precisam de um deep link de volta ao seu app, coberto no [guia de deep linking para mobile do Supabase](https://supabase.com/docs/guides/auth/native-mobile-deep-linking?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
 
-## Set up environments
+## Configure os ambientes \{#set-up-environments}
 
-`connect` stores the values as [Expo Services environment variables](/eas/environment-variables/), so each build or update reads them from the environment it runs in.
+`connect` grava os valores como [variáveis de ambiente do Expo Services](/eas/environment-variables/), então cada build ou update lê as variáveis do ambiente em que roda.
 
-A Supabase project holds one environment's data, so separate environments mean separate projects. Check your [Supabase plan limits](https://supabase.com/pricing?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) before creating a second project.
+Um projeto do Supabase guarda os dados de um único ambiente, então ambientes separados significam projetos separados. Confira os [limites do seu plano do Supabase](https://supabase.com/pricing?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) antes de criar um segundo projeto.
 
-**Development** runs locally with the [Supabase CLI](https://supabase.com/docs/guides/local-development?utm_source=expo&utm_medium=referral&utm_term=expo-react-native). Start Docker, then run:
+**Development** roda localmente com a [Supabase CLI](https://supabase.com/docs/guides/local-development?utm_source=expo&utm_medium=referral&utm_term=expo-react-native). Inicie o Docker e depois execute:
 
 <Terminal
   cmd={{
@@ -238,15 +238,15 @@ A Supabase project holds one environment's data, so separate environments mean s
   }}
 />
 
-Replace the hosted values in **.env.local** with the API URL and publishable key that `supabase status` prints. Variables you export in your shell take precedence over **.env.local**, so edit the file instead of exporting. The local database starts empty, so run your table SQL against it too. Re-running `connect` writes the hosted values back.
+Substitua os valores hospedados no **.env.local** pela URL da API e pela chave publicável que o `supabase status` imprime. Variáveis que você exporta no shell têm precedência sobre o **.env.local**, então edite o arquivo em vez de exportar. O banco local começa vazio, então execute o SQL da tabela nele também. Executar o `connect` de novo grava os valores hospedados de volta.
 
-> **info** The local URL points at your computer. A physical device or an Android Emulator can't reach it, so use your computer's LAN address there instead of `127.0.0.1`.
+> **info** A URL local aponta para o seu computador. Um dispositivo físico ou o Android Emulator não consegue acessá-la, então use o endereço de rede local (LAN) do seu computador nesse caso, no lugar de `127.0.0.1`.
 
-<Collapsible summary="Pointing the Development environment at a local stack">
+<Collapsible summary="Apontando o ambiente Development para uma stack local">
 
-`connect` writes each value as one variable covering Production, Preview, and Development. `eas env:pull --environment development` asks before replacing **.env.local**, then rewrites the whole file from that environment, so it drops the local values you set.
+O `connect` grava cada valor como uma única variável que cobre Production, Preview e Development. O `eas env:pull --environment development` pede confirmação antes de substituir o **.env.local** e depois reescreve o arquivo inteiro a partir desse ambiente, então apaga os valores locais que você definiu.
 
-To point Development at a local stack instead, replace that one variable with two. `eas env:set` reuses a variable of the same name whose environments overlap the target, so a Development-only set would move Production and Preview to the local URL too:
+Para apontar o Development para uma stack local, substitua essa variável por duas. O `eas env:set` reutiliza uma variável de mesmo nome cujos ambientes se sobrepõem ao alvo, então um set apenas para Development moveria Production e Preview para a URL local também:
 
 <Terminal
   cmd={[
@@ -258,39 +258,39 @@ To point Development at a local stack instead, replace that one variable with tw
   ]}
 />
 
-Don't do this if any build profile in **eas.json** sets `"environment": "development"`. A cloud build then embeds a URL that no device can reach.
+Não faça isso se algum perfil de build no **eas.json** definir `"environment": "development"`. Um build na nuvem incorporaria uma URL que nenhum dispositivo consegue acessar.
 
 </Collapsible>
 
-**Production** uses the project that `connect` set up.
+**Production** usa o projeto que o `connect` configurou.
 
-**Preview** has no project of its own by default. To give Preview, or any other Expo Services environment, its own hosted project, re-run `connect` with `--environment`. This creates a second project, which counts toward your plan's active-project limit:
+**Preview** não tem projeto próprio por padrão. Para dar ao Preview, ou a qualquer outro ambiente do Expo Services, o próprio projeto hospedado, execute o `connect` de novo com `--environment`. Isso cria um segundo projeto, que conta para o limite de projetos ativos do seu plano:
 
 <Terminal cmd={['$ eas integrations:supabase:connect --environment preview']} />
 
-The new project's URL and key go to the named environments only, and your other environments keep pointing at the first project. If the target environments already hold `EXPO_PUBLIC_SUPABASE_*` values, the command asks to confirm before replacing them. Unlike `connect` without `--environment`, this doesn't install the SDK or touch **.env.local**. You can't combine `--environment` with `--link`, `--reauth`, or `--organization`.
+A URL e a chave do novo projeto vão apenas para os ambientes indicados, e os outros ambientes continuam apontando para o primeiro projeto. Se os ambientes de destino já tiverem valores `EXPO_PUBLIC_SUPABASE_*`, o comando pede confirmação antes de substituí-los. Diferente do `connect` sem `--environment`, este não instala o SDK nem altera o **.env.local**. Você não pode combinar `--environment` com `--link`, `--reauth` ou `--organization`.
 
-To point an Expo Services environment at a Supabase project you already have, set the two variables yourself with [`eas env:set`](/eas/environment-variables/) rather than using `--environment`. Replace the shared variable with two first, as shown above, so your other environments keep their current project.
+Para apontar um ambiente do Expo Services para um projeto do Supabase que você já tem, defina as duas variáveis manualmente com [`eas env:set`](/eas/environment-variables/) em vez de usar `--environment`. Substitua antes a variável compartilhada por duas, como mostrado acima, para que os outros ambientes mantenham o projeto atual.
 
-## Manage the integration
+## Gerencie a integração \{#manage-the-integration}
 
-Two commands manage the integration afterward:
+Dois comandos gerenciam a integração depois:
 
 <Terminal
   cmd={['$ eas integrations:supabase:dashboard', '', '$ eas integrations:supabase:disconnect']}
 />
 
-`dashboard` opens your linked Supabase project. `disconnect` removes the Expo-side link only. Your Supabase project, its data, and your environment variables all stay unchanged.
+`dashboard` abre seu projeto do Supabase vinculado. `disconnect` remove apenas o vínculo do lado do Expo. Seu projeto do Supabase, os dados dele e suas variáveis de ambiente continuam inalterados.
 
-After you disconnect, `connect` no longer sees a linked project, so it creates a new one. To point the app back at the same project, run `connect --link` with its reference ID.
+Depois de desconectar, o `connect` não vê mais um projeto vinculado, então cria um novo. Para apontar o app de volta para o mesmo projeto, execute `connect --link` com o ID de referência dele.
 
-## Manual setup
+## Configuração manual \{#manual-setup}
 
-`connect` is a shortcut for the standard Supabase setup. To do it manually:
+`connect` é um atalho para a configuração padrão do Supabase. Para fazer manualmente:
 
-1. Create a project at [database.new](https://database.new?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
-2. Copy the **Project URL** from [API Settings](https://supabase.com/dashboard/project/_/settings/api?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) and the **Publishable key** from [API Keys](https://supabase.com/dashboard/project/_/settings/api-keys?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
-3. Install the SDK:
+1. Crie um projeto em [database.new](https://database.new?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
+2. Copie a **Project URL** em [API Settings](https://supabase.com/dashboard/project/_/settings/api?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) e a **Publishable key** em [API Keys](https://supabase.com/dashboard/project/_/settings/api-keys?utm_source=expo&utm_medium=referral&utm_term=expo-react-native).
+3. Instale o SDK:
 
    <Terminal
      cmd={{
@@ -301,83 +301,85 @@ After you disconnect, `connect` no longer sees a linked project, so it creates a
      }}
    />
 
-4. Add the `expo-sqlite` config plugin to your [app config](/workflow/configuration/).
-5. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in **.env.local**, then create the client file from [Step 2](#create-the-supabase-client).
+4. Adicione o config plugin `expo-sqlite` à sua [app config](/workflow/configuration/).
+5. Defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` no **.env.local**, depois crie o arquivo do cliente do [Passo 2](#create-the-supabase-client).
 
-## Troubleshooting
+## Solução de problemas \{#troubleshooting}
 
-<Collapsible summary="Active project limit reached">
+<Collapsible summary="Limite de projetos ativos atingido">
 
-The Free plan entitles each user to two active projects, and an organization pools the entitlement of every owner and administrator in it. Paused projects don't count. Link a project you already have with `--link`, pause or delete one in the Supabase dashboard, upgrade the organization, or see Supabase's [billing FAQ](https://supabase.com/docs/guides/platform/billing-faq?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) for how the entitlement is shared. `--environment` can't be combined with `--link`, so on that path free a slot or set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` on the target environments yourself.
-
-</Collapsible>
-
-<Collapsible summary="Project reference ID doesn't work">
-
-The project must belong to the Supabase organization you connected. See [Finding your project reference ID](#finding-your-project-reference-id) for the accepted formats.
+O plano Free dá a cada usuário dois projetos ativos, e uma organização soma a cota de todos os owners e administradores dela. Projetos pausados não contam. Vincule um projeto que você já tem com `--link`, pause ou exclua um no dashboard do Supabase, faça upgrade da organização ou veja o [FAQ de cobrança](https://supabase.com/docs/guides/platform/billing-faq?utm_source=expo&utm_medium=referral&utm_term=expo-react-native) do Supabase para entender como a cota é compartilhada. `--environment` não pode ser combinado com `--link`, então, nesse caminho, libere uma vaga ou defina `EXPO_PUBLIC_SUPABASE_URL` e `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` manualmente nos ambientes de destino.
 
 </Collapsible>
 
-<Collapsible summary="Environment variables don't update">
+<Collapsible summary="O ID de referência do projeto não funciona">
 
-After `connect` writes them, reload the app so it picks up the new values. If the app still reads the old value, stop the development server and run `npx expo start` again.
-
-</Collapsible>
-
-<Collapsible summary="Table doesn't exist right after you create it">
-
-Supabase caches your database schema, so a query right after you create a table can fail with `Could not find the table 'public.todos' in the schema cache`. Re-run it; the cache refreshes on its own.
+O projeto precisa pertencer à organização do Supabase que você conectou. Veja [Como encontrar o ID de referência do projeto](#finding-your-project-reference-id) para os formatos aceitos.
 
 </Collapsible>
 
-<Collapsible summary="Permission denied for a table">
+<Collapsible summary="As variáveis de ambiente não são atualizadas">
 
-Add the grant your query needs for both roles, such as `grant select on public.todos to anon, authenticated`. A policy alone isn't enough. Unlike a missing policy, which returns an empty array, this fails with `error.code` `42501`.
-
-</Collapsible>
-
-<Collapsible summary="Supabase authorization stopped working">
-
-If you revoked Expo's access in Supabase, run `eas integrations:supabase:connect --reauth`. This clears the stored connection and project link, reopens the browser, then asks whether to link a project or create one, so have your reference ID ready. Your Supabase projects aren't affected. `--reauth` needs a browser, so it fails in non-interactive mode.
+Depois que o `connect` as grava, recarregue o app para que ele pegue os novos valores. Se o app ainda lê o valor antigo, pare o servidor de desenvolvimento e execute `npx expo start` de novo.
 
 </Collapsible>
 
-<Collapsible summary="Extra project created without environment variables">
+<Collapsible summary="A tabela não existe logo depois de criada">
 
-If `connect --environment` creates a project and then fails to write the environment variables, the command prints the project URL and publishable key. Save those values with [`eas env:set`](/eas/environment-variables/).
-
-> **warning** Don't re-run `connect --environment` in this case. It creates another project, which counts against your plan limit.
+O Supabase guarda em cache o schema do banco, então uma consulta logo depois de criar uma tabela pode falhar com `Could not find the table 'public.todos' in the schema cache`. Execute de novo; o cache se atualiza sozinho.
 
 </Collapsible>
 
-## Further reading
+<Collapsible summary="Permissão negada para uma tabela">
+
+Adicione o grant que sua consulta precisa para as duas roles, como `grant select on public.todos to anon, authenticated`. Uma policy sozinha não basta. Diferente de uma policy ausente, que retorna um array vazio, este erro falha com `error.code` `42501`.
+
+</Collapsible>
+
+<Collapsible summary="A autorização do Supabase parou de funcionar">
+
+Se você revogou o acesso da Expo no Supabase, execute `eas integrations:supabase:connect --reauth`. Isso limpa a conexão armazenada e o vínculo do projeto, reabre o navegador e depois pergunta se você quer vincular um projeto ou criar um, então tenha o ID de referência em mãos. Seus projetos do Supabase não são afetados. `--reauth` precisa de um navegador, então falha no modo não interativo.
+
+</Collapsible>
+
+<Collapsible summary="Projeto extra criado sem variáveis de ambiente">
+
+Se o `connect --environment` cria um projeto e depois falha ao gravar as variáveis de ambiente, o comando imprime a URL do projeto e a chave publicável. Salve esses valores com [`eas env:set`](/eas/environment-variables/).
+
+> **warning** Não execute `connect --environment` de novo nesse caso. Ele criaria outro projeto, que conta contra o limite do seu plano.
+
+</Collapsible>
+
+## Leitura adicional \{#further-reading}
 
 <BoxLink
-  title="Build a user management app"
-  description="Combine Supabase Auth and the database in this quickstart guide."
+  title="Crie um app de gerenciamento de usuários"
+  description="Combine a autenticação e o banco de dados do Supabase neste guia de início rápido."
   href="https://supabase.com/docs/guides/getting-started/tutorials/with-expo-react-native?utm_source=expo&utm_medium=referral&utm_term=expo-react-native"
 />
 
 <BoxLink
-  title="Sign in with Apple"
-  description="Add Sign in with Apple to your Android and iOS app with Supabase Auth."
+  title="Entrar com a Apple"
+  description="Adicione o login com a Apple ao seu app Android e iOS com a autenticação do Supabase."
   href="https://supabase.com/docs/guides/auth/social-login/auth-apple?platform=react-native&utm_source=expo&utm_medium=referral&utm_term=expo-react-native"
 />
 
 <BoxLink
-  title="Sign in with Google"
-  description="Add Sign in with Google to your Android and iOS app with Supabase Auth."
+  title="Entrar com o Google"
+  description="Adicione o login com o Google ao seu app Android e iOS com a autenticação do Supabase."
   href="https://supabase.com/docs/guides/auth/social-login/auth-google?platform=react-native&utm_source=expo&utm_medium=referral&utm_term=expo-react-native"
 />
 
 <BoxLink
-  title="Offline-first apps with WatermelonDB"
-  description="Store your data locally and sync it with Postgres using WatermelonDB."
+  title="Apps offline-first com WatermelonDB"
+  description="Armazene seus dados localmente e sincronize-os com o Postgres usando o WatermelonDB."
   href="https://supabase.com/blog/react-native-offline-first-watermelon-db?utm_source=expo&utm_medium=referral&utm_term=expo-react-native"
 />
 
 <BoxLink
-  title="File upload with Supabase Storage"
-  description="Implement authentication and file upload in a React Native app."
+  title="Upload de arquivos com o Supabase Storage"
+  description="Implemente autenticação e upload de arquivos em um app React Native."
   href="https://supabase.com/blog/react-native-storage?utm_source=expo&utm_medium=referral&utm_term=expo-react-native"
 />
+
+{/* ia-translate: true */}
