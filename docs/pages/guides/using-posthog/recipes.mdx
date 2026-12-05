@@ -1,34 +1,34 @@
 ---
-title: PostHog recipes for Expo Workflows
-sidebar_title: Expo Workflows recipes
-description: A guided path from marking your first deploy in PostHog to gated rollouts, automatic kill switches, and approval-gated releases with Expo Workflows.
+title: Receitas do PostHog para o Expo Workflows
+sidebar_title: Receitas do Expo Workflows
+description: Um caminho guiado desde marcar seu primeiro deploy no PostHog até rollouts com gates, kill switches automáticos e releases com aprovação humana, usando o Expo Workflows.
 ---
 
 import { Terminal } from '~/ui/components/Snippet';
 
-[Expo Workflows](/eas/workflows/get-started/) can run PostHog actions as steps in your CI pipeline. Each recipe below is a complete workflow you can copy as-is, and together they build up to a full progressive delivery pipeline:
+[Expo Workflows](/eas/workflows/get-started/) pode executar ações do PostHog como etapas no seu pipeline de CI. Cada receita abaixo é um workflow completo que você pode copiar como está, e juntas elas formam um pipeline completo de entrega progressiva:
 
-- **Product analytics**: [Mark a deploy](#mark-a-deploy-on-your-posthog-timeline), [Annotate a release](#annotate-a-release), and [Announce a release once users adopt it](#announce-a-release-once-users-adopt-it)
-- **Feature flags**: [Release a feature behind a flag](#release-a-feature-behind-a-flag), [Roll out or roll back on your error rate](#roll-out-or-roll-back-on-your-error-rate), [Take a flag to full rollout with human approval](#take-a-flag-to-full-rollout-with-human-approval), and turn a feature off [manually](#turn-a-feature-off-with-a-kill-switch) or [automatically on an error spike](#turn-a-feature-off-automatically-on-an-error-spike)
-- **Error tracking**: [Upload source maps](#upload-source-maps-for-error-tracking) for readable stack traces, and [roll out an Expo Update channel or revert on failure](#roll-out-an-expo-update-channel-or-revert-on-failure)
+- **Análise de produto**: [Marque um deploy](#mark-a-deploy-on-your-posthog-timeline), [Anote um release](#annotate-a-release) e [Anuncie um release quando os usuários adotarem](#announce-a-release-once-users-adopt-it)
+- **Feature flags**: [Libere um recurso atrás de uma flag](#release-a-feature-behind-a-flag), [Faça rollout ou rollback com base na sua taxa de erros](#roll-out-or-roll-back-on-your-error-rate), [Leve uma flag ao rollout completo com aprovação humana](#take-a-flag-to-full-rollout-with-human-approval), e desligue um recurso [manualmente](#turn-a-feature-off-with-a-kill-switch) ou [automaticamente em um pico de erros](#turn-a-feature-off-automatically-on-an-error-spike)
+- **Rastreamento de erros**: [Envie source maps](#upload-source-maps-for-error-tracking) para ter stack traces legíveis, e [faça rollout de um canal do Expo Update ou reverta em caso de falha](#roll-out-an-expo-update-channel-or-revert-on-failure)
 
-A compact [list of more recipes](#more-recipes) covers narrower needs. For every input each function accepts, see the [Expo Workflows syntax reference](/eas/workflows/syntax/#easposthog_capture_event).
+Uma [lista compacta de mais receitas](#more-recipes) cobre necessidades mais específicas. Para ver cada entrada que cada função aceita, consulte a [referência de sintaxe do Expo Workflows](/eas/workflows/syntax/#easposthog_capture_event).
 
-## Get started
+## Primeiros passos
 
-One command sets up everything these recipes need. Run it from your project directory:
+Um único comando configura tudo o que estas receitas precisam. Execute-o no diretório do seu projeto:
 
 <Terminal cmd={['$ eas integrations:posthog:connect']} />
 
-It links a PostHog project to your Expo project and saves the credentials these functions read as Expo Services environment variables. The [Using PostHog](/guides/using-posthog/) guide walks through the full setup.
+Ele vincula um projeto do PostHog ao seu projeto Expo e salva as credenciais que essas funções leem como variáveis de ambiente do Expo Services. O guia [Usando o PostHog](/guides/using-posthog/) mostra a configuração completa.
 
-When the command asks for a personal API key, create it with the "Source map upload" preset plus the `feature_flag:read`, `feature_flag:write`, `query:read`, and `annotation:write` scopes. That one key covers every recipe on this page. If you connected earlier with a narrower key, create a new one and set it as the `POSTHOG_CLI_API_KEY` [environment variable](/eas/environment-variables/manage/) with the **Sensitive** visibility.
+Quando o comando pedir uma chave de API pessoal, crie-a com o preset "Source map upload" mais os escopos `feature_flag:read`, `feature_flag:write`, `query:read` e `annotation:write`. Essa única chave cobre todas as receitas desta página. Se você conectou antes com uma chave mais restrita, crie uma nova e defina-a como a [variável de ambiente](/eas/environment-variables/manage/) `POSTHOG_CLI_API_KEY` com visibilidade **Sensitive**.
 
-> **info** Workflows that run on GitHub events, such as a push to `main`, need your Expo Services project linked to a GitHub repository. See [Get started with Expo Workflows](/eas/workflows/get-started/#automate-workflows-with-github-events).
+> **info** Workflows que rodam em eventos do GitHub, como um push para `main`, precisam que seu projeto do Expo Services esteja vinculado a um repositório do GitHub. Veja [Primeiros passos com o Expo Workflows](/eas/workflows/get-started/#automate-workflows-with-github-events).
 
-## Mark a deploy on your PostHog timeline
+## Marque um deploy na sua linha do tempo do PostHog
 
-Send a PostHog event every time you publish an update. Each deploy then shows up in your PostHog data, so you can check whether a change in a metric lines up with a release.
+Envie um evento do PostHog toda vez que você publicar uma atualização. Assim, cada deploy aparece nos seus dados do PostHog, e você consegue checar se uma mudança em uma métrica coincide com um release.
 
 ```yaml .eas/workflows/mark-deploy.yml
 name: Publish update and mark it in PostHog
@@ -58,15 +58,15 @@ jobs:
             branch: main
 ```
 
-### How it works
+### Como funciona
 
-1. The [`update`](/eas/workflows/pre-packaged-jobs#update) job publishes an Expo Update to the `main` branch.
-2. [`eas/posthog_capture_event`](/eas/workflows/syntax/#easposthog_capture_event) runs after it and records the deploy with the [standard `eas/` properties](/guides/using-posthog/#standard-eas-properties). `eas/account`, `eas/project_id`, and `eas/workflow_id` come from the always-available workflow contexts; `eas/update_id` and `eas/runtime_version` come from the update job's [outputs](/eas/workflows/pre-packaged-jobs#update). With the [`fingerprint` runtime version policy](/eas-update/runtime-versions/), the runtime version changes whenever your native runtime does, based on your project's [fingerprint](/versions/latest/sdk/fingerprint/).
-3. Because no `distinct_id` is set, the event is anonymous and does not create a person profile.
+1. O job [`update`](/eas/workflows/pre-packaged-jobs#update) publica uma atualização do Expo Update na branch `main`.
+2. [`eas/posthog_capture_event`](/eas/workflows/syntax/#easposthog_capture_event) roda depois dele e registra o deploy com as [propriedades `eas/` padrão](/guides/using-posthog/#standard-eas-properties). `eas/account`, `eas/project_id` e `eas/workflow_id` vêm dos contextos de workflow sempre disponíveis; `eas/update_id` e `eas/runtime_version` vêm das [saídas](/eas/workflows/pre-packaged-jobs#update) do job de update. Com a [política de runtime version `fingerprint`](/eas-update/runtime-versions/), a runtime version muda sempre que o seu runtime nativo muda, com base no [fingerprint](/versions/latest/sdk/fingerprint/) do seu projeto.
+3. Como nenhum `distinct_id` é definido, o evento é anônimo e não cria um perfil de pessoa.
 
-## Annotate a release
+## Anote um release
 
-Create a PostHog annotation when you publish an update. Annotations appear as markers on every chart in the project, so you can see each release directly on the graphs it affects.
+Crie uma anotação no PostHog quando você publicar uma atualização. As anotações aparecem como marcadores em todos os gráficos do projeto, então você vê cada release diretamente nos gráficos que ele afeta.
 
 ```yaml .eas/workflows/annotate-release.yml
 name: Annotate release in PostHog
@@ -89,16 +89,16 @@ jobs:
           content: Published update for runtime ${{ fromJSON(needs.publish.outputs.updates_json || '[]')[0].runtimeVersion }} to main
 ```
 
-### How it works
+### Como funciona
 
-1. The [`update`](/eas/workflows/pre-packaged-jobs#update) job publishes the update.
-2. [`eas/posthog_annotation`](/eas/workflows/syntax/#easposthog_annotation) pins the annotation to the current time, and the runtime version in the content identifies the release.
+1. O job [`update`](/eas/workflows/pre-packaged-jobs#update) publica a atualização.
+2. [`eas/posthog_annotation`](/eas/workflows/syntax/#easposthog_annotation) fixa a anotação no horário atual, e a runtime version no conteúdo identifica o release.
 
-## Upload source maps for error tracking
+## Envie source maps para rastreamento de erros
 
-Upload your source maps so error tracking can symbolicate crashes back to your original code. How they get uploaded depends on the pre-packaged job that produced the bundle. Both paths need the PostHog setup from the [Using PostHog](/guides/using-posthog/#error-tracking) guide.
+Envie seus source maps para que o rastreamento de erros consiga simbolizar os crashes de volta ao seu código original. A forma de envio depende do job pré-empacotado que gerou o bundle. Os dois caminhos precisam da configuração do PostHog do guia [Usando o PostHog](/guides/using-posthog/#error-tracking).
 
-A [`build`](/eas/workflows/pre-packaged-jobs#build) uploads source maps on its own. The `posthog-react-native/expo` config plugin uploads them during the native build, so the job needs nothing extra:
+Um [`build`](/eas/workflows/pre-packaged-jobs#build) envia os source maps por conta própria. O config plugin `posthog-react-native/expo` os envia durante o build nativo, então o job não precisa de nada extra:
 
 ```yaml .eas/workflows/build-production.yml
 name: Build for production
@@ -115,7 +115,7 @@ jobs:
       profile: production
 ```
 
-An update ships JavaScript only, so you upload its source maps after publishing. The [`update`](/eas/workflows/pre-packaged-jobs#update) job can't run an extra step, and the source maps have to be on disk in the job that uploads them. So publish with `eas update` for one platform in a custom job and add the upload step there:
+Uma atualização envia apenas JavaScript, então você envia os source maps dela depois de publicar. O job [`update`](/eas/workflows/pre-packaged-jobs#update) não consegue executar uma etapa extra, e os source maps precisam estar no disco no job que os envia. Por isso, publique com `eas update` para uma plataforma em um job personalizado e adicione a etapa de envio ali:
 
 ```yaml .eas/workflows/update-with-sourcemaps.yml
 name: Publish update with source maps
@@ -135,14 +135,14 @@ jobs:
           directory: dist
 ```
 
-### How it works
+### Como funciona
 
-1. `eas update --platform ios` publishes the update and leaves the export, source maps included, in the **dist** directory. Export one native platform per job: a full export also includes a web bundle, which PostHog's Hermes upload rejects.
-2. [`eas/posthog_upload_sourcemaps`](/eas/workflows/syntax/#easposthog_upload_sourcemaps) uploads those maps to PostHog error tracking, so stack traces from the update symbolicate back to your original code. It uses the [PostHog Metro config](/guides/using-posthog/#source-maps), which gives each bundle the chunk IDs that match it to its source maps. See [error tracking](/guides/using-posthog/#error-tracking) for how symbolication works.
+1. `eas update --platform ios` publica a atualização e deixa a exportação, com os source maps incluídos, no diretório **dist**. Exporte uma plataforma nativa por job: uma exportação completa também inclui um bundle para web, que o upload de Hermes do PostHog rejeita.
+2. [`eas/posthog_upload_sourcemaps`](/eas/workflows/syntax/#easposthog_upload_sourcemaps) envia esses mapas para o rastreamento de erros do PostHog, para que os stack traces da atualização sejam simbolizados de volta ao seu código original. Ele usa a [configuração do Metro do PostHog](/guides/using-posthog/#source-maps), que dá a cada bundle os chunk IDs que o associam aos seus source maps. Veja [rastreamento de erros](/guides/using-posthog/#error-tracking) para entender como a simbolização funciona.
 
-## Release a feature behind a flag
+## Libere um recurso atrás de uma flag
 
-Keep a feature's rollout state in a file in your repo and let the workflow apply it to PostHog. Shipping a feature or widening its rollout becomes a pull request that edits one file.
+Mantenha o estado do rollout de um recurso em um arquivo no seu repositório e deixe o workflow aplicá-lo no PostHog. Lançar um recurso ou ampliar o rollout passa a ser um pull request que edita um único arquivo.
 
 ```json .eas/feature-rollout.json
 {
@@ -186,15 +186,15 @@ jobs:
           rollout_percentage: ${{ needs.read_rollout.outputs.percent }}
 ```
 
-### How it works
+### Como funciona
 
-1. The [`paths`](/eas/workflows/syntax/#onpush) filter runs this workflow only when **.eas/feature-rollout.json** changes, so the file is where you define the rollout state.
-2. `read_rollout` reads the file with [`set-output`](/eas/workflows/syntax/#jobsjob_idoutputs) and exposes the values through the job's `outputs`.
-3. [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) applies the flag state after both dependencies finish, so the flag flips only once the code that reads it is live.
+1. O filtro [`paths`](/eas/workflows/syntax/#onpush) executa este workflow só quando **.eas/feature-rollout.json** muda, então o arquivo é onde você define o estado do rollout.
+2. `read_rollout` lê o arquivo com [`set-output`](/eas/workflows/syntax/#jobsjob_idoutputs) e expõe os valores pelas `outputs` do job.
+3. [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) aplica o estado da flag depois que as duas dependências terminam, então a flag só vira depois que o código que a lê já está no ar.
 
-## Roll out or roll back on your error rate
+## Faça rollout ou rollback com base na sua taxa de erros
 
-Release to a small percentage of users, watch the error rate, and let the workflow decide. When errors stay low, it widens the flag to everyone. When they don't, it turns the flag off. Either way, nobody has to watch a dashboard in between.
+Libere para uma pequena porcentagem de usuários, acompanhe a taxa de erros e deixe o workflow decidir. Quando os erros ficam baixos, ele amplia a flag para todos. Quando não ficam, ele desliga a flag. Nos dois casos, ninguém precisa ficar olhando um dashboard no meio do caminho.
 
 ```yaml .eas/workflows/canary-rollout.yml
 name: Canary rollout that rolls forward or back
@@ -247,15 +247,15 @@ jobs:
           active: false
 ```
 
-### How it works
+### Como funciona
 
-1. The [`update`](/eas/workflows/pre-packaged-jobs#update) job ships the code, then [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) exposes it to 25% of users.
-2. [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) runs a [HogQL](https://posthog.com/docs/hogql) query and waits until the exception count over the last 30 minutes is 5 or fewer. Once the gate clears, `full_rollout` widens the flag to 100%. If a bad rollout keeps the count elevated, the gate times out and fails, and `full_rollout` never runs.
-3. On failure, `roll_back` turns the flag off. It uses [`after`](/eas/workflows/syntax/#jobsjob_idafter) with [`if: ${{ failure() }}`](/eas/workflows/syntax/#jobsjob_idif) because a `needs` dependency would not work here. When a `needs` dependency fails, the job is skipped before its `if` condition is evaluated. `failure()` reflects the whole workflow run, so keep this workflow focused on the rollout and its gate.
+1. O job [`update`](/eas/workflows/pre-packaged-jobs#update) envia o código, depois [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) expõe o recurso para 25% dos usuários.
+2. [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) executa uma consulta [HogQL](https://posthog.com/docs/hogql) e espera até que a contagem de exceções nos últimos 30 minutos seja 5 ou menos. Quando o gate libera, `full_rollout` amplia a flag para 100%. Se um rollout ruim mantiver a contagem elevada, o gate estoura o tempo limite e falha, e `full_rollout` nunca roda.
+3. Em caso de falha, `roll_back` desliga a flag. Ele usa [`after`](/eas/workflows/syntax/#jobsjob_idafter) com [`if: ${{ failure() }}`](/eas/workflows/syntax/#jobsjob_idif), porque uma dependência `needs` não funcionaria aqui. Quando uma dependência `needs` falha, o job é pulado antes de sua condição `if` ser avaliada. `failure()` reflete a execução inteira do workflow, então mantenha este workflow focado no rollout e no seu gate.
 
-## Roll out an Expo Update channel, or revert on failure
+## Faça rollout de um canal do Expo Update, ou reverta em caso de falha
 
-The rollout above controls exposure with a PostHog feature flag. If you roll out with [Expo Update channel percentages](/eas-update/rollouts/) instead, the same gate drives `eas channel:rollout`: publish an update, send a fraction of users to it, watch the error rate, then widen the rollout to everyone or revert it. It touches more of Expo Services than any other recipe here: the update job, channel rollouts, the metric gate, and an outcome event.
+O rollout acima controla a exposição com uma feature flag do PostHog. Se você preferir fazer o rollout com [porcentagens de canal do Expo Update](/eas-update/rollouts/), o mesmo gate aciona o `eas channel:rollout`: publique uma atualização, envie uma fração dos usuários para ela, acompanhe a taxa de erros e depois amplie o rollout para todos ou reverta. Esta receita usa mais partes do Expo Services do que qualquer outra aqui: o job de update, os rollouts de canal, o gate de métrica e um evento de resultado.
 
 ```yaml .eas/workflows/channel-rollout.yml
 name: Channel rollout that widens or reverts
@@ -307,16 +307,16 @@ jobs:
       - run: npx eas-cli@latest channel:rollout production --action end --outcome revert --non-interactive
 ```
 
-### How it works
+### Como funciona
 
-1. The [`update`](/eas/workflows/pre-packaged-jobs#update) job publishes to the `rollout` branch, then `eas channel:rollout` starts a rollout on the `production` channel that sends 10% of users to the new update. The `--runtime-version` value must match the published update's runtime version.
-2. [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) holds until the exception count over the last 15 minutes stays under 10, then records the count that cleared the gate through the step's `value` output.
-3. When the gate clears, `widen` ends the rollout with `--outcome republish-and-revert`, which publishes the new update to everyone.
-4. When the gate fails, `revert` ends the rollout with `--outcome revert`, which sends users back to the previous update. It uses the same [`after`](/eas/workflows/syntax/#jobsjob_idafter) plus [`if: ${{ failure() }}`](/eas/workflows/syntax/#jobsjob_idif) pattern as the [flag rollback](#roll-out-or-roll-back-on-your-error-rate).
+1. O job [`update`](/eas/workflows/pre-packaged-jobs#update) publica na branch `rollout`, depois `eas channel:rollout` inicia um rollout no canal `production` que envia 10% dos usuários para a nova atualização. O valor de `--runtime-version` precisa ser igual à runtime version da atualização publicada.
+2. [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) espera até que a contagem de exceções nos últimos 15 minutos fique abaixo de 10, depois registra a contagem que liberou o gate pela saída `value` da etapa.
+3. Quando o gate libera, `widen` encerra o rollout com `--outcome republish-and-revert`, que publica a nova atualização para todos.
+4. Quando o gate falha, `revert` encerra o rollout com `--outcome revert`, que devolve os usuários para a atualização anterior. Ele usa o mesmo padrão de [`after`](/eas/workflows/syntax/#jobsjob_idafter) mais [`if: ${{ failure() }}`](/eas/workflows/syntax/#jobsjob_idif) do [rollback por flag](#roll-out-or-roll-back-on-your-error-rate).
 
-## Take a flag to full rollout with human approval
+## Leve uma flag ao rollout completo com aprovação humana
 
-Pause the workflow for an explicit approval in the Expo dashboard before a flag goes to 100%. Use this for rollouts you don't want to automate end to end.
+Pause o workflow para uma aprovação explícita no dashboard do Expo antes que uma flag vá para 100%. Use isto para rollouts que você não quer automatizar de ponta a ponta.
 
 ```yaml .eas/workflows/approved-ga.yml
 name: Take a feature to GA with human approval
@@ -348,15 +348,15 @@ jobs:
             flag: new-checkout
 ```
 
-### How it works
+### Como funciona
 
-1. The [`require-approval`](/eas/workflows/pre-packaged-jobs#require-approval) job pauses the workflow until a person approves or rejects it in the Expo dashboard.
-2. If approved, [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) rolls the flag out to 100%. If rejected, the job fails and `go_full` is skipped.
-3. The follow-up event records when the flag reached full rollout.
+1. O job [`require-approval`](/eas/workflows/pre-packaged-jobs#require-approval) pausa o workflow até que uma pessoa aprove ou rejeite no dashboard do Expo.
+2. Se aprovado, [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) faz o rollout da flag para 100%. Se rejeitado, o job falha e `go_full` é pulado.
+3. O evento de acompanhamento registra quando a flag chegou ao rollout completo.
 
-## Turn a feature off with a kill switch
+## Desligue um recurso com um kill switch
 
-Turn a feature off for everyone with a single command. This workflow has no `on` trigger, so it runs only when you start it, such as during an incident.
+Desligue um recurso para todos com um único comando. Este workflow não tem gatilho `on`, então ele só roda quando você o inicia, por exemplo durante um incidente.
 
 ```yaml .eas/workflows/kill-switch.yml
 name: Disable new-checkout now
@@ -382,17 +382,17 @@ jobs:
             flag: new-checkout
 ```
 
-### How it works
+### Como funciona
 
-1. Run it with:
+1. Execute com:
 
    <Terminal cmd={['$ eas workflow:run kill-switch.yml']} />
 
-2. [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) turns the flag off, and the follow-up event records that it happened.
+2. [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) desliga a flag, e o evento de acompanhamento registra que isso aconteceu.
 
-## Turn a feature off automatically on an error spike
+## Desligue um recurso automaticamente em um pico de erros
 
-This is the kill switch from the previous recipe wired to an error gate, so it turns the feature off on its own when the error rate spikes after a deploy.
+Esta é a receita de kill switch anterior conectada a um gate de erros, então ela desliga o recurso sozinha quando a taxa de erros dispara depois de um deploy.
 
 ```yaml .eas/workflows/auto-kill-switch.yml
 name: Turn off new-checkout automatically on an error spike
@@ -436,15 +436,15 @@ jobs:
             flag: new-checkout
 ```
 
-### How it works
+### Como funciona
 
-1. The [`update`](/eas/workflows/pre-packaged-jobs#update) job publishes the update, and [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) waits until the exception count over the last 10 minutes is under 20. If a bad update keeps the count elevated, the gate times out and fails.
-2. The `auto_kill_switch` job uses the same [`after`](/eas/workflows/syntax/#jobsjob_idafter) plus [`if: ${{ failure() }}`](/eas/workflows/syntax/#jobsjob_idif) pattern as the [flag rollback](#roll-out-or-roll-back-on-your-error-rate).
-3. [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) turns the flag off, the same action as the manual kill switch, and records that it fired automatically.
+1. O job [`update`](/eas/workflows/pre-packaged-jobs#update) publica a atualização, e [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) espera até que a contagem de exceções nos últimos 10 minutos fique abaixo de 20. Se uma atualização ruim mantiver a contagem elevada, o gate estoura o tempo limite e falha.
+2. O job `auto_kill_switch` usa o mesmo padrão de [`after`](/eas/workflows/syntax/#jobsjob_idafter) mais [`if: ${{ failure() }}`](/eas/workflows/syntax/#jobsjob_idif) do [rollback por flag](#roll-out-or-roll-back-on-your-error-rate).
+3. [`eas/posthog_flag_rollout`](/eas/workflows/syntax/#easposthog_flag_rollout) desliga a flag, a mesma ação do kill switch manual, e registra que ela disparou automaticamente.
 
-## Announce a release once users adopt it
+## Anuncie um release quando os usuários adotarem
 
-Post a Slack message once enough users are on the new update. The workflow waits for real adoption instead of announcing as soon as the deploy finishes.
+Publique uma mensagem no Slack quando usuários suficientes estiverem na nova atualização. O workflow espera uma adoção real, em vez de anunciar assim que o deploy termina.
 
 ```yaml .eas/workflows/announce-on-adoption.yml
 name: Announce release once adopted
@@ -479,19 +479,19 @@ jobs:
       message: The latest update is live and 50 or more users are on it.
 ```
 
-### How it works
+### Como funciona
 
-1. The [`update`](/eas/workflows/pre-packaged-jobs#update) job publishes the update.
-2. [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) waits until at least 50 distinct users have sent events in the last hour.
-3. The [`slack`](/eas/workflows/pre-packaged-jobs#slack) job announces the release once the gate clears. Set `SLACK_WEBHOOK_URL` as an [environment variable](/eas/environment-variables/manage/) in Expo Services.
+1. O job [`update`](/eas/workflows/pre-packaged-jobs#update) publica a atualização.
+2. [`eas/posthog_wait_for_metric`](/eas/workflows/syntax/#easposthog_wait_for_metric) espera até que pelo menos 50 usuários distintos tenham enviado eventos na última hora.
+3. O job [`slack`](/eas/workflows/pre-packaged-jobs#slack) anuncia o release quando o gate libera. Defina `SLACK_WEBHOOK_URL` como uma [variável de ambiente](/eas/environment-variables/manage/) no Expo Services.
 
-## More recipes
+## Mais receitas
 
-Shorter recipes for narrower needs.
+Receitas mais curtas para necessidades mais específicas.
 
-### Wait for a specific event
+### Aguarde um evento específico
 
-Hold the workflow until a specific event arrives, such as a post-deploy smoke test reporting success, instead of gating on an aggregate metric.
+Segure o workflow até que um evento específico chegue, como um smoke test pós-deploy informando sucesso, em vez de depender de uma métrica agregada.
 
 ```yaml .eas/workflows/wait-for-smoke-test.yml
 name: Wait for smoke test to pass
@@ -506,11 +506,11 @@ jobs:
           timeout_seconds: 600
 ```
 
-[`eas/posthog_wait_for_query`](/eas/workflows/syntax/#easposthog_wait_for_query) clears once the query returns true. The 30-minute window keeps an old smoke-test event from clearing the gate immediately.
+[`eas/posthog_wait_for_query`](/eas/workflows/syntax/#easposthog_wait_for_query) libera quando a consulta retorna verdadeiro. A janela de 30 minutos evita que um evento de smoke test antigo libere o gate imediatamente.
 
-### Check your nightly error budget
+### Verifique seu orçamento noturno de erros
 
-Run a gate on a schedule instead of after a deploy, as a standalone health check.
+Execute um gate em um agendamento, em vez de depois de um deploy, como uma checagem de saúde independente.
 
 ```yaml .eas/workflows/error-budget.yml
 name: Nightly error-budget check
@@ -531,11 +531,11 @@ jobs:
           timeout_seconds: 60
 ```
 
-The [`on.schedule.cron`](/eas/workflows/syntax/#onschedulecron) trigger runs this independently of any deploy, so it works as a standing health check rather than a gate on a specific rollout.
+O gatilho [`on.schedule.cron`](/eas/workflows/syntax/#onschedulecron) executa isto independentemente de qualquer deploy, então funciona como uma checagem de saúde permanente, e não como um gate em um rollout específico.
 
-### Mark a store submission
+### Marque uma submissão na store
 
-`eas/posthog_capture_event` works the same way for native releases as it does for updates.
+`eas/posthog_capture_event` funciona da mesma forma para releases nativos e para atualizações.
 
 ```yaml .eas/workflows/store-release.yml
 name: Build, submit to the store, mark it in PostHog
@@ -570,9 +570,11 @@ jobs:
             profile: production
 ```
 
-## Important notes
+## Notas importantes
 
-- **Credentials come from the connect command.** Every function defaults to the environment variables that `eas integrations:posthog:connect` sets, and each accepts an `api_key` input when you need to override them. To set them yourself, add these as [Expo Services environment variables](/eas/environment-variables/manage/): `EXPO_PUBLIC_POSTHOG_API_KEY` for `eas/posthog_capture_event`, and `POSTHOG_CLI_API_KEY` plus `POSTHOG_CLI_PROJECT_ID` for every other function. The [syntax reference](/eas/workflows/syntax/#easposthog_capture_event) lists the scope each function requires.
-- **A gate that times out fails the step.** `eas/posthog_wait_for_metric` and `eas/posthog_wait_for_query` have no `ignore_error` input, so a gate that never passes stops the rollout instead of letting it continue.
-- **Gates pass as soon as the condition holds.** A gate checking for a low error count can pass on its first check, including right after a deploy, before users are on the new update. Pair it with an adoption gate, like the one in [Announce a release once users adopt it](#announce-a-release-once-users-adopt-it), when you need errors to have had a chance to surface first.
-- **Scope queries to the current run.** Event and metric queries return historical data. Add a `timestamp > now() - INTERVAL ...` filter, or a property unique to this run, so an old event does not clear a gate immediately. Setting up [release tagging](/guides/using-posthog/#release-tagging) attaches `eas/update_id`, `eas/channel`, and `eas/runtime_version` to every client event, so you can filter a gate on `properties['eas/update_id']` to scope it to the exact release.
+- **As credenciais vêm do comando connect.** Toda função usa por padrão as variáveis de ambiente que `eas integrations:posthog:connect` define, e cada uma aceita uma entrada `api_key` quando você precisa sobrescrevê-las. Para defini-las manualmente, adicione estas como [variáveis de ambiente do Expo Services](/eas/environment-variables/manage/): `EXPO_PUBLIC_POSTHOG_API_KEY` para `eas/posthog_capture_event`, e `POSTHOG_CLI_API_KEY` mais `POSTHOG_CLI_PROJECT_ID` para todas as outras funções. A [referência de sintaxe](/eas/workflows/syntax/#easposthog_capture_event) lista o escopo que cada função exige.
+- **Um gate que estoura o tempo falha a etapa.** `eas/posthog_wait_for_metric` e `eas/posthog_wait_for_query` não têm a entrada `ignore_error`, então um gate que nunca passa interrompe o rollout em vez de deixá-lo continuar.
+- **Gates liberam assim que a condição é atendida.** Um gate que verifica uma contagem baixa de erros pode passar já na primeira checagem, inclusive logo após um deploy, antes de os usuários estarem na nova atualização. Combine-o com um gate de adoção, como o da [Anuncie um release quando os usuários adotarem](#announce-a-release-once-users-adopt-it), quando precisar que os erros tenham tido chance de aparecer antes.
+- **Limite as consultas à execução atual.** Consultas de eventos e métricas retornam dados históricos. Adicione um filtro `timestamp > now() - INTERVAL ...`, ou uma propriedade exclusiva desta execução, para que um evento antigo não libere um gate imediatamente. Configurar a [marcação de releases](/guides/using-posthog/#release-tagging) anexa `eas/update_id`, `eas/channel` e `eas/runtime_version` a cada evento do cliente, então você pode filtrar um gate por `properties['eas/update_id']` para limitá-lo ao release exato.
+
+{/* ia-translate: true */}

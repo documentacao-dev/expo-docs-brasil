@@ -1,6 +1,6 @@
 ---
-title: JavaScript tabs
-description: Learn how to use the JavaScript tabs layout (React Navigation bottom tabs) in Expo Router.
+title: Tabs em JavaScript
+description: Saiba como usar o layout de tabs em JavaScript (bottom tabs do React Navigation) no Expo Router.
 hasVideoLink: true
 ---
 
@@ -14,40 +14,40 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
 <VideoBoxLink
   videoId="BElPB4Ai3j0"
-  title="Using a JavaScript Tab Navigator with Expo Router"
-  description="Configure the tab icons, nest navigators, and manage navigation history."
+  title="Usando um Tab Navigator em JavaScript com o Expo Router"
+  description="Configure os ícones das tabs, aninhe navigators e gerencie o histórico de navegação."
   className="mb-6"
 />
 
-Tabs are a common way to navigate between different sections of an app. Expo Router provides a tabs layout to help you create a tab bar at the bottom of your app. The fastest way to get started is to use a template. See the [quick start installation](/router/introduction/#quick-start) to get started.
+Tabs são uma forma comum de navegar entre diferentes seções de um app. O Expo Router oferece um layout de tabs para ajudar você a criar uma barra de tabs na parte inferior do app. A forma mais rápida de começar é usar um template. Consulte a [instalação rápida](/router/introduction/#quick-start) para começar.
 
-## Multiple tab layouts
+## Vários layouts de tabs \{#multiple-tab-layouts}
 
-Expo Router offers three types of tab navigators:
+O Expo Router oferece três tipos de navigators de tabs:
 
-- **JavaScript tabs**: It is implemented with React Navigation's bottom tabs and offers familiar API if you have already used React Navigation.
-- **Native tabs**: It uses a platform's native tab bar and offers native look and feel.
-- **Custom tabs**: It provides headless tab components from `expo-router/ui` to build a fully custom tab layout to achieve complex UI patterns.
+- **Tabs em JavaScript**: implementado com as bottom tabs do React Navigation e oferece uma API familiar se você já usou o React Navigation.
+- **Tabs nativas**: usa a barra de tabs nativa da plataforma e oferece a aparência e a sensação nativas.
+- **Tabs customizadas**: fornece componentes de tabs sem estilo de `expo-router/ui` para criar um layout de tabs totalmente personalizado e alcançar padrões de interface complexos.
 
-This guide covers the **JavaScript tabs** layout. For other tab layouts see:
+Este guia aborda o layout de **tabs em JavaScript**. Para outros layouts de tabs, veja:
 
 <BoxLink
-  title="Native tabs"
+  title="Tabs nativas"
   href="/router/advanced/native-tabs/"
-  description="See native tabs if you want to achieve a native look and feel for your tab bar."
+  description="Veja as tabs nativas se você quer obter a aparência e a sensação nativas da barra de tabs."
   Icon={RouterLogo}
 />
 
 <BoxLink
-  title="Custom tabs"
+  title="Tabs customizadas"
   href="/router/advanced/custom-tabs/"
-  description="See custom tabs if your app requires a fully custom design that is not possible using system tabs."
+  description="Veja as tabs customizadas se o seu app precisa de um design totalmente personalizado, que não é possível com as tabs do sistema."
   Icon={RouterLogo}
 />
 
-## Get started with JavaScript tabs
+## Começando com tabs em JavaScript \{#get-started-with-javascript-tabs}
 
-You can use file-based routing to create a tabs layout. Here's an example file structure:
+Você pode usar o roteamento baseado em arquivos para criar um layout de tabs. Veja um exemplo de estrutura de arquivos:
 
 <FileTree
   files={[
@@ -58,15 +58,15 @@ You can use file-based routing to create a tabs layout. Here's an example file s
   ]}
 />
 
-This file structure produces a layout with a tab bar at the bottom of the screen. The tab bar will have two tabs: **Home** and **Settings**:
+Essa estrutura de arquivos produz um layout com uma barra de tabs na parte inferior da tela. A barra terá duas tabs: **Home** e **Settings**:
 
 <ContentSpotlight
-  alt="A screenshot of a tab bar with two tabs: Home and Settings."
+  alt="Uma captura de tela de uma barra de tabs com duas tabs: Home e Settings."
   src="/static/images/expo-router/tabs.webp"
   className="max-w-[540px]"
 />
 
-You can use the **src/app/\_layout.tsx** file to define your app's root layout:
+Você pode usar o arquivo **src/app/\_layout.tsx** para definir o layout raiz do seu app:
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -80,9 +80,9 @@ export default function Layout() {
 }
 ```
 
-The **(tabs)** directory is a special directory name that tells Expo Router to use the `Tabs` layout.
+O diretório **(tabs)** é um nome de diretório especial que diz ao Expo Router para usar o layout `Tabs`.
 
-From the file structure, the **(tabs)** directory has three files. The first is **(tabs)/\_layout.tsx**. This file is the main layout file for the tab bar and each tab. Inside it, you can control how the tab bar and each tab button look and behave.
+Pela estrutura de arquivos, o diretório **(tabs)** tem três arquivos. O primeiro é **(tabs)/\_layout.tsx**. Esse arquivo é o layout principal da barra de tabs e de cada tab. Dentro dele, você controla a aparência e o comportamento da barra de tabs e de cada botão de tab.
 
 ```tsx src/app/(tabs)/_layout.tsx
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -110,7 +110,7 @@ export default function TabLayout() {
 }
 ```
 
-Finally, you have the two tab files that make up the content of the tabs: **src/app/(tabs)/index.tsx** and **src/app/(tabs)/settings.tsx**.
+Por fim, há os dois arquivos de tab que formam o conteúdo das tabs: **src/app/(tabs)/index.tsx** e **src/app/(tabs)/settings.tsx**.
 
 ```tsx src/app/(tabs)/index.tsx & src/app/(tabs)/settings.tsx
 import { View, Text, StyleSheet } from 'react-native';
@@ -132,11 +132,11 @@ const styles = StyleSheet.create({
 });
 ```
 
-The tab file named **index.tsx** is the default tab when the app loads. The second tab file **settings.tsx** shows how you can add more tabs to the tab bar.
+O arquivo de tab chamado **index.tsx** é a tab padrão quando o app é carregado. O segundo arquivo de tab, **settings.tsx**, mostra como adicionar mais tabs à barra.
 
-## Tab bar options
+## Opções da barra de tabs \{#tab-bar-options}
 
-In SDK 56 and later, JavaScript tabs are bundled with Expo Router. Use the `screenOptions` prop to customize the tab bar for every tab, or set `options` on a `Tabs.Screen` to customize one tab. For example:
+A partir do SDK 56, as tabs em JavaScript vêm incluídas no Expo Router. Use a prop `screenOptions` para personalizar a barra de tabs de todas as tabs, ou defina `options` em um `Tabs.Screen` para personalizar uma tab específica. Por exemplo:
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -162,15 +162,15 @@ export default function TabLayout() {
 }
 ```
 
-The supported tab bar options are listed below:
+As opções suportadas para a barra de tabs estão listadas abaixo:
 
 <ReactNavigationOptions category="tabBar" />
 
-## Advanced
+## Avançado \{#advanced}
 
-### Hiding a tab
+### Ocultar uma tab \{#hiding-a-tab}
 
-Sometimes you want a route to exist but not show up in the tab bar. You can pass `href: null` to disable the button:
+Às vezes você quer que uma rota exista, mas sem aparecer na barra de tabs. Você pode passar `href: null` para desativar o botão:
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -191,9 +191,9 @@ export default function TabLayout() {
 }
 ```
 
-### Dynamic routes
+### Rotas dinâmicas \{#dynamic-routes}
 
-You can use a dynamic route in a tab bar. For example, you have a `[user]` tab that shows a user's profile. You can use the `href` option to link to a specific user's profile.
+Você pode usar uma rota dinâmica em uma barra de tabs. Por exemplo, você tem uma tab `[user]` que mostra o perfil de um usuário. Você pode usar a opção `href` para linkar para o perfil de um usuário específico.
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -221,4 +221,6 @@ export default function TabLayout() {
 }
 ```
 
-> **Note**: When adding a dynamic route in your tab layout, ensure that the dynamic route defined is unique. You cannot have two screens for the same dynamic route. For example, you cannot have two `[user]` tabs. If you need to have multiple dynamic routes, create a custom navigator.
+> **Note**: Ao adicionar uma rota dinâmica no seu layout de tabs, garanta que a rota dinâmica definida seja única. Você não pode ter duas telas para a mesma rota dinâmica. Por exemplo, não é possível ter duas tabs `[user]`. Se precisar de várias rotas dinâmicas, crie um navigator customizado.
+
+{/* ia-translate: true */}

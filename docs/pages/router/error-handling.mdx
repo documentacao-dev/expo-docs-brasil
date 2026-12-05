@@ -1,49 +1,49 @@
 ---
-title: Error handling and loading states
-description: Learn how to handle unmatched routes, errors, and loading states in your app when using Expo Router.
+title: Tratamento de erros e estados de carregamento
+description: Aprenda a tratar rotas não encontradas, erros e estados de carregamento no seu app ao usar o Expo Router.
 ---
 
 import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 
-This guide specifies how to handle unmatched routes, errors, and loading states in your app when using Expo Router.
+Este guia explica como tratar rotas não encontradas, erros e estados de carregamento no seu app ao usar o Expo Router.
 
-## Unmatched routes
+## Rotas não encontradas \{#unmatched-routes}
 
 <ContentSpotlight
-  alt="An example of unmatched routes displayed on all platforms."
+  alt="Exemplo de rotas não encontradas exibidas em todas as plataformas."
   src="/static/images/expo-router/unmatched.webp"
   className="max-w-[720px]"
 />
 
-Native apps don't have a server so there are technically no 404s. However, if you're implementing a router universally, then it makes sense to handle missing routes. This is done automatically for each app, but you can also customize it.
+Apps nativos não têm servidor, então tecnicamente não existem erros 404. No entanto, se você estiver implementando um router universal, faz sentido tratar as rotas ausentes. Isso é feito automaticamente em cada app, mas você também pode customizar.
 
 ```tsx src/app/+not-found.tsx
 import { Unmatched } from 'expo-router';
 export default Unmatched;
 ```
 
-This will render the default `Unmatched`. You can export any component you want to render instead. We recommend having a link to `/` so users can navigate back to the home screen.
+Isso renderizará o `Unmatched` padrão. Você pode exportar qualquer componente que quiser para renderizar no lugar. Recomendamos ter um link para `/` para que os usuários possam voltar para a tela inicial.
 
-### Route priority
+### Prioridade de rotas \{#route-priority}
 
-On web, files are served in the following order:
+Na web, os arquivos são servidos na seguinte ordem:
 
-1. Static files in the **public** directory.
-2. Standard and dynamic routes in the app directory.
-3. [API routes](/router/web/api-routes) in the app directory.
-4. Not-found routes will be served last with a 404 status code.
+1. Arquivos estáticos no diretório **public**.
+2. Rotas padrão e dinâmicas no diretório app.
+3. [Rotas de API](/router/web/api-routes) no diretório app.
+4. Rotas não encontradas são servidas por último, com o status 404.
 
-## Error handling
+## Tratamento de erros \{#error-handling}
 
-Expo Router enables fine-tuned error handling to enable a more opinionated data-loading strategy in the future.
+O Expo Router permite um tratamento de erros refinado, para viabilizar uma estratégia de carregamento de dados mais opinativa no futuro.
 
 <ContentSpotlight
-  alt="Using ErrorBoundary in Expo Router to catch errors in a route component."
+  alt="Usando ErrorBoundary no Expo Router para capturar erros em um componente de rota."
   src="/static/images/expo-router/error-boundaries.webp"
   className="max-w-[720px]"
 />
 
-You can export a nested [`ErrorBoundary`](/versions/latest/sdk/router/#errorboundary) component from any route to intercept and format component-level errors using [React Error Boundaries](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary):
+Você pode exportar um componente [`ErrorBoundary`](/versions/latest/sdk/router/#errorboundary) aninhado de qualquer rota para interceptar e formatar erros em nível de componente usando [Error Boundaries do React](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary):
 
 {/* prettier-ignore */}
 ```tsx src/app/home.tsx
@@ -64,7 +64,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 export default function Page() { ... }
 ```
 
-When you export an `ErrorBoundary` the route will be wrapped with a React Error Boundary effectively:
+Quando você exporta um `ErrorBoundary`, a rota é envolvida efetivamente por um Error Boundary do React:
 
 ```tsx Virtual
 function Route({ ErrorBoundary, Component }) {
@@ -76,11 +76,11 @@ function Route({ ErrorBoundary, Component }) {
 }
 ```
 
-When `ErrorBoundary` is not present, the error will be thrown to the nearest parent's `ErrorBoundary` and accepts [`error`](/versions/latest/sdk/router/#error) and [`retry`](/versions/latest/sdk/router/#retry) props.
+Quando o `ErrorBoundary` não está presente, o erro é lançado para o `ErrorBoundary` do pai mais próximo, e aceita as props [`error`](/versions/latest/sdk/router/#error) e [`retry`](/versions/latest/sdk/router/#retry).
 
-### Error boundaries for screens in a layout
+### Error boundaries para telas de um layout \{#error-boundaries-for-screens-in-a-layout}
 
-A screen error boundary keeps navigator UI, such as headers and tab bars, mounted when a screen throws. Configure it on a layout or navigator:
+Um error boundary de tela mantém a interface do navegador, como cabeçalhos e barras de abas, montada quando uma tela gera um erro. Configure-o em um layout ou navegador:
 
 ```tsx src/app/_layout.tsx
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
@@ -100,7 +100,7 @@ export default function Layout() {
 }
 ```
 
-Alternatively, configure the boundary on the navigator:
+Como alternativa, configure o boundary no navegador:
 
 ```tsx src/app/_layout.tsx
 import { Stack, type ErrorBoundaryProps } from 'expo-router';
@@ -116,25 +116,25 @@ export default function Layout() {
 }
 ```
 
-Expo Router applies error boundaries in the following order:
+O Expo Router aplica os error boundaries na seguinte ordem:
 
-1. `ErrorBoundary` exported from the screen
-2. Navigator-level prop (for example, `Stack`)
-3. `unstable_settings.screenErrorBoundary` declared in the **\_layout.tsx** file
+1. `ErrorBoundary` exportado pela tela
+2. Prop no nível do navegador (por exemplo, `Stack`)
+3. `unstable_settings.screenErrorBoundary` declarado no arquivo **\_layout.tsx**
 
-Nested layouts inherit `unstable_settings.screenErrorBoundary` unless they define their own screen error boundary. Set `screenErrorBoundary` to `null` in a nested layout to stop inheriting it.
+Layouts aninhados herdam `unstable_settings.screenErrorBoundary`, a menos que definam o próprio error boundary de tela. Defina `screenErrorBoundary` como `null` em um layout aninhado para deixar de herdá-lo.
 
-### Work in progress
+### Em andamento \{#work-in-progress}
 
-React Native LogBox needs to be presented less aggressively to develop with errors. Currently, it shows for `console.error` and `console.warn`. However, it should ideally only show for uncaught errors.
+O LogBox do React Native precisa ser apresentado com menos agressividade para desenvolver com erros. Atualmente, ele aparece para `console.error` e `console.warn`. No entanto, idealmente deveria aparecer somente para erros não capturados.
 
-## Loading states with Suspense fallback
+## Estados de carregamento com fallback do Suspense \{#loading-states-with-suspense-fallback}
 
-> **important** Custom suspense fallbacks are available in SDK 56 and later.
+> **important** Fallbacks customizados do Suspense estão disponíveis no SDK 56 e versões posteriores.
 
-In SDK 58 and later, [async routes](/router/web/async-routes/) are enabled by default on web and use the default loading fallback instead of custom `SuspenseFallback` exports. To use the examples below on web, set `asyncRoutes: { web: false }` in the `expo-router` config plugin in your [app config](/workflow/configuration/). This restores synchronous route loading and custom fallback support. Native defaults are unchanged.
+No SDK 58 e versões posteriores, [rotas assíncronas](/router/web/async-routes/) ficam habilitadas por padrão na web e usam o fallback de carregamento padrão, no lugar dos exports `SuspenseFallback` customizados. Para usar os exemplos abaixo na web, defina `asyncRoutes: { web: false }` no config plugin do `expo-router` na sua [app config](/workflow/configuration/). Isso restaura o carregamento síncrono de rotas e o suporte a fallbacks customizados. Os padrões nativos não mudam.
 
-Expo Router wraps each route in a [React Suspense](https://react.dev/reference/react/Suspense) boundary. You can export a [`SuspenseFallback`](/versions/latest/sdk/router/#suspensefallback) component from a layout file to customize the loading UI shown while any child route is suspended:
+O Expo Router envolve cada rota em um boundary do [Suspense do React](https://react.dev/reference/react/Suspense). Você pode exportar um componente [`SuspenseFallback`](/versions/latest/sdk/router/#suspensefallback) de um arquivo de layout para customizar a interface de carregamento exibida enquanto qualquer rota filha estiver suspensa:
 
 ```tsx src/app/_layout.tsx
 import { ActivityIndicator, View } from 'react-native';
@@ -153,11 +153,11 @@ export default function RootLayout() {
 }
 ```
 
-> When multiple parent layouts define a fallback, the nearest parent takes precedence.
+> Quando vários layouts pais definem um fallback, o pai mais próximo tem precedência.
 
-### Accessing route parameters
+### Acessando parâmetros da rota \{#accessing-route-parameters}
 
-The [`SuspenseFallback`](/versions/latest/sdk/router/#suspensefallback) component receives `route` and `params` props. You can use `params` to display context-specific loading states for dynamic routes, for example:
+O componente [`SuspenseFallback`](/versions/latest/sdk/router/#suspensefallback) recebe as props `route` e `params`. Você pode usar `params` para exibir estados de carregamento específicos do contexto para rotas dinâmicas, por exemplo:
 
 ```tsx src/app/(app)/_layout.tsx
 import { ActivityIndicator, Text, View } from 'react-native';
@@ -177,6 +177,8 @@ export default function AppLayout() {
 }
 ```
 
-### Limitations
+### Limitações \{#limitations}
 
-- [Async routes](/router/web/async-routes) do not support custom Suspense fallbacks.
+- [Rotas assíncronas](/router/web/async-routes) não oferecem suporte a fallbacks customizados do Suspense.
+
+{/* ia-translate: true */}

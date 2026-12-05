@@ -1,18 +1,18 @@
 ---
-title: Router settings
-description: Learn how to configure layouts with static properties in Expo Router.
-sidebar_title: Settings
+title: Configurações do router
+description: Aprenda a configurar layouts com propriedades estáticas no Expo Router.
+sidebar_title: Configurações
 hideTOC: true
 ---
 
 import { PaddedAPIBox } from '~/components/plugins/PaddedAPIBox';
 import { FileTree } from '~/ui/components/FileTree';
 
-> **warning** **Warning:** `unstable_settings` currently do not work with [async routes](/router/web/async-routes/) (development-only). This is why the feature is designated _unstable_.
+> **warning** **Aviso:** `unstable_settings` atualmente não funciona com [rotas assíncronas](/router/web/async-routes/) (apenas em desenvolvimento). Por isso, este recurso é designado _instável_.
 
 <PaddedAPIBox header="anchor">
 
-When deep linking to a route, you may want to provide a user with a "back" button. The `anchor` sets the default screen of the stack and should match a valid filename (without the extension).
+Ao fazer deep linking para uma rota, você pode querer oferecer ao usuário um botão de "voltar". O `anchor` define a tela padrão da stack e deve corresponder a um nome de arquivo válido (sem a extensão).
 
 <FileTree files={['src/app/_layout.tsx', 'src/app/index.tsx', 'src/app/other.tsx']} />
 
@@ -29,11 +29,11 @@ export default function Layout() {
 }
 ```
 
-Now deep linking directly to `/other` or reloading the page will continue to show the back arrow.
+Agora, ao fazer deep linking direto para `/other` ou recarregar a página, a seta de voltar continuará aparecendo.
 
-> **info** Tabs, native tabs, drawer, and top tabs go back to the `anchor` only when `backBehavior` is `initialRoute`. If the layout sets `anchor` with a different `backBehavior`, the navigator logs a warning.
+> **info** Abas, abas nativas, drawer e abas superiores voltam ao `anchor` somente quando `backBehavior` é `initialRoute`. Se o layout definir `anchor` com um `backBehavior` diferente, o navegador exibe um aviso no log.
 
-When using [array syntax](/router/advanced/shared-routes/#arrays) `(foo,bar)` you can specify the name of a group in the `unstable_settings` object to target a particular segment.
+Ao usar a [sintaxe de array](/router/advanced/shared-routes/#arrays) `(foo,bar)`, você pode especificar o nome de um grupo no objeto `unstable_settings` para direcionar um segmento específico.
 
 ```tsx other.tsx
 export const unstable_settings = {
@@ -46,7 +46,7 @@ export const unstable_settings = {
 };
 ```
 
-The `anchor` is only used when deep-linking to a route. During app navigation, the route you are navigating to will be the anchor route. To also load the anchor route below the target route, use the `withAnchor` prop on the `<Link />` component. The imperative APIs accept the same option.
+O `anchor` só é usado ao fazer deep linking para uma rota. Durante a navegação no app, a rota para a qual você está navegando será a rota de anchor. Para também carregar a rota de anchor abaixo da rota de destino, use a prop `withAnchor` no componente `<Link />`. As APIs imperativas aceitam a mesma opção.
 
 ```js
 // If this navigates to a new _layout, load the anchor route below the target route
@@ -59,6 +59,8 @@ router.push('/route', { withAnchor: true });
 
 <PaddedAPIBox header="initialRouteName">
 
-> **warning** `initialRouteName` is deprecated. Use [`anchor`](#anchor) instead.
+> **warning** `initialRouteName` está obsoleto. Use o [`anchor`](#anchor) no lugar.
 
 </PaddedAPIBox>
+
+{/* ia-translate: true */}

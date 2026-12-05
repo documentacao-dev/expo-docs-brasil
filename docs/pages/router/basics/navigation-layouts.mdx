@@ -1,6 +1,6 @@
 ---
-title: Navigation layouts in Expo Router
-description: Learn how to construct different relationships between pages by using directories and layout files.
+title: Layouts de navegação no Expo Router
+description: Aprenda a construir diferentes relações entre páginas usando diretórios e arquivos de layout.
 sidebar_title: Layout
 hasVideoLink: true
 searchRank: 8
@@ -11,20 +11,20 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
 <VideoBoxLink
   videoId="Yh6Qlg2CYwQ"
-  title="Introduction to Expo Router Layout Files"
-  description="What are layout files, how to navigate between screens, and block access using redirects."
+  title="Introdução aos arquivos de layout do Expo Router"
+  description="O que são arquivos de layout, como navegar entre telas e bloquear o acesso usando redirecionamentos."
   className="mb-6"
 />
 
-Each directory within the **src/app** directory (including **src/app** itself) can define a layout in the form of a **\_layout.tsx** file inside that directory. This file defines how all the pages within that directory are arranged. This is where you would define a stack navigator, tab navigator, drawer navigator, or any other layout that you want to use for the pages in that directory. The layout file exports a default component that is rendered before whatever page you are navigating to within that directory.
+Cada diretório dentro do diretório **src/app** (incluindo o próprio **src/app**) pode definir um layout na forma de um arquivo **\_layout.tsx** dentro desse diretório. Este arquivo define como todas as páginas dentro desse diretório são organizadas. É aqui que você define um navegador de pilha, um navegador de abas, um navegador Drawer ou qualquer outro layout que queira usar para as páginas desse diretório. O arquivo de layout exporta um componente padrão que é renderizado antes de qualquer página para a qual você navegar dentro desse diretório.
 
-Let's look at a few common layout scenarios.
+Vamos ver alguns cenários comuns de layout.
 
-## Root layout
+## Layout raiz \{#root-layout}
 
-Virtually every app will have a **\_layout.tsx** file directly inside the **src/app** directory. This is the root layout and represents the entry point for your navigation. In addition to describing the top-level navigator for your app, this file is where you would put initialization code that may have previously gone inside an **App.jsx** file, such as loading fonts, interacting with the splash screen, or adding context providers.
+Praticamente todo app terá um arquivo **\_layout.tsx** diretamente dentro do diretório **src/app**. Este é o layout raiz e representa o ponto de entrada da sua navegação. Além de descrever o navegador de nível superior do seu app, este arquivo é o lugar para colocar o código de inicialização que antes ficava no arquivo **App.jsx**, como carregar fontes, interagir com a splash screen ou adicionar providers de contexto.
 
-Here's an example root layout:
+Veja um exemplo de layout raiz:
 
 ```tsx src/app/_layout.tsx
 import { useFonts } from 'expo-font';
@@ -53,11 +53,11 @@ export default function RootLayout() {
 }
 ```
 
-The above example shows the splash screen initially and then renders a stack navigator once the fonts are loaded, which will cause your app to proceed to the initial route.
+O exemplo acima mostra a splash screen no início e, depois que as fontes são carregadas, renderiza um navegador de pilha, o que faz o app seguir para a rota inicial.
 
-## Stacks
+## Pilhas \{#stacks}
 
-You can implement a stack navigator in your root layout, as shown above, or in any other layout file inside a directory. Let's suppose you have a file structure with a stack inside of a directory:
+Você pode implementar um navegador de pilha no layout raiz, como mostrado acima, ou em qualquer outro arquivo de layout dentro de um diretório. Suponha que você tenha uma estrutura de arquivos com uma pilha dentro de um diretório:
 
 <FileTree
   files={[
@@ -68,7 +68,7 @@ You can implement a stack navigator in your root layout, as shown above, or in a
   ]}
 />
 
-If you want everything inside the **src/app/products** directory to be arranged in a stack relationship, inside the **\_layout.tsx** file, return a `Stack` component:
+Se você quer que tudo dentro do diretório **src/app/products** seja organizado em uma relação de pilha, dentro do arquivo **\_layout.tsx**, retorne um componente `Stack`:
 
 ```tsx src/app/products/_layout.tsx
 import { Stack } from 'expo-router';
@@ -78,9 +78,9 @@ export default function StackLayout() {
 }
 ```
 
-When you navigate to `/products`, it will first go to the default route, which is **products/index.tsx**. If you navigate to `/products/123`, then that page will be pushed onto the stack. By default, the stack will render a back button in the header that will pop the current page off the stack, returning the user to the previous page. Even when a page isn't visible, if it is still pushed onto the stack, it is still being rendered.
+Quando você navega para `/products`, ele primeiro vai para a rota padrão, que é **products/index.tsx**. Se você navegar para `/products/123`, essa página será empilhada. Por padrão, a pilha renderiza um botão de voltar no cabeçalho que desempilha a página atual, devolvendo o usuário à página anterior. Mesmo quando uma página não está visível, se ela ainda estiver empilhada, ela continua sendo renderizada.
 
-The `Stack` component arranges routes in a stack. Files inside the directory automatically become eligible routes, so you do not have to define every screen in the navigator. To set screen options, add a `Stack.Screen` component inside the `Stack` component. Its `name` prop should match the route name so that Expo Router can map the route to its component automatically. See [Stack](/router/advanced/stack/) for more options:
+O componente `Stack` organiza as rotas em uma pilha. Os arquivos dentro do diretório se tornam rotas elegíveis automaticamente, então você não precisa definir cada tela no navegador. Para definir opções de tela, adicione um componente `Stack.Screen` dentro do componente `Stack`. A prop `name` deve corresponder ao nome da rota para que o Expo Router consiga mapear a rota para o seu componente automaticamente. Veja [Stack](/router/advanced/stack/) para mais opções:
 
 ```tsx src/app/products/_layout.tsx
 import { Stack } from 'expo-router';
@@ -94,15 +94,15 @@ export default function StackLayout() {
 }
 ```
 
-While it is possible to nest navigators, be sure to only do so when it is truly needed. In the above example, if you want to push **products/accessories/index.tsx** onto the stack, it's not necessary to have an additional **\_layout.tsx** in the **accessories** directory with a `Stack` navigator. That would define another stack inside the first one. It is fine to add directories that only affect the URL, otherwise, use the same navigator as the parent directory.
+Embora seja possível aninhar navegadores, faça isso somente quando for realmente necessário. No exemplo acima, se você quiser empilhar **products/accessories/index.tsx**, não é preciso ter outro **\_layout.tsx** no diretório **accessories** com um navegador `Stack`. Isso definiria outra pilha dentro da primeira. Tudo bem adicionar diretórios que afetam apenas a URL; caso contrário, use o mesmo navegador do diretório pai.
 
-## Tabs
+## Abas \{#tabs}
 
-Expo Router provides multiple ways to implement tab navigation depending on your needs.
+O Expo Router oferece várias maneiras de implementar a navegação por abas, dependendo da sua necessidade.
 
-### JavaScript tabs
+### Abas em JavaScript \{#javascript-tabs}
 
-You can implement a JavaScript-based tab navigator in a layout file using the `Tabs` component. All the routes directly inside that directory will be treated as tabs. Consider the following file structure:
+Você pode implementar um navegador de abas baseado em JavaScript em um arquivo de layout usando o componente `Tabs`. Todas as rotas diretamente dentro desse diretório serão tratadas como abas. Considere a seguinte estrutura de arquivos:
 
 <FileTree
   files={[
@@ -113,7 +113,7 @@ You can implement a JavaScript-based tab navigator in a layout file using the `T
   ]}
 />
 
-In the **\_layout.tsx** file, return a `Tabs` component:
+No arquivo **\_layout.tsx**, retorne um componente `Tabs`:
 
 ```tsx src/app/(tabs)/_layout.tsx|collapseHeight=480
 import { Tabs } from 'expo-router';
@@ -136,15 +136,15 @@ export default function TabLayout() {
 }
 ```
 
-This will cause the **index.tsx**, **feed.tsx**, and **profile.tsx** files to appear together in the same JavaScript tabs navigator. See [Tabs](/router/advanced/tabs/) for its tab bar and screen options.
+Isso fará com que os arquivos **index.tsx**, **feed.tsx** e **profile.tsx** apareçam juntos no mesmo navegador de abas em JavaScript. Veja [Tabs](/router/advanced/tabs/) para as opções da barra de abas e das telas.
 
-In the case of `Tabs`, you will likely want to define the tabs in the navigator, as this influences the order in which tabs appear, the title, and the icon inside the tab. The index route will be the default selected tab.
+No caso de `Tabs`, você provavelmente vai querer definir as abas no navegador, pois isso influencia a ordem em que as abas aparecem, o título e o ícone dentro da aba. A rota index será a aba selecionada por padrão.
 
-### Native tabs
+### Abas nativas \{#native-tabs}
 
-On Android and iOS, you can use [native tabs](/router/advanced/native-tabs/) to render the platform's built-in tab bar. Native tabs provide expected platform behaviors like scroll-to-top on tap, native animations, and a native look and feel.
+No Android e no iOS, você pode usar [abas nativas](/router/advanced/native-tabs/) para renderizar a barra de abas embutida da plataforma. As abas nativas oferecem comportamentos esperados da plataforma, como voltar ao topo ao tocar na aba, animações nativas e uma aparência nativa.
 
-Like JavaScript tabs, native tabs can be used in a layout file inside a route group directory:
+Assim como as abas em JavaScript, as abas nativas podem ser usadas em um arquivo de layout dentro de um diretório de grupo de rotas:
 
 <FileTree
   files={[
@@ -178,9 +178,9 @@ export default function TabLayout() {
 }
 ```
 
-### Platform-specific tabs
+### Abas específicas por plataforma \{#platform-specific-tabs}
 
-Since native tabs are only available on Android and iOS, a common pattern is to use [platform-specific file extensions](/router/advanced/platform-specific-modules/) to provide different tab implementations for native and web. The root layout renders a tab component, and Expo's module resolution automatically picks the correct file based on the platform.
+Como as abas nativas só estão disponíveis no Android e no iOS, um padrão comum é usar [extensões de arquivo específicas por plataforma](/router/advanced/platform-specific-modules/) para fornecer implementações de abas diferentes para nativo e web. O layout raiz renderiza um componente de abas, e a resolução de módulos do Expo escolhe automaticamente o arquivo correto para cada plataforma.
 
 <FileTree
   files={[
@@ -192,7 +192,7 @@ Since native tabs are only available on Android and iOS, a common pattern is to 
   ]}
 />
 
-The root layout imports and renders the `AppTabs` component. **app-tabs.native.tsx** is used on Android and iOS, and **app-tabs.tsx** on web:
+O layout raiz importa e renderiza o componente `AppTabs`. O **app-tabs.native.tsx** é usado no Android e no iOS, e o **app-tabs.tsx** na web:
 
 ```tsx src/app/_layout.tsx
 import AppTabs from '@/components/app-tabs';
@@ -202,7 +202,7 @@ export default function RootLayout() {
 }
 ```
 
-On Android and iOS, **app-tabs.native.tsx** uses [native tabs](/router/advanced/native-tabs/):
+No Android e no iOS, o **app-tabs.native.tsx** usa [abas nativas](/router/advanced/native-tabs/):
 
 ```tsx src/components/app-tabs.native.tsx
 import { NativeTabs } from 'expo-router/native-tabs';
@@ -223,7 +223,7 @@ export default function AppTabs() {
 }
 ```
 
-On web, **app-tabs.tsx** uses [custom tabs](/router/advanced/custom-tabs/) from `expo-router/ui`, which are unstyled and flexible components:
+Na web, o **app-tabs.tsx** usa [abas customizadas](/router/advanced/custom-tabs/) de `expo-router/ui`, que são componentes sem estilo e flexíveis:
 
 ```tsx src/components/app-tabs.tsx
 import { Tabs, TabList, TabTrigger, TabSlot } from 'expo-router/ui';
@@ -245,11 +245,11 @@ export default function AppTabs() {
 }
 ```
 
-## Slot
+## Slot \{#slot}
 
-In some cases, you may want a layout without a navigator. This is helpful for adding a header or footer around the current route, or for displaying a modal over any route inside a directory. In this case, you can use the `Slot` component, which serves as a placeholder for the current child route.
+Em alguns casos, você pode querer um layout sem navegador. Isso é útil para adicionar um cabeçalho ou rodapé em volta da rota atual, ou para exibir um modal sobre qualquer rota dentro de um diretório. Nesse caso, você pode usar o componente `Slot`, que funciona como um marcador de posição para a rota filha atual.
 
-Consider the following file structure:
+Considere a seguinte estrutura de arquivos:
 
 <FileTree
   files={[
@@ -260,7 +260,7 @@ Consider the following file structure:
   ]}
 />
 
-For example, you may want to wrap any route inside the **social** directory with a header and footer, but you want navigating between the pages to simply replace the current page rather than pushing new pages onto a stack, which can then later be popped off with a "back" navigation action. In the **\_layout.tsx** file, return a `Slot` component surrounded by your header and footer:
+Por exemplo, você pode querer envolver qualquer rota dentro do diretório **social** com um cabeçalho e um rodapé, mas quer que navegar entre as páginas simplesmente substitua a página atual, em vez de empilhar novas páginas em uma pilha, que depois possam ser desempilhadas com uma ação de navegação "voltar". No arquivo **\_layout.tsx**, retorne um componente `Slot` cercado pelo seu cabeçalho e rodapé:
 
 ```tsx src/app/social/_layout.tsx
 import { Slot } from 'expo-router';
@@ -276,12 +276,14 @@ export default function Layout() {
 }
 ```
 
-## Other layouts
+## Outros layouts \{#other-layouts}
 
-These are just a few examples of common layouts to give you an idea of how it works. There's much more you can do with layout:
+Estes são apenas alguns exemplos de layouts comuns para dar uma ideia de como funciona. Há muito mais que você pode fazer com layouts:
 
-- Implement a [Drawer navigator](/router/advanced/drawer)
-- Use [native tabs](/router/advanced/native-tabs) for a platform-native tab bar on Android and iOS
-- Replace the default tabs with [fully customized tabs](/router/advanced/custom-tabs)
-- Use a [modal](/router/advanced/modals) to display a page with transparency, such that the parent navigator is still visible underneath
-- [Adapt any navigator that is compatible with React Navigation](/versions/latest/sdk/router/#withlayoutcontextnav-processscreens), including top tabs, bottom sheets, and more
+- Implementar um [navegador Drawer](/router/advanced/drawer)
+- Usar [abas nativas](/router/advanced/native-tabs) para uma barra de abas nativa da plataforma no Android e no iOS
+- Substituir as abas padrão por [abas totalmente customizadas](/router/advanced/custom-tabs)
+- Usar um [modal](/router/advanced/modals) para exibir uma página com transparência, de modo que o navegador pai ainda fique visível por baixo
+- [Adaptar qualquer navegador compatível com o React Navigation](/versions/latest/sdk/router/#withlayoutcontextnav-processscreens), incluindo abas no topo, bottom sheets e muito mais
+
+{/* ia-translate: true */}

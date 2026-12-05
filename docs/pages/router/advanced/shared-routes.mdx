@@ -1,13 +1,13 @@
 ---
-title: Shared routes
-description: Learn how to define shared routes or use arrays to use the same route multiple times with different layouts using Expo Router.
+title: Rotas compartilhadas
+description: Saiba como definir rotas compartilhadas ou usar arrays para usar a mesma rota várias vezes com layouts diferentes no Expo Router.
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 
-To match the same URL with different layouts, use [**groups**](/router/basics/notation/#parentheses) with overlapping child routes. This pattern is very common in native apps. For example, in the X app, a profile can be viewed in every tab (such as home, search, and profile). However, there is only one URL that is required to access this route.
+Para casar a mesma URL com layouts diferentes, use [**grupos**](/router/basics/notation/#parentheses) com rotas filhas sobrepostas. Esse padrão é muito comum em apps nativos. Por exemplo, no app do X, um perfil pode ser visto em todas as tabs (como home, busca e perfil). No entanto, só existe uma URL necessária para acessar essa rota.
 
-In the example below, **src/app/\_layout.tsx** is the tab bar and each route has its own header. The **src/app/(profile)/[user].tsx** route is shared between each tab.
+No exemplo abaixo, **src/app/\_layout.tsx** é a barra de tabs e cada rota tem o próprio header. A rota **src/app/(profile)/[user].tsx** é compartilhada entre cada tab.
 
 <FileTree
   files={[
@@ -21,19 +21,19 @@ In the example below, **src/app/\_layout.tsx** is the tab bar and each route has
   ]}
 />
 
-Group segments are not part of the URL, so every shared route matches the same URL. Expo Router uses the group you are in to select between them. In-app navigation keeps the current group. A page reload, a bookmark, a shared URL, and a deep link are all cold links. A cold link has no current group, so Expo Router renders the first alphabetical match. The same URL can therefore render one screen after in-app navigation and a different screen after a page reload.
+Os segmentos de grupo não fazem parte da URL, então cada rota compartilhada corresponde à mesma URL. O Expo Router usa o grupo em que você está para escolher entre elas. A navegação dentro do app mantém o grupo atual. Um reload da página, um favorito, uma URL compartilhada e um deep link são todos links frios. Um link frio não tem grupo atual, então o Expo Router renderiza a primeira correspondência em ordem alfabética. Por isso, a mesma URL pode renderizar uma tela após a navegação dentro do app e outra tela após um reload da página.
 
-Shared routes can be navigated directly by including the group name in the route. For example, `/(search)/baconbrix` navigates to `/baconbrix` in the "search" layout. Use this form when a link must always open one specific group.
+Rotas compartilhadas podem ser navegadas diretamente incluindo o nome do grupo na rota. Por exemplo, `/(search)/baconbrix` navega até `/baconbrix` no layout "search". Use essa forma quando um link precisar sempre abrir um grupo específico.
 
-> **warning** Do not use shared routes to give different user roles a different version of a screen. The URL does not carry the user's role, so a cold link cannot select the correct group, and [protected routes](/router/advanced/protected/) do not change that. Declare the screen once and control access with `Stack.Protected`.
+> **warning** Não use rotas compartilhadas para dar a papéis de usuário diferentes uma versão diferente de uma tela. A URL não carrega o papel do usuário, então um link frio não consegue selecionar o grupo correto, e as [rotas protegidas](/router/advanced/protected/) não mudam isso. Declare a tela uma única vez e controle o acesso com `Stack.Protected`.
 
-## Arrays
+## Arrays \{#arrays}
 
-> Array syntax is an advanced concept that is unique to native app development.
+> A sintaxe de array é um conceito avançado, exclusivo do desenvolvimento de apps nativos.
 
-Instead of defining the same route multiple times with different layouts, use the array syntax `(,)` to duplicate the children of a group. For example, `src/app/(home,search)/[user].tsx` — creates `src/app/(home)/[user].tsx` and `src/app/(search)/[user].tsx` in memory.
+Em vez de declarar a mesma rota várias vezes com layouts diferentes, use a sintaxe de array `(,)` para duplicar os filhos de um grupo. Por exemplo, `src/app/(home,search)/[user].tsx` cria, em memória, `src/app/(home)/[user].tsx` e `src/app/(search)/[user].tsx`.
 
-To distinguish between the two routes use a layout's `segment` prop:
+Para diferenciar as duas rotas, use a prop `segment` do layout:
 
 ```tsx src/app/(home,search)/_layout.tsx
 export default function DynamicLayout({ segment }) {
@@ -45,7 +45,7 @@ export default function DynamicLayout({ segment }) {
 }
 ```
 
-To enable the **array syntax**, specify the [`anchor`](/router/advanced/router-settings/#anchor) for each group using the `unstable_settings` object in the dynamic layout:
+Para habilitar a **sintaxe de array**, especifique a [`anchor`](/router/advanced/router-settings/#anchor) de cada grupo usando o objeto `unstable_settings` no layout dinâmico:
 
 {/* prettier-ignore */}
 ```tsx src/app/(home,search)/_layout.tsx
@@ -61,10 +61,12 @@ export default function DynamicLayout({ segment }) {
 }
 ```
 
-In the above example, the `home` route is the default route for the `home` group and the app. The `search` route is the default route for the `search` group.
+No exemplo acima, a rota `home` é a rota padrão do grupo `home` e do app. A rota `search` é a rota padrão do grupo `search`.
 
-## Key points
+## Pontos principais \{#key-points}
 
-- You can only provide groups for the current navigator.
-- When using the array syntax, if there are two groups (for example, `(one)/(two)`), only the last group's segment is used for matching the route.
-- If there are at least two group anchors, but a default `anchor` is not provided, the first group's anchor is used.
+- Você só pode fornecer grupos para o navigator atual.
+- Ao usar a sintaxe de array, se houver dois grupos (por exemplo, `(one)/(two)`), somente o segmento do último grupo é usado para casar a rota.
+- Se houver pelo menos duas âncoras de grupo, mas nenhuma `anchor` padrão for fornecida, a âncora do primeiro grupo é usada.
+
+{/* ia-translate: true */}

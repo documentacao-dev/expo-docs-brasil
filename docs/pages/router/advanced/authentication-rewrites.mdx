@@ -1,11 +1,11 @@
 ---
-title: Authentication in Expo Router using redirects
-sidebar_title: Authentication (redirects)
-description: How to implement authentication and protect routes with Expo Router.
+title: Autenticação no Expo Router usando redirecionamentos
+sidebar_title: Autenticação (redirecionamentos)
+description: Como implementar autenticação e proteger rotas com o Expo Router.
 hasVideoLink: true
 ---
 
-> **info** SDK 53 introduced [Protected routes](/router/advanced/protected/), a more powerful method of handling authentication. Please follow this guide if you are using SDK 52 and earlier.
+> **info** O SDK 53 introduziu [Rotas protegidas](/router/advanced/protected/), um método mais poderoso para tratar autenticação. Siga este guia se você estiver usando o SDK 52 ou anteriores.
 
 import { Lock01Icon } from '@expo/styleguide-icons/outline/Lock01Icon';
 import { LockUnlocked01Icon } from '@expo/styleguide-icons/outline/LockUnlocked01Icon';
@@ -17,16 +17,16 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
 <VideoBoxLink
   videoId="yNaOaR2kIa0"
-  title="Building an Auth Flow with Expo Router"
-  description="Learn how to implement an auth flow in your Expo Router project."
+  title="Criando um fluxo de autenticação com o Expo Router"
+  description="Aprenda a implementar um fluxo de autenticação no seu projeto Expo Router."
   className="mb-6"
 />
 
-With Expo Router, all routes are always defined and accessible. You can use runtime logic to redirect users away from specific screens depending on whether they are authenticated. There are two different techniques for authenticating users within routes. This guide provides an example that demonstrates the functionality of standard native apps.
+Com o Expo Router, todas as rotas estão sempre definidas e acessíveis. Você pode usar lógica em tempo de execução para redirecionar usuários para longe de telas específicas, dependendo de estarem autenticados ou não. Existem duas técnicas diferentes para autenticar usuários dentro das rotas. Este guia traz um exemplo que demonstra o funcionamento em apps nativos padrão.
 
-## Using React Context and Route Groups
+## Usando React Context e grupos de rotas \{#using-react-context-and-route-groups}
 
-It's common to restrict specific routes to users who are not authenticated. This is achievable in an organized way by using React Context and Route Groups. Consider the following project structure that has a `/sign-in` route that is always accessible and a `(app)` group that requires authentication:
+É comum restringir rotas específicas a usuários que não estão autenticados. Isso pode ser feito de forma organizada usando React Context e grupos de rotas. Considere a seguinte estrutura de projeto, que tem uma rota `/sign-in` sempre acessível e um grupo `(app)` que exige autenticação:
 
 <FileTree
   files={[
@@ -49,11 +49,11 @@ It's common to restrict specific routes to users who are not authenticated. This
 
 <Step label="1">
 
-To follow the above example, set up a [React Context provider](https://react.dev/reference/react/createContext) that can expose an authentication session to the entire app. You can implement your custom authentication session provider or use the one from the **Example authentication context** below.
+Para seguir o exemplo acima, configure um [provider de React Context](https://react.dev/reference/react/createContext) que possa expor uma sessão de autenticação para o app inteiro. Você pode implementar seu próprio provider de sessão de autenticação ou usar o que está em **Exemplo de contexto de autenticação**, abaixo.
 
-<Collapsible summary="Example authentication context">
+<Collapsible summary="Exemplo de contexto de autenticação">
 
-This provider uses a mock implementation. You can replace it with your own [authentication provider](/guides/authentication/).
+Este provider usa uma implementação fictícia (mock). Você pode substituí-la pelo seu próprio [provider de autenticação](/guides/authentication/).
 
 ```tsx ctx.tsx
 import { useContext, createContext, type PropsWithChildren } from 'react';
@@ -103,7 +103,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
 }
 ```
 
-The following code snippet is a basic hook that persists tokens securely on native with [`expo-secure-store`](/versions/latest/sdk/securestore) and in local storage on web.
+O trecho de código a seguir é um hook básico que persiste tokens de forma segura no nativo com [`expo-secure-store`](/versions/latest/sdk/securestore) e no local storage na web.
 
 {/* prettier-ignore */}
 ```tsx useStorageState.ts
@@ -178,7 +178,7 @@ export function useStorageState(key: string): UseStateHook<string> {
 
 <Step label="2">
 
-Use the `SessionProvider` in the root layout to provide the authentication context to the entire app. It's imperative that the `<Slot />` is mounted before any navigation events are triggered. Otherwise, a runtime error will be thrown.
+Use o `SessionProvider` no layout raiz para fornecer o contexto de autenticação ao app inteiro. É essencial que o `<Slot />` esteja montado antes de qualquer evento de navegação ser disparado. Caso contrário, um erro de execução será lançado.
 
 ```tsx app/_layout.tsx
 import { Slot } from 'expo-router';
@@ -198,7 +198,7 @@ export default function Root() {
 
 <Step label="3">
 
-Create a nested [layout route](/router/basics/navigation-layouts/) that checks whether users are authenticated before rendering the child route components. This layout route redirects users to the sign-in screen if they are not authenticated.
+Crie uma [rota de layout](/router/basics/navigation-layouts/) aninhada que verifica se os usuários estão autenticados antes de renderizar os componentes das rotas filhas. Essa rota de layout redireciona os usuários para a tela de login se eles não estiverem autenticados.
 
 ```tsx app/(app)/_layout.tsx|collapseHeight=400
 import { Text } from 'react-native';
@@ -231,7 +231,7 @@ export default function AppLayout() {
 
 <Step label="4">
 
-Create the `/sign-in` screen. It can toggle the authentication using `signIn()`. Since this screen is outside the `(app)` group, the group's layout and authentication check do not run when rendering this screen. This lets logged-out users see this screen.
+Crie a tela `/sign-in`. Ela pode alternar a autenticação usando `signIn()`. Como esta tela está fora do grupo `(app)`, o layout do grupo e a verificação de autenticação não são executados ao renderizar esta tela. Isso permite que usuários deslogados vejam a tela.
 
 ```tsx app/sign-in.tsx|collapseHeight=480
 import { router } from 'expo-router';
@@ -261,7 +261,7 @@ export default function SignIn() {
 
 <Step label="5">
 
-Implement an authenticated screen that lets users sign out.
+Implemente uma tela autenticada que permita aos usuários sair da conta.
 
 ```tsx app/(app)/index.tsx|collapseHeight=480
 import { Text, View } from 'react-native';
@@ -286,15 +286,15 @@ export default function Index() {
 
 </Step>
 
-You now have an app that can present a loading state while it checks the initial authentication state and redirects to the sign-in screen if the user is not authenticated. If a user visits a deep link to any routes with the authentication check, they'll be redirected to the sign-in screen.
+Agora você tem um app que pode exibir um estado de carregamento enquanto verifica o estado inicial de autenticação, e redirecionar para a tela de login se o usuário não estiver autenticado. Se um usuário abrir por deep link qualquer rota com a verificação de autenticação, ele será redirecionado para a tela de login.
 
-## Alternative loading states
+## Estados de carregamento alternativos \{#alternative-loading-states}
 
-With Expo Router, something must be rendered to the screen while loading the initial auth state. In the example above, the app layout renders a loading message. Alternatively, you can make the `index` route a loading state and move the initial route to something such as `/home`, which is similar to how X works.
+Com o Expo Router, algo precisa ser renderizado na tela enquanto o estado inicial de autenticação é carregado. No exemplo acima, o layout do app renderiza uma mensagem de carregamento. Como alternativa, você pode transformar a rota `index` em um estado de carregamento e mover a rota inicial para algo como `/home`, de forma semelhante ao que o X faz.
 
-## Modals and per-route authentication
+## Modais e autenticação por rota \{#modals-and-per-route-authentication}
 
-Another common pattern is to render a sign-in modal over the top of the app. This enables you to dismiss and partially preserve deep links when the authentication is complete. However, this pattern requires routes to be rendered in the background as these routes require handling data loading without authentication.
+Outro padrão comum é renderizar um modal de login sobre o app. Isso permite fechar o modal e preservar parcialmente os deep links quando a autenticação for concluída. No entanto, esse padrão exige que as rotas sejam renderizadas em segundo plano, já que essas rotas precisam tratar o carregamento de dados sem autenticação.
 
 <FileTree
   files={[
@@ -333,17 +333,17 @@ export default function AppLayout() {
 }
 ```
 
-## Navigating without navigation
+## Navegação antes da montagem do navegador \{#navigating-without-navigation}
 
-You may encounter the following error when the app attempts to perform navigation without a navigator mounted in the [root layout](/router/basics/navigation-layouts/#root-layout).
+Você pode encontrar o seguinte erro quando o app tenta navegar sem um navegador montado no [layout raiz](/router/basics/navigation-layouts/#root-layout).
 
 ```text
 Error: Attempted to navigate before mounting the Root Layout component. Ensure the Root Layout component is rendering a Slot, or other navigator on the first render.
 ```
 
-To fix this, add a group and move conditional logic down a level.
+Para corrigir, adicione um grupo e mova a lógica condicional um nível para baixo.
 
-### Before
+### Antes \{#before}
 
 <FileTree files={['app/_layout.tsx', 'app/about.tsx']} />
 
@@ -364,7 +364,7 @@ export default function RootLayout() {
 }
 ```
 
-### After
+### Depois \{#after}
 
 <FileTree
   files={[
@@ -398,6 +398,8 @@ export default function RootLayout() {
 }
 ```
 
-## Middleware
+## Middleware \{#middleware}
 
-Traditionally, websites may leverage some form of server-side redirection to protect routes. Expo Router on the web currently only supports build-time static generation and has no support for custom middleware or serving. This can be added in the future to provide a more optimal web experience. In the meantime, authentication can be implemented by using client-side redirects and a loading state.
+Tradicionalmente, sites podem usar alguma forma de redirecionamento no servidor para proteger rotas. Na web, o Expo Router atualmente oferece suporte apenas à geração estática em tempo de build e não tem suporte a middleware ou servidor customizado. Isso pode ser adicionado no futuro para oferecer uma experiência web mais otimizada. Enquanto isso, a autenticação pode ser implementada usando redirecionamentos no cliente e um estado de carregamento.
+
+{/* ia-translate: true */}

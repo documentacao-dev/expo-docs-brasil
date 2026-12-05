@@ -1,7 +1,7 @@
 ---
-title: Introduction to Expo Router
-description: Expo Router is an open-source routing library for Universal React Native applications built with Expo.
-sidebar_title: Introduction
+title: Introdução ao Expo Router
+description: O Expo Router é uma biblioteca de roteamento open source para apps React Native universais criados com Expo.
+sidebar_title: Introdução
 searchRank: 15
 ---
 
@@ -17,15 +17,15 @@ import { RelatedSkills } from '~/ui/components/RelatedSkills';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-Expo Router is a file-based router for React Native and web applications. It allows you to manage navigation between screens in your app, allowing users to move seamlessly between different parts of your app's UI, using the same components on multiple platforms (Android, iOS, and web).
+O Expo Router é um roteador baseado em arquivos para aplicativos React Native e web. Ele permite gerenciar a navegação entre as telas do seu app, possibilitando que os usuários se movam sem interrupções pelas diferentes partes da interface, usando os mesmos componentes em várias plataformas (Android, iOS e web).
 
-Expo Router brings the best file-system routing concepts from the web to a universal application — allowing your routing to work across every platform. When a file is added to the **app** directory, the file automatically becomes a route in your navigation.
+O Expo Router traz os melhores conceitos de roteamento baseado em sistema de arquivos da web para um app universal, permitindo que o roteamento funcione em todas as plataformas. Quando um arquivo é adicionado ao diretório **app**, ele automaticamente se torna uma rota na sua navegação.
 
-## Quick start
+## Início rápido
 
 <Step label="1">
 
-We recommend creating a new Expo app using `create-expo-app` to create a project with Expo Router library already installed and configured:
+Recomendamos criar um novo app Expo usando o `create-expo-app`, para criar um projeto com a biblioteca Expo Router já instalada e configurada:
 
 <Terminal
   cmd={{
@@ -40,7 +40,7 @@ We recommend creating a new Expo app using `create-expo-app` to create a project
 
 <Step label="2">
 
-Now, you can start your project by running:
+Agora, você pode iniciar o projeto executando:
 
 <Terminal
   cmd={{
@@ -51,119 +51,121 @@ Now, you can start your project by running:
   }}
 />
 
-- To view your app on a mobile device, we recommend starting with [Expo Go](/get-started/set-up-your-environment/#how-would-you-like-to-develop). As your application grows in complexity and you need more control, you can create a [development build](/develop/development-builds/introduction/).
-- Open the project in a web browser by pressing <kbd>W</kbd> in the Terminal UI. Press <kbd>A</kbd> for Android (Android Studio is required), or <kbd>I</kbd> for iOS (macOS with Xcode is required).
+- Para ver seu app em um dispositivo móvel, recomendamos começar com o [Expo Go](/get-started/set-up-your-environment/#how-would-you-like-to-develop). Conforme seu app cresce em complexidade e você precisa de mais controle, pode criar um [development build](/develop/development-builds/introduction/).
+- Abra o projeto em um navegador web pressionando <kbd>W</kbd> na interface do Terminal. Pressione <kbd>A</kbd> para Android (é necessário o Android Studio) ou <kbd>I</kbd> para iOS (é necessário macOS com Xcode).
 
 </Step>
 
-## Resources
+## Recursos
 
 <BoxLink
-  title="Expo Tutorial"
+  title="Tutorial do Expo"
   Icon={GraduationHat02DuotoneIcon}
-  description="A step-by-step guide to build an Expo app that runs on Android, iOS, and web."
+  description="Um guia passo a passo para criar um app Expo que roda no Android, iOS e web."
   href="/tutorial/introduction/"
 />
 <BoxLink
-  title="Expo Router API reference"
+  title="Referência da API do Expo Router"
   Icon={DocsLogo}
-  description="API components, hooks, methods, and configuration options."
+  description="Componentes da API, hooks, métodos e opções de configuração."
   href="/versions/latest/sdk/router/"
 />
 <BoxLink
-  title="Expo Router video playlist"
+  title="Playlist de vídeos do Expo Router"
   Icon={YoutubeIcon}
-  description="A tutorial series from core concepts to more complex navigation flows."
+  description="Uma série de tutoriais, dos conceitos principais a fluxos de navegação mais complexos."
   href="https://www.youtube.com/playlist?list=PLsXDmrmFV_AT17JDf-otXSNE_eH7s0uDD"
 />
 
-### Expo Skills for AI agents
+### Expo Skills para agentes de IA
 
-If you use an AI agent, install [Expo Skills](/skills/) to teach it file-based navigation patterns:
+Se você usa um agente de IA, instale as [Expo Skills](/skills/) para ensiná-lo os padrões de navegação baseada em arquivos:
 
 <RelatedSkills names={['expo-router']} />
 
-## Key features
+## Principais recursos
 
-- **Native**: Built on top of [React Native Screens](https://github.com/software-mansion/react-native-screens), Expo Router navigation is truly native and platform-optimized by default.
-- **Shareable**: Every screen in your app is automatically [deep linkable](/linking/overview/), making any route in your app shareable with links.
-- **Offline-first**: Apps are cached and run offline-first, with automatic updates when you publish a new version. Handles all incoming native URLs without a network connection or server.
-- **Optimized**: Routes are automatically optimized with [lazy-evaluation in production](/router/web/async-routes/), and deferred bundling in development.
-- **Iteration**: Universal Fast Refresh across Android, iOS, and web, along with artifact memoization in the bundler to keep you moving fast at scale.
-- **Universal**: Android, iOS, and web share a unified navigation structure, with the ability to drop-down to platform-specific APIs at the route level.
-- **Discoverable**: Expo Router enables build-time [static rendering](/router/web/static-rendering/) on web, and [universal linking](/linking/overview/) to native. Meaning your app content can be indexed by search engines.
+- **Nativo**: construído sobre o [React Native Screens](https://github.com/software-mansion/react-native-screens), a navegação do Expo Router é realmente nativa e otimizada para cada plataforma por padrão.
+- **Compartilhável**: cada tela do seu app é automaticamente [deep linkable](/linking/overview/), o que torna qualquer rota do app compartilhável por meio de links.
+- **Offline-first**: os apps ficam em cache e funcionam offline primeiro, com atualizações automáticas quando você publica uma nova versão. Trata todas as URLs nativas recebidas sem precisar de conexão de rede ou servidor.
+- **Otimizado**: as rotas são otimizadas automaticamente com [avaliação lazy em produção](/router/web/async-routes/) e bundling adiado em desenvolvimento.
+- **Iteração**: Fast Refresh universal em Android, iOS e web, junto com memoização de artefatos no bundler, para você continuar rápido em escala.
+- **Universal**: Android, iOS e web compartilham uma estrutura de navegação unificada, com a possibilidade de usar APIs específicas de cada plataforma no nível da rota.
+- **Descobrível**: o Expo Router possibilita a [renderização estática](/router/web/static-rendering/) em tempo de build na web e o [universal linking](/linking/overview/) no nativo. Ou seja, o conteúdo do seu app pode ser indexado por mecanismos de busca.
 
-## Using a different navigation library
+## Usando outra biblioteca de navegação
 
-You can use any other navigation library, like [React Navigation](https://reactnavigation.org/docs/getting-started#installation), in your Expo project. However, if you are building a new app, **we recommend using Expo Router for all the features described above**. With other navigation libraries, you might have to implement your own strategies for some of these features, such as shareable links or handling web and native navigation in the same project.
+Você pode usar qualquer outra biblioteca de navegação, como o [React Navigation](https://reactnavigation.org/docs/getting-started#installation), no seu projeto Expo. No entanto, se você está criando um app novo, **recomendamos usar o Expo Router para todos os recursos descritos acima**. Com outras bibliotecas de navegação, pode ser necessário implementar suas próprias estratégias para alguns desses recursos, como links compartilháveis ou o tratamento da navegação na web e no nativo no mesmo projeto.
 
-If you are looking to use [React Native Navigation by Wix](https://github.com/wix/react-native-navigation), it is not available in Expo Go and is not yet compatible with `expo-dev-client`. We recommend using [`createNativeStackNavigator`](https://reactnavigation.org/docs/native-stack-navigator) from React Navigation to use Android and iOS native navigation APIs.
+Se você pretende usar o [React Native Navigation da Wix](https://github.com/wix/react-native-navigation), saiba que ele não está disponível no Expo Go e ainda não é compatível com o `expo-dev-client`. Recomendamos usar o [`createNativeStackNavigator`](https://reactnavigation.org/docs/native-stack-navigator) do React Navigation para acessar as APIs de navegação nativa de Android e iOS.
 
-## Common questions
+## Perguntas frequentes
 
 <FAQ>
 
 <Collapsible summary="Expo Router versus Expo versus React Native CLI">
 
-Historically, React Native has been non prescriptive about how apps should be built which is similar to using React without a modern web framework. Expo Router is an opinionated framework for React Native, similar to how Remix and Next.js are opinionated frameworks for web-only React.
+Historicamente, o React Native não tem uma abordagem prescritiva sobre como os apps devem ser construídos, algo semelhante a usar o React sem um framework web moderno. O Expo Router é um framework opinativo para React Native, assim como o Remix e o Next.js são frameworks opinativos apenas para React na web.
 
-Expo Router is designed to bring the best architectural patterns to everyone, to ensure React Native is leveraged to its fullest. For example, Expo Router's [Async Routes](/router/web/async-routes) feature enables lazy bundling for everyone. Previously, lazy bundling was only used at Meta to build the Facebook app.
-
-</Collapsible>
-
-<Collapsible summary="Can I use Expo Router in my existing React Native app?">
-
-Yes, Expo Router is the framework for universal React Native apps. Due to the deep connection between the router and the bundler, Expo Router is only available in Expo CLI projects with Metro. Luckily, you can [use Expo CLI in any React Native project](/bare/using-expo-cli/) too!
+O Expo Router foi projetado para levar as melhores práticas arquiteturais a todos, garantindo que o React Native seja aproveitado ao máximo. Por exemplo, o recurso de [Async Routes](/router/web/async-routes) do Expo Router possibilita o lazy bundling para todos. Antes, o lazy bundling era usado apenas na Meta para criar o app do Facebook.
 
 </Collapsible>
 
-<Collapsible summary="What are the benefits of file-based routing?">
+<Collapsible summary="Posso usar o Expo Router no meu app React Native já existente?">
 
-- The file system is a well-known and well-understood concept. The simpler mental model makes it easier to educate new team members and scale your application.
-- The fastest way to onboard new users is by having them open a universal link that opens the app or website to the correct screen depending on if they have the app installed or not. This technique is so advanced that it's usually only available to large companies that can afford to make and maintain the parity between platforms. But with Expo's file-based routing, you can have this feature out of the box!
-- Refactoring is easier to do because you can move files around without having to update any imports or routing components.
-- Expo Router has the ability to statically type routes automatically. This ensures you can only link to valid routes and that you can't link to a route that doesn't exist. Typed Routes also improve refactoring as you'll get type errors if links are broken.
-- Async Routes (bundle splitting) improve development speed, especially in larger projects. They also make upgrades easier as errors are isolated to a single route, meaning you can incrementally update or refactor your app page-by-page rather than all at once (traditional React Native).
-- Deep links always work, for every page. This makes it possible to share links to any content in the app, which is great for promoting your app, collecting bug reports, E2E testing, automating screenshots, and so on.
-- Expo Head uses automatic links to enable deep-native integration. Features like Quick Notes, Handoff, Siri context, and universal links only require configuration setup, no code changes. This enables perfect vertical integration with the entire ecosystem of smart devices that a user has, leading to the types of user experiences that are only possible with universal apps (web ⇄ native).
-- Expo Router has the ability to statically render each page automatically on the web, enabling real SEO and full discoverability of your app's content. This is only possible because of the file-based convention.
-- **Expo CLI** can infer a lot of information about your application when it follows a known convention. For example, we could implement automatic bundle splitting per route, or automatically generate a sitemap for your website. This is impossible when your app only has a single entry point.
-- Re-engagement features like notifications and home screen widgets are easier to integrate as you can simply intercept the launch and deep link, with query parameters, anywhere in the app.
-- Like on the web, analytics and error reporting can easily be configured to automatically include the route name, which is useful for debugging and understanding user behavior.
+Sim, o Expo Router é o framework para apps React Native universais. Devido à conexão profunda entre o roteador e o bundler, o Expo Router está disponível apenas em projetos do Expo CLI com Metro. Felizmente, você também pode [usar o Expo CLI em qualquer projeto React Native](/bare/using-expo-cli/)!
 
 </Collapsible>
 
-<Collapsible summary="Why should I use Expo Router over React Navigation?">
+<Collapsible summary="Quais são os benefícios do roteamento baseado em arquivos?">
 
-Expo Router takes a file-based approach, where routes are derived from your file structure from the **app** directory. It also has built-in support for typed routes, automatic deep linking, and static rendering for the web. React Navigation lets you define navigators and routes manually in code. Choose whichever model fits your project.
+- O sistema de arquivos é um conceito bem conhecido e bem compreendido. O modelo mental mais simples facilita o treinamento de novos membros da equipe e a escalabilidade do seu app.
+- A forma mais rápida de integrar novos usuários é fazer com que eles abram um universal link que leva ao app ou site na tela certa, dependendo de o app estar instalado ou não. Essa técnica é tão avançada que normalmente só está disponível para grandes empresas que podem arcar com a criação e a manutenção da paridade entre plataformas. Mas, com o roteamento baseado em arquivos do Expo, você tem esse recurso pronto para usar!
+- Refatorar é mais fácil, porque você pode mover arquivos sem precisar atualizar imports ou componentes de roteamento.
+- O Expo Router consegue tipar rotas estaticamente de forma automática. Isso garante que você só consiga criar links para rotas válidas e que não consiga linkar uma rota que não existe. As Typed Routes também melhoram a refatoração, pois você verá erros de tipo se algum link quebrar.
+- Async Routes (divisão de bundles) melhoram a velocidade de desenvolvimento, especialmente em projetos maiores. Elas também facilitam as atualizações, pois os erros ficam isolados em uma única rota. Assim, você pode atualizar ou refatorar seu app página por página, em vez de tudo de uma vez (como no React Native tradicional).
+- Deep links sempre funcionam, para qualquer página. Isso torna possível compartilhar links para qualquer conteúdo do app, o que é ótimo para divulgar o app, coletar relatórios de bugs, fazer testes E2E, automatizar capturas de tela e assim por diante.
+- O Expo Head usa links automáticos para habilitar a integração profunda com o sistema nativo. Recursos como Quick Notes, Handoff, contexto do Siri e universal links exigem apenas configuração, sem mudanças no código. Isso possibilita uma integração vertical perfeita com todo o ecossistema de dispositivos inteligentes que o usuário tem, gerando o tipo de experiência que só é possível com apps universais (web ⇄ nativo).
+- O Expo Router consegue renderizar estaticamente cada página automaticamente na web, possibilitando SEO real e total descoberta do conteúdo do seu app. Isso só é possível graças à convenção baseada em arquivos.
+- O **Expo CLI** consegue inferir muitas informações sobre o seu app quando ele segue uma convenção conhecida. Por exemplo, podemos implementar a divisão automática de bundles por rota ou gerar automaticamente um sitemap para o seu site. Isso é impossível quando o app tem apenas um ponto de entrada único.
+- Recursos de reengajamento, como notificações e widgets de tela inicial, são mais fáceis de integrar, pois você pode simplesmente interceptar a abertura e o deep link, com parâmetros de query, em qualquer ponto do app.
+- Assim como na web, analytics e relatórios de erros podem ser configurados facilmente para incluir automaticamente o nome da rota, o que é útil para depurar e entender o comportamento do usuário.
 
 </Collapsible>
 
-<Collapsible summary="How do I server-render my Expo Router website?">
+<Collapsible summary="Por que devo usar o Expo Router em vez do React Navigation?">
 
-Basic static rendering (SSG) is supported in Expo Router. Server-side rendering currently requires custom infrastructure to set up.
+O Expo Router adota uma abordagem baseada em arquivos, em que as rotas são derivadas da estrutura de arquivos a partir do diretório **app**. Ele também tem suporte nativo a typed routes, deep linking automático e renderização estática para web. O React Navigation permite definir navegadores e rotas manualmente no código. Escolha o modelo que se encaixa melhor no seu projeto.
+
+</Collapsible>
+
+<Collapsible summary="Como faço a renderização no servidor do meu site com Expo Router?">
+
+A renderização estática básica (SSG) é suportada no Expo Router. A renderização no servidor (SSR) atualmente exige infraestrutura personalizada para ser configurada.
 
 </Collapsible>
 
 </FAQ>
 
-## Next steps
+## Próximos passos
 
 <BoxLink
-  title="Manual installation"
+  title="Instalação manual"
   Icon={RouterLogo}
-  description="Detailed instructions on how to get started and add Expo Router to your existing app."
+  description="Instruções detalhadas sobre como começar e adicionar o Expo Router ao seu app existente."
   href="/router/installation/"
 />
 <BoxLink
   title="Router 101"
   Icon={RouterLogo}
-  description="For information core concepts, notation patterns, navigation layouts, and common navigation patterns, start with Router 101 section."
+  description="Para informações sobre conceitos principais, padrões de notação, layouts de navegação e padrões comuns de navegação, comece pela seção Router 101."
   href="/router/basics/core-concepts/"
 />
 <BoxLink
-  title="Example app"
+  title="App de exemplo"
   Icon={GithubIcon}
-  description="See the source code for the example app on GitHub."
+  description="Veja o código-fonte do app de exemplo no GitHub."
   href="https://github.com/expo/expo/tree/main/templates/expo-template-tabs"
 />
+
+{/* ia-translate: true */}

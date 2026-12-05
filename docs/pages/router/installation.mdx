@@ -1,7 +1,7 @@
 ---
-title: Manual installation
-description: Learn how to add Expo Router to an existing project with these detailed instructions.
-sidebar_title: Manual installation
+title: Instalação manual
+description: Saiba como adicionar o Expo Router a um projeto existente com estas instruções detalhadas.
+sidebar_title: Instalação manual
 searchRank: 6
 ---
 
@@ -11,19 +11,19 @@ import { Prerequisites, Requirement } from '~/ui/components/Prerequisites';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-Follow the steps below if you have an existing project and want to add Expo Router. For new projects, see the [Quick start](/router/introduction/#quick-start) in the introduction guide.
+Siga os passos abaixo se você já tem um projeto e quer adicionar o Expo Router. Para projetos novos, veja o [Início rápido](/router/introduction/#quick-start) no guia de introdução.
 
 <Prerequisites>
-  <Requirement title="Set up your development environment">
-    Make sure your computer is [set up for running an Expo app](/get-started/create-a-project/).
+  <Requirement title="Configure seu ambiente de desenvolvimento">
+    Certifique-se de que seu computador está [configurado para executar um app Expo](/get-started/create-a-project/).
   </Requirement>
 </Prerequisites>
 
 <Step label="1">
 
-### Install dependencies
+### Instale as dependências
 
-You'll need to install the following dependencies:
+Você precisará instalar as seguintes dependências:
 
 <Terminal
   cmd={{
@@ -42,9 +42,9 @@ You'll need to install the following dependencies:
   }}
 />
 
-The above command will install versions of these libraries that are compatible with the Expo SDK version your project is using.
+O comando acima instala versões dessas bibliotecas compatíveis com a versão do SDK do Expo que o seu projeto usa.
 
-If you are developing your app for web, install the following dependencies:
+Se você está desenvolvendo seu app para web, instale as seguintes dependências:
 
 <Terminal
   cmd={{
@@ -55,7 +55,7 @@ If you are developing your app for web, install the following dependencies:
   }}
 />
 
-In SDK 58 and later, `expo-symbols` and `@expo/ui` are optional peer dependencies of Expo Router. Install only the dependency required by the APIs your app uses:
+No SDK 58 e posteriores, `expo-symbols` e `@expo/ui` são peer dependencies opcionais do Expo Router. Instale apenas a dependência exigida pelas APIs que o seu app usa:
 
 <Terminal
   cmd={{
@@ -90,9 +90,9 @@ In SDK 58 and later, `expo-symbols` and `@expo/ui` are optional peer dependencie
 
 <Step label="2">
 
-### Setup entry point
+### Configure o ponto de entrada
 
-For the property `main`, use the `expo-router/entry` as its value in the **package.json**. The initial client file is [**src/app/\_layout.tsx**](/router/reference/src-directory/) (or [**app/\_layout.tsx**](/router/basics/navigation-layouts/#root-layout) if not using the **src** directory).
+Para a propriedade `main`, use `expo-router/entry` como valor no **package.json**. O arquivo cliente inicial é o [**src/app/\_layout.tsx**](/router/reference/src-directory/) (ou o [**app/\_layout.tsx**](/router/basics/navigation-layouts/#root-layout), se você não usar o diretório **src**).
 
 ```json package.json
 {
@@ -100,19 +100,19 @@ For the property `main`, use the `expo-router/entry` as its value in the **packa
 }
 ```
 
-<Collapsible summary="Custom entry point to initialize and load side-effects">
+<Collapsible summary="Ponto de entrada personalizado para inicializar e carregar efeitos colaterais">
 
-You can create a custom entry point in your Expo Router project to initialize and load side-effects before your app loads the root layout (**src/app/\_layout.tsx**). Below are some of the common cases for a custom entry point:
+Você pode criar um ponto de entrada personalizado no seu projeto Expo Router para inicializar e carregar efeitos colaterais antes de o app carregar o layout raiz (**src/app/\_layout.tsx**). Abaixo estão alguns casos comuns de um ponto de entrada personalizado:
 
-- Initializing global services like analytics, error reporting, and so on.
-- Setting up polyfills
-- Ignoring specific logs using `LogBox` from `react-native`
+- Inicializar serviços globais, como analytics, relatórios de erros e assim por diante.
+- Configurar polyfills
+- Ignorar logs específicos usando o `LogBox` do `react-native`
 
-1. Create a new file in the root of your project, such as **index.js**. After creating this file, the project structure should look like this:
+1. Crie um novo arquivo na raiz do projeto, como o **index.js**. Depois de criar esse arquivo, a estrutura do projeto deve ficar parecida com esta:
 
    <FileTree files={['src/app/_layout.tsx', 'index.js', 'package.json', 'Other project files']} />
 
-2. Import or add your custom configuration to the file. Then, import `expo-router/entry` to register the app entry. Remember to always import it last to ensure all configurations are properly set up before the app renders.
+2. Importe ou adicione sua configuração personalizada ao arquivo. Depois, importe `expo-router/entry` para registrar a entrada do app. Lembre-se de sempre importá-lo por último, para garantir que todas as configurações estejam corretamente definidas antes de o app renderizar.
 
    ```js index.js
    // Import side effects first and services
@@ -123,7 +123,7 @@ You can create a custom entry point in your Expo Router project to initialize an
    import 'expo-router/entry';
    ```
 
-3. Update the `main` property in **package.json** to point to the new entry file.
+3. Atualize a propriedade `main` no **package.json** para apontar para o novo arquivo de entrada.
 
    ```json package.json
    {
@@ -137,9 +137,9 @@ You can create a custom entry point in your Expo Router project to initialize an
 
 <Step label="3">
 
-### Modify project configuration
+### Altere a configuração do projeto
 
-Add a deep linking `scheme`, add the [`expo-router` config plugin](/versions/latest/sdk/router/#configuration-in-app-config), and enable [typed routes](/router/reference/typed-routes/) in your [app config](/workflow/configuration/):
+Adicione um `scheme` de deep linking, adicione o [plugin de configuração do `expo-router`](/versions/latest/sdk/router/#configuration-in-app-config) e habilite as [typed routes](/router/reference/typed-routes/) na sua [app config](/workflow/configuration/):
 
 ```json app.json
 {
@@ -157,9 +157,9 @@ Add a deep linking `scheme`, add the [`expo-router` config plugin](/versions/lat
 
 <Step label="4">
 
-### Modify babel.config.js
+### Altere o babel.config.js
 
-If your project has a **babel.config.js** file, ensure you use `babel-preset-expo` as the `preset`. If you don't need any custom Babel configuration, you can delete the file entirely:
+Se o seu projeto tem um arquivo **babel.config.js**, certifique-se de usar o `babel-preset-expo` como `preset`. Se você não precisa de nenhuma configuração personalizada do Babel, pode excluir o arquivo por completo:
 
 ```js babel.config.js
 module.exports = function (api) {
@@ -174,9 +174,9 @@ module.exports = function (api) {
 
 <Step label="5">
 
-### Configure path aliases
+### Configure os aliases de caminho
 
-If you are using the [`src` directory](/router/reference/src-directory/), add path aliases to your **tsconfig.json** so you can use short import paths like `@/components/button` instead of relative paths:
+Se você está usando o [diretório `src`](/router/reference/src-directory/), adicione aliases de caminho ao seu **tsconfig.json** para poder usar caminhos de import curtos, como `@/components/button`, em vez de caminhos relativos:
 
 ```json tsconfig.json
 {
@@ -191,15 +191,15 @@ If you are using the [`src` directory](/router/reference/src-directory/), add pa
 }
 ```
 
-The `@/*` alias maps to the **src** directory in the above example.
+O alias `@/*` aponta para o diretório **src** no exemplo acima.
 
 </Step>
 
 <Step label="6">
 
-### Clear bundler cache
+### Limpe o cache do bundler
 
-After updating the configuration, run the following command to clear the bundler cache:
+Depois de atualizar a configuração, execute o comando a seguir para limpar o cache do bundler:
 
 <Terminal
   cmd={{
@@ -211,3 +211,5 @@ After updating the configuration, run the following command to clear the bundler
 />
 
 </Step>
+
+{/* ia-translate: true */}

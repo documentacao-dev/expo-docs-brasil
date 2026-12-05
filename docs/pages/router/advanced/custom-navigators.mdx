@@ -1,6 +1,6 @@
 ---
-title: Custom navigators
-description: Learn how to build your own navigator in Expo Router and how library authors can integrate an existing navigator with the router.
+title: Navegadores personalizados
+description: Aprenda a criar seu próprio navegador no Expo Router e como autores de bibliotecas podem integrar um navegador existente ao router.
 ---
 
 import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon';
@@ -8,25 +8,25 @@ import { BookOpen02Icon } from '@expo/styleguide-icons/outline/BookOpen02Icon';
 import { BoxLink } from '~/ui/components/BoxLink';
 import { FileTree } from '~/ui/components/FileTree';
 
-Expo Router ships with navigators for the most common patterns — [Stack](/router/advanced/stack/), [Tabs](/router/advanced/tabs/), [Native tabs](/router/advanced/native-tabs/), and [Drawer](/router/advanced/drawer/). When none of them fit, you can build your own navigator and use it as a layout, with file-based routing, deep linking, and typed routes working exactly as they do for the built-in navigators.
+O Expo Router traz navegadores para os padrões mais comuns: [Stack](/router/advanced/stack/), [Abas](/router/advanced/tabs/), [Abas nativas](/router/advanced/native-tabs/) e [Drawer](/router/advanced/drawer/). Quando nenhum deles atende, você pode criar o seu próprio navegador e usá-lo como layout, com roteamento baseado em arquivos, deep linking e rotas tipadas funcionando exatamente como funcionam nos navegadores integrados.
 
-Choose the entry point that matches your goal:
+Escolha o ponto de entrada que corresponde ao seu objetivo:
 
-- **App developers** building a navigator for one app use [`createStandardRouterNavigator`](#create-a-navigator-in-your-app).
-- **Library authors** shipping a reusable navigator for both Expo Router and React Navigation use [`integrateWithRouter`](#integrate-an-existing-navigator-library-authors).
+- **Desenvolvedores de apps** que criam um navegador para um único app usam [`createStandardRouterNavigator`](#create-a-navigator-in-your-app).
+- **Autores de bibliotecas** que distribuem um navegador reutilizável para o Expo Router e o React Navigation usam [`integrateWithRouter`](#integrate-an-existing-navigator-library-authors).
 
-> **info** The stable `createStandardRouterNavigator` and `integrateWithRouter` APIs are available in **SDK 58 and later**. In SDK 56 and SDK 57, use `unstable_createStandardRouterNavigator` and `unstable_integrateWithRouter` instead.
+> **info** As APIs estáveis `createStandardRouterNavigator` e `integrateWithRouter` estão disponíveis no **SDK 58 e versões posteriores**. No SDK 56 e no SDK 57, use `unstable_createStandardRouterNavigator` e `unstable_integrateWithRouter`.
 
-For a stack navigator that renders routes as web modal overlays, see [Build custom web modals](/router/advanced/web-modals/).
+Para um stack navigator que renderiza as rotas como sobreposições de modal na web, veja [Crie modais personalizados para web](/router/advanced/web-modals/).
 
-## Create a navigator in your app
+## Crie um navegador no seu app
 
-Use `createStandardRouterNavigator` to turn a content component into a navigator you can render as a layout. It takes two required arguments:
+Use `createStandardRouterNavigator` para transformar um componente de conteúdo em um navegador que você pode renderizar como layout. Ele recebe dois argumentos obrigatórios:
 
-- **`NavigatorContent`**: a component that renders your navigator's UI. It receives the current navigation `state`, the `descriptors` for each screen, `actions` to navigate, and an `emitter` to send events.
-- **`router`**: the routing behavior to use. Import `StackRouter` for stack-like navigation or `TabRouter` for tab-like navigation from `expo-router`.
+- **`NavigatorContent`**: um componente que renderiza a interface do seu navegador. Ele recebe o `state` de navegação atual, os `descriptors` de cada tela, as `actions` para navegar e um `emitter` para enviar eventos.
+- **`router`**: o comportamento de roteamento a usar. Importe `StackRouter` para navegação em pilha ou `TabRouter` para navegação em abas, ambos de `expo-router`.
 
-The following example builds a minimal tab navigator:
+O exemplo a seguir cria um navegador de abas mínimo:
 
 ```tsx components/Tabs.tsx
 import { createStandardRouterNavigator, TabRouter, type NavigatorContentProps } from 'expo-router';
@@ -61,7 +61,7 @@ function TabsContent({ state, descriptors, actions }: TabsContentProps) {
 export const Tabs = createStandardRouterNavigator(TabsContent, TabRouter);
 ```
 
-The returned navigator has a `.Screen` child for declaring screens, so you can use it in a `_layout` file like any other layout:
+O navegador retornado tem um filho `.Screen` para declarar as telas, então você pode usá-lo em um arquivo `_layout` como qualquer outro layout:
 
 ```tsx app/_layout.tsx
 import { Tabs } from '../components/Tabs';
@@ -76,18 +76,18 @@ export default function Layout() {
 }
 ```
 
-### What `NavigatorContent` receives
+### O que o `NavigatorContent` recebe
 
-| Property      | Description                                                                                                                            |
+| Propriedade   | Descrição                                                                                                                              |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `state`       | The current navigation state: `{ index, routes }`, where each route has a `key`, `name`, `params`, and an `href`.                      |
-| `descriptors` | A map keyed by `route.key`. Each descriptor exposes the screen's resolved `options` and a `render()` function that renders the screen. |
-| `actions`     | Functions to change the navigation state: `navigate(name, params?)` and `back()`.                                                      |
-| `emitter`     | An object with an `emit()` method for sending events to screens.                                                                       |
+| `state`       | O estado de navegação atual: `{ index, routes }`, em que cada rota tem `key`, `name`, `params` e `href`.                               |
+| `descriptors` | Um mapa indexado por `route.key`. Cada descritor expõe as `options` resolvidas da tela e uma função `render()` que renderiza a tela. |
+| `actions`     | Funções para alterar o estado de navegação: `navigate(name, params?)` e `back()`.                                                      |
+| `emitter`     | Um objeto com um método `emit()` para enviar eventos às telas.                                                                         |
 
-### Typed events
+### Eventos tipados
 
-If your navigator emits events, declare them in the second type argument to `NavigatorContentProps`. Each key is an event name, and its value describes the event's `data` and whether it `canPreventDefault`. `emitter.emit` is then typed against that map — unknown event names and mismatched payloads are rejected:
+Se o seu navegador emite eventos, declare-os no segundo argumento de tipo de `NavigatorContentProps`. Cada chave é o nome de um evento, e o valor descreve o `data` do evento e se ele aceita `canPreventDefault`. O `emitter.emit` fica tipado com base nesse mapa: nomes de eventos desconhecidos e payloads incompatíveis são rejeitados:
 
 ```tsx
 type TabsContentProps = NavigatorContentProps<
@@ -101,11 +101,11 @@ function TabsContent({ emitter }: TabsContentProps) {
 }
 ```
 
-`createStandardRouterNavigator` infers the event map from the component, so you do not pass it again at the call site. Omit the second type argument for a navigator that emits no events.
+`createStandardRouterNavigator` infere o mapa de eventos a partir do componente, então você não precisa passá-lo novamente na chamada. Omita o segundo argumento de tipo para um navegador que não emite eventos.
 
-### Options
+### Opções
 
-Both `createStandardRouterNavigator` and `integrateWithRouter` accept an optional `options` object as their third argument. Use `createProps` to derive navigator-specific props that are not part of the standard `state` and `actions`:
+Tanto `createStandardRouterNavigator` quanto `integrateWithRouter` aceitam um objeto `options` opcional como terceiro argumento. Use `createProps` para derivar props específicas do navegador que não fazem parte do `state` e das `actions` padrão:
 
 ```tsx
 export const Tabs = createStandardRouterNavigator(TabsContent, TabRouter, {
@@ -116,7 +116,7 @@ export const Tabs = createStandardRouterNavigator(TabsContent, TabRouter, {
 });
 ```
 
-Declare the props returned by `createProps` in the fourth type argument to `NavigatorContentProps` so `NavigatorContent` receives them in a typed way:
+Declare as props retornadas por `createProps` no quarto argumento de tipo de `NavigatorContentProps`, para que o `NavigatorContent` as receba de forma tipada:
 
 ```tsx
 type TabsContentProps = NavigatorContentProps<
@@ -134,13 +134,13 @@ function TabsContent({ activeRouteKey, preload }: TabsContentProps) {
 }
 ```
 
-> **info** `createProps` receives the processed Expo Router `state` and raw `dispatch`. These are internal and may have small breaking changes between releases, so prefer the `state` and `actions` passed to `NavigatorContent` when they suffice. If something you need is missing from the standard `state`, `actions`, or `emitter`, [open an issue on GitHub](https://github.com/expo/expo/issues).
+> **info** `createProps` recebe o `state` processado do Expo Router e o `dispatch` bruto. Eles são internos e podem sofrer pequenas mudanças incompatíveis entre versões, então prefira o `state` e as `actions` recebidos pelo `NavigatorContent` quando forem suficientes. Se algo de que você precisa estiver ausente do `state`, das `actions` ou do `emitter` padrão, [abra uma issue no GitHub](https://github.com/expo/expo/issues).
 
-### Tab back history
+### Histórico de voltar entre abas
 
-> **info** `unstable_useReconcileTabHistory` is available in **SDK 58 and later**. It is unstable and may change in a future release.
+> **info** `unstable_useReconcileTabHistory` está disponível no **SDK 58 e versões posteriores**. Ela é instável e pode mudar em uma versão futura.
 
-A navigator that uses `TabRouter` stores the tab that Back goes to in the `history` of its navigation state. Call `unstable_useReconcileTabHistory` in `NavigatorContent` to save the back target in the navigation state, so code that reads the state sees it.
+Um navegador que usa `TabRouter` guarda, no `history` do seu estado de navegação, a aba para a qual o botão Voltar leva. Chame `unstable_useReconcileTabHistory` no `NavigatorContent` para salvar o destino do botão Voltar no estado de navegação, assim o código que lê o estado enxerga esse valor.
 
 ```tsx components/Tabs.tsx
 import { unstable_useReconcileTabHistory } from 'expo-router';
@@ -151,13 +151,13 @@ function TabsContent({ state, descriptors, actions }: TabsContentProps) {
 }
 ```
 
-## Integrate an existing navigator (library authors)
+## Integre um navegador existente (autores de bibliotecas)
 
-### The standard navigator API
+### A API de navegador padrão
 
-The `NavigatorContent` component shown above is a [standard navigator](https://github.com/react-navigation/standard-navigation). It implements a minimal, framework-agnostic contract defined by the [`standard-navigation`](https://www.npmjs.com/package/standard-navigation) package. The `state`, `descriptors`, `actions`, and `emitter` your content receives are exactly the [same API](#what-navigatorcontent-receives) as the in-app navigator above. The only difference is who creates the navigator.
+O componente `NavigatorContent` mostrado acima é um [navegador padrão](https://github.com/react-navigation/standard-navigation). Ele implementa um contrato mínimo e independente de framework, definido pelo pacote [`standard-navigation`](https://www.npmjs.com/package/standard-navigation). O `state`, os `descriptors`, as `actions` e o `emitter` que o seu conteúdo recebe são exatamente a [mesma API](#what-navigatorcontent-receives) do navegador do app mostrado acima. A única diferença é quem cria o navegador.
 
-`createStandardRouterNavigator` is a shortcut that calls `createStandardNavigator` (from `standard-navigation`) for you and integrates the result with Expo Router in one step. As a library author, call `createStandardNavigator` yourself and keep a reference to the navigator:
+`createStandardRouterNavigator` é um atalho que chama `createStandardNavigator` (de `standard-navigation`) por você e integra o resultado ao Expo Router em um único passo. Como autor de biblioteca, chame `createStandardNavigator` você mesmo e guarde uma referência ao navegador:
 
 ```tsx src/index.ts
 import { createStandardNavigator } from 'standard-navigation';
@@ -171,11 +171,11 @@ export const navigator = createStandardNavigator<
 >(TabsContent);
 ```
 
-Because `TabsContent` and `navigator` depend only on the standard contract, the same code runs on Expo Router, React Navigation, or any other host that implements it. You write the navigator once and ship a thin integration entry point per framework.
+Como `TabsContent` e `navigator` dependem apenas do contrato padrão, o mesmo código funciona no Expo Router, no React Navigation ou em qualquer outro host que implemente o contrato. Você escreve o navegador uma vez e publica um ponto de entrada de integração enxuto para cada framework.
 
-### Integrate with Expo Router
+### Integre com o Expo Router
 
-Wire your navigator into Expo Router with `integrateWithRouter`:
+Conecte o seu navegador ao Expo Router com `integrateWithRouter`:
 
 ```tsx src/expo-router.ts
 import { integrateWithRouter, TabRouter } from 'expo-router';
@@ -184,21 +184,21 @@ import { navigator } from './index';
 export const Tabs = integrateWithRouter(navigator, TabRouter);
 ```
 
-The returned component works exactly like the one from `createStandardRouterNavigator`, including the `.Screen` child and the same [options](#options).
+O componente retornado funciona exatamente como o de `createStandardRouterNavigator`, incluindo o filho `.Screen` e as mesmas [opções](#options).
 
-### Add props for a built-in navigator
+### Adicione props para um navegador integrado
 
-> **info** The helpers in this section are available in **SDK 58 and later**.
+> **info** Os helpers desta seção estão disponíveis no **SDK 58 e versões posteriores**.
 
-When your library wraps an Expo Router navigator, pass its `createProps` helper to `integrateWithRouter`. The helper adds the navigator-specific behavior that Expo Router expects.
+Quando a sua biblioteca encapsula um navegador do Expo Router, passe o helper `createProps` dele para `integrateWithRouter`. O helper adiciona o comportamento específico do navegador que o Expo Router espera.
 
-| Navigator        | Helper                   | Import from            | Router        |
+| Navegador        | Helper                   | Importe de             | Router        |
 | ---------------- | ------------------------ | ---------------------- | ------------- |
-| JavaScript stack | `createJSStackProps`     | `expo-router/js-stack` | `StackRouter` |
-| JavaScript tabs  | `createJSTabsProps`      | `expo-router/js-tabs`  | `TabRouter`   |
-| Native stack     | `createNativeStackProps` | `expo-router`          | `StackRouter` |
+| Stack em JavaScript | `createJSStackProps`     | `expo-router/js-stack` | `StackRouter` |
+| Abas em JavaScript  | `createJSTabsProps`      | `expo-router/js-tabs`  | `TabRouter`   |
+| Stack nativo     | `createNativeStackProps` | `expo-router`          | `StackRouter` |
 
-For example, integrate a JavaScript stack like this:
+Por exemplo, para integrar um stack em JavaScript, faça assim:
 
 ```tsx src/expo-router.ts
 import { StackRouter, integrateWithRouter } from 'expo-router';
@@ -210,11 +210,11 @@ export const Stack = integrateWithRouter(navigator, StackRouter, {
 });
 ```
 
-For a lower-level implementation, use `createBaseStackProps` or `createBaseTabProps` from `expo-router` and add the behavior your navigator needs.
+Para uma implementação de nível mais baixo, use `createBaseStackProps` ou `createBaseTabProps` do `expo-router` e adicione o comportamento que o seu navegador precisa.
 
-### Library entry points
+### Pontos de entrada da biblioteca
 
-Keep the navigator content and the standard navigator framework-agnostic, then expose one entry point per framework so consumers import the integration that matches their app:
+Mantenha o conteúdo do navegador e o navegador padrão independentes de framework e exponha um ponto de entrada por framework, para que quem usa a biblioteca importe a integração que corresponde ao seu app:
 
 <FileTree
   files={[
@@ -226,7 +226,7 @@ Keep the navigator content and the standard navigator framework-agnostic, then e
   ]}
 />
 
-Map each entry point to a [subpath export](https://nodejs.org/api/packages.html#subpath-exports) in your library's **package.json**, pointing at your build output:
+Mapeie cada ponto de entrada para um [subpath export](https://nodejs.org/api/packages.html#subpath-exports) no **package.json** da sua biblioteca, apontando para a saída do build:
 
 ```json package.json
 {
@@ -247,24 +247,24 @@ Map each entry point to a [subpath export](https://nodejs.org/api/packages.html#
 }
 ```
 
-Consumers then import the integration for their framework (for example, `import { Tabs } from 'my-tabs/expo-router'`) while you maintain the navigator logic in one place.
+Quem usa a biblioteca importa a integração do framework dele (por exemplo, `import { Tabs } from 'my-tabs/expo-router'`), enquanto você mantém a lógica do navegador em um único lugar.
 
 <BoxLink
-  title="React Navigation integration"
+  title="Integração com o React Navigation"
   href="https://reactnavigation.org/docs/standard-navigator/"
-  description="Learn how to integrate the same standard navigator with React Navigation."
+  description="Saiba como integrar o mesmo navegador padrão ao React Navigation."
   Icon={BookOpen02Icon}
 />
 
-## Customize router behavior
+## Personalize o comportamento do router
 
-> **info** `extendRouter` and `extendRouterActions` are available in **SDK 58 and later**.
+> **info** `extendRouter` e `extendRouterActions` estão disponíveis no **SDK 58 e versões posteriores**.
 
-Use `extendRouterActions` when you only need to handle navigation actions. Return a result to handle the action, `RouterActionHandling.Delegate` to let the base router handle it, or `RouterActionHandling.Unhandled` so the navigator ignores it.
+Use `extendRouterActions` quando você só precisar tratar ações de navegação. Retorne um resultado para tratar a ação, `RouterActionHandling.Delegate` para deixar o router base tratá-la, ou `RouterActionHandling.Unhandled` para que o navegador a ignore.
 
-Use `extendRouter` when you need to customize other router members, such as `actionCreators`, `getStateForRouteFocus`, or `normalizeState`. Members you do not return are inherited from the base router.
+Use `extendRouter` quando precisar personalizar outros membros do router, como `actionCreators`, `getStateForRouteFocus` ou `normalizeState`. Os membros que você não retornar são herdados do router base.
 
-The following example adds a `CLEAR` action and an action creator for it:
+O exemplo a seguir adiciona uma ação `CLEAR` e um action creator para ela:
 
 ```tsx src/router.ts
 import {
@@ -301,4 +301,6 @@ export const Router = extendRouter(RouterWithClearAction, ({ baseRouter }) => ({
 }));
 ```
 
-Both helpers provide `baseRouter`, `options`, and `nextKey`. Use `baseRouter` to call the base router and change its result, `options` to read values passed to the router factory, and `nextKey` when adding a route to the state. Use `isActionHandled` to check whether the base router handled an action.
+Os dois helpers fornecem `baseRouter`, `options` e `nextKey`. Use `baseRouter` para chamar o router base e alterar o resultado dele, `options` para ler valores passados à fábrica do router, e `nextKey` ao adicionar uma rota ao estado. Use `isActionHandled` para verificar se o router base tratou uma ação.
+
+{/* ia-translate: true */}

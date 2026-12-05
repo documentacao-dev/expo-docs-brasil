@@ -1,6 +1,6 @@
 ---
-title: Protected routes
-description: Learn how to make screens inaccessible to client-side navigation.
+title: Rotas protegidas
+description: Saiba como tornar telas inacessíveis à navegação no lado do cliente.
 hasVideoLink: true
 ---
 
@@ -9,13 +9,13 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
 <VideoBoxLink
   videoId="zHZjJDTTHJg"
-  title="Watch: Using protected routes"
-  description="Restrict screen access based on authentication state using protected routes in Expo Router."
+  title="Assista: usando rotas protegidas"
+  description="Restrinja o acesso às telas com base no estado de autenticação usando rotas protegidas no Expo Router."
 />
 
-## Overview
+## Visão geral \{#overview}
 
-Protected screens allow you to prevent users from accessing certain routes using client-side navigation. If a user tries to navigate to a protected screen, or if a screen becomes protected while it is active, they will be redirected to the anchor route (usually the index screen) or the first available screen in the stack.
+As telas protegidas permitem impedir que os usuários acessem determinadas rotas usando a navegação no lado do cliente. Se um usuário tentar navegar até uma tela protegida, ou se uma tela se tornar protegida enquanto estiver ativa, ele será redirecionado para a rota âncora (normalmente a tela index) ou para a primeira tela disponível na stack.
 
 <FileTree
   files={[
@@ -50,17 +50,17 @@ export function AppLayout() {
 }
 ```
 
-In this example, the `/private` route is inaccessible because the `guard` is false. When a user attempts to access `/private`, they are redirected to the anchor route, which is the **index** screen.
+Neste exemplo, a rota `/private` fica inacessível porque o `guard` é falso. Quando um usuário tenta acessar `/private`, ele é redirecionado para a rota âncora, que é a tela **index**.
 
-Additionally, if the user is on `/private/page` and the `guard` condition changes to **false**, they will be redirected automatically.
+Além disso, se o usuário estiver em `/private/page` e a condição do `guard` mudar para **false**, ele será redirecionado automaticamente.
 
-When a screen's **guard** is changed from **true** to **false**, all of its history entries will be removed from the navigation history.
+Quando o `guard` de uma tela muda de **true** para **false**, todas as entradas do histórico dela são removidas do histórico de navegação.
 
-## Multiple protected screens
+## Várias telas protegidas \{#multiple-protected-screens}
 
-In Expo Router, a screen can **only exist in one active route group at a time**.
+No Expo Router, uma tela **só pode existir em um grupo de rotas ativo por vez**.
 
-You should only declare a screen only once, in the most appropriate group or stack. If a screen's availability depends on logic, wrap it in a conditional group instead of duplicating the screen.
+Declare uma tela apenas uma vez, no grupo ou na stack mais adequada. Se a disponibilidade de uma tela depender de alguma lógica, envolva-a em um grupo condicional em vez de duplicar a tela.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -80,9 +80,9 @@ export function AppLayout() {
 }
 ```
 
-## Nesting protected screens
+## Aninhando telas protegidas \{#nesting-protected-screens}
 
-Protected screens can be nested to define hierarchical access control logic.
+Telas protegidas podem ser aninhadas para definir uma lógica hierárquica de controle de acesso.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -105,14 +105,14 @@ export function AppLayout() {
 }
 ```
 
-In this case:
+Nesse caso:
 
-- `/private` is only protected if the user is logged in and is an admin.
-- `/about` is protected to any logged-in user.
+- `/private` só é protegida se o usuário estiver logado e for admin.
+- `/about` é protegida para qualquer usuário logado.
 
-## Use the default redirect
+## Usar o redirecionamento padrão \{#use-the-default-redirect}
 
-If access is denied, the navigator redirects to its anchor route or the first available screen.
+Se o acesso for negado, o navigator redireciona para a sua rota âncora ou para a primeira tela disponível.
 
 <FileTree
   files={[
@@ -145,13 +145,13 @@ export function AppLayout() {
 }
 ```
 
-In this example, the **index** screen is protected and the `guard` is **false**, so the router redirects to the first available screen: **login**.
+Neste exemplo, a tela **index** está protegida e o `guard` é **false**, então o roteador redireciona para a primeira tela disponível: **login**.
 
-## Redirect to a specific route
+## Redirecionar para uma rota específica \{#redirect-to-a-specific-route}
 
-> **info** Available in **SDK 58 and later**.
+> **info** Disponível no **SDK 58 e superior**.
 
-Use the `redirectTo` prop when a protected route should redirect to a specific route. It accepts the same string or object href as [`Link`](/router/basics/navigation/#links-and-buttons).
+Use a prop `redirectTo` quando uma rota protegida precisar redirecionar para uma rota específica. Ela aceita o mesmo href, em string ou em objeto, usado pelo [`Link`](/router/basics/navigation/#links-and-buttons).
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -171,7 +171,7 @@ export function AppLayout() {
 }
 ```
 
-When protected screens are nested, the outermost guard that fails decides the redirect. If that guard has no `redirectTo`, the router uses the [default redirect](#use-the-default-redirect), even if an inner guard has a `redirectTo`.
+Quando telas protegidas estão aninhadas, o guard mais externo que falha decide o redirecionamento. Se esse guard não tiver `redirectTo`, o roteador usa o [redirecionamento padrão](#use-the-default-redirect), mesmo que um guard interno tenha `redirectTo`.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -195,11 +195,11 @@ export default function AppLayout() {
 }
 ```
 
-In this example, both guards fail, so the router redirects **premium** to **login**. If you set `isLoggedIn` to `true`, only the inner guard fails, so the router redirects to **upgrade**. If you remove `redirectTo` from the outer `Stack.Protected` and both guards fail, the router uses the default redirect and ignores `/upgrade`.
+Neste exemplo, os dois guards falham, então o roteador redireciona **premium** para **login**. Se você definir `isLoggedIn` como `true`, apenas o guard interno falha, e o roteador redireciona para **upgrade**. Se você remover `redirectTo` do `Stack.Protected` externo e os dois guards falharem, o roteador usa o redirecionamento padrão e ignora `/upgrade`.
 
-## Tabs and Drawer
+## Tabs e Drawer \{#tabs-and-drawer}
 
-Protected routes are also available for [Tabs](/router/advanced/tabs/) and [Drawer](/router/advanced/drawer/) navigators.
+Rotas protegidas também estão disponíveis para os navigators de [Tabs](/router/advanced/tabs/) e [Drawer](/router/advanced/drawer/).
 
 ```tsx src/app/_layout.tsx
 import { Tabs } from 'expo-router/js-tabs';
@@ -223,12 +223,14 @@ export default function TabLayout() {
 }
 ```
 
-## Custom navigators
+## Navigators customizados \{#custom-navigators}
 
-> **info** The stable custom navigator APIs are available in **SDK 58 and later**.
+> **info** As APIs estáveis de navigators customizados estão disponíveis no **SDK 58 e superior**.
 
-Navigators created with `createStandardRouterNavigator` or `integrateWithRouter` include a `.Protected` child. See [Custom navigators](/router/advanced/custom-navigators/) to create or integrate one.
+Navigators criados com `createStandardRouterNavigator` ou `integrateWithRouter` incluem um filho `.Protected`. Veja [Navigators customizados](/router/advanced/custom-navigators/) para criar ou integrar um.
 
-## Static rendering considerations
+## Considerações sobre renderização estática \{#static-rendering-considerations}
 
-Protected screens are evaluated on the client side only. During static site generation, no HTML files are created for protected routes. However, if users know the URLs of these routes, they can still request the corresponding HTML or JavaScript files directly. Protected screens are not a replacement for server-side authentication or access control.
+As telas protegidas são avaliadas somente no lado do cliente. Durante a geração de site estático, nenhum arquivo HTML é criado para as rotas protegidas. No entanto, se os usuários souberem as URLs dessas rotas, ainda poderão solicitar diretamente os arquivos HTML ou JavaScript correspondentes. As telas protegidas não substituem a autenticação nem o controle de acesso no servidor.
+
+{/* ia-translate: true */}

@@ -1,13 +1,13 @@
 ---
-title: Configure navigation transitions
-description: Learn how to use React transitions for navigation in Expo Router.
+title: Configure transições de navegação
+description: Aprenda a usar transições do React para navegação no Expo Router.
 ---
 
-> **important** This is an [experimental](/more/release-statuses/#experimental) feature available in **Expo SDK 58** and later.
+> **important** Este é um recurso [experimental](/more/release-statuses/#experimental) disponível no **Expo SDK 58** e versões posteriores.
 
-Expo Router can process navigation inside a [React transition](https://react.dev/reference/react/startTransition). A transition keeps the current screen visible while the next screen suspends.
+O Expo Router pode processar a navegação dentro de uma [transição do React](https://react.dev/reference/react/startTransition). Uma transição mantém a tela atual visível enquanto a próxima tela fica suspensa.
 
-Set the transition mode before the root layout renders:
+Defina o modo de transição antes de o layout raiz ser renderizado:
 
 ```tsx src/app/_layout.tsx
 import { router, Stack } from 'expo-router';
@@ -19,28 +19,28 @@ export default function RootLayout() {
 }
 ```
 
-## Choose a transition mode
+## Escolha um modo de transição
 
-Use these modes to configure when Expo Router starts transitions:
+Use estes modos para configurar quando o Expo Router inicia as transições:
 
-| Mode           | Behavior                                                            |
-| -------------- | ------------------------------------------------------------------- |
-| `preload-only` | Uses transitions for preloading. This is the default.               |
-| `always`       | Uses transitions for all queued navigation operations.              |
-| `never`        | Never uses transitions. Individual operations cannot override this. |
+| Modo           | Comportamento                                                                 |
+| -------------- | ----------------------------------------------------------------------------- |
+| `preload-only` | Usa transições para pré-carregamento. Este é o padrão.                        |
+| `always`       | Usa transições para todas as operações de navegação na fila.                  |
+| `never`        | Nunca usa transições. Operações individuais não podem sobrescrever isso.      |
 
-Use `inTransition` to override the mode for an individual operation. The `never` mode cannot be overridden.
+Use `inTransition` para sobrescrever o modo em uma operação individual. O modo `never` não pode ser sobrescrito.
 
 ```tsx
 router.push('/details', { inTransition: true });
 router.back({ inTransition: false });
 ```
 
-> **info** When Expo Router batches operations, every operation must allow transitions for the batch to use one.
+> **info** Quando o Expo Router agrupa operações, todas as operações precisam permitir transições para que o grupo use uma.
 
-## Show pending navigation
+## Mostre a navegação pendente
 
-Use `unstable_useIsNavigating()` to check whether navigation is queued or pending:
+Use `unstable_useIsNavigating()` para verificar se a navegação está na fila ou pendente:
 
 ```tsx
 import { unstable_useIsNavigating } from 'expo-router';
@@ -53,4 +53,6 @@ export function NavigationProgress() {
 }
 ```
 
-The hook does not report synchronous navigation or native back gestures. See the [Expo Router API reference](/versions/latest/sdk/router/) for the complete API.
+O hook não informa navegações síncronas nem gestos nativos de voltar. Veja a [referência da API do Expo Router](/versions/latest/sdk/router/) para a API completa.
+
+{/* ia-translate: true */}

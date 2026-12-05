@@ -1,7 +1,7 @@
 ---
-title: Custom tab layouts
-description: Learn how to use headless tab components to create custom tab layouts in Expo Router.
-sidebar_title: Custom tabs
+title: Layouts de abas personalizados
+description: Aprenda a usar componentes de abas sem estilo (headless) para criar layouts de abas personalizados no Expo Router.
+sidebar_title: Abas personalizadas
 ---
 
 import { RouterLogo } from '@expo/styleguide';
@@ -12,38 +12,38 @@ import { FAQ } from '~/ui/components/FAQ';
 import { FileTree } from '~/ui/components/FileTree';
 import { DiffBlock } from '~/ui/components/Snippet';
 
-> **important** This is an [experimental](/more/release-statuses/#experimental) feature.
+> **important** Este é um recurso [experimental](/more/release-statuses/#experimental).
 
-Expo Router offers a set of components to create custom tab layouts via the submodule [`expo-router/ui`](/versions/latest/sdk/router/ui/). Unlike the React Navigation styled `Tabs`, these components are unstyled and flexible. They are designed to allow you build complex UI patterns from scratch in your project.
+O Expo Router oferece um conjunto de componentes para criar layouts de abas personalizados pelo submódulo [`expo-router/ui`](/versions/latest/sdk/router/ui/). Diferente das `Tabs` estilizadas do React Navigation, esses componentes não têm estilo e são flexíveis. Eles foram projetados para você criar padrões de interface complexos do zero no seu projeto.
 
-For other tab layouts see:
+Para outros layouts de abas, veja:
 
 <BoxLink
-  title="Native tabs"
+  title="Abas nativas"
   href="/router/advanced/native-tabs/"
-  description="See native tabs if you want to achieve a native look and feel for your tab bar."
+  description="Veja abas nativas se você quer uma aparência e uma sensação nativas para a sua barra de abas."
   Icon={RouterLogo}
 />
 
 <BoxLink
-  title="JavaScript tabs"
+  title="Abas em JavaScript"
   href="/router/advanced/tabs/"
-  description="See JavaScript tabs if you already use React Navigation's tabs."
+  description="Veja abas em JavaScript se você já usa as abas do React Navigation."
   Icon={RouterLogo}
 />
 
-## Anatomy of custom Tabs components
+## Anatomia dos componentes Tabs personalizados
 
-There are four components offered by `expo-router/ui` to create custom tab layouts:
+São quatro os componentes oferecidos por `expo-router/ui` para criar layouts de abas personalizados:
 
-| Component    | Description                                                                                                                     |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| `Tabs`       | Wrapper component which contains the `<View>` for the tabs.                                                                     |
-| `TabList`    | The containing `<View>` for the list of `TabTrigger` components.                                                                |
-| `TabTrigger` | A trigger component to switch to the specified tab. It is used to define the route using `href` prop and a `name` for each tab. |
-| `TabSlot`    | A slot to render the currently selected tab.                                                                                    |
+| Componente   | Descrição                                                                                                                         |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `Tabs`       | Componente wrapper que contém a `<View>` das abas.                                                                                |
+| `TabList`    | A `<View>` que contém a lista de componentes `TabTrigger`.                                                                        |
+| `TabTrigger` | Um componente gatilho para trocar para a aba especificada. Ele é usado para definir a rota pela prop `href` e um `name` para cada aba. |
+| `TabSlot`    | Um slot para renderizar a aba selecionada no momento.                                                                             |
 
-A bare minimum structure of a custom tab layout would consist of a `TabList` (containing `TabTrigger` components for each tab) and a `TabSlot`, all within the `Tabs` component, as shown here:
+A estrutura mínima de um layout de abas personalizado consiste em um `TabList` (com componentes `TabTrigger` para cada aba) e um `TabSlot`, todos dentro do componente `Tabs`, como mostrado aqui:
 
 ```tsx src/app/(tabs)/_layout.tsx|collapseHeight=440
 import { Tabs, TabList, TabTrigger, TabSlot } from 'expo-router/ui';
@@ -67,29 +67,29 @@ export default function Layout() {
 }
 ```
 
-## Creating routes
+## Criando rotas
 
-The `TabList` contains all the routes available within the tab navigator. It must be an immediate child of `Tabs`. Each route is defined by a `TabTrigger` within the `TabList`. A `TabTrigger` within a `TabList` must include a `name` and a `href` prop.
+O `TabList` contém todas as rotas disponíveis dentro do navegador de abas. Ele deve ser um filho imediato de `Tabs`. Cada rota é definida por um `TabTrigger` dentro do `TabList`. Um `TabTrigger` dentro de um `TabList` deve incluir as props `name` e `href`.
 
-Typically, the `TabList` defines both the available tab routes and the appearance of the tabs, with the children of each `TabTrigger` defining the appearance of each tab button.
+Normalmente, o `TabList` define tanto as rotas de abas disponíveis quanto a aparência das abas, e os filhos de cada `TabTrigger` definem a aparência de cada botão de aba.
 
-> **Note:** A `name` can be any `string`. This is a user-defined name for the Tab.
+> **Note:** Um `name` pode ser qualquer `string`. É um nome definido pelo usuário para a aba.
 
-### Dynamic routes
+### Rotas dinâmicas
 
-Dynamic routes are allowed and can be provided with values via the `href`.
+Rotas dinâmicas são permitidas e podem receber valores pelo `href`.
 
 <FileTree files={['_layout.tsx', ['[slug].tsx']]} />
 
-The trigger `<TabTrigger name="dynamic page" href="/hello-world" />` will create a tab for **[slug].tsx** with the params `{ slug: 'hello-world' }`. This setup can be useful for displaying an arbitrary number of tabs in the tab bar, based on end-user data, such as showing a separate tab for each user profile in an app.
+O gatilho `<TabTrigger name="dynamic page" href="/hello-world" />` vai criar uma aba para **[slug].tsx** com os parâmetros `{ slug: 'hello-world' }`. Essa configuração pode ser útil para exibir um número arbitrário de abas na barra de abas, com base em dados do usuário final, como mostrar uma aba separada para cada perfil de usuário em um app.
 
-### Ambiguous routes
+### Rotas ambíguas
 
 <FileTree files={['_layout.tsx', ['(one,two)/route.tsx', 'A route within a shared group']]} />
 
-The `href` values provided to `TabTrigger` must always point to a single route. In the above example of a shared route, href `/route` is not allowed, as it could refer to either `/(one)/route` or `/(two)/route`. However, specifying the route group within the href would work (for example,`href="/(one)/route"`).
+Os valores de `href` fornecidos ao `TabTrigger` devem sempre apontar para uma única rota. No exemplo acima de rota compartilhada, o href `/route` não é permitido, pois poderia se referir a `/(one)/route` ou a `/(two)/route`. No entanto, especificar o grupo de rotas dentro do href funciona (por exemplo, `href="/(one)/route"`).
 
-### Nested routes
+### Rotas aninhadas
 
 <FileTree
   files={[
@@ -100,11 +100,11 @@ The `href` values provided to `TabTrigger` must always point to a single route. 
   ]}
 />
 
-A `TabTrigger` can link to a deeply nested route. `<TabTrigger name="route" href="/route" />` will show the **(stack-one)/(stack-two)/route.tsx** route. This tab will be controlled by that route's parent navigator (that is, the navigator within **stack-two_layout.tsx**). This navigation is similar to a deep link.
+Um `TabTrigger` pode apontar para uma rota profundamente aninhada. `<TabTrigger name="route" href="/route" />` vai mostrar a rota **(stack-one)/(stack-two)/route.tsx**. Essa aba será controlada pelo navegador pai dessa rota (ou seja, o navegador dentro de **stack-two_layout.tsx**). Essa navegação é semelhante a um deep link.
 
-## Rendering routes
+## Renderizando rotas
 
-The `TabSlot` component renders the current route. `TabSlot` can be nested inside other components within `Tabs` but cannot be within the `TabList`.
+O componente `TabSlot` renderiza a rota atual. O `TabSlot` pode ser aninhado dentro de outros componentes dentro de `Tabs`, mas não pode estar dentro do `TabList`.
 
 ```tsx src/app/_layout.tsx
 <Tabs>
@@ -124,33 +124,33 @@ The `TabSlot` component renders the current route. `TabSlot` can be nested insid
 </Tabs>
 ```
 
-## Switching tabs
+## Trocando de aba
 
-Tabs can be switched via a `Link` or using the imperative APIs. However, these APIs will always perform a navigation action (they will switch tabs and might change the URL). To switch tabs without performing any navigation, you should use a `TabTrigger`. A `TabTrigger` is an unstyled `<View>` that will switch tabs when pressed, much like how text and components can be wrapped in `Link` to make them pressable navigation elements.
+As abas podem ser trocadas por um `Link` ou pelas APIs imperativas. No entanto, essas APIs sempre executam uma ação de navegação (elas trocam de aba e podem mudar a URL). Para trocar de aba sem realizar nenhuma navegação, use um `TabTrigger`. Um `TabTrigger` é uma `<View>` sem estilo que troca de aba quando pressionada, assim como texto e componentes podem ser envolvidos por um `Link` para se tornarem elementos de navegação pressionáveis.
 
-### Resetting navigation
+### Redefinindo a navegação
 
-The `reset` prop from `TabTrigger` can be used to control when a tab resets its navigation state. The options are `always`, `onLongPress` and `never`. This is particularly useful for a stack navigator nested inside a tab. For example, `<TabTrigger name="home" reset="always" />` will return the user to the index route inside a tab's nested stack navigator.
+A prop `reset` do `TabTrigger` pode ser usada para controlar quando uma aba redefine o estado de navegação. As opções são `always`, `onLongPress` e `never`. Isso é especialmente útil para um stack navigator aninhado dentro de uma aba. Por exemplo, `<TabTrigger name="home" reset="always" />` vai levar o usuário de volta à rota index dentro do stack aninhado da aba.
 
 ## TabTrigger
 
-The `TabTrigger` is used to switch tabs, but also has a dual role of defining what routes are available as a tab.
+O `TabTrigger` é usado para trocar de aba, mas também tem o papel duplo de definir quais rotas estão disponíveis como aba.
 
-### Within TabList
+### Dentro do TabList
 
-When a `TabTrigger` is used as a child of `TabList`, that defines what routes are available within the tab navigator. These `TabTrigger` need to include both the `name` and `href` props, as they define the URL for that tab and a custom name that can be used to refer to the tab. If the `TabTrigger` components also contain text or other components as children, then those will also render as the tab buttons. However, you can define the `TabTrigger`'s within the `TabList` without any UI, and they can then be invoked by `TabTrigger`'s outside of the `TabList`.
+Quando um `TabTrigger` é usado como filho de `TabList`, ele define quais rotas estão disponíveis dentro do navegador de abas. Esses `TabTrigger` precisam incluir as props `name` e `href`, pois definem a URL da aba e um nome personalizado que pode ser usado para se referir a ela. Se os `TabTrigger` também contiverem texto ou outros componentes como filhos, eles serão renderizados como botões de aba. Porém, você pode definir os `TabTrigger` dentro do `TabList` sem nenhuma interface, e eles podem ser invocados por `TabTrigger`s fora do `TabList`.
 
-### Outside TabList
+### Fora do TabList
 
-An additional `TabTrigger` can be defined outside of a `TabList`, allowing you to perform the same action as the `TabTrigger` that is defined in the `TabList`. In this case, the `TabTrigger` will not have an `href` prop. Rather, it will perform the same action as the primary `TabTrigger` with the same `name` prop. This allows you to create components that can switch tabs and be agnostic to your current navigation state. Note that all `TabTrigger`'s need to at least be descendants of the `Tabs` component, or else they will be considered to be outside the tab navigator and unable to invoke it.
+Um `TabTrigger` adicional pode ser definido fora de um `TabList`, permitindo executar a mesma ação do `TabTrigger` definido no `TabList`. Nesse caso, o `TabTrigger` não terá a prop `href`. Em vez disso, ele executará a mesma ação do `TabTrigger` principal com a mesma prop `name`. Isso permite criar componentes que trocam de aba e que são independentes do seu estado de navegação atual. Observe que todos os `TabTrigger` precisam ser, no mínimo, descendentes do componente `Tabs`; caso contrário, serão considerados fora do navegador de abas e não poderão invocá-lo.
 
-## Customizing appearance
+## Personalizando a aparência
 
-All components are rendered unstyled as a `<View>`, except `TabTrigger` which renders as a `<Pressable>`. This allows you to provide a custom `style` prop to customize their appearance. Styling `TabList` is similar to customizing the tab bar in React Navigation, while styling `TabTrigger` affects the appearance of tab buttons.
+Todos os componentes são renderizados sem estilo como `<View>`, exceto `TabTrigger`, que é renderizado como `<Pressable>`. Isso permite passar uma prop `style` personalizada para alterar a aparência deles. Estilizar o `TabList` é semelhante a personalizar a barra de abas no React Navigation, enquanto estilizar o `TabTrigger` afeta a aparência dos botões de aba.
 
-`TabList` pads its content by the left and right safe area insets it overlaps, such as the rail on iPhone Duo, and leaves top and bottom insets to you. With `asChild`, your component handles the safe area.
+O `TabList` aplica padding ao conteúdo pelas áreas seguras esquerda e direita que ele sobrepõe, como a faixa do iPhone Duo, e deixa as áreas seguras superior e inferior para você. Com `asChild`, o seu componente é responsável pela área segura.
 
-If you need to change the structure of a component, you can override its underlying component by using the `asChild` props. The component then acts as a slot, and will forward its props to its immediate child.
+Se você precisar mudar a estrutura de um componente, pode sobrescrever o componente subjacente usando a prop `asChild`. O componente então atua como um slot e repassa as props dele para o seu filho imediato.
 
 ```tsx Custom TabList
 <Tabs>
@@ -184,9 +184,9 @@ If you need to change the structure of a component, you can override its underly
 </Tabs>
 ```
 
-### Multiple tab bars
+### Múltiplas barras de abas
 
-The `TabList` is both the configuration and default appearance of the `Tabs`, but it is not the only way to render a tab bar. By hiding the `TabList`, you can construct custom tab bars using `TabTrigger`.
+O `TabList` é tanto a configuração quanto a aparência padrão do `Tabs`, mas não é a única forma de renderizar uma barra de abas. Ocultando o `TabList`, você pode construir barras de abas personalizadas usando `TabTrigger`.
 
 {/* prettier-ignore */}
 ```tsx Multiple tab bars example
@@ -218,7 +218,7 @@ The `TabList` is both the configuration and default appearance of the `Tabs`, bu
 </Tabs>
 ```
 
-`TabTrigger` will forward an `isFocused` prop, so you can create a separate tab button component that reacts to focused status.
+O `TabTrigger` repassa uma prop `isFocused`, então você pode criar um componente de botão de aba separado que reage ao status de foco.
 
 ```tsx tab-button.tsx
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -255,9 +255,9 @@ export function TabButton({ icon, children, isFocused, ...props }: TabButtonProp
 }
 ```
 
-<Collapsible summary="Expo SDK 52 / React 18 and earlier">
+<Collapsible summary="Expo SDK 52 / React 18 e anteriores">
 
-In Expo SDK 52 and earlier (React 18), use the legacy `forwardRef` function to access the `ref` handle.
+No Expo SDK 52 e anteriores (React 18), use a função legada `forwardRef` para acessar o handle de `ref`.
 
 <DiffBlock source="/static/diffs/router/custom-tabs/forward-ref-tab-button.diff" />
 
@@ -265,21 +265,21 @@ In Expo SDK 52 and earlier (React 18), use the legacy `forwardRef` function to a
 
 ### Hooks
 
-All components also have a hook version giving you control over the render tree. See the [Router UI Reference](/versions/latest/sdk/router/ui/) for a full list of the hooks available.
+Todos os componentes também têm uma versão em hook, que dá controle sobre a árvore de renderização. Veja a [referência de UI do Router](/versions/latest/sdk/router/ui/) para a lista completa dos hooks disponíveis.
 
-Using hooks is considered advanced usage of this library. For most use-cases, using the components with `asChild` should give you enough control over the render tree.
+Usar hooks é considerado um uso avançado desta biblioteca. Na maioria dos casos, usar os componentes com `asChild` deve dar controle suficiente sobre a árvore de renderização.
 
-If you are developing a custom `<TabTrigger />`, you may also need to develop a custom `<TabList />` as `<TabList />` uses the [`useTabsWithChildren()`](/versions/latest/sdk/router/ui/#usetabswithchildrenoptions) which requires using the exported `<TabTrigger />` component.
+Se você estiver desenvolvendo um `<TabTrigger />` personalizado, também pode precisar desenvolver um `<TabList />` personalizado, pois o `<TabList />` usa o [`useTabsWithChildren()`](/versions/latest/sdk/router/ui/#usetabswithchildrenoptions), que exige o uso do componente `<TabTrigger />` exportado.
 
-### Customizing how tab screens are rendered
+### Personalizando como as telas de abas são renderizadas
 
-The `TabSlot` accepts a `renderFn` property. This function can be used to override how your screen is rendered, allowing you to implement advanced functionality such as animations or persisting/unmounting screens. See the [Router UI Reference](/versions/latest/sdk/router/ui/) for more information.
+O `TabSlot` aceita a propriedade `renderFn`. Essa função pode ser usada para sobrescrever como a sua tela é renderizada, permitindo implementar funcionalidades avançadas, como animações ou a persistência e a desmontagem de telas. Veja a [referência de UI do Router](/versions/latest/sdk/router/ui/) para mais informações.
 
-## Common questions
+## Perguntas frequentes
 
 <FAQ>
 
-<Collapsible summary="How do I create multiple tabs for the same route?">
+<Collapsible summary="Como criar várias abas para a mesma rota?">
 
 <FileTree
   files={[
@@ -288,23 +288,23 @@ The `TabSlot` accepts a `renderFn` property. This function can be used to overri
   ]}
 />
 
-You should add the route to a shared group and create a separate `TabTrigger` for each group `group`.
+Você deve adicionar a rota a um grupo compartilhado e criar um `TabTrigger` separado para cada grupo.
 
 </Collapsible>
 
-<Collapsible summary="How do I hide a tab?">
+<Collapsible summary="Como ocultar uma aba?">
 
-Not rendering the `TabTrigger` will remove that tab (and its navigation state) from your app.
-
-</Collapsible>
-
-<Collapsible summary="How do I create animated tabs?">
-
-You can provide a custom renderer to `TabSlot` to customize how it renders a screen. You can use this to detect when screen is focused and animate appropriately.
+Não renderizar o `TabTrigger` remove essa aba (e o estado de navegação dela) do seu app.
 
 </Collapsible>
 
-<Collapsible summary="Can I use relative hrefs?">
+<Collapsible summary="Como criar abas animadas?">
+
+Você pode fornecer um renderizador personalizado ao `TabSlot` para personalizar como ele renderiza uma tela. Use isso para detectar quando a tela está em foco e animá-la adequadamente.
+
+</Collapsible>
+
+<Collapsible summary="Posso usar hrefs relativos?">
 
 <FileTree
   files={[
@@ -314,8 +314,10 @@ You can provide a custom renderer to `TabSlot` to customize how it renders a scr
   ]}
 />
 
-A `TabTrigger` with a relative href is relative to the local path name `Tabs` was rendered on. This is different from normal relative hrefs which are relative to the current displayed route. For example, the `<TabTrigger href="./profile" />` will resolve to `/directory/profile`, even when the `/directory/page` route is showing. Expo recommends against using relative hrefs.
+Um `TabTrigger` com href relativo é relativo ao caminho local em que o `Tabs` foi renderizado. Isso é diferente dos hrefs relativos comuns, que são relativos à rota exibida no momento. Por exemplo, `<TabTrigger href="./profile" />` vai resolver para `/directory/profile`, mesmo quando a rota `/directory/page` está sendo exibida. A Expo recomenda não usar hrefs relativos.
 
 </Collapsible>
 
 </FAQ>
+
+{/* ia-translate: true */}

@@ -1,30 +1,30 @@
 ---
 title: Drawer
-description: Learn how to use the Drawer layout in Expo Router.
+description: Saiba como usar o layout Drawer no Expo Router.
 ---
 
 import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 import { Terminal } from '~/ui/components/Snippet';
 import { Tabs, Tab } from '~/ui/components/Tabs';
 
-A navigation drawer is a common pattern in mobile apps, it allows users to swipe open a menu from a side of their screen to expose navigation options. This menu is also typically toggleable through a button in the app's header.
+Um drawer de navegação é um padrão comum em apps mobile. Ele permite que o usuário deslize um menu a partir de uma das laterais da tela para acessar as opções de navegação. Esse menu também costuma poder ser aberto e fechado por um botão no header do app.
 
 <ContentSpotlight
-  alt="A video showing drawer navigation in action."
+  alt="Um vídeo mostrando a navegação por drawer em funcionamento."
   file="expo-router/drawer.mp4"
 />
 
-## Installation
+## Instalação \{#installation}
 
-In **SDK 56 and later**, the drawer navigator is bundled in `expo-router` and uses [`react-native-drawer-layout`](https://www.npmjs.com/package/react-native-drawer-layout) under the hood.
+No **SDK 56 e superior**, o navigator de drawer vem incluído no `expo-router` e usa o [`react-native-drawer-layout`](https://www.npmjs.com/package/react-native-drawer-layout) por baixo dos panos.
 
-On Android and iOS, the drawer requires `react-native-reanimated` and `react-native-worklets` to drive its animations. On web, animation is handled by CSS.
+No Android e no iOS, o drawer precisa de `react-native-reanimated` e `react-native-worklets` para controlar as suas animações. Na web, as animações são feitas com CSS.
 
 <Tabs>
 
-<Tab label="SDK 56 and later">
+<Tab label="SDK 56 e superior">
 
-To use the drawer navigator, install these dependencies if you do not have them already:
+Para usar o navigator de drawer, instale estas dependências caso ainda não as tenha:
 
 <Terminal
   cmd={{
@@ -45,9 +45,9 @@ To use the drawer navigator, install these dependencies if you do not have them 
 
 </Tab>
 
-<Tab label="SDK 54 and 55">
+<Tab label="SDK 54 e 55">
 
-To use [drawer navigator](https://reactnavigation.org/docs/drawer-navigator), install these dependencies if you do not have them already:
+Para usar o [navigator de drawer](https://reactnavigation.org/docs/drawer-navigator), instale estas dependências caso ainda não as tenha:
 
 <Terminal
   cmd={{
@@ -68,9 +68,9 @@ To use [drawer navigator](https://reactnavigation.org/docs/drawer-navigator), in
 
 </Tab>
 
-<Tab label="SDK 53 and earlier">
+<Tab label="SDK 53 e anteriores">
 
-To use [drawer navigator](https://reactnavigation.org/docs/drawer-navigator), install these dependencies if you do not have them already:
+Para usar o [navigator de drawer](https://reactnavigation.org/docs/drawer-navigator), instale estas dependências caso ainda não as tenha:
 
 <Terminal
   cmd={{
@@ -93,9 +93,9 @@ To use [drawer navigator](https://reactnavigation.org/docs/drawer-navigator), in
 
 </Tabs>
 
-## Usage
+## Uso \{#usage}
 
-Now you can use the `Drawer` layout to create a drawer navigator.
+Agora você pode usar o layout `Drawer` para criar um navigator de drawer.
 
 ```tsx src/app/_layout.tsx
 import { Drawer } from 'expo-router/drawer';
@@ -105,7 +105,7 @@ export default function Layout() {
 }
 ```
 
-To edit the drawer navigation menu labels, titles and screen options specific screens are required as follows:
+Para editar os rótulos, os títulos e as opções de tela do menu de navegação do drawer, é necessário declarar telas específicas da seguinte forma:
 
 ```tsx src/app/_layout.tsx
 import { Drawer } from 'expo-router/drawer';
@@ -131,3 +131,5 @@ export default function Layout() {
   );
 }
 ```
+
+{/* ia-translate: true */}

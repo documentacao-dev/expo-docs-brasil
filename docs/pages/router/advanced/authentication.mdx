@@ -1,11 +1,11 @@
 ---
-title: Authentication in Expo Router
-sidebar_title: Authentication
-description: How to implement authentication and protect routes with Expo Router.
+title: Autenticação no Expo Router
+sidebar_title: Autenticação
+description: Como implementar autenticação e proteger rotas com o Expo Router.
 hasVideoLink: true
 ---
 
-> **info** For the previous version of this guide (SDK 52 and earlier), see [Authentication (redirects)](/router/advanced/authentication-rewrites/).
+> **info** Para a versão anterior deste guia (SDK 52 e anteriores), veja [Autenticação (redirecionamentos)](/router/advanced/authentication-rewrites/).
 
 import { Lock01Icon } from '@expo/styleguide-icons/outline/Lock01Icon';
 import { LockUnlocked01Icon } from '@expo/styleguide-icons/outline/LockUnlocked01Icon';
@@ -15,11 +15,11 @@ import { FileTree } from '~/ui/components/FileTree';
 import { Step } from '~/ui/components/Step';
 import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
-With Expo Router, all routes are always defined and accessible. You can use runtime logic to redirect users away from specific screens depending on whether they are authenticated. There are two different techniques for authenticating users within routes. This guide provides an example that demonstrates the functionality of standard native apps.
+Com o Expo Router, todas as rotas estão sempre definidas e acessíveis. Você pode usar lógica em tempo de execução para redirecionar usuários para longe de telas específicas, dependendo de estarem autenticados ou não. Existem duas técnicas diferentes para autenticar usuários dentro das rotas. Este guia traz um exemplo que demonstra o funcionamento em apps nativos padrão.
 
-## Using Protected Routes
+## Usando rotas protegidas \{#using-protected-routes}
 
-[Protected routes](/router/advanced/protected/) allow you to prevent users from accessing certain routes using client-side navigation. If a user tries to navigate to a protected screen, or if a screen becomes protected while it is active, they will be redirected to the anchor route (usually the index screen) or the first available screen in the stack. Consider the following project structure that has a `/sign-in` route that is always accessible and a `(app)` group that requires authentication:
+[Rotas protegidas](/router/advanced/protected/) permitem impedir que os usuários acessem certas rotas usando navegação no cliente. Se um usuário tentar navegar até uma tela protegida, ou se uma tela se tornar protegida enquanto estiver ativa, ele será redirecionado para a rota âncora (geralmente a tela index) ou para a primeira tela disponível na pilha. Considere a seguinte estrutura de projeto, que tem uma rota `/sign-in` sempre acessível e um grupo `(app)` que exige autenticação:
 
 <FileTree
   files={[
@@ -42,11 +42,11 @@ With Expo Router, all routes are always defined and accessible. You can use runt
 
 <Step label="1">
 
-To follow the above example, set up a [React Context provider](https://react.dev/reference/react/createContext) that can expose an authentication session to the entire app. You can implement your custom authentication session provider or use the one from the **Example authentication context** below.
+Para seguir o exemplo acima, configure um [provider de React Context](https://react.dev/reference/react/createContext) que possa expor uma sessão de autenticação para o app inteiro. Você pode implementar seu próprio provider de sessão de autenticação ou usar o que está em **Exemplo de contexto de autenticação**, abaixo.
 
-<Collapsible summary="Example authentication context">
+<Collapsible summary="Exemplo de contexto de autenticação">
 
-This provider uses a mock implementation. You can replace it with your own [authentication provider](/guides/authentication/).
+Este provider usa uma implementação fictícia (mock). Você pode substituí-la pelo seu próprio [provider de autenticação](/guides/authentication/).
 
 ```tsx src/ctx.tsx
 import { use, createContext, type PropsWithChildren } from 'react';
@@ -92,7 +92,7 @@ export function SessionProvider({ children }: PropsWithChildren) {
 }
 ```
 
-The following code snippet is a basic hook that persists tokens securely on native with [`expo-secure-store`](/versions/latest/sdk/securestore) and in local storage on web.
+O trecho de código a seguir é um hook básico que persiste tokens de forma segura no nativo com [`expo-secure-store`](/versions/latest/sdk/securestore) e no local storage na web.
 
 {/* prettier-ignore */}
 ```tsx src/useStorageState.ts
@@ -171,7 +171,7 @@ export function useStorageState(key: string): UseStateHook<string> {
 
 <Step label="2">
 
-Create a **SplashScreenController** to manage the splash screen. Authentication loading is asynchronous, so keep the splash screen visible until authentication loads.
+Crie um **SplashScreenController** para gerenciar a splash screen. O carregamento da autenticação é assíncrono, então mantenha a splash screen visível até que a autenticação seja carregada.
 
 ```tsx src/splash.tsx
 import { SplashScreen } from 'expo-router';
@@ -194,7 +194,7 @@ export function SplashScreenController() {
 
 <Step label="3">
 
-Add the `SessionProvider` to your root layout. This gives your entire app access to the authentication context. Ensure the `SplashScreenController` is inside the `SessionProvider`.
+Adicione o `SessionProvider` ao seu layout raiz. Isso dá a todo o app acesso ao contexto de autenticação. Garanta que o `SplashScreenController` esteja dentro do `SessionProvider`.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -222,7 +222,7 @@ function RootNavigator() {
 
 <Step label="4">
 
-Create the `/sign-in` screen. This screen toggles authentication using `signIn()`. Since this screen is outside the `(app)` group, the group's layout and authentication check do not run when rendering this screen. This lets logged-out users access this screen.
+Crie a tela `/sign-in`. Esta tela alterna a autenticação usando `signIn()`. Como esta tela está fora do grupo `(app)`, o layout do grupo e a verificação de autenticação não são executados ao renderizar esta tela. Isso permite que usuários deslogados acessem a tela.
 
 ```tsx src/app/sign-in.tsx|collapseHeight=480
 import { router } from 'expo-router';
@@ -251,7 +251,7 @@ export default function SignIn() {
 
 <Step label="5">
 
-Now modify the `RootNavigator` to protect routes based on your `SessionProvider`.
+Agora modifique o `RootNavigator` para proteger rotas com base no seu `SessionProvider`.
 
 ```tsx src/app/_layout.tsx|collapseHeight=400
 // All import statements remain the same except you need to import `useSession` from your `ctx.tsx` file.
@@ -280,7 +280,7 @@ function RootNavigator() {
 
 <Step label="6">
 
-Implement an authenticated screen that lets users sign out.
+Implemente uma tela autenticada que permita aos usuários sair da conta.
 
 ```tsx src/app/(app)/index.tsx|collapseHeight=480
 import { Text, View } from 'react-native';
@@ -307,7 +307,7 @@ export default function Index() {
 
 <Step label="7">
 
-Create the **src/app/(app)/\_layout.tsx**:
+Crie o **src/app/(app)/\_layout.tsx**:
 
 ```tsx src/app/(app)/_layout.tsx
 import { Stack } from 'expo-router';
@@ -320,11 +320,11 @@ export default function AppLayout() {
 
 </Step>
 
-You now have an app that will present the splash screen until the initial authentication state has loaded and will redirects to the sign-in screen if the user is not authenticated. If a user visits a deep link to any routes with the authentication check, they'll be redirected to the sign-in screen.
+Agora você tem um app que exibe a splash screen até que o estado inicial de autenticação seja carregado, e redireciona para a tela de login se o usuário não estiver autenticado. Se um usuário abrir por deep link qualquer rota com a verificação de autenticação, ele será redirecionado para a tela de login.
 
-## Modals and per-route authentication
+## Modais e autenticação por rota \{#modals-and-per-route-authentication}
 
-Another common pattern is to render a sign-in modal over the top of the app. This enables you to dismiss and partially preserve deep links when the authentication is complete. However, this pattern requires routes to be rendered in the background as these routes require handling data loading without authentication.
+Outro padrão comum é renderizar um modal de login sobre o app. Isso permite fechar o modal e preservar parcialmente os deep links quando a autenticação for concluída. No entanto, esse padrão exige que as rotas sejam renderizadas em segundo plano, já que essas rotas precisam tratar o carregamento de dados sem autenticação.
 
 <FileTree
   files={[
@@ -363,16 +363,18 @@ export default function AppLayout() {
 }
 ```
 
-## More information
+## Mais informações \{#more-information}
 
-For more information, read the [Protected routes documentation](/router/advanced/protected/) to learn more about patterns.
+Para saber mais sobre os padrões, leia a [documentação de rotas protegidas](/router/advanced/protected/).
 
 <VideoBoxLink
   videoId="XCTaMu0qnFY"
-  title="How to use Protected Routes in Expo Router version 5 and later for smooth authentication"
-  description="Learn how to use Protected Routes in Expo Router version 5 and later to create an authentication flow."
+  title="Como usar rotas protegidas no Expo Router versão 5 ou posterior para uma autenticação fluida"
+  description="Aprenda a usar rotas protegidas no Expo Router versão 5 ou posterior para criar um fluxo de autenticação."
 />
 
-## Middleware
+## Middleware \{#middleware}
 
-Traditionally, websites may leverage some form of server-side redirection to protect routes. Expo Router on the web currently only supports build-time static generation and has no support for custom middleware or serving. This can be added in the future to provide a more optimal web experience. In the meantime, authentication can be implemented by using client-side redirects and a loading state.
+Tradicionalmente, sites podem usar alguma forma de redirecionamento no servidor para proteger rotas. Na web, o Expo Router atualmente oferece suporte apenas à geração estática em tempo de build e não tem suporte a middleware ou servidor customizado. Isso pode ser adicionado no futuro para oferecer uma experiência web mais otimizada. Enquanto isso, a autenticação pode ser implementada usando redirecionamentos no cliente e um estado de carregamento.
+
+{/* ia-translate: true */}

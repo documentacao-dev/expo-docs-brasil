@@ -1,23 +1,23 @@
 ---
-title: Platform-specific extensions and module
-description: Learn how to switch modules based on the platform in Expo Router using platform-specific extensions and Platform module from React Native.
+title: Extensões e módulo específicos de plataforma
+description: Aprenda a alternar módulos conforme a plataforma no Expo Router usando extensões específicas de plataforma e o módulo Platform do React Native.
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 
-While building your app, you may want to show specific content based on the current platform. Platform-specific extensions and `Platform` module can make the experience more native to a given platform. The following sections describe the ways you can achieve this with Expo Router.
+Ao construir o seu app, você pode querer mostrar conteúdos específicos para a plataforma atual. As extensões específicas de plataforma e o módulo `Platform` podem deixar a experiência mais nativa para cada plataforma. As seções a seguir descrevem as formas de fazer isso com o Expo Router.
 
-## Platform-specific extensions
+## Extensões específicas de plataforma
 
-> **warning** Platform-specific extensions were added in Expo Router `3.5.x`. If you are using an older version of the library, follow instructions from [Platform-specific modules](#platform-module).
+> **warning** As extensões específicas de plataforma foram adicionadas no Expo Router `3.5.x`. Se você usa uma versão mais antiga da biblioteca, siga as instruções de [Módulo específico de plataforma](#platform-module).
 
-There are two ways to use platform-specific extensions:
+Há duas formas de usar extensões específicas de plataforma:
 
-### Within src/app directory
+### Dentro do diretório src/app
 
-Metro bundler's platform-specific extensions (for example, **.android.tsx**, **.ios.tsx**, **.native.tsx**, or **.web.tsx**) are supported in the **src/app** directory only if a **non-platform version** also exists. This ensures that routes are universal across platforms for deep linking.
+As extensões específicas de plataforma do bundler Metro (por exemplo, **.android.tsx**, **.ios.tsx**, **.native.tsx** ou **.web.tsx**) são suportadas no diretório **src/app** somente se também existir uma **versão sem plataforma**. Isso garante que as rotas sejam universais em todas as plataformas para o deep linking.
 
-Consider the following project structure:
+Considere a seguinte estrutura de projeto:
 
 <FileTree
   files={[
@@ -29,17 +29,17 @@ Consider the following project structure:
   ]}
 />
 
-In the above file structure:
+Na estrutura de arquivos acima:
 
-- **\_layout.web.tsx** file is used as a layout on the web and **\_layout.tsx** is used on all other platforms.
-- **index.tsx** file is used as the home page for all platforms.
-- **about.web.tsx** file is used as the about page for the web, and the **about.tsx** file is used on all other platforms.
+- O arquivo **\_layout.web.tsx** é usado como layout na web, e o **\_layout.tsx** é usado em todas as outras plataformas.
+- O arquivo **index.tsx** é usado como página inicial em todas as plataformas.
+- O arquivo **about.web.tsx** é usado como página Sobre na web, e o arquivo **about.tsx** é usado em todas as outras plataformas.
 
-### Outside src/app directory
+### Fora do diretório src/app
 
-You can create platform-specific files with extensions (for example, **.android.tsx**, **.ios.tsx**, **.native.tsx**, or **.web.tsx**) outside the **src/app** directory and use them from within the **src/app** directory.
+Você pode criar arquivos específicos de plataforma com extensões (por exemplo, **.android.tsx**, **.ios.tsx**, **.native.tsx** ou **.web.tsx**) fora do diretório **src/app** e usá-los de dentro do diretório **src/app**.
 
-Consider the following project structure:
+Considere a seguinte estrutura de projeto:
 
 <FileTree
   files={[
@@ -52,15 +52,15 @@ Consider the following project structure:
   ]}
 />
 
-In the above file structure, the designs require you to build different `about` screens for each platform. In that case, you can create a component for each platform in the **src/components** directory using platform extensions. When imported, Metro will ensure the correct component version is used based on the current platform. You can then re-export the component as a screen in the **src/app** directory.
+Na estrutura de arquivos acima, o design exige que você crie telas `about` diferentes para cada plataforma. Nesse caso, você pode criar um componente para cada plataforma no diretório **src/components**, usando extensões de plataforma. Quando importado, o Metro garante que a versão correta do componente seja usada de acordo com a plataforma atual. Depois, você pode reexportar o componente como uma tela no diretório **src/app**.
 
 ```tsx src/app/about.tsx
 export { default } from '@/components/about';
 ```
 
-## Platform module
+## Módulo Platform
 
-You can use the [`Platform`](https://reactnative.dev/docs/platform-specific-code#platform-module) module from React Native to detect the current platform and render the appropriate content based on the result. For example, you can render a `Tabs` layout on native and a custom layout on the web.
+Você pode usar o módulo [`Platform`](https://reactnative.dev/docs/platform-specific-code#platform-module) do React Native para detectar a plataforma atual e renderizar o conteúdo adequado de acordo com o resultado. Por exemplo, você pode renderizar um layout de `Tabs` no nativo e um layout personalizado na web.
 
 ```tsx src/app/_layout.tsx
 import { Platform } from 'react-native';
@@ -88,3 +88,5 @@ export default function Layout() {
   );
 }
 ```
+
+{/* ia-translate: true */}

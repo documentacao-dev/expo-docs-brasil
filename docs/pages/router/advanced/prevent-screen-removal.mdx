@@ -1,11 +1,11 @@
 ---
-title: Prevent screen removal
-description: Learn how to confirm navigation before Expo Router removes a screen.
+title: Impedir a remoção de telas
+description: Aprenda a pedir confirmação de navegação antes que o Expo Router remova uma tela.
 ---
 
-> **important** `usePreventRemove()` is available in **Expo SDK 58** and later.
+> **important** `usePreventRemove()` está disponível no **Expo SDK 58** e versões posteriores.
 
-Use `usePreventRemove()` to keep a screen open while it contains unsaved changes. The hook runs your callback when navigation tries to remove the screen.
+Use `usePreventRemove()` para manter uma tela aberta enquanto ela tiver alterações não salvas. O hook executa o seu callback quando a navegação tenta remover a tela.
 
 ```tsx src/app/edit-profile.tsx
 import { usePreventRemove } from 'expo-router';
@@ -43,11 +43,11 @@ export default function EditProfile() {
 }
 ```
 
-Set the value passed to `usePreventRemove()` to `false` before calling `repeat()`. This keeps your state synchronized with removal prevention.
+Defina o valor passado para `usePreventRemove()` como `false` antes de chamar `repeat()`. Assim, o seu estado fica sincronizado com a prevenção de remoção.
 
-## Disable removal prevention
+## Desativar a prevenção de remoção
 
-The hook also returns a function that disables prevention. Use it when you want to cancel the blocked action and navigate somewhere else.
+O hook também retorna uma função que desativa a prevenção. Use-a quando quiser cancelar a ação bloqueada e navegar para outro lugar.
 
 ```tsx src/app/edit-profile.tsx
 import { router, usePreventRemove } from 'expo-router';
@@ -68,6 +68,8 @@ export default function EditProfile() {
 }
 ```
 
-> **info** On web, `usePreventRemove()` also requests browser confirmation before a refresh, closing the tab, or external navigation. The browser controls whether a dialog appears and its message.
+> **info** Na web, `usePreventRemove()` também solicita confirmação do navegador antes de uma atualização da página, do fechamento da aba ou de uma navegação externa. O navegador controla se o diálogo aparece e qual mensagem ele mostra.
 
-See the [Expo Router API reference](/versions/latest/sdk/router/) for all removal prevention options.
+Veja a [referência da API do Expo Router](/versions/latest/sdk/router/) para todas as opções de prevenção de remoção.
+
+{/* ia-translate: true */}

@@ -1,53 +1,53 @@
 ---
-title: Expo Router notation
-description: Learn how to use special filenames and notation to expressively define your app's navigation tree within your project's file structure.
-sidebar_title: Router notation
+title: Notação do Expo Router
+description: Aprenda a usar nomes de arquivos especiais e notação para definir a árvore de navegação do seu app de forma expressiva, dentro da estrutura de arquivos do projeto.
+sidebar_title: Notação do router
 searchRank: 8
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 
-When you look inside the **src/app** directory in a typical Expo Router project, you'll see a lot more than some simple file and directory names. What do the parentheses and brackets mean? Let's learn the significance of file-based routing notation and how it allows you to define complex navigation patterns.
+Quando você olha dentro do diretório **src/app** em um projeto típico do Expo Router, vê muito mais do que simples nomes de arquivos e diretórios. O que significam os parênteses e os colchetes? Vamos entender o significado da notação do roteamento baseado em arquivos e como ela permite definir padrões de navegação complexos.
 
-## Types of route notation
+## Tipos de notação de rota
 
-### Simple names/no notation
+### Nomes simples/sem notação
 
 <FileTree files={[['src/app/home.tsx'], ['src/app/feed/favorites.tsx']]} />
 
-Regular file and directory names without any notation signify _static routes_. Their URL matches exactly as they appear in your file tree. So, a file named **favorites.tsx** inside the **feed** directory will have a URL of `/feed/favorites`.
+Nomes comuns de arquivos e diretórios, sem nenhuma notação, indicam _rotas estáticas_. A URL corresponde exatamente ao que aparece na árvore de arquivos. Assim, um arquivo chamado **favorites.tsx** dentro do diretório **feed** terá a URL `/feed/favorites`.
 
-### Square brackets
+### Colchetes
 
 <FileTree files={[['src/app/[userName].tsx'], ['src/app/products/[productId]/index.tsx']]} />
 
-If you see square brackets in a file or directory name, you are looking at a _dynamic route_. The name of the route includes a parameter that can be used when rendering the page. The parameter could be either in a directory name or a file name. For example, a file named **[userName].tsx** will match `/evanbacon`, `/expo`, or another username. Then, you can access that parameter with the `useLocalSearchParams` hook inside the page, using that to load the data for that specific user.
+Se você vir colchetes em um nome de arquivo ou de diretório, está diante de uma _rota dinâmica_. O nome da rota inclui um parâmetro que pode ser usado na hora de renderizar a página. O parâmetro pode estar em um nome de diretório ou de arquivo. Por exemplo, um arquivo chamado **[userName].tsx** vai corresponder a `/evanbacon`, `/expo` ou qualquer outro nome de usuário. Depois, você pode acessar esse parâmetro com o hook `useLocalSearchParams` dentro da página, usando-o para carregar os dados desse usuário específico.
 
-### Parentheses
+### Parênteses
 
 <FileTree files={[['src/app/(home)/index.tsx'], ['src/app/(home)/settings.tsx']]} />
 
-A directory with its name surrounded in parentheses indicates a _route group_. These directories are useful for grouping routes together without affecting the URL. For example, a file named **src/app/(home)/settings.tsx** will have `/settings` for its URL, even though it is not directly in the **src/app** directory.
+Um diretório com o nome entre parênteses indica um _grupo de rotas_. Esses diretórios são úteis para agrupar rotas sem afetar a URL. Por exemplo, um arquivo chamado **src/app/(home)/settings.tsx** terá `/settings` como URL, mesmo não estando diretamente no diretório **src/app**.
 
-Route groups can be useful for simple organization purposes, but often become more important for defining complex relationships between routes.
+Grupos de rotas podem ser úteis para organização simples, mas costumam se tornar mais importantes para definir relações complexas entre rotas.
 
-### index.tsx files
+### Arquivos index.tsx
 
 <FileTree files={[['src/app/(home)/index.tsx'], ['src/app/profile/index.tsx']]} />
 
-Just like on the web, an **index.tsx** file indicates the default route for a directory. For example, a file named **profile/index.tsx** will match `/profile`. A file named **(home)/index.tsx** will match `/`, effectively becoming the default route for your entire app.
+Assim como na web, um arquivo **index.tsx** indica a rota padrão de um diretório. Por exemplo, um arquivo chamado **profile/index.tsx** vai corresponder a `/profile`. Um arquivo chamado **(home)/index.tsx** vai corresponder a `/`, tornando-se, efetivamente, a rota padrão de todo o seu app.
 
-### \_layout.tsx files
+### Arquivos \_layout.tsx
 
 <FileTree
   files={[['src/app/\_layout.tsx'], ['src/app/(home)/\_layout.tsx'], ['src/app/feed/\_layout.tsx']]}
 />
 
-**\_layout.tsx** files are special files that are not pages themselves but define how groups of routes inside a directory relate to each other. If a directory of routes is arranged as a stack or tabs, the layout route is where you would define that relationship by using a stack navigator or tab navigator component.
+Os arquivos **\_layout.tsx** são arquivos especiais que não são páginas em si, mas definem como os grupos de rotas dentro de um diretório se relacionam entre si. Se um diretório de rotas está organizado como stack ou tabs, a rota de layout é onde você define essa relação, usando um componente de navegador de stack ou de navegador de tabs.
 
-Layout routes are rendered before the actual page routes inside their directory. This means that the **\_layout.tsx** directly inside the **src/app** directory is rendered before anything else in the app, and is where you would put the initialization code that may have previously gone inside an **App.jsx** file.
+As rotas de layout são renderizadas antes das rotas de página dentro do seu diretório. Isso significa que o **\_layout.tsx** diretamente dentro do diretório **src/app** é renderizado antes de qualquer outra coisa no app, e é onde você coloca o código de inicialização que antes podia ficar em um arquivo **App.jsx**.
 
-### Plus sign
+### Sinal de mais
 
 <FileTree
   files={[
@@ -58,18 +58,18 @@ Layout routes are rendered before the actual page routes inside their directory.
   ]}
 />
 
-Routes that include a `+` have special significance to Expo Router, and are used for specific purposes. A few examples:
+Rotas que incluem um `+` têm um significado especial para o Expo Router e são usadas para finalidades específicas. Alguns exemplos:
 
-- [`+not-found`](/router/error-handling/#unmatched-routes), which catches any requests that don't match a route in your app.
-- [`+html`](/router/web/static-rendering/#root-html) is used to customize the HTML boilerplate used by your app on web.
-- [`+native-intent`](/router/advanced/native-intent/) is used to handle deep links into your app that don't match a specific route, such as links generated by third-party services.
-- [`+middleware`](/router/web/middleware/) is used to run code before a route is rendered, allowing you to perform tasks like authentication or redirection for every request.
+- [`+not-found`](/router/error-handling/#unmatched-routes), que captura qualquer requisição que não corresponda a uma rota do seu app.
+- [`+html`](/router/web/static-rendering/#root-html) é usada para personalizar o HTML base usado pelo seu app na web.
+- [`+native-intent`](/router/advanced/native-intent/) é usada para tratar deep links para o seu app que não correspondem a uma rota específica, como links gerados por serviços de terceiros.
+- [`+middleware`](/router/web/middleware/) é usada para executar código antes de uma rota ser renderizada, permitindo realizar tarefas como autenticação ou redirecionamento em cada requisição.
 
-> **warning** Some path names such as `/assets` are reserved by Metro and Expo Router. Avoid using them for routes. See [Reserved paths](/router/reference/reserved-paths/) for the complete list.
+> **warning** Alguns nomes de caminhos, como `/assets`, são reservados pelo Metro e pelo Expo Router. Evite usá-los em rotas. Veja [Caminhos reservados](/router/reference/reserved-paths/) para a lista completa.
 
-## Route notation applied
+## Notação de rotas aplicada
 
-Consider the following project file structure to identify the different types of routes represented:
+Considere a seguinte estrutura de arquivos do projeto para identificar os diferentes tipos de rotas representados:
 
 <FileTree
   files={[
@@ -84,10 +84,12 @@ Consider the following project file structure to identify the different types of
   ]}
 />
 
-- **src/app/about.tsx** is a static route that matches `/about`.
-- **src/app/users/[userId].tsx** is a dynamic route that matches `/users/123`, `/users/456`, and so on.
-- **src/app/(home)** is a route group. It will not factor into the URL, so `/feed` will match **src/app/(home)/feed.tsx**.
-- **src/app/(home)/index.tsx** is the default route for the **(home)** directory, and will match the `/` URL.
-- **src/app/(home)/\_layout.tsx** is a layout file defining how the pages inside **src/app/(home)/** relate to each other.
-- **src/app/\_layout.tsx** is the root layout file, and is rendered before any other route in the app.
-- **src/app/+not-found.tsx** is a special route that will be displayed if the user navigates to a route that doesn't exist in your app.
+- **src/app/about.tsx** é uma rota estática que corresponde a `/about`.
+- **src/app/users/[userId].tsx** é uma rota dinâmica que corresponde a `/users/123`, `/users/456` e assim por diante.
+- **src/app/(home)** é um grupo de rotas. Ele não entra na URL, então `/feed` vai corresponder a **src/app/(home)/feed.tsx**.
+- **src/app/(home)/index.tsx** é a rota padrão do diretório **(home)** e vai corresponder à URL `/`.
+- **src/app/(home)/\_layout.tsx** é um arquivo de layout que define como as páginas dentro de **src/app/(home)/** se relacionam entre si.
+- **src/app/\_layout.tsx** é o arquivo de layout raiz e é renderizado antes de qualquer outra rota do app.
+- **src/app/+not-found.tsx** é uma rota especial que será exibida se o usuário navegar até uma rota que não existe no seu app.
+
+{/* ia-translate: true */}
