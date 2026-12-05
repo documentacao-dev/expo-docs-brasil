@@ -19,7 +19,7 @@ Escolha o ponto de entrada que corresponde ao seu objetivo:
 
 Para um stack navigator que renderiza as rotas como sobreposições de modal na web, veja [Crie modais personalizados para web](/router/advanced/web-modals/).
 
-## Crie um navegador no seu app
+## Crie um navegador no seu app \{#create-a-navigator-in-your-app}
 
 Use `createStandardRouterNavigator` para transformar um componente de conteúdo em um navegador que você pode renderizar como layout. Ele recebe dois argumentos obrigatórios:
 
@@ -76,7 +76,7 @@ export default function Layout() {
 }
 ```
 
-### O que o `NavigatorContent` recebe
+### O que o `NavigatorContent` recebe \{#what-navigatorcontent-receives}
 
 | Propriedade   | Descrição                                                                                                                              |
 | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -85,7 +85,7 @@ export default function Layout() {
 | `actions`     | Funções para alterar o estado de navegação: `navigate(name, params?)` e `back()`.                                                      |
 | `emitter`     | Um objeto com um método `emit()` para enviar eventos às telas.                                                                         |
 
-### Eventos tipados
+### Eventos tipados \{#typed-events}
 
 Se o seu navegador emite eventos, declare-os no segundo argumento de tipo de `NavigatorContentProps`. Cada chave é o nome de um evento, e o valor descreve o `data` do evento e se ele aceita `canPreventDefault`. O `emitter.emit` fica tipado com base nesse mapa: nomes de eventos desconhecidos e payloads incompatíveis são rejeitados:
 
@@ -103,7 +103,7 @@ function TabsContent({ emitter }: TabsContentProps) {
 
 `createStandardRouterNavigator` infere o mapa de eventos a partir do componente, então você não precisa passá-lo novamente na chamada. Omita o segundo argumento de tipo para um navegador que não emite eventos.
 
-### Opções
+### Opções \{#options}
 
 Tanto `createStandardRouterNavigator` quanto `integrateWithRouter` aceitam um objeto `options` opcional como terceiro argumento. Use `createProps` para derivar props específicas do navegador que não fazem parte do `state` e das `actions` padrão:
 
@@ -136,7 +136,7 @@ function TabsContent({ activeRouteKey, preload }: TabsContentProps) {
 
 > **info** `createProps` recebe o `state` processado do Expo Router e o `dispatch` bruto. Eles são internos e podem sofrer pequenas mudanças incompatíveis entre versões, então prefira o `state` e as `actions` recebidos pelo `NavigatorContent` quando forem suficientes. Se algo de que você precisa estiver ausente do `state`, das `actions` ou do `emitter` padrão, [abra uma issue no GitHub](https://github.com/expo/expo/issues).
 
-### Histórico de voltar entre abas
+### Histórico de voltar entre abas \{#tab-back-history}
 
 > **info** `unstable_useReconcileTabHistory` está disponível no **SDK 58 e versões posteriores**. Ela é instável e pode mudar em uma versão futura.
 
@@ -151,9 +151,9 @@ function TabsContent({ state, descriptors, actions }: TabsContentProps) {
 }
 ```
 
-## Integre um navegador existente (autores de bibliotecas)
+## Integre um navegador existente (autores de bibliotecas) \{#integrate-an-existing-navigator-library-authors}
 
-### A API de navegador padrão
+### A API de navegador padrão \{#the-standard-navigator-api}
 
 O componente `NavigatorContent` mostrado acima é um [navegador padrão](https://github.com/react-navigation/standard-navigation). Ele implementa um contrato mínimo e independente de framework, definido pelo pacote [`standard-navigation`](https://www.npmjs.com/package/standard-navigation). O `state`, os `descriptors`, as `actions` e o `emitter` que o seu conteúdo recebe são exatamente a [mesma API](#what-navigatorcontent-receives) do navegador do app mostrado acima. A única diferença é quem cria o navegador.
 
@@ -173,7 +173,7 @@ export const navigator = createStandardNavigator<
 
 Como `TabsContent` e `navigator` dependem apenas do contrato padrão, o mesmo código funciona no Expo Router, no React Navigation ou em qualquer outro host que implemente o contrato. Você escreve o navegador uma vez e publica um ponto de entrada de integração enxuto para cada framework.
 
-### Integre com o Expo Router
+### Integre com o Expo Router \{#integrate-with-expo-router}
 
 Conecte o seu navegador ao Expo Router com `integrateWithRouter`:
 
@@ -186,7 +186,7 @@ export const Tabs = integrateWithRouter(navigator, TabRouter);
 
 O componente retornado funciona exatamente como o de `createStandardRouterNavigator`, incluindo o filho `.Screen` e as mesmas [opções](#options).
 
-### Adicione props para um navegador integrado
+### Adicione props para um navegador integrado \{#add-props-for-a-built-in-navigator}
 
 > **info** Os helpers desta seção estão disponíveis no **SDK 58 e versões posteriores**.
 
@@ -212,7 +212,7 @@ export const Stack = integrateWithRouter(navigator, StackRouter, {
 
 Para uma implementação de nível mais baixo, use `createBaseStackProps` ou `createBaseTabProps` do `expo-router` e adicione o comportamento que o seu navegador precisa.
 
-### Pontos de entrada da biblioteca
+### Pontos de entrada da biblioteca \{#library-entry-points}
 
 Mantenha o conteúdo do navegador e o navegador padrão independentes de framework e exponha um ponto de entrada por framework, para que quem usa a biblioteca importe a integração que corresponde ao seu app:
 
@@ -256,7 +256,7 @@ Quem usa a biblioteca importa a integração do framework dele (por exemplo, `im
   Icon={BookOpen02Icon}
 />
 
-## Personalize o comportamento do router
+## Personalize o comportamento do router \{#customize-router-behavior}
 
 > **info** `extendRouter` e `extendRouterActions` estão disponíveis no **SDK 58 e versões posteriores**.
 

@@ -26,13 +26,13 @@ export default function RootLayout() {
 }
 ```
 
-## Configure quando as telas são ocultadas
+## Configure quando as telas são ocultadas \{#configure-when-screens-hide}
 
 Em um `Stack`, `activityEnabled` oculta uma tela quando duas telas estão acima dela. Um número positivo altera esse limite. Definir o valor como `1` oculta a tela assim que ela perde o foco.
 
 Abas em JavaScript, abas nativas, abas headless e drawers ocultam uma tela quando ela perde o foco.
 
-## Navegadores aninhados
+## Navegadores aninhados \{#nested-navigators}
 
 Quando uma rota que contém um navegador aninhado é ocultada, todas as telas desse navegador também são ocultadas. Por exemplo, quando uma aba de `<NativeTabs activityEnabled>` contém um `Stack`, as telas desse `Stack` são ocultadas ao abrir outra aba. O componente de layout do navegador aninhado não é ocultado, então os efeitos dele continuam rodando.
 
@@ -51,7 +51,7 @@ export default function MediaLayout() {
 }
 ```
 
-## Envolva o conteúdo da rota manualmente
+## Envolva o conteúdo da rota manualmente \{#wrap-route-content-manually}
 
 Use o [`<NavigationAwareActivity>`](/versions/v58.0.0/sdk/router/#navigationawareactivityhidewhennestedatlevel) quando precisar envolver apenas parte de uma tela:
 

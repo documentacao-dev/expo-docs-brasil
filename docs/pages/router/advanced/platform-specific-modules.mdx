@@ -7,13 +7,13 @@ import { FileTree } from '~/ui/components/FileTree';
 
 Ao construir o seu app, você pode querer mostrar conteúdos específicos para a plataforma atual. As extensões específicas de plataforma e o módulo `Platform` podem deixar a experiência mais nativa para cada plataforma. As seções a seguir descrevem as formas de fazer isso com o Expo Router.
 
-## Extensões específicas de plataforma
+## Extensões específicas de plataforma \{#platform-specific-extensions}
 
 > **warning** As extensões específicas de plataforma foram adicionadas no Expo Router `3.5.x`. Se você usa uma versão mais antiga da biblioteca, siga as instruções de [Módulo específico de plataforma](#platform-module).
 
 Há duas formas de usar extensões específicas de plataforma:
 
-### Dentro do diretório src/app
+### Dentro do diretório src/app \{#within-srcapp-directory}
 
 As extensões específicas de plataforma do bundler Metro (por exemplo, **.android.tsx**, **.ios.tsx**, **.native.tsx** ou **.web.tsx**) são suportadas no diretório **src/app** somente se também existir uma **versão sem plataforma**. Isso garante que as rotas sejam universais em todas as plataformas para o deep linking.
 
@@ -35,7 +35,7 @@ Na estrutura de arquivos acima:
 - O arquivo **index.tsx** é usado como página inicial em todas as plataformas.
 - O arquivo **about.web.tsx** é usado como página Sobre na web, e o arquivo **about.tsx** é usado em todas as outras plataformas.
 
-### Fora do diretório src/app
+### Fora do diretório src/app \{#outside-srcapp-directory}
 
 Você pode criar arquivos específicos de plataforma com extensões (por exemplo, **.android.tsx**, **.ios.tsx**, **.native.tsx** ou **.web.tsx**) fora do diretório **src/app** e usá-los de dentro do diretório **src/app**.
 
@@ -58,7 +58,7 @@ Na estrutura de arquivos acima, o design exige que você crie telas `about` dife
 export { default } from '@/components/about';
 ```
 
-## Módulo Platform
+## Módulo Platform \{#platform-module}
 
 Você pode usar o módulo [`Platform`](https://reactnative.dev/docs/platform-specific-code#platform-module) do React Native para detectar a plataforma atual e renderizar o conteúdo adequado de acordo com o resultado. Por exemplo, você pode renderizar um layout de `Tabs` no nativo e um layout personalizado na web.
 

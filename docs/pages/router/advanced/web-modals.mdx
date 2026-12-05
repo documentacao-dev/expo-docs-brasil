@@ -7,7 +7,7 @@ O Expo Router não oferece mais uma implementação experimental de modal para w
 
 > **warning** Se você já ativou `EXPO_UNSTABLE_WEB_MODAL`, remova-a do seu ambiente. A opção de tela `webModalStyle` e as variáveis CSS `--expo-router-modal-*` não estão mais disponíveis.
 
-## Use uma rota de sobreposição transparente
+## Use uma rota de sobreposição transparente \{#use-a-transparent-overlay-route}
 
 Para a maioria dos apps, use o `Stack` integrado e defina a rota do modal como `transparentModal` na web. O Expo Router mantém a rota anterior visível atrás de um modal transparente, então o componente da rota só precisa renderizar o fundo e a caixa de diálogo.
 
@@ -86,7 +86,7 @@ export function WebModal({ children }: { children: ReactNode }) {
 }
 ```
 
-## Crie um navegador personalizado
+## Crie um navegador personalizado \{#build-a-custom-navigator}
 
 Para apps com vários modais na web, crie um [navegador personalizado](/router/advanced/custom-navigators/) com `StackRouter`. O navegador adiciona uma opção de tela `modal`, renderiza a stack até a última rota não modal e depois sobrepõe cada rota modal. Estilize a sobreposição para combinar com o seu app.
 

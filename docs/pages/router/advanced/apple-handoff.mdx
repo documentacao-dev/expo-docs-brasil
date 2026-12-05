@@ -10,7 +10,7 @@ O Apple Handoff é um recurso que permite aos usuários continuar navegando pelo
 
 No Expo Router, a API nativa do iOS (`NSUserActivity`) exige um `webpageUrl`, que o sistema recomenda como a URL atual para trocar para o seu app. O componente `expo-router/head` tem um módulo nativo opcional que pode definir automaticamente o `webpageUrl` como a rota em foco no Expo Router.
 
-## Configuração
+## Configuração \{#setup}
 
 As seguintes restrições e considerações são importantes:
 
@@ -60,7 +60,7 @@ Você pode usar o comando a seguir para gerar o arquivo **apple-app-site-associa
 
 Veja o guia [Teste o deep link](/linking/into-your-app/#test-the-deep-link) para testar o handoff em desenvolvimento.
 
-### Configuração do Expo Head
+### Configuração do Expo Head \{#expo-head-setup}
 
 Garanta que você definiu a origem do Handoff no seu arquivo `app.config.tsx` usando o plugin de configuração `expo-router`. Essa é a URL que será usada como `webpageUrl` quando o usuário trocar para o seu app.
 
@@ -115,7 +115,7 @@ Depois de configurar o app config, gere novamente o seu projeto nativo com o com
 
 Em desenvolvimento, você precisa iniciar o site **antes de instalar o app no seu dispositivo**. Isso acontece porque, ao instalar o app, o sistema faz os servidores da Apple consultarem o seu site para buscar o arquivo **.well-known/apple-app-site-association**. Se o site não estiver em execução, o sistema não encontra o arquivo e o handoff não funciona. Se isso acontecer, recompile o app nativo com `npx expo run:ios -d`.
 
-## Uso
+## Uso \{#usage}
 
 Em qualquer rota em que você queira suportar o handoff, use o componente `Head` de `expo-router/head`:
 
@@ -135,7 +135,7 @@ export default function App() {
 }
 ```
 
-### Meta tags
+### Meta tags \{#meta-tags}
 
 O componente `expo-router/head` oferece suporte às seguintes meta tags:
 
@@ -164,7 +164,7 @@ export default function App() {
 }
 ```
 
-## Debugging
+## Debugging \{#debugging}
 
 Garanta que os seus dispositivos Apple estão com o [Handoff habilitado](https://support.apple.com/en-us/HT209455). Você pode testar isso seguindo os passos abaixo, mas substituindo o seu app pelo Safari.
 
@@ -175,7 +175,7 @@ Garanta que os seus dispositivos Apple estão com o [Handoff habilitado](https:/
 
 Se você vir apenas o ícone do Safari no App Switcher do seu iPhone, o handoff não está funcionando.
 
-## Solução de problemas
+## Solução de problemas \{#troubleshooting}
 
 Você pode testar o arquivo Apple App Site Association (**public/.well-known/apple-app-site-association**) usando um validador, como o [AASA Validator](https://branch.io/resources/aasa-validator/).
 
@@ -218,7 +218,7 @@ O arquivo **public/.well-known/apple-app-site-association** precisa ser servido 
 
 Confira o arquivo **ios&#x2f;project&#x2f;project.entitlements**, na chave `com.apple.developer.associated-domains`. Ele deve conter os mesmos domínios do seu servidor web ou site. A URL não pode conter protocolo (`https://`), nem caminho adicional, parâmetros de consulta ou fragmentos.
 
-### Ainda com problemas
+### Ainda com problemas \{#still-stuck}
 
 > Este é um recurso importante, mas muito difícil de configurar. O Expo Router automatiza muitas das partes móveis, e o Expo CLI automatiza grande parte da configuração e da hospedagem. No entanto, configurações de hardware ainda podem estar incorretas.
 
@@ -228,7 +228,7 @@ Se nada der certo, você pode tentar depurar o problema seguindo os passos da [d
 - "Updating the activity instances as the user performs actions in your app." é feito ao montar ou renderizar o componente `<Head />` com a meta tag `<meta property="expo:handoff" content="true" />` dentro dele.
 - "Receiving activities from Handoff in your app on other devices." é feito por um [App Delegate Subscriber](/modules/appdelegate-subscribers) no módulo nativo do Expo Head. Ele é usado para redirecionar você à rota correta quando você faz o handoff para o seu app nativo.
 
-## Problemas conhecidos
+## Problemas conhecidos \{#known-issues}
 
 O handoff da web para o nativo não oferece suporte a roteamento do lado do cliente. Isso significa que a URL exibida no App Switcher será a URL da página em que você estava quando clicou no link ou recarregou a página. É uma limitação da plataforma web e não algo que o Expo Router possa corrigir.
 
