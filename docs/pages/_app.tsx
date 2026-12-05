@@ -1,8 +1,9 @@
-import { ThemeProvider } from '@expo/styleguide';
+import { StyleguideLinkContext, ThemeProvider } from '@expo/styleguide';
 import { MDXProvider } from '@mdx-js/react';
 import { MotionConfig } from 'framer-motion';
 import { AppProps } from 'next/app';
 import { Inter, JetBrains_Mono } from 'next/font/google';
+import NextLink from 'next/link';
 import { useRouter } from 'next/router';
 import { IntlProvider } from 'react-intl';
 
@@ -66,18 +67,20 @@ export default function App({ Component, pageProps }: AppProps) {
       <IntlProvider locale={locale} messages={messages[locale]} defaultLocale="en">
         <MotionConfig reducedMotion="user">
           <ThemeProvider>
-            <TutorialChapterCompletionProvider>
-              <CodeBlockSettingsProvider>
-                <MDXProvider components={rootMarkdownComponents}>
-                  <Tooltip.Provider>
-                    <ApiDataProvider data={pageProps.apiSectionData}>
-                      <Component {...pageProps} />
-                    </ApiDataProvider>
-                    <CodeSelectionCopy />
-                  </Tooltip.Provider>
-                </MDXProvider>
-              </CodeBlockSettingsProvider>
-            </TutorialChapterCompletionProvider>
+            <StyleguideLinkContext value={NextLink}>
+              <TutorialChapterCompletionProvider>
+                <CodeBlockSettingsProvider>
+                  <MDXProvider components={rootMarkdownComponents}>
+                    <Tooltip.Provider>
+                      <ApiDataProvider data={pageProps.apiSectionData}>
+                        <Component {...pageProps} />
+                      </ApiDataProvider>
+                      <CodeSelectionCopy />
+                    </Tooltip.Provider>
+                  </MDXProvider>
+                </CodeBlockSettingsProvider>
+              </TutorialChapterCompletionProvider>
+            </StyleguideLinkContext>
           </ThemeProvider>
         </MotionConfig>
       </IntlProvider>
