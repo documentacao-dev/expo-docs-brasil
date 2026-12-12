@@ -1,37 +1,37 @@
 ---
-title: Migrate Expo Router from SDK 57 to SDK 58
-description: Learn how to migrate your Expo Router application from SDK 57 to SDK 58.
-sidebar_title: SDK 57 to 58
+title: Migrar o Expo Router do SDK 57 para o SDK 58
+description: Saiba como migrar o seu app com Expo Router do SDK 57 para o SDK 58.
+sidebar_title: SDK 57 para 58
 ---
 
 import { DiffBlock, Terminal } from '~/ui/components/Snippet';
 
-SDK 58 changes how Expo Router builds navigation state and integrates with navigators. Apps that use `Stack`, `Link`, and `useRouter` may need a few changes. Apps that import from `expo-router/react-navigation`, access navigation state, or implement custom routers and navigators require closer review.
+O SDK 58 muda a forma como o Expo Router constrói o estado de navegação e se integra aos navigators. Apps que usam `Stack`, `Link` e `useRouter` podem precisar de algumas mudanças. Apps que importam de `expo-router/react-navigation`, acessam o estado de navegação ou implementam routers e navigators personalizados exigem uma revisão mais detalhada.
 
-Use the following checklist to find the sections that apply to your app:
+Use a lista a seguir para encontrar as seções que se aplicam ao seu app:
 
-- For common app migrations, prefer [`useRouter`](#prefer-userouter-in-components), replace nested navigation with [hrefs](#navigate-with-complete-hrefs), and move [`initialRouteName` to `unstable_settings`](#move-initialroutename-to-unstable_settings).
-- For web apps, remove [deprecated server flags](#remove-deprecated-server-flags), review the [async route defaults](#review-async-route-defaults), and move [navigation hooks out of the root HTML](#move-navigation-hooks-out-of-the-root-html). Review the [static metadata migration](#migrate-static-page-metadata) for `web.output: "static"` and the [server rendering changes](#review-server-rendering-behavior) for `web.output: "server"`.
-- If your web app uses `SafeAreaView` or safe-area hooks for spacing, [migrate to CSS safe-area insets](#use-css-for-web-safe-area-spacing).
-- For iOS apps that use `Stack`, review the [native header appearance on iOS 26 and later](#review-the-ios-header-appearance).
-- For iOS apps that use `NativeTabs` with a search tab, review the [search tab activation](#review-native-tabs-search-activation-on-ios).
-- For apps with Router tests, [update testing dependencies and await test helpers](#update-router-tests).
-- For advanced integrations, update code that [dispatches actions](#update-navigationdispatch), [reads or persists navigation state](#read-navigation-state), or implements [custom routers](#update-custom-routers) and [custom navigators](#update-custom-navigators).
-- Check [removed `expo-router/react-navigation` APIs](#review-removed-expo-routerreact-navigation-exports) if your app imports from that entry point.
+- Para migrações comuns de app, prefira o [`useRouter`](#prefer-userouter-in-components), substitua a navegação aninhada por [hrefs](#navigate-with-complete-hrefs) e mova o [`initialRouteName` para o `unstable_settings`](#move-initialroutename-to-unstable_settings).
+- Para apps web, remova as [flags de servidor obsoletas](#remove-deprecated-server-flags), revise os [padrões das rotas assíncronas](#review-async-route-defaults) e mova os [hooks de navegação para fora do HTML raiz](#move-navigation-hooks-out-of-the-root-html). Revise a [migração de metadados estáticos](#migrate-static-page-metadata) para `web.output: "static"` e as [mudanças na renderização no servidor](#review-server-rendering-behavior) para `web.output: "server"`.
+- Se o seu app web usa `SafeAreaView` ou hooks de safe area para o espaçamento, [migre para os insets de safe area em CSS](#use-css-for-web-safe-area-spacing).
+- Para apps iOS que usam `Stack`, revise a [aparência do header nativo no iOS 26 e versões posteriores](#review-the-ios-header-appearance).
+- Para apps iOS que usam `NativeTabs` com uma aba de busca, revise a [ativação da aba de busca](#review-native-tabs-search-activation-on-ios).
+- Para apps com testes do Router, [atualize as dependências de teste e aguarde os helpers de teste](#update-router-tests).
+- Para integrações avançadas, atualize o código que [despacha ações](#update-navigationdispatch), [lê ou persiste o estado de navegação](#read-navigation-state) ou implementa [routers personalizados](#update-custom-routers) e [navigators personalizados](#update-custom-navigators).
+- Confira as [APIs removidas de `expo-router/react-navigation`](#review-removed-expo-routerreact-navigation-exports) se o seu app importa desse entry point.
 
-> **info** This guide covers the changes most likely to require application updates. See the [`expo-router` changelog](https://github.com/expo/expo/blob/main/packages/expo-router/CHANGELOG.md#5800--2026-09-10) for the complete list of SDK 58 changes.
+> **info** Este guia cobre as mudanças com mais chances de exigir atualizações no app. Veja o [changelog do `expo-router`](https://github.com/expo/expo/blob/main/packages/expo-router/CHANGELOG.md#5800--2026-09-10) para a lista completa de mudanças do SDK 58.
 
-## Common migrations
+## Migrações comuns
 
-### Use CSS for web safe-area spacing
+### Use CSS para o espaçamento de safe area na web
 
-Replace web spacing based on `SafeAreaView` or `useSafeAreaInsets()` with CSS. Follow the [safe-area guide's web instructions](/develop/user-interface/safe-areas/#usage-with-web) for setup and SDK 58 behavior changes.
+Substitua o espaçamento na web baseado em `SafeAreaView` ou `useSafeAreaInsets()` por CSS. Siga as [instruções para web do guia de safe areas](/develop/user-interface/safe-areas/#usage-with-web) para a configuração e as mudanças de comportamento do SDK 58.
 
-### Review server rendering behavior
+### Revise o comportamento da renderização no servidor
 
-In SDK 58, `web.output: "server"` renders HTML pages on each request instead of prerendering them during export.
+No SDK 58, `web.output: "server"` renderiza as páginas HTML a cada requisição, em vez de pré-renderizá-las durante a exportação.
 
-To keep the behavior of `web.output: "server"` from SDK 57 and earlier, set `web.output` to `"static"` and enable `apiRoutes: true` in the `expo-router` config plugin in your [app config](/versions/latest/config/app/):
+Para manter o comportamento de `web.output: "server"` do SDK 57 e anteriores, defina `web.output` como `"static"` e ative `apiRoutes: true` no plugin de configuração `expo-router` na sua [app config](/versions/latest/config/app/):
 
 ```json app.json
 {
@@ -44,13 +44,13 @@ To keep the behavior of `web.output: "server"` from SDK 57 and earlier, set `web
 }
 ```
 
-This combines prerendered HTML with API routes and still requires a [deployed server](/router/web/api-routes/#deployment). To render HTML on each request, keep `web.output: "server"` and follow the [server rendering guide](/router/web/server-rendering/).
+Isso combina HTML pré-renderizado com rotas de API e ainda exige um [servidor implantado](/router/web/api-routes/#deployment). Para renderizar HTML a cada requisição, mantenha `web.output: "server"` e siga o [guia de renderização no servidor](/router/web/server-rendering/).
 
-### Migrate static page metadata
+### Migre os metadados estáticos das páginas
 
-In SDK 58, apps using `web.output: "static"` without React Server Components use the streaming renderer to generate HTML. Tags rendered through `expo-router/head` are no longer included in the initial static HTML. The `Head` component still updates metadata after JavaScript loads.
+No SDK 58, apps que usam `web.output: "static"` sem React Server Components usam o renderizador por streaming para gerar o HTML. As tags renderizadas por meio de `expo-router/head` não são mais incluídas no HTML estático inicial. O componente `Head` continua atualizando os metadados depois que o JavaScript carrega.
 
-Move metadata that must be present in the exported HTML to a `generateMetadata()` export in each route:
+Mova os metadados que precisam estar presentes no HTML exportado para um export `generateMetadata()` em cada rota:
 
 <DiffBlock
   raw={`diff --git a/src/app/about.tsx b/src/app/about.tsx
@@ -82,41 +82,41 @@ Move metadata that must be present in the exported HTML to a `generateMetadata()
  }`}
 />
 
-`generateMetadata()` can be asynchronous. For static rendering, its first argument is `undefined` and its second argument contains the route parameters. This also applies during development. Server rendering with `web.output: "server"` continues to provide the incoming request.
+`generateMetadata()` pode ser assíncrona. Para a renderização estática, o primeiro argumento é `undefined` e o segundo contém os parâmetros da rota. Isso também vale durante o desenvolvimento. A renderização no servidor com `web.output: "server"` continua fornecendo a requisição recebida.
 
-Metadata is resolved from the matched route, not its layouts. If a layout previously used `Head` for shared metadata, move that metadata into each route's `generateMetadata()` or add shared tags directly to the `<head>` in **src/app/+html.tsx**.
+Os metadados são resolvidos a partir da rota correspondente, não dos layouts dela. Se um layout usava antes o `Head` para metadados compartilhados, mova esses metadados para o `generateMetadata()` de cada rota ou adicione as tags compartilhadas diretamente ao `<head>` em **src/app/+html.tsx**.
 
-Move any `<html>` or `<body>` attributes previously set through `Head` onto those elements in your [Root HTML component](/router/web/static-rendering/#root-html). For example, set `lang` on `<html>` in **src/app/+html.tsx**.
+Mova quaisquer atributos de `<html>` ou `<body>` definidos antes pelo `Head` para esses elementos no seu [componente Root HTML](/router/web/static-rendering/#root-html). Por exemplo, defina `lang` no `<html>` em **src/app/+html.tsx**.
 
-See [Static rendering: Meta tags](/router/web/static-rendering/#meta-tags) for the current metadata API.
+Veja [Renderização estática: Meta tags](/router/web/static-rendering/#meta-tags) para a API atual de metadados.
 
-### Update custom Root HTML components
+### Atualize os componentes Root HTML personalizados
 
-If your app uses `web.output: "static"` or `"server"` and has a **src/app/+html.tsx** file, make sure it calls `useServerDocumentContext()` from `expo-router/html`. Spread `htmlAttributes` and `bodyAttributes` onto their respective elements, and render `headNodes` inside `<head>` and `bodyNodes` after `children` inside `<body>`.
+Se o seu app usa `web.output: "static"` ou `"server"` e tem um arquivo **src/app/+html.tsx**, confirme que ele chama `useServerDocumentContext()` de `expo-router/html`. Aplique `htmlAttributes` e `bodyAttributes` com spread nos respectivos elementos e renderize `headNodes` dentro de `<head>` e `bodyNodes` depois de `children` dentro de `<body>`.
 
-Without these nodes, the rendered HTML does not include generated metadata, styles, fonts, or JavaScript bundles. See the [static rendering](/router/web/static-rendering/#root-html) and [server rendering](/router/web/server-rendering/#root-html) examples.
+Sem esses nós, o HTML renderizado não inclui os metadados gerados, os estilos, as fontes nem os bundles de JavaScript. Veja os exemplos de [renderização estática](/router/web/static-rendering/#root-html) e de [renderização no servidor](/router/web/server-rendering/#root-html).
 
-> **warning** In SDK 58, `bodyNodes` includes the JavaScript bundles required for hydration. Omitting it prevents the app from becoming interactive.
+> **warning** No SDK 58, `bodyNodes` inclui os bundles de JavaScript necessários para a hidratação. Omiti-lo impede que o app fique interativo.
 
-The root HTML component also receives `pathname` and `params` props for the rendered route. Use these props instead of navigation hooks to customize HTML based on the route's pathname and URL parameters.
+O componente root HTML também recebe as props `pathname` e `params` da rota renderizada. Use essas props, em vez de hooks de navegação, para personalizar o HTML com base no pathname e nos parâmetros de URL da rota.
 
-### Remove deprecated server flags
+### Remova as flags de servidor obsoletas
 
-Remove the following options from the `expo-router` config plugin in your app config. In SDK 58, they have no effect and emit a deprecation warning whenever present, including when set to `false`:
+Remova as opções a seguir do plugin de configuração `expo-router` na sua app config. No SDK 58, elas não têm efeito e emitem um aviso de obsolescência sempre que estiverem presentes, inclusive quando definidas como `false`:
 
-| Deprecated option               | SDK 58 behavior                                                                                                      |
+| Opção obsoleta                  | Comportamento no SDK 58                                                                                                      |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `unstable_useServerRendering`   | [Server rendering](/router/web/server-rendering/) runs when `web.output` is `"server"`.                              |
-| `unstable_useServerDataLoaders` | [Data loaders](/router/web/data-loaders/) are available with `web.output: "static"` or `"server"` without an opt-in. |
-| `unstable_useServerMiddleware`  | [Server middleware](/router/web/middleware/) no longer requires an opt-in.                                           |
+| `unstable_useServerRendering`   | [Renderização no servidor](/router/web/server-rendering/) roda quando `web.output` é `"server"`.                              |
+| `unstable_useServerDataLoaders` | [Data loaders](/router/web/data-loaders/) estão disponíveis com `web.output: "static"` ou `"server"` sem precisar ativar nada. |
+| `unstable_useServerMiddleware`  | [Middleware de servidor](/router/web/middleware/) não exige mais ativação.                                           |
 
-Setting these flags to `false` no longer disables the corresponding feature. To keep prerendered HTML with API routes, follow [Review server rendering behavior](#review-server-rendering-behavior).
+Definir essas flags como `false` não desativa mais o recurso correspondente. Para manter o HTML pré-renderizado com rotas de API, siga [Revise o comportamento da renderização no servidor](#review-server-rendering-behavior).
 
-### Review async route defaults
+### Revise os padrões das rotas assíncronas
 
-In SDK 58, async routes are enabled by default on web in development and production. Native defaults are unchanged, and native production builds continue to load routes synchronously.
+No SDK 58, as rotas assíncronas ficam ativadas por padrão na web, em desenvolvimento e em produção. Os padrões nativos não mudam, e os builds nativos de produção continuam carregando as rotas de forma síncrona.
 
-Async routes use the default loading fallback instead of custom [`SuspenseFallback`](/router/error-handling/#loading-states-with-suspense-fallback) exports from layouts. If your web app relies on a custom fallback, disable async routes on web in the `expo-router` config plugin in your [app config](/workflow/configuration/):
+As rotas assíncronas usam o fallback de carregamento padrão em vez dos exports personalizados de [`SuspenseFallback`](/router/error-handling/#loading-states-with-suspense-fallback) nos layouts. Se o seu app web depende de um fallback personalizado, desative as rotas assíncronas na web no plugin de configuração `expo-router` na sua [app config](/workflow/configuration/):
 
 ```json app.json
 {
@@ -126,19 +126,19 @@ Async routes use the default loading fallback instead of custom [`SuspenseFallba
 }
 ```
 
-This restores synchronous route loading and support for custom loading fallbacks on web. Existing explicit `asyncRoutes` settings continue to take precedence over the defaults. See [Async routes](/router/web/async-routes/) for configuration options and limitations.
+Isso restaura o carregamento síncrono das rotas e o suporte a fallbacks de carregamento personalizados na web. Configurações explícitas de `asyncRoutes` que já existem continuam tendo precedência sobre os padrões. Veja [Rotas assíncronas](/router/web/async-routes/) para as opções de configuração e as limitações.
 
-After upgrading or changing `asyncRoutes`, clear the Metro cache with `expo start --clear` or `expo export --clear`.
+Depois de atualizar ou alterar `asyncRoutes`, limpe o cache do Metro com `expo start --clear` ou `expo export --clear`.
 
-### Move navigation hooks out of the root HTML
+### Mova os hooks de navegação para fora do HTML raiz
 
-In SDK 58, navigation hooks, such as `usePathname`, `useSegments`, `useLocalSearchParams`, and `useRouter`, no longer work in the [root HTML](/router/web/static-rendering/#root-html) component in **app/+html.tsx**. Use them in the [root layout](/router/basics/navigation-layouts/#root-layout) in **app/\_layout.tsx** instead.
+No SDK 58, hooks de navegação, como `usePathname`, `useSegments`, `useLocalSearchParams` e `useRouter`, não funcionam mais no componente [HTML raiz](/router/web/static-rendering/#root-html) em **app/+html.tsx**. Use-os no [layout raiz](/router/basics/navigation-layouts/#root-layout), em **app/\_layout.tsx**, no lugar.
 
-### Update Router tests
+### Atualize os testes do Router
 
-In SDK 58, `expo-router/testing-library` requires `@testing-library/react-native` version 14 or later. Update this dependency when upgrading your app.
+No SDK 58, `expo-router/testing-library` exige o `@testing-library/react-native` na versão 14 ou posterior. Atualize essa dependência ao atualizar o seu app.
 
-`renderRouter` now returns a promise. Add `await` before rendering or calling the `testRouter` methods `navigate`, `push`, `replace`, `back`, `setParams`, and `dismissAll` so that updates finish before assertions run:
+`renderRouter` agora retorna uma promise. Adicione `await` antes de renderizar ou de chamar os métodos de `testRouter` `navigate`, `push`, `replace`, `back`, `setParams` e `dismissAll`, para que as atualizações terminem antes das asserções:
 
 <DiffBlock
   raw={`diff --git a/app.test.tsx b/app.test.tsx
@@ -159,21 +159,21 @@ In SDK 58, `expo-router/testing-library` requires `@testing-library/react-native
  });`}
 />
 
-Replace imports and calls to `renderRouterAsync` with `renderRouter`, keeping `await`. Replace the removed `RenderRouterAsyncOptions` type with `RenderRouterOptions`. The `testRouter.canGoBack()` method remains synchronous.
+Substitua imports e chamadas de `renderRouterAsync` por `renderRouter`, mantendo o `await`. Substitua o tipo removido `RenderRouterAsyncOptions` por `RenderRouterOptions`. O método `testRouter.canGoBack()` continua síncrono.
 
-See [Testing with Expo Router](/router/reference/testing/) for test helpers and [Unit testing with Jest](/develop/unit-testing/) for setup instructions.
+Veja [Testes com o Expo Router](/router/reference/testing/) para os helpers de teste e [Testes unitários com Jest](/develop/unit-testing/) para as instruções de configuração.
 
-### Prefer `useRouter` in components
+### Prefira `useRouter` nos componentes
 
-Prefer the router returned by `useRouter()` over `useNavigation().navigate()` or the module-level `router` for href-based navigation from a component. The hook is bound to the Expo Router root that rendered the component.
+Prefira o router retornado por `useRouter()` a `useNavigation().navigate()` ou ao `router` do nível do módulo para navegação baseada em href a partir de um componente. O hook fica vinculado à raiz do Expo Router que renderizou o componente.
 
-The module-level `router` is still available, but it throws before the first router render and cannot distinguish between multiple router roots. Continue to use `useNavigation` when you need navigator-specific APIs, such as events, options, or action dispatching.
+O `router` do nível do módulo continua disponível, mas lança um erro antes da primeira renderização do router e não consegue distinguir entre várias raízes de router. Continue usando `useNavigation` quando precisar de APIs específicas do navigator, como eventos, opções ou despacho de ações.
 
-`useRouter()` includes the common navigation methods, such as `push`, `navigate`, `replace`, `back`, `dismiss`, `dismissTo`, `dismissAll`, `canGoBack`, `canDismiss`, `setParams`, and `prefetch`. If a required navigation method is missing, [open an issue](https://github.com/expo/expo/issues).
+`useRouter()` inclui os métodos de navegação comuns, como `push`, `navigate`, `replace`, `back`, `dismiss`, `dismissTo`, `dismissAll`, `canGoBack`, `canDismiss`, `setParams` e `prefetch`. Se algum método de navegação necessário estiver faltando, [abra uma issue](https://github.com/expo/expo/issues).
 
-### Navigate with complete hrefs
+### Navegue com hrefs completos
 
-In SDK 57, React Navigation could interpret `screen`, `params`, and `initial` as instructions for building nested state. In SDK 58, they are ordinary user parameters. Navigate to a complete href instead:
+No SDK 57, o React Navigation podia interpretar `screen`, `params` e `initial` como instruções para montar um estado aninhado. No SDK 58, eles são parâmetros comuns do usuário. Navegue para um href completo:
 
 <DiffBlock
   raw={`diff --git a/app/profile.tsx b/app/profile.tsx
@@ -194,13 +194,13 @@ In SDK 57, React Navigation could interpret `screen`, `params`, and `initial` as
  });`}
 />
 
-See [Navigate to a screen in a nested navigator](/router/advanced/nesting-navigators/#navigate-to-a-screen-in-a-nested-navigator) for more examples.
+Veja [Navegue até uma tela em um navigator aninhado](/router/advanced/nesting-navigators/#navigate-to-a-screen-in-a-nested-navigator) para mais exemplos.
 
-Ancestor route params are also no longer copied into descendant routes during imperative navigation. If your app relies on a descendant receiving a parameter from its parent route, include the value in the destination href. This makes imperative navigation consistent with opening the same href from a deep link or cold start.
+Os parâmetros das rotas ancestrais também não são mais copiados para as rotas descendentes durante a navegação imperativa. Se o seu app depende de uma rota descendente receber um parâmetro da rota pai, inclua o valor no href de destino. Assim, a navegação imperativa fica consistente com a abertura do mesmo href a partir de um deep link ou de um início a frio.
 
-### Move `initialRouteName` to `unstable_settings`
+### Mova `initialRouteName` para `unstable_settings`
 
-The `initialRouteName` navigator prop is removed. To add a back destination when deep linking into a stack, export `unstable_settings.anchor` from that stack's layout:
+A prop de navigator `initialRouteName` foi removida. Para adicionar um destino de volta ao fazer deep link para uma pilha, exporte `unstable_settings.anchor` do layout dessa pilha:
 
 <DiffBlock
   raw={`diff --git a/app/(tabs)/_layout.tsx b/app/(tabs)/_layout.tsx
@@ -219,17 +219,17 @@ The `initialRouteName` navigator prop is removed. To add a back destination when
  }`}
 />
 
-> **info** Do not use `anchor` to choose the app's initial screen. The launch URL determines that screen. For the default `/` URL, use an **index.tsx** route. See [Core concepts](/router/basics/core-concepts/) for details.
+> **info** Não use `anchor` para escolher a tela inicial do app. A URL de inicialização determina essa tela. Para a URL padrão `/`, use uma rota **index.tsx**. Veja [Conceitos básicos](/router/basics/core-concepts/) para detalhes.
 
-Expo Router now builds complete initial state from the URL. For example, a stack nested in tabs reads the setting from that stack's own **\_layout.tsx** file. During imperative navigation, pass `{ withAnchor: true }` when the anchor route should be inserted below the destination.
+O Expo Router agora monta o estado inicial completo a partir da URL. Por exemplo, uma pilha aninhada em abas lê a configuração do próprio arquivo **\_layout.tsx** dessa pilha. Durante a navegação imperativa, passe `{ withAnchor: true }` quando a rota âncora deve ser inserida abaixo do destino.
 
-See [Router settings](/router/advanced/router-settings/) for initial route and anchor behavior.
+Veja [Configurações do router](/router/advanced/router-settings/) para o comportamento da rota inicial e da âncora.
 
-### Replace `redirect` and `initialParams`
+### Substitua `redirect` e `initialParams`
 
-Layout `Screen` components no longer accept `redirect` or `initialParams`.
+Os componentes `Screen` de layout não aceitam mais `redirect` nem `initialParams`.
 
-Render a `Redirect` from the route file instead of configuring `redirect` on a screen:
+Renderize um `Redirect` a partir do arquivo da rota em vez de configurar `redirect` em uma tela:
 
 ```tsx app/legacy.tsx
 import { Redirect } from 'expo-router';
@@ -239,7 +239,7 @@ export default function LegacyRoute() {
 }
 ```
 
-For access control, use a protected route:
+Para controle de acesso, use uma rota protegida:
 
 ```tsx app/_layout.tsx
 import { Stack } from 'expo-router';

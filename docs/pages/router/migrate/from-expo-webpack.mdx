@@ -11,7 +11,7 @@ A versão original do **Expo for web** era baseada no Webpack 4 e focava princip
 
 O Expo Router é a nova abordagem para criar apps universais poderosos, que rodam na web e no nativo. Este guia vai ajudar você a migrar o seu site existente para o Expo Router.
 
-## Argumentos a favor
+## Argumentos a favor \{#pitch}
 
 > **warning** O `@expo/webpack-config` está [descontinuado](/more/release-statuses/#deprecated) e não recebe mais novas funcionalidades.
 
@@ -19,13 +19,13 @@ O Expo Router oferece [renderização estática na web](/router/web/static-rende
 
 O Expo Router também foi projetado para resolver o principal problema multiplataforma do Expo Webpack, compartilhando a navegação entre web e nativo sem comprometer a funcionalidade ou o desempenho.
 
-## Argumentos contra
+## Argumentos contra \{#anti-pitch}
 
 O Expo Router usa uma stack de bundler própria, baseada no [Metro](https://metrobundler.dev/). É o mesmo bundler usado pelo React Native. Isso é ótimo para garantir o máximo reuso de código e resolve muitos problemas de comportamento divergente causados pelo uso de bundlers diferentes em cada plataforma. Também significa que alguns recursos de bundling podem ainda não estar disponíveis no Expo Router.
 
 O Expo Router é um framework universal completo, enquanto o `@expo/webpack-config` é apenas uma integração de bundler. Use o Expo Router em todos os novos projetos web com Expo.
 
-## Expo CLI
+## Expo CLI \{#expo-cli}
 
 Diferentemente do `@expo/webpack-config`, o Expo Router usa os mesmos comandos e recursos da CLI para web e nativo. Consulte a tabela abaixo para mais informações sobre as diferenças entre o Expo Router e o `@expo/webpack-config`.
 
@@ -51,7 +51,7 @@ Diferentemente do `@expo/webpack-config`, o Expo Router usa os mesmos comandos e
 | Caminhos do `tsconfig.json` | <YesIcon />                                    | <NoIcon />             |
 | Tree shaking             | <PendingIcon /> ([Suporte parcial][tree-shaking]) | <YesIcon />            |
 
-## Template HTML
+## Template HTML \{#html-template}
 
 No `@expo/webpack-config`, todas as rotas compartilhavam um único arquivo HTML. Esse arquivo era baseado no template em `web/index.html`, que era então modificado pelo `@expo/webpack-config` para incluir os scripts e as folhas de estilo necessários.
 
@@ -60,19 +60,19 @@ No Expo Router, há dois padrões de renderização diferentes:
 - **Recomendado**: `web.output: "static"`, que gera um novo arquivo HTML para cada rota do app. Essa abordagem permite [gerar dinamicamente todo o template HTML usando o arquivo **src/app/+html.tsx**](/router/web/static-rendering#root-html).
 - **Não recomendado**: `web.output: "single"`, que gera uma single-page application. Essa abordagem permite usar o `public/index.html` como o template HTML.
 
-## Recursos estáticos
+## Recursos estáticos \{#static-resources}
 
 No `@expo/webpack-config`, você podia hospedar arquivos estáticos no diretório `web`, que eram servidos a partir da raiz do site. Por exemplo, `web/favicon.ico` era servido em `https://example.com/favicon.ico`.
 
 No Expo Router, você pode usar o diretório **public** para hospedar arquivos estáticos. Por exemplo, **public/favicon.ico** é servido em `https://example.com/favicon.ico`. Diferentemente do Webpack, a hospedagem do Expo Router também funciona no nativo. Garanta que os arquivos sejam hospedados em um servidor antes de usá-los em produção.
 
-## Gerando o bundle para produção
+## Gerando o bundle para produção \{#bundling-for-production}
 
 No `@expo/webpack-config`, você podia gerar o bundle do seu site para produção usando `npx expo export:web`. Isso gerava um bundle no diretório **web-build**.
 
 No Expo Router, use o comando `npx expo export --platform web` para exportar para o diretório **dist**. Você pode gerar sourcemaps com a flag `--dump-sourcemap`. Na build, o conteúdo do diretório **public** é copiado para o diretório **dist**.
 
-## Configuração do Babel
+## Configuração do Babel \{#babel-configuration}
 
 Como antes, o arquivo raiz [**babel.config.js**](/versions/latest/config/babel/) é usado tanto para web quanto para nativo. Você pode trocar o preset usando a propriedade `platform` no chamador da API:
 
@@ -91,19 +91,19 @@ module.exports = api => {
 };
 ```
 
-## Dev server
+## Dev server \{#dev-server}
 
 No Expo Router, todas as plataformas são hospedadas no mesmo dev server, na mesma porta. Isso é prático para emular o comportamento de produção do app. Todos os logs e o hot module reloading também passam pela mesma porta.
 
 Devido a limitações no nativo, hospedar com HTTPS falso não é suportado no momento. Esse recurso é menos importante hoje do que era em 2018, pois você pode testar recursos seguros, como câmera e localização, em localhost usando um navegador como o Chrome.
 
-## Constantes do Expo
+## Constantes do Expo \{#expo-constants}
 
 A biblioteca [`expo-constants`](/versions/latest/sdk/constants/) pode ser usada para acessar o **app.json** dentro do app. Por trás dos panos, isso é feito definindo `process.env.APP_MANIFEST` com o conteúdo do arquivo **app.json** serializado como string.
 
 No Expo Router, isso é feito usando o Babel com o `babel-preset-expo`. Se você modificar o **app.json**, reinicie o cache do Babel com `npx expo start --clear` para ver as atualizações.
 
-## Hospedagem com caminho base e subcaminho
+## Hospedagem com caminho base e subcaminho \{#base-path-and-subpath-hosting}
 
 > **important** Funcionalidade [experimental](/more/release-statuses/#experimental).
 
@@ -131,7 +131,7 @@ Diferentemente do sistema anterior, isso também atualiza o roteamento para cons
 
 Veja [hospedando com subcaminhos](/more/expo-cli#hosting-with-sub-paths) para mais informações.
 
-## Fast refresh
+## Fast refresh \{#fast-refresh}
 
 No `@expo/webpack-config`, você podia instalar o `@pmmmwh/react-refresh-webpack-plugin` e adicionar o seguinte ao **webpack.config.js**:
 
@@ -153,11 +153,11 @@ module.exports = async function (env, argv) {
 
 No Expo Router, o **Fast Refresh já vem habilitado por padrão**, usando a implementação oficial do Fast Refresh feita pela Meta.
 
-## Favicons
+## Favicons \{#favicons}
 
 Assim como no `@expo/webpack-config`, o Expo Router permite gerar o arquivo **favicon.ico** com base no campo `web.favicon` do **app.json**.
 
-## Service workers
+## Service workers \{#service-workers}
 
 > **warning** Tenha cuidado ao adicionar service workers, pois eles são conhecidos por causar comportamentos inesperados na web. Se você enviar acidentalmente um service worker que faça cache agressivo do seu site, os usuários não conseguem solicitar atualizações facilmente. Para a melhor experiência offline no celular, crie um app nativo com o Expo. Diferentemente de sites com service workers, apps nativos podem ser atualizados pela store para limpar a experiência em cache. Isso é semelhante a redefinir o navegador nativo do usuário (o que ele pode precisar fazer se o service worker for agressivo o suficiente). Veja [por que service workers são subótimos](https://github.com/facebook/create-react-app/issues/2398) para mais informações.
 
@@ -293,7 +293,7 @@ Por fim, execute `npx workbox-cli generateSW workbox-config.js` para gerar a con
 }
 ```
 
-## Manifests de PWA
+## Manifests de PWA \{#pwa-manifests}
 
 Diferentemente do `@expo/webpack-config`, o Expo Router não tenta gerar automaticamente a configuração do manifest de PWA. Você pode criá-la em **public/manifest.json**:
 
@@ -366,15 +366,15 @@ export default function Root({ children }: PropsWithChildren) {
 }
 ```
 
-## Plugins do bundler
+## Plugins do bundler \{#bundler-plugins}
 
 Se você usava plugins personalizados do bundler, veja a [configuração do Metro do Expo](/versions/latest/config/metro) para adicionar funcionalidades personalizadas ao pipeline do bundler.
 
-## Navegação
+## Navegação \{#navigation}
 
 Se você usava o React Navigation para navegar entre telas no `@expo/webpack-config`, veja o [guia de migração do React Navigation](/router/migrate/from-react-navigation).
 
-## Deploy
+## Deploy \{#deployment}
 
 Confira [Publicando sites](/guides/publishing-websites) para saber como fazer o deploy de sites com Expo Router em diversos provedores de hospedagem.
 

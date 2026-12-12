@@ -16,11 +16,11 @@ import { CODE } from '~/ui/components/Text';
 
 As transições de zoom proporcionam um efeito de animação fluido ao navegar entre telas, ampliando a partir de um elemento de origem até a tela de destino. Este recurso usa a API nativa de transição de zoom do iOS 18+ para criar transições compartilhadas e interativas, que transmitem uma sensação de percepção espacial entre as rotas. Por exemplo, a miniatura de um card pode se transformar em um banner de largura total na próxima rota.
 
-## Primeiros passos
+## Primeiros passos \{#get-started}
 
 Para implementar transições de zoom, você precisa usar o componente `Link.AppleZoom` para marcar o elemento de origem e, opcionalmente, o `Link.AppleZoomTarget` para especificar o alinhamento do alvo na tela de destino.
 
-### Exemplo básico
+### Exemplo básico \{#basic-example}
 
 Para ativar a transição de zoom em um link, envolva o elemento de origem (`Image`) com `Link.AppleZoom` na sua tela:
 
@@ -58,7 +58,7 @@ export default function DetailsScreen() {
 }
 ```
 
-## Usando `Link.AppleZoom`
+## Usando `Link.AppleZoom` \{#using-linkapplezoom}
 
 O componente `Link.AppleZoom` envolve o elemento do qual você quer ampliar. Ele é útil para marcar a origem da transição de zoom, caso você queira incluir elementos adicionais junto com o conteúdo ampliado.
 
@@ -75,7 +75,7 @@ O componente `Link.AppleZoom` envolve o elemento do qual você quer ampliar. Ele
 
 > **info** `Link.AppleZoom` aceita apenas um único componente filho. Se precisar envolver vários filhos, use um `View` ou outro componente de contêiner.
 
-### Personalizando o alinhamento
+### Personalizando o alinhamento \{#customizing-alignment}
 
 Você pode especificar o alinhamento do elemento ampliado na tela de destino usando o elemento `Link.AppleZoomTarget`.
 
@@ -101,7 +101,7 @@ Se precisar de mais controle sobre o retângulo de alinhamento, você pode passa
 </Link.AppleZoom>
 ```
 
-## Exemplo completo
+## Exemplo completo \{#complete-example}
 
 Aqui está um exemplo mais complexo, mostrando uma grade de galeria com transições de zoom para as visualizações de detalhe. O componente da tela de origem (**src/app/index.tsx**) usa `Link.AppleZoom` para envolver um componente `Image`:
 
@@ -232,11 +232,11 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Controlando os gestos de fechamento
+## Controlando os gestos de fechamento \{#controlling-dismissal-gestures}
 
 O hook [`usePreventZoomTransitionDismissal`](/versions/latest/sdk/router/link/#usepreventzoomtransitiondismissal_options) permite controlar o gesto interativo de deslizar para fechar nas telas que usam transições de zoom. Isso é útil quando você quer evitar fechamentos acidentais ou restringir o fechamento a áreas específicas da tela.
 
-### Desativando o fechamento por completo
+### Desativando o fechamento por completo \{#disabling-dismissal-completely}
 
 Chame o hook sem nenhuma opção para desativar completamente o gesto de deslizar para fechar:
 
@@ -250,7 +250,7 @@ export default function DetailScreen() {
 }
 ```
 
-### Restringindo o fechamento a uma área específica
+### Restringindo o fechamento a uma área específica \{#restricting-dismissal-to-a-specific-area}
 
 Use a opção `unstable_dismissalBoundsRect` para definir um retângulo no qual os gestos de fechamento são permitidos. Isso é útil em visualizadores de imagens, nos quais você quer permitir o fechamento apenas a partir da área da imagem:
 
@@ -296,13 +296,13 @@ const styles = StyleSheet.create({
 
 > **info** A opção `unstable_dismissalBoundsRect` usa internamente a API [`interactiveDismissShouldBegin`](https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactivedismissshouldbegin).
 
-## Suporte a plataformas
+## Suporte a plataformas \{#platform-support}
 
 As transições de zoom estão disponíveis apenas no iOS 18 e em versões posteriores. Em versões mais antigas do iOS ou em outras plataformas, o componente é renderizado normalmente, sem o efeito de animação de zoom.
 
 Os componentes de transição de zoom detectam automaticamente o suporte da plataforma e recorrem à navegação padrão em plataformas sem suporte.
 
-## Limitações conhecidas
+## Limitações conhecidas \{#known-limitations}
 
 <Collapsible summary="Usando transição de zoom com cabeçalhos">
 

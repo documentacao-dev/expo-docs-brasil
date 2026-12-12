@@ -9,7 +9,7 @@ import { BoxLink } from '~/ui/components/BoxLink';
 
 A API `Color` oferece acesso com segurança de tipos a cores específicas de cada plataforma no Android e no iOS. Ela encapsula o `PlatformColor` do React Native com suporte completo ao TypeScript, permitindo autocomplete e verificação de tipos em tempo de compilação para cores do sistema.
 
-## Uso
+## Uso \{#usage}
 
 ```tsx
 import { Color } from 'expo-router';
@@ -20,11 +20,11 @@ O objeto `Color` tem dois namespaces específicos de plataforma:
 - `Color.android.*` - cores do Android, incluindo cores base, atributos e cores do Material Design 3
 - `Color.ios.*` - cores do sistema do iOS, do UIKit
 
-## Cores do Android
+## Cores do Android \{#android-colors}
 
 O Android oferece quatro categorias de cores pelo namespace `Color.android`.
 
-### Cores base
+### Cores base \{#base-colors}
 
 Acesse as cores do sistema Android por `Color.android.*`. Elas correspondem aos recursos `@android:color/`.
 
@@ -43,7 +43,7 @@ Color.android.background_light;
 
 Veja a [documentação do Android R.color](https://developer.android.com/reference/android/R.color) para a lista completa de cores disponíveis.
 
-### Cores de atributo
+### Cores de atributo \{#attribute-colors}
 
 Acesse os atributos de tema do Android por `Color.android.attr.*`. Eles resolvem cores a partir do tema atual usando a sintaxe `?attr/`.
 
@@ -59,7 +59,7 @@ Color.android.attr.colorBackground;
 
 Veja a [documentação do Android R.attr](https://developer.android.com/reference/android/R.attr) para mais informações.
 
-### Cores estáticas do Material Design 3
+### Cores estáticas do Material Design 3 \{#material-design-3-static-colors}
 
 Acesse as cores estáticas do Material Design 3 por `Color.android.material.*`. Elas usam as cores padrão dos temas Light e Dark do Material 3.
 
@@ -79,7 +79,7 @@ Color.android.material.onSurface;
 
 Veja a [documentação dos papéis de cor do Material Design 3](https://m3.material.io/styles/color/roles) para mais informações sobre cada papel de cor.
 
-### Cores dinâmicas do Material Design 3
+### Cores dinâmicas do Material Design 3 \{#material-design-3-dynamic-colors}
 
 Acesse as cores dinâmicas do Material Design 3 por `Color.android.dynamic.*`. As cores dinâmicas se adaptam ao papel de parede do usuário, usando o [recurso Dynamic Color](https://m3.material.io/styles/color/dynamic/user-generated-source) do Android, disponível no Android 12+ (API 31+).
 
@@ -95,7 +95,7 @@ Color.android.dynamic.onSurface;
 
 As cores disponíveis são as mesmas das [cores estáticas do Material 3](#material-design-3-static-colors).
 
-### Reagindo a mudanças de tema no Android
+### Reagindo a mudanças de tema no Android \{#responding-to-theme-changes-on-android}
 
 As cores Material do Android (estáticas e dinâmicas) respondem ao modo claro e escuro do sistema. Para garantir que seu componente seja renderizado novamente quando o tema mudar, use o hook `useColorScheme()` do React Native.
 
@@ -119,7 +119,7 @@ Sem usar `useColorScheme()`, as cores podem não ser atualizadas quando o usuár
 
 > Isso é especialmente importante ao usar o React Compiler, que pode memorizar componentes e pular re-renderizações a menos que `useColorScheme()` seja chamado.
 
-## Cores do iOS
+## Cores do iOS \{#ios-colors}
 
 Acesse as cores do sistema iOS por `Color.ios.*`. Elas correspondem diretamente às [cores padrão](https://developer.apple.com/documentation/uikit/standard-colors) e às [cores de elementos de UI](https://developer.apple.com/documentation/uikit/ui-element-colors) do UIKit.
 
@@ -138,7 +138,7 @@ function MyComponent() {
 
 As cores do iOS se adaptam automaticamente à aparência do sistema (modo claro e escuro) e às configurações de acessibilidade.
 
-## Uso multiplataforma
+## Uso multiplataforma \{#cross-platform-usage}
 
 A API `Color` é específica de cada plataforma. Use `Platform.select` para escolher a cor apropriada para cada plataforma:
 
@@ -167,7 +167,7 @@ function MyComponent() {
 }
 ```
 
-## Referência da API
+## Referência da API \{#api-reference}
 
 <BoxLink
   title="Referência da API Color"

@@ -94,7 +94,7 @@ it('my-test', async () => {
 
 `renderRouter({ appDir: string, overrides: Record<string, ReactComponent>}, options: RenderOptions)`
 
-Para cenários de teste mais complexos, o `renderRouter` pode usar simultaneamente o caminho de diretório e o mock inline. O parâmetro `appDir` recebe o caminho de um diretório, relativo ao diretório onde você executa o Jest. O parâmetro `overrides` é um mock inline que pode ser usado para substituir caminhos específicos dentro de `appDir`. Essa combinação permite um controle refinado do ambiente de mock.
+Para cenários de teste mais complexos, o `renderRouter` pode usar simultaneamente o caminho de diretório e o mock inline. O parâmetro `appDir` recebe o caminho de um diretório, relativo ao diretório onde você executa o Jest. O parâmetro overrides é um mock inline que pode ser usado para substituir caminhos específicos dentro de `appDir`. Essa combinação permite um controle refinado do ambiente de mock.
 
 ```tsx app.test.tsx
 import { renderRouter } from 'expo-router/testing-library';

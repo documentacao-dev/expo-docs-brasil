@@ -8,7 +8,7 @@ import { Terminal } from '~/ui/components/Snippet';
 
 No **SDK 56 e versões posteriores**, o Expo Router não oferece mais suporte a imports de pacotes externos `@react-navigation/*` no código da aplicação. Atualize esses imports para os entry points correspondentes do `expo-router`. A API em tempo de execução não muda: apenas os especificadores de módulo mudam.
 
-## Migração automatizada
+## Migração automatizada \{#automated-migration}
 
 Execute o codemod na raiz do projeto. Ele reescreve os imports de `@react-navigation/*` no código da aplicação para os entry points correspondentes do `expo-router`.
 
@@ -23,7 +23,7 @@ Execute o codemod na raiz do projeto. Ele reescreve os imports de `@react-naviga
 
 Substitua `src` pelo diretório ou glob que contém o código da sua aplicação.
 
-## Migração manual
+## Migração manual \{#manual-migration}
 
 Se você não puder executar o codemod, altere cada import manualmente:
 
@@ -51,7 +51,7 @@ Use a tabela a seguir para mapear cada import do React Navigation no seu código
 | `@react-navigation/native-stack`      | Não há equivalente direto. Use o layout [`Stack`](/router/advanced/stack) no lugar. |
 | `@react-navigation/drawer`            | Não há equivalente direto. Use o layout [`Drawer`](/router/advanced/drawer) no lugar. |
 
-## Bibliotecas
+## Bibliotecas \{#libraries}
 
 No **SDK 56 e 57**, a Expo CLI reescreve imports de `@react-navigation/core` a partir de **node_modules** para `expo-router/react-navigation` em projetos que usam o Expo Router.
 
