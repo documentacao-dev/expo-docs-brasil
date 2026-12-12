@@ -21,7 +21,7 @@ import { Tabs, Tab } from '~/ui/components/Tabs';
 
 Claude Code, Codex, Cursor, and other AI coding agents can help you build, upgrade, debug, and deploy your Expo and React Native projects. When you use [`create-expo-app`](/more/create-expo/) to create a new project, that new project is already set up with the configuration files required by an AI agent. This setup is also committed to your project, so everyone on your team starts from the same SDK version and project instructions, and their agents read the same project context.
 
-## Quick start
+## Quick start \{#quick-start}
 
 Claude Code, Codex, Cursor, Devin, and Grok Build have an official Expo plugin. One command installs [Expo Skills](/skills/) and registers the [Expo Model Context Protocol (MCP) Server](/mcp/).
 
@@ -87,7 +87,7 @@ Each agent's plugin directory also lists the Expo plugin. The following table sh
 
 Other agents do not have an official Expo plugin. To configure them, install [Expo Skills](/skills/) and the [Expo MCP Server](/mcp/) separately.
 
-## How Expo supports AI agents
+## How Expo supports AI agents \{#how-expo-supports-ai-agents}
 
 Four pieces work together to give an AI agent consistent, Expo-specific context and tools:
 
@@ -96,7 +96,7 @@ Four pieces work together to give an AI agent consistent, Expo-specific context 
 - **Expo agent CLI:** [`@expo/agent-cli`](https://github.com/expo/expo-agent-cli) is an experimental CLI for AI agents, built on top of Expo CLI and EAS CLI. With it, an agent can create a project and run the app on a local simulator or emulator, or on [Expo Simulators](/eas/simulators/introduction/) with `--eas`. In the running app, the agent can read what is on the screen, tap and type, and collect runtime errors. The CLI also tells the agent when a change needs a native rebuild. Run `npx @expo/agent-cli help workflow` to start.
 - **Project context files:** `create-expo-app` writes **AGENTS.md** at the project root to point agents to the documentation for the Expo SDK version your project targets. When Claude Code is installed, it also writes **.claude/settings.json** to enable the Expo plugin.
 
-## Set up Expo Skills and Expo MCP Server
+## Set up Expo Skills and Expo MCP Server \{#set-up-expo-skills-and-expo-mcp-server}
 
 Expo Skills and the Expo MCP Server work with every supported agent. If you installed the `expo` plugin above, both are already set up. The guides below cover every install option, including agents that have no plugin:
 
@@ -114,7 +114,7 @@ Expo Skills and the Expo MCP Server work with every supported agent. If you inst
   Icon={Star06Icon}
 />
 
-## Pick an agent
+## Pick an agent \{#pick-an-agent}
 
 Each per-agent guide covers install, setup, and example prompts for that agent:
 
@@ -160,7 +160,7 @@ Each per-agent guide covers install, setup, and example prompts for that agent:
   Icon={XAILogoIcon}
 />
 
-## Project context files for agents
+## Project context files for agents \{#project-context-files-for-agents}
 
 The `create-expo-app` CLI adds **AGENTS.md** to a new project's root. When Claude Code is installed, it also adds **.claude/settings.json**:
 
@@ -171,7 +171,7 @@ The `create-expo-app` CLI adds **AGENTS.md** to a new project's root. When Claud
 
 Add shared project instructions to **AGENTS.md** so Claude Code, Codex, Cursor, Devin, and Grok Build read the same context.
 
-## Set up an existing project
+## Set up an existing project \{#set-up-an-existing-project}
 
 `create-expo-app` writes the project context files only when it creates a new project. For an existing project, run this command at the project root:
 
@@ -183,7 +183,7 @@ To add the same files that `create-expo-app` writes instead, follow these steps:
 
 <Step label="1">
 
-### Download AGENTS.md
+### Download AGENTS.md \{#download-agentsmd}
 
 Download the canonical **AGENTS.md** that `create-expo-app` ships at the root of your Expo project:
 
@@ -199,7 +199,7 @@ If your project already has an **AGENTS.md**, append the downloaded content to i
 
 <Step label="2">
 
-### Enable the Expo plugin for Claude Code
+### Enable the Expo plugin for Claude Code \{#enable-the-expo-plugin-for-claude-code}
 
 Create **.claude/settings.json** to enable the official Expo plugin from the Claude Code plugin marketplace:
 
@@ -217,7 +217,7 @@ This file enables the plugin for everyone who opens the project. Each developer 
 
 Commit both files so every agent session on your team starts from the same project context. Codex, Cursor, Devin, and Grok Build need only **AGENTS.md**, so step 2 applies to Claude Code only.
 
-## Verify the setup
+## Verify the setup \{#verify-the-setup}
 
 To confirm an agent can read your project, open a session for your AI agent within your Expo project and run this prompt:
 
@@ -227,11 +227,11 @@ Open package.json and tell me which Expo SDK version this project targets.
 
 If the agent replies with the SDK version from **package.json**, the agent is reading your project correctly.
 
-## Search the documentation locally
+## Search the documentation locally \{#search-the-documentation-locally}
 
 The [Expo agent CLI](#how-expo-supports-ai-agents) can download the documentation for your project's Expo SDK as Markdown files. Run `npx @expo/agent-cli docs:sync` in your project. The command prints the directories, so an agent can search them with its own tools, such as `grep`. `npx @expo/agent-cli docs:search <query>` returns ranked pages with file paths and line numbers.
 
-## Agent toolkits
+## Agent toolkits \{#agent-toolkits}
 
 The agents mentioned in [Pick an agent](#pick-an-agent) read your code and documentation, among other things. The [Expo agent CLI](#how-expo-supports-ai-agents) lets an agent run your app, read the screen, tap and type, and collect runtime errors. For more ways to inspect, control, and profile the running app, pair the agent with a third-party toolkit.
 
@@ -249,7 +249,7 @@ The agents mentioned in [Pick an agent](#pick-an-agent) read your code and docum
   Icon={Star06Icon}
 />
 
-## Build with Exact
+## Build with Exact \{#build-with-exact}
 
 [Exact](https://exact.expo.dev/) is a pre-1.0, agent-native, all-platform app framework from Expo, separate from React Native. It compiles apps to native Android, iOS, Linux, macOS, Windows, and web targets with a single agent loop for building and verifying apps.
 

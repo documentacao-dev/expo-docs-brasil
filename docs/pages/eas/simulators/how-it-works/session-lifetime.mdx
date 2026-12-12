@@ -9,13 +9,13 @@ import { FAQ } from '~/ui/components/FAQ';
 
 An Expo Simulators session runs until you stop it or until it reaches a limit. The **maximum duration** is a hard stop time. The optional **idle timeout** stops the session after a period without session activity. Set a limit on each session that you do not watch, so that it does not run longer than you need.
 
-## Maximum duration
+## Maximum duration \{#maximum-duration}
 
 Expo Simulators is available only on [paid plans](/eas/simulators/reference/usage-and-billing/#access). A session runs for at most 115 minutes. If you do not set a duration, the session gets this maximum. You can set a shorter duration: pass `--max-duration-minutes` to EAS CLI or `maxDurationMinutes` to the REST API. A value above 115 minutes fails.
 
 The session timer starts when the session is ready. The job that runs the session has a hard limit of the maximum duration plus five minutes.
 
-## Idle timeout
+## Idle timeout \{#idle-timeout}
 
 Pass `--max-idle-time-minutes` to stop the session after that many minutes without session activity. Without this flag, the session has no idle timeout.
 
@@ -27,7 +27,7 @@ Pass `--max-idle-time-minutes` to stop the session after that many minutes witho
 
 A person can watch a session without using it, for example while the app plays a video or an animation, or during a demo. The idle timeout can then stop the session while they watch. For such a session, set `--max-duration-minutes` instead of `--max-idle-time-minutes`.
 
-## Ways that a session stops
+## Ways that a session stops \{#ways-that-a-session-stops}
 
 | Event                                                                     | Result                                                        |
 | ------------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -48,11 +48,11 @@ These events do **not** stop a session:
 - A second `simulator:start` replaces **.env.eas-simulator**.
 - The local egress client disconnects. Proxied requests fail, and the session continues to run.
 
-## Dropped controller connections
+## Dropped controller connections \{#dropped-controller-connections}
 
 If a controller command returns `ERR_NGROK_3200` or `Remote daemon is unavailable` after the session sat idle, the controller connection dropped. A lost connection also removes the installed app state and the snapshot references. Do not retry the command. Stop the session, start a new one, and then install and drive the app immediately. Create builds before you start the session, not during it.
 
-## Common questions
+## Common questions \{#common-questions}
 
 <FAQ>
 

@@ -16,7 +16,7 @@ import { IssueToPrDiagram } from '~/scenes/eas/agentic-workflows/AgenticWorkflow
 
 Issue to PR is an automated workflow in which a coding agent changes your code for a GitHub issue and opens a pull request (PR). Then [Agentic CI](/agentic-workflows/agentic-ci/) tests the PR on a remote Android Emulator or iOS Simulator. You review a PR that has a verdict and evidence.
 
-## How Issue to PR works
+## How Issue to PR works \{#how-issue-to-pr-works}
 
 When a person adds the `agent` label to an issue, these steps run. The highlighted steps run on Expo Workflows and Expo Simulators:
 
@@ -45,17 +45,17 @@ Add the Issue to PR workflow to my Expo project. Use https://docs.expo.dev/agent
 
 </AgentPrompt>
 
-## Set up your project
+## Set up your project \{#set-up-your-project}
 
 Follow [Set up a project for agentic workflows](/agentic-workflows/setup/) one time for your project, including [Add a GitHub token to Expo Services](/agentic-workflows/setup/#add-a-github-token-to-expo-services). See [What the agent can do](/agentic-workflows/setup/#what-the-agent-can-do) to learn which limits apply to the agent.
 
 Issue to PR needs [Agentic CI](/agentic-workflows/agentic-ci/), because Agentic CI tests each PR that the agent opens. Add Agentic CI first.
 
-## Add the Issue to PR workflow
+## Add the Issue to PR workflow \{#add-the-issue-to-pr-workflow}
 
 <Step label="1">
 
-### Add the GitHub helper
+### Add the GitHub helper \{#add-the-github-helper}
 
 The job script uses this file to read the issue, open the PR, and add comments:
 
@@ -156,7 +156,7 @@ switch (command) {
 
 <Step label="2">
 
-### Add the job script
+### Add the job script \{#add-the-job-script}
 
 ```sh .eas/agents/make-change.sh
 #!/usr/bin/env bash
@@ -236,7 +236,7 @@ The script does these tasks in this order:
 
 <Step label="3">
 
-### Add the prompt
+### Add the prompt \{#add-the-prompt}
 
 The job script adds the issue and its comments to the end of this prompt:
 
@@ -258,7 +258,7 @@ The PR description comes from the summary of the agent. Agentic CI tests what th
 
 <Step label="4">
 
-### Add the workflow
+### Add the workflow \{#add-the-workflow}
 
 ```yaml .eas/workflows/issue-to-pr.yml
 name: Issue to PR
@@ -297,7 +297,7 @@ jobs:
 
 <Step label="5">
 
-### Add the GitHub Action
+### Add the GitHub Action \{#add-the-github-action}
 
 Expo Workflows does not start on issue events. This GitHub Action starts the Issue to PR workflow when a person adds the `agent` label to an issue:
 
@@ -336,7 +336,7 @@ With `--ref`, Expo Workflows runs the workflow from the last commit of your defa
 
 <Step label="6">
 
-### Add the secret and the label
+### Add the secret and the label \{#add-the-secret-and-the-label}
 
 The GitHub Action runs on GitHub, not on Expo Workflows, so it does not get an `EXPO_TOKEN` from the job. Give it the access token of a [robot user](/accounts/programmatic-access/#robot-users-and-access-tokens).
 
@@ -352,7 +352,7 @@ Then create the `agent` label:
 
 <Step label="7">
 
-### Push the workflow
+### Push the workflow \{#push-the-workflow}
 
 <Terminal
   cmd={[
@@ -364,7 +364,7 @@ Then create the `agent` label:
 
 </Step>
 
-## Start the agent on an issue
+## Start the agent on an issue \{#start-the-agent-on-an-issue}
 
 Create an issue that asks for one small feature. Tell the agent where the feature goes and what a user sees:
 
@@ -380,7 +380,7 @@ The command prints the address of the issue. The address ends with the issue num
 
 The GitHub Action starts the Issue to PR workflow on Expo Workflows.
 
-## Read the result
+## Read the result \{#read-the-result}
 
 When the agent finishes, the issue gets an **Issue to PR** comment with a link to the PR:
 
@@ -400,7 +400,7 @@ To ask for another version, change the text of the issue. Then remove the label 
   ]}
 />
 
-## Next steps
+## Next steps \{#next-steps}
 
 <BoxLink
   title="Triage a bug report with an AI agent"

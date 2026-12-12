@@ -13,7 +13,7 @@ An Expo Simulators **session** is one remote Android Emulator or iOS Simulator t
 
 This page shows the four ways to start a session and how to confirm that the session is ready. For a first-time walkthrough that includes account setup, see [Get started with Expo Simulators](/eas/simulators/get-started/).
 
-## Choose how to start the session
+## Choose how to start the session \{#choose-how-to-start-the-session}
 
 | Start from                                                                                    | Use it when                                                                              |
 | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ This page shows the four ways to start a session and how to confirm that the ses
 | [Create session link](/eas/simulators/how-to/hand-off-a-session/#start-a-session-from-a-link) | A person starts a browser preview from a pull request, CI result, or internal tool.      |
 | [expo.dev](#start-a-session-on-expodev)                                                       | You want to start a session from the project's **Simulator sessions** page in a browser. |
 
-## Start a session with EAS CLI
+## Start a session with EAS CLI \{#start-a-session-with-eas-cli}
 
 Run the command from the project directory. Pass the platform, the [session type](/eas/simulators/reference/session-types/), and a name that describes the purpose of the session:
 
@@ -61,7 +61,7 @@ If the session stops or fails before it is ready, the command reports the failur
 
 > **warning** `--non-interactive` does not stop the session when the command returns. The remote device keeps running until you stop it, it reaches its maximum duration, or it reaches its idle limit, if you set one. See [How long an Expo Simulators session runs](/eas/simulators/how-it-works/session-lifetime/).
 
-### Stay attached or return immediately
+### Stay attached or return immediately \{#stay-attached-or-return-immediately}
 
 | Mode                | Behavior                                                                                                                                                          |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -69,7 +69,7 @@ If the session stops or fails before it is ready, the command reports the failur
 | `--non-interactive` | The command returns when the session is ready. Stop the session later with `eas simulator:stop`. This is the default when `CI` is set or there is no terminal.    |
 | `--json`            | Same as `--non-interactive`, and the output is a JSON object for scripts and agents.                                                                              |
 
-### Add an app, a device, or limits
+### Add an app, a device, or limits \{#add-an-app-a-device-or-limits}
 
 You can add more flags to the same command:
 
@@ -82,7 +82,7 @@ You can add more flags to the same command:
 | Group the session with others                      | `--tag <tag>`, repeated for each tag                                                    | [Organize sessions](/eas/simulators/how-to/organize-sessions/)         |
 | Route device network traffic through your computer | `--egress local`                                                                        | [Network inspection](/eas/simulators/how-it-works/network-inspection/) |
 
-## Start a session with the REST API
+## Start a session with the REST API \{#start-a-session-with-the-rest-api}
 
 Send a `POST` request with an [Expo access token](/accounts/programmatic-access/). The response returns before the device is ready:
 
@@ -98,7 +98,7 @@ Send a `POST` request with an [Expo access token](/accounts/programmatic-access/
 
 Save `data.id` from the response. Then poll the session every five seconds until it is ready. See [Get a session](/eas/simulators/reference/rest-api/#get-a-session).
 
-## Start a session on expo.dev
+## Start a session on expo.dev \{#start-a-session-on-expodev}
 
 Open the project's **Simulator sessions** page and select **New simulator**. The **Create new simulator** dialog has these fields:
 
@@ -114,7 +114,7 @@ Open the project's **Simulator sessions** page and select **New simulator**. The
 
 An uploaded build file must be 1 GB or smaller. Upload an APK for Android or an iOS Simulator **.tar.gz** archive for iOS. The dialog sets an idle timeout of 15 minutes by default. You can change it, or clear the field to turn it off. The dialog does not set a maximum duration, so the maximum duration is 115 minutes. You need the Runner role or higher to start a session.
 
-## Confirm that the session is ready
+## Confirm that the session is ready \{#confirm-that-the-session-is-ready}
 
 A session is ready when its status is in progress and its connection details are present. Check both values:
 
@@ -146,7 +146,7 @@ EAS CLI shows status values in uppercase, such as `IN_PROGRESS`. The REST API re
 
 Do not use the **.env.eas-simulator** file alone as proof that the device is live. The file can contain the ID of a session that has already stopped.
 
-## Start a second session safely
+## Start a second session safely \{#start-a-second-session-safely}
 
 `eas simulator:start` creates a new session by default, even when **.env.eas-simulator** already contains a session ID. The command replaces the file, but it does not stop the earlier remote session. EAS CLI prints a warning with the stop command for the earlier session.
 
@@ -160,7 +160,7 @@ To make the start command fail instead of creating a second session, pass `--no-
 
 To run more than one session at the same time from one directory, see [How EAS CLI and agents select an Expo Simulators session](/eas/simulators/how-it-works/agent-targeting/).
 
-## Stop the session
+## Stop the session \{#stop-the-session}
 
 Stop each session when you finish:
 
@@ -168,7 +168,7 @@ Stop each session when you finish:
 
 The command stops the session in **.env.eas-simulator**. Pass `--id <session-id>` to stop a different session. Running `simulator:stop` on a session that already stopped succeeds, so you can run it again safely.
 
-## Common questions
+## Common questions \{#common-questions}
 
 <FAQ>
 

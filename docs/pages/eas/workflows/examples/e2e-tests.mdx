@@ -38,7 +38,7 @@ Set up and run E2E tests with Maestro on Expo Workflows. Use https://docs.expo.d
 In this guide, you'll learn how to run end-to-end (E2E) tests on Expo Workflows using [Maestro](https://maestro.dev/). The example demonstrates how to configure your E2E tests workflow using the [default Expo template](/more/create-expo/#--template). For your own app, you'll need to adjust the flows to match your app's UI.
 
 <Step label="1">
-## Set up your project
+## Set up your project \{#set-up-your-project}
 
 If you haven't already, create a new project and sync it with Expo Services.
 
@@ -48,7 +48,7 @@ Follow the [Get started with Expo Workflows guide](/eas/workflows/get-started/) 
 
 <Step label="2">
 
-## Add example Maestro test cases
+## Add example Maestro test cases \{#add-example-maestro-test-cases}
 
 This is what the UI of the app created from the default Expo template looks like:
 
@@ -90,7 +90,7 @@ appId: dev.expo.eastestsexample # This is an example app id. Replace it with you
 </Step>
 
 <Step label="3">
-## Run Maestro tests locally (optional)
+## Run Maestro tests locally (optional) \{#run-maestro-tests-locally-optional}
 
 To run Maestro tests locally, install the Maestro CLI by following the instructions in [Installing Maestro](https://docs.maestro.dev/maestro-cli/how-to-install-maestro-cli).
 
@@ -107,7 +107,7 @@ The video below shows a successful run of the **.maestro/expand_test.yml** flow:
 </Step>
 
 <Step label="4">
-## Build profile for E2E tests
+## Build profile for E2E tests \{#build-profile-for-e2e-tests}
 
 E2E tests require a built app file: **.apk** for Android or **.app** for iOS — that Expo Workflows can install and test on an emulator/simulator.
 
@@ -134,7 +134,7 @@ The above build profile creates an **.apk** for Android and an **.app** for iOS.
 </Step>
 
 <Step label="5">
-## Create an E2E test workflow
+## Create an E2E test workflow \{#create-an-e2e-test-workflow}
 
 At the root of your project, create an **.eas/workflows** directory. Then, add a YAML file for your E2E test workflow, such as **.eas/workflows/e2e-test-android.yml**.
 
@@ -190,7 +190,7 @@ Learn more about [Syntax for Expo Workflows](/eas/workflows/syntax/).
 </Step>
 
 <Step label="6">
-## Run the E2E test workflow
+## Run the E2E test workflow \{#run-the-e2e-test-workflow}
 
 You can run the E2E test workflow in two ways:
 
@@ -211,7 +211,7 @@ After the workflow starts, you can track its progress and view the results in th
 
 </Step>
 
-## More
+## More \{#more}
 
 <BoxLink
   title="Syntax for Expo Workflows"

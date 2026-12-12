@@ -10,23 +10,23 @@ Expo Build has full support for using private npm packages in your project. Thes
 
 Before starting the build, you will need to configure your project to provide Expo Build with your npm token.
 
-## Default npm configuration
+## Default npm configuration \{#default-npm-configuration}
 
 By default, Expo Build uses a self-hosted npm cache that speeds up installing dependencies for all builds. Every Expo Build builder is configured with a **.npmrc** file for each platform:
 
-### Android
+### Android \{#android}
 
 ```ini
 registry=http://npm-cache-service.worker-infra-production.svc.cluster.local:4873
 ```
 
-### iOS
+### iOS \{#ios}
 
 ```ini
 registry=http://10.254.24.8:4873
 ```
 
-## Private packages published to npm
+## Private packages published to npm \{#private-packages-published-to-npm}
 
 If your project is using private packages published to npm, you need to provide Expo Build with [a read-only npm token](https://docs.npmjs.com/about-access-tokens) so that it can install your dependencies successfully.
 
@@ -57,7 +57,7 @@ You can verify if it worked by viewing build logs and looking for the **Prepare 
   darkSrc="/static/images/eas-build/npmrc-dark.webp"
 />
 
-## Packages published to a private registry
+## Packages published to a private registry \{#packages-published-to-a-private-registry}
 
 If you're using a private npm registry such as self-hosted [Verdaccio](https://verdaccio.org/), you will need to configure the **.npmrc** manually.
 
@@ -74,7 +74,7 @@ If your registry requires authentication, you will need to provide the token. Fo
 registry=https://registry.johndoe.com/
 ```
 
-## Both private npm packages and private registry
+## Both private npm packages and private registry \{#both-private-npm-packages-and-private-registry}
 
 > This is an advanced example.
 
@@ -86,6 +86,6 @@ Private npm packages are always [scoped](https://docs.npmjs.com/about-scopes#sco
 registry=https://registry.johndoe.com/
 ```
 
-## Submodules in private repositories
+## Submodules in private repositories \{#submodules-in-private-repositories}
 
 If you have a submodule in a private repository, you will need to initialize it by setting up an SSH key. For more information, see [submodules initialization](/build-reference/git-submodules/#submodules-initialization).

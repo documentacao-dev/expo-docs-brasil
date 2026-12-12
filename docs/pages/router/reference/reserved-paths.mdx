@@ -52,11 +52,11 @@ O servidor de desenvolvimento serve o manifesto do app nativo nesse caminho. Se 
 
 ## `/_sitemap` \{#_sitemap}
 
-O Expo Router gera automaticamente uma rota de sitemap nesse caminho para depuração. Se você criar uma rota em **app/\_sitemap.tsx**, ela vai substituir o sitemap integrado. Veja [Sitemap](/router/reference/sitemap/) para mais detalhes sobre esse recurso.
+O Expo Router gera automaticamente uma rota de sitemap nesse caminho para debug. Se você criar uma rota em **app/\_sitemap.tsx**, ela vai substituir o sitemap integrado. Veja [Sitemap](/router/reference/sitemap/) para mais detalhes sobre esse recurso.
 
 ## `/public/*` \{#public}
 
-Se o seu projeto tiver um diretório **public**, o caminho de URL `/public` pode entrar em conflito com a veiculação de arquivos estáticos. Evite criar uma rota em **app/public.tsx** ou **app/public/index.tsx**, já que o caminho fica reservado implicitamente quando o diretório **public** existe.
+Se o seu projeto tiver um diretório **public**, o caminho de URL `/public` pode entrar em conflito com servir arquivos estáticos. Evite criar uma rota em **app/public.tsx** ou **app/public/index.tsx**, já que o caminho fica reservado implicitamente quando o diretório **public** existe.
 
 ## `/favicon.ico` \{#faviconico}
 

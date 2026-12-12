@@ -13,7 +13,7 @@ The Expo Simulators REST API lets you manage remote device sessions from CI, an 
 
 Create a session, poll it until connection details are available, and stop it when you finish. List sessions to find one again by tag, status, or name. The REST API manages the session lifecycle. Use the selected controller for device actions such as installing an app, pressing a button, or taking a screenshot.
 
-## Authentication
+## Authentication \{#authentication}
 
 All endpoints require an [Expo access token](/accounts/programmatic-access/), sent as a bearer token in the `Authorization` header. The account that owns the project must have Expo Simulators access.
 
@@ -28,7 +28,7 @@ The examples below read the token from the `EXPO_TOKEN` environment variable. Ke
 
 > **warning** Session responses can include controller credentials. Treat connection details as secrets: do not commit them, include them in logs, or expose them in a public response. Successful responses carry `Cache-Control: private, no-store` and `Pragma: no-cache`. Do not cache session responses.
 
-## Create a session
+## Create a session \{#create-a-session}
 
 ```text
 POST /v2/device-run-sessions
@@ -36,7 +36,7 @@ POST /v2/device-run-sessions
 
 Creates a session and queues the remote device. The request returns before the device and controller are ready.
 
-### Request body
+### Request body \{#request-body}
 
 **Choose at most one application source:** `buildId`, `buildFingerprint`, `applicationArchiveUrl`, or `expoGo: true`. Providing more than one returns `400`. You can omit all of them to start with a blank device.
 
@@ -76,7 +76,7 @@ The REST API ignores top-level fields that it does not list here, and returns `4
 
 A `web-preview-only` session provides the browser preview without a controller. Other session types provide a controller and include a browser preview. Sessions created before Expo Simulators removed `serve-sim` still return `"type": "serve-sim"`.
 
-### Example
+### Example \{#example}
 
 Replace `appId` and `buildId` with your Expo Services project ID and a compatible build ID:
 
@@ -99,7 +99,7 @@ Replace `appId` and `buildId` with your Expo Services project ID and a compatibl
   ]}
 />
 
-### Response
+### Response \{#response}
 
 Returns `200 OK` with the new session's metadata:
 
@@ -143,7 +143,7 @@ Only paid plans can start sessions. The duration limit is 115 minutes. When you 
 
 `remoteConfig` is `null` while the session is new, queued, or starting. Poll the [get endpoint](#get-a-session) for status and connection details together.
 
-## Get a session
+## Get a session \{#get-a-session}
 
 ```text
 GET /v2/device-run-sessions/:deviceRunSessionId
@@ -153,7 +153,7 @@ Returns `200 OK` with the same session object as the create endpoint, including 
 
 This is the only endpoint that returns live connection details for a running session. Treat its response as a secret.
 
-### Example
+### Example \{#example-1}
 
 <Terminal
   cmdCopy={`curl "https://api.expo.dev/v2/device-run-sessions/$SESSION_ID" -H "Authorization: Bearer $EXPO_TOKEN"`}
@@ -163,7 +163,7 @@ This is the only endpoint that returns live connection details for a running ses
   ]}
 />
 
-### Response
+### Response \{#response-1}
 
 An agent-device session that is ready returns connection details alongside its metadata:
 
@@ -202,7 +202,7 @@ An agent-device session that is ready returns connection details alongside its m
 }
 ```
 
-### Artifacts and errors
+### Artifacts and errors \{#artifacts-and-errors}
 
 `artifacts` lists the files that the session saved, newest first. It is an empty array when the session saved no files. Each artifact has these fields:
 
@@ -222,7 +222,7 @@ An agent-device session that is ready returns connection details alongside its m
 
 Only the get endpoint returns `artifacts` and `errors`.
 
-### Session status
+### Session status \{#session-status}
 
 The REST API returns lowercase status values:
 
@@ -237,7 +237,7 @@ The REST API returns lowercase status values:
 
 Poll this endpoint every five seconds until `status` is `in-progress` and `remoteConfig` is not `null`, then connect using that configuration. Set a timeout in your integration. If the status becomes `stopped` or `errored`, stop polling and inspect the session page at `url`.
 
-### Connection details
+### Connection details \{#connection-details}
 
 The fields in `remoteConfig` depend on the session type. Connection details are only returned while the session is `in-progress`. After it stops or errors, the session response returns `remoteConfig: null` even if the session previously had connection details.
 
@@ -252,7 +252,7 @@ Every session type can also include `previewApiUrl`, the URL of the preview host
 
 For agent-device, use the URL and token as `AGENT_DEVICE_DAEMON_BASE_URL` and `AGENT_DEVICE_DAEMON_AUTH_TOKEN`. For Argent, use `toolsUrl` and `toolsAuthToken` as `ARGENT_TOOLS_URL` and `ARGENT_AUTH_TOKEN`. For Appium, configure your client with `appiumUrl` and `capabilities`. See [Control a remote simulator with agent-device, Argent, or Appium](/eas/simulators/how-to/drive-the-device/) for controller usage.
 
-### Open the browser preview
+### Open the browser preview \{#open-the-browser-preview}
 
 Open the browser preview in a desktop browser. Do not open it on the remote device.
 
@@ -275,7 +275,7 @@ To call `previewApiUrl`, add the token as a `token` query parameter. URL-encode 
 
 Android sessions also include a browser preview that streams the emulator. Select **Open preview** on the session page on expo.dev to open it in a new tab.
 
-## List sessions
+## List sessions \{#list-sessions}
 
 ```text
 GET /v2/device-run-sessions?appId=:appId
@@ -283,7 +283,7 @@ GET /v2/device-run-sessions?appId=:appId
 
 Returns the sessions of a project, newest first. Use it to find a session again, for example by a tag that your CI job set when it created the session.
 
-### Query parameters
+### Query parameters \{#query-parameters}
 
 Repeat `tags`, `statuses`, `platforms`, or `types` to pass more than one value, such as `tags=checkout&tags=ios`.
 
@@ -298,7 +298,7 @@ Repeat `tags`, `statuses`, `platforms`, or `types` to pass more than one value, 
 | `limit`     | integer       | No       | The number of sessions to return, from 1 to 100. Defaults to 25.                                                                               |
 | `cursor`    | string        | No       | The `nextCursor` value from the previous page. Omit it for the first page.                                                                     |
 
-### Example
+### Example \{#example-2}
 
 <Terminal
   cmdCopy={`curl "https://api.expo.dev/v2/device-run-sessions?appId=a415eac6-231a-4b38-b481-3255a59f13b8&tags=checkout&statuses=in-progress" -H "Authorization: Bearer $EXPO_TOKEN"`}
@@ -308,7 +308,7 @@ Repeat `tags`, `statuses`, `platforms`, or `types` to pass more than one value, 
   ]}
 />
 
-### Response
+### Response \{#response-2}
 
 Returns `200 OK` with a page of sessions and a cursor for the next page:
 
@@ -348,7 +348,7 @@ Each item has the same fields as the session object from the create endpoint, ex
 
 `nextCursor` is `null` on the last page. To get the next page, send the same request with `cursor` set to `nextCursor`.
 
-## Stop a session
+## Stop a session \{#stop-a-session}
 
 ```text
 POST /v2/device-run-sessions/:deviceRunSessionId/stop
@@ -356,7 +356,7 @@ POST /v2/device-run-sessions/:deviceRunSessionId/stop
 
 Stops a session. This endpoint does not require a request body.
 
-### Example
+### Example \{#example-3}
 
 <Terminal
   cmdCopy={`curl -X POST "https://api.expo.dev/v2/device-run-sessions/$SESSION_ID/stop" -H "Authorization: Bearer $EXPO_TOKEN"`}
@@ -366,13 +366,13 @@ Stops a session. This endpoint does not require a request body.
   ]}
 />
 
-### Response
+### Response \{#response-3}
 
 Returns `200 OK` with the session object. An active session transitions to `stopped`, includes `finishedAt`, and returns `remoteConfig: null`. The operation is idempotent: if the session is already `stopped` or `errored`, it returns that session without changing its status or finish time. Connection details remain `null`.
 
 Always stop the session when your work finishes, including on errors or polling timeouts. Returning from an HTTP request does not stop the remote device. Use a cleanup handler in your integration and set `maxDurationMinutes` to limit unattended usage.
 
-## Errors
+## Errors \{#errors}
 
 | Status | Reason                                                                                                                                                                                                                                         |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -383,7 +383,7 @@ Always stop the session when your work finishes, including on errors or polling 
 
 Use the returned error message to identify which option or permission needs attention. For session startup failures, inspect the session page linked by `url`.
 
-## Next step
+## Next step \{#next-step}
 
 <BoxLink
   title="Install an app on a remote Android Emulator or iOS Simulator"

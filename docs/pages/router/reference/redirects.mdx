@@ -60,7 +60,7 @@ function MyScreen() {
 
 ## Redirecionamentos no servidor \{#server-redirects}
 
-Use a opção `redirects` do plugin de configuração `expo-router` na sua [app config](/workflow/configuration/) para redirecionar rotas que não existem mais no seu diretório **app**. O servidor compara cada regra com a URL da requisição, não com o nome da tela, e responde com um código de status de redirecionamento e um cabeçalho `Location`.
+Use a opção `redirects` do config plugin `expo-router` na sua [app config](/workflow/configuration/) para redirecionar rotas que não existem mais no seu diretório **app**. O servidor compara cada regra com a URL da requisição, não com o nome da tela, e responde com um código de status de redirecionamento e um cabeçalho `Location`.
 
 > **info** Para redirecionamentos que dependem de propriedades da requisição, como cabeçalhos ou cookies, use o [middleware](/router/web/middleware/).
 
@@ -215,7 +215,7 @@ Para redirecionar apenas alguns métodos HTTP, liste-os em `methods`. Requisiç�
 
 > **warning** As reescritas só funcionam com `web.output: "server"`. A saída estática não oferece suporte a elas. Veja [Regras do servidor dentro do app](#server-rules-in-the-app) para o comportamento dentro do app.
 
-Use a opção `rewrites` do plugin de configuração `expo-router` para servir uma rota em outra URL. O servidor trata uma requisição para `source` como se o cliente tivesse pedido `destination`. A URL no navegador não muda, e o servidor não envia um código de status de redirecionamento.
+Use a opção `rewrites` do config plugin `expo-router` para servir uma rota em outra URL. O servidor trata uma requisição para `source` como se o cliente tivesse pedido `destination`. A URL no navegador não muda, e o servidor não envia um código de status de redirecionamento.
 
 ```json app.json
 {

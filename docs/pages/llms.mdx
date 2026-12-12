@@ -6,7 +6,7 @@ description: Efficient ways for AI agents and LLMs to access and consume Expo do
 
 Use the following endpoints and tools to give AI agents and LLMs access to Expo documentation at lower token cost than fetching full web pages.
 
-## Quick start
+## Quick start \{#quick-start}
 
 Pick the method that matches your tool:
 
@@ -17,7 +17,7 @@ Pick the method that matches your tool:
 | Documentation index    | Project rules and coding agents                        | Add the general-purpose index (`/llms.txt`) to your AI tool configuration.    |
 | Local documentation    | Coding agents that search files                        | Run `npx @expo/agent-cli docs:sync` and search the directories it prints.     |
 
-## Per-page markdown
+## Per-page markdown \{#per-page-markdown}
 
 Every documentation page has a lightweight markdown version accessible by appending either `/index.md` or `.md` to the page URL. Both URLs serve the same file. For example:
 
@@ -28,7 +28,7 @@ https://docs.expo.dev/develop/development-builds/introduction.md
 
 The above method is useful when you want to give an AI agent context about a specific topic or page without overwhelming it with the full HTML of that page.
 
-## Documentation index
+## Documentation index \{#documentation-index}
 
 Expo supports the [llms.txt](https://llmstxt.org/) initiative to provide documentation for large language models (LLMs) and apps that use them.
 

@@ -10,7 +10,7 @@ import { Terminal } from '~/ui/components/Snippet';
 
 By default, network traffic from an Expo Simulators device exits from Expo infrastructure. Third-party servers see an Expo IP address, and the device cannot reach servers on your computer or private network. With **local egress**, an Android or iOS session sends its proxied traffic through your computer instead. Your servers then see your IP address, and the simulator can reach destinations that you allow on your network.
 
-## Default network path
+## Default network path \{#default-network-path}
 
 | Traffic                                 | Exits from          |
 | --------------------------------------- | ------------------- |
@@ -18,7 +18,7 @@ By default, network traffic from an Expo Simulators device exits from Expo infra
 
 To reach Metro on your computer without local egress, start Metro with a public tunnel. See [Use Fast Refresh with Metro on a remote simulator](/eas/simulators/how-to/iterate-on-your-code/).
 
-## How local egress works
+## How local egress works \{#how-local-egress-works}
 
 Local egress is an experimental feature for Android and iOS sessions. It is available only on accounts where Expo enables it. [Contact Expo](https://expo.dev/contact) to enable it.
 
@@ -39,7 +39,7 @@ The egress client runs on the computer that runs EAS CLI. It must keep running f
 
 In interactive mode, the start command runs the egress client in the same terminal. With `--non-interactive`, run `eas simulator:egress` in another terminal. See [`simulator:egress`](/eas/simulators/reference/cli/#simulatoregress).
 
-## Which traffic local egress covers
+## Which traffic local egress covers \{#which-traffic-local-egress-covers}
 
 On Android, all TCP traffic from the emulator exits from your computer. Traffic that cannot use the proxy, such as UDP and QUIC, is refused. DNS for apps that ignore the system proxy resolves on the remote machine.
 
@@ -54,7 +54,7 @@ On iOS, coverage depends on the client:
 
 The session log lists refused connections, once for each destination in each process, with the function that tried to connect.
 
-## Reach a server on your computer
+## Reach a server on your computer \{#reach-a-server-on-your-computer}
 
 The egress client refuses connections to local, private, link-local, and multicast addresses. This keeps code in the remote simulator out of your network. To allow a destination, pass `--egress-allow` with an exact `host:port`:
 
@@ -66,7 +66,7 @@ The egress client refuses connections to local, private, link-local, and multica
 
 Repeat the flag for each destination. `--egress-allow` does not accept ranges. A `localhost` or `127.0.0.1` entry also forwards that port from the simulator's machine to your computer, in the same way as `adb reverse`. Then a development server URL that uses `127.0.0.1:3000` works in the remote simulator. On Android, the entry also covers `10.0.2.2` on the same port. EAS CLI does not forward ports below 1024 or the port of the egress proxy. The simulator can reach those destinations only by host name.
 
-## Inspect requests
+## Inspect requests \{#inspect-requests}
 
 On iOS, use [network capture](#record-network-traffic) to [follow completed requests in EAS CLI](#follow-requests-in-your-terminal).
 
@@ -76,7 +76,7 @@ agent-device can list recent HTTP and HTTPS requests that it reads from the app 
 
 For iOS sessions, the browser preview on expo.dev also shows performance charts, including network use.
 
-## Record network traffic
+## Record network traffic \{#record-network-traffic}
 
 On iOS, a session can record the HTTP and HTTPS requests that apps on the device make. Add `--network-capture` when you start the session:
 
@@ -92,7 +92,7 @@ While the session runs, the browser preview shows captured requests under **Netw
 
 > **warning** Network capture decrypts HTTPS. The bodies and query values you keep can contain credentials in cleartext. With `--network-capture-recording`, Expo Simulators keeps the HAR as a session artifact for 30 days after upload. Anyone who can view the project can get the artifact's download link. Keep only the fields you need. Treat the preview link, artifact download link, and HAR file as secret. Apps that pin certificates fail to connect while capture is active.
 
-### What gets recorded
+### What gets recorded \{#what-gets-recorded}
 
 Capture records HTTP and HTTPS requests that an app sends through a `URLSession` that it creates. React Native `fetch` and image loading send requests this way. Capture also records requests from libraries and SDKs that create their own `URLSession`, such as update checks from `expo-updates`.
 
@@ -100,7 +100,7 @@ Capture records HTTP and HTTPS requests that an app sends through a `URLSession`
 - Capture does not record traffic from Apple system apps, such as Safari, or requests that use `URLSession.shared`.
 - On iOS, you can combine network capture with `--egress local`.
 
-### Choose what to keep
+### Choose what to keep \{#choose-what-to-keep}
 
 By default, network capture keeps only the method, URL, status, timing, and size of each request, and redacts query values in URLs. Use `--network-capture-field` to keep more:
 
@@ -119,7 +119,7 @@ Repeat the flag, or pass a comma-separated list:
   ]}
 />
 
-### Follow requests in your terminal
+### Follow requests in your terminal \{#follow-requests-in-your-terminal}
 
 Follow completed requests while using the app:
 
@@ -131,7 +131,7 @@ When you see a request you want to inspect, pass its number from the list:
 
 The details include headers and bodies only if capture kept those fields for that request. If you restart capture, check the list again before using a request number. The new capture can reuse the same numbers. See [`simulator:network-requests`](/eas/simulators/reference/cli/#simulatornetwork-requests).
 
-### Download the capture
+### Download the capture \{#download-the-capture}
 
 Download an HTTP Archive (HAR) file to open in browser developer tools or an HTTP debugging tool.
 
@@ -149,11 +149,11 @@ Without `--network-capture-recording`, download the capture while the session ru
 
 Each entry in the file has the request and response, the status, and timings, plus the headers and bodies that you chose to keep.
 
-### Troubleshoot apps that fail during capture
+### Troubleshoot apps that fail during capture \{#troubleshoot-apps-that-fail-during-capture}
 
 Capture sends the app's traffic through a proxy on the session's machine and decrypts it. Some apps react to that: apps that pin their server certificates cannot connect, and other requests can fail or time out. If the app behaves in an unexpected way while capture is on, start a new session without `--network-capture` to check whether capture causes it. Leave capture off when you do not need it.
 
-## Common questions
+## Common questions \{#common-questions}
 
 <FAQ>
 

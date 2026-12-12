@@ -10,7 +10,7 @@ import { Terminal } from '~/ui/components/Snippet';
 
 React Native consists of both JavaScript and native code. Making this distinction is very important when it comes to debugging. If an error is thrown from the JavaScript code, you might not find it using debugging tools for native code. This page lists a few tools to help you debug your Expo project.
 
-## Developer menu
+## Developer menu \{#developer-menu}
 
 The **Developer menu** provides access to useful debugging functions. It is built into dev clients and Expo Go. If you are using an emulator, simulator, or have a device connected via USB, you can open this menu by pressing <kbd>M</kbd> in the terminal where Expo CLI has started the development server.
 
@@ -50,7 +50,7 @@ The Developer menu provides the following options:
 
 Now, let's explore some of these options in details.
 
-### Toggle performance monitor
+### Toggle performance monitor \{#toggle-performance-monitor}
 
 Opens up a small overlay that provides the following performance information about your app:
 
@@ -59,7 +59,7 @@ Opens up a small overlay that provides the following performance information abo
 - Two Views. The top indicates the number of views for the screen and the bottom indicates the number of views in the component.
 - Frames Per Second for the UI and JS threads. The UI thread is used for native Android or iOS UI rendering. The JS thread is where most of your logic runs, including API calls, touch events, and so on.
 
-### Toggle element inspector
+### Toggle element inspector \{#toggle-element-inspector}
 
 Opens up the element inspector overlay:
 
@@ -76,7 +76,7 @@ This overlay has capabilities to:
 - Network: Show network details
 - Touchables: Highlight touchable elements
 
-### Keep the developer menu closed at launch
+### Keep the developer menu closed at launch \{#keep-the-developer-menu-closed-at-launch}
 
 For automation or agent-driven runs in SDK 58 and later, keep the developer menu out of the way. Run the following command to launch with the menu closed, the tools button hidden, and onboarding skipped:
 
@@ -84,7 +84,7 @@ For automation or agent-driven runs in SDK 58 and later, keep the developer menu
 
 The menu and the tools button come back on the next launch without the variable. Onboarding stays dismissed. See [Deep linking to an update's URL](/develop/development-builds/development-workflows/#deep-linking-to-an-updates-url) for the individual query parameters.
 
-## Debugging with React Native DevTools
+## Debugging with React Native DevTools \{#debugging-with-react-native-devtools}
 
 **React Native DevTools** is a modern debugging tool for Expo and React Native apps. It allows you to gain insights into the JavaScript code of your app by accessing the [Console](#interacting-with-the-console), [Sources](#pausing-on-breakpoints), [Network](#inspecting-network-requests), and [Memory](#inspecting-memory) tabs. It also has **built-in support for React DevTools** such as [Components](#inspecting-components) and [Profiler](#profiling-javascript-performance) tabs. All of these inspectors can be accessed using [dev clients](/more/glossary-of-terms/#dev-clients) or Expo Go.
 
@@ -95,7 +95,7 @@ You can use the React Native DevTools on any app using [Hermes](/guides/using-he
   src="/static/images/debugging/inspector-sources-tab.webp"
 />
 
-### Pausing on breakpoints
+### Pausing on breakpoints \{#pausing-on-breakpoints}
 
 You can pause your app on specific parts of your code. To do this, set the breakpoint under the Sources tab by clicking the line number or add the `debugger` statement in your code.
 
@@ -106,7 +106,7 @@ Once your app is executing code that has a breakpoint, it will entirely pause yo
   src="/static/images/debugging/inspector-breakpoint.webp"
 />
 
-### Pausing on exceptions
+### Pausing on exceptions \{#pausing-on-exceptions}
 
 If your app throws unexpected errors, it can be hard to find the source of the error. You can use React Native DevTools to pause your app and inspect the stack trace and variables the moment it throws an error.
 
@@ -118,7 +118,7 @@ If your app throws unexpected errors, it can be hard to find the source of the e
 
 > **info** Some errors might be caught by other components in your app, such as Expo Router. In these cases, you can turn on **Pause on caught exceptions**. It will enable you to inspect any thrown error, even when handled properly.
 
-### Interacting with the console
+### Interacting with the console \{#interacting-with-the-console}
 
 The **Console** tab gives you access to an interactive terminal, connected directly to your app. You can write any JavaScript inside this terminal to execute snippets of code as if it were part of your app. The code is executed in the global scope by default. But, when using breakpoints from the [Sources](#pausing-on-breakpoints) tab, it executes in the scope of the reached breakpoint. This allows you to invoke methods and access variables throughout your app.
 
@@ -127,7 +127,7 @@ The **Console** tab gives you access to an interactive terminal, connected direc
   src="/static/images/debugging/inspector-breakpoint-console.webp"
 />
 
-### Inspecting network requests
+### Inspecting network requests \{#inspecting-network-requests}
 
 The **Network** tab gives you insights into the network requests made by your app. You can inspect each request and response by clicking on them. This includes `fetch` requests, external loaded media, and in some cases, even requests made by native modules.
 
@@ -137,7 +137,7 @@ The **Network** tab gives you insights into the network requests made by your ap
   className="max-w-[720px]"
 />
 
-### Inspecting memory
+### Inspecting memory \{#inspecting-memory}
 
 The **Memory** tab allows you to inspect the memory usage and take a heap snapshot of your app's JavaScript code.
 
@@ -147,7 +147,7 @@ The **Memory** tab allows you to inspect the memory usage and take a heap snapsh
   className="max-w-[720px]"
 />
 
-### Inspecting components
+### Inspecting components \{#inspecting-components}
 
 The **Components** tab allows you to inspect the React components in your app. You can view the props, and styles of each component by hovering that component in React Native DevTools. This is a great way to debug your app's UI and understand how your components are structured.
 
@@ -157,7 +157,7 @@ The **Components** tab allows you to inspect the React components in your app. Y
   className="max-w-[720px]"
 />
 
-### Profiling JavaScript performance
+### Profiling JavaScript performance \{#profiling-javascript-performance}
 
 > **warning** Profiles are not yet symbolicated with sourcemaps, and [can only be used in debug builds](https://github.com/facebook/hermes/issues/760). These limitations will be addressed in upcoming releases.
 
@@ -171,11 +171,11 @@ The **Profiler** tab allows you to record and analyze the performance of your ap
 
 > **info** To profile the native runtime, use the tools included in Android Studio or Xcode.
 
-### Rozenite
+### Rozenite \{#rozenite}
 
 [**Rozenite**](https://www.rozenite.dev/) is a React Native DevTools plugin framework. It allows you to install plug-and-play integrations which get auto-discovered and appear as panels in React Native Devtools. You can also [create your own Rozenite plugin](https://www.rozenite.dev/docs/plugin-development/plugin-development) to integrate with custom or third party tools.
 
-## Debugging with VS Code
+## Debugging with VS Code \{#debugging-with-vs-code}
 
 > **warning** VS Code debugger integration is in [alpha](/more/release-statuses/#alpha). For the most stable debugging experience, [use the React Native DevTools](#debugging-with-react-native-devtools).
 
@@ -203,6 +203,6 @@ Alternatively, if you want a fully-featured IDE setup in VS Code, you might want
   src="/static/images/debugging/radon-ide.webp"
 />
 
-## Debugging production apps
+## Debugging production apps \{#debugging-production-apps}
 
 In reality, apps often ship with bugs. Implementing a crash and bug reporting system can help you get real-time insights of your production apps. See [Using error reporting services](/debugging/runtime-issues/#using-error-reporting-services) for more details.
