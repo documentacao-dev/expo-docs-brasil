@@ -1,21 +1,21 @@
 ---
-title: Top-level src directory
-description: Learn how to use a top-level src directory in your Expo Router project.
+title: Diretório src no nível superior
+description: Saiba como usar um diretório src no nível superior no seu projeto do Expo Router.
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-Projects created with the [default template](/get-started/create-a-project/) on SDK 55 and later already include a top-level **src** directory that contains the **app**, **components**, **constants**, and **hooks** directories. No extra configuration is needed.
+Projetos criados com o [template padrão](/get-started/create-a-project/) na SDK 55 e posteriores já incluem um diretório **src** no nível superior, que contém os diretórios **app**, **components**, **constants** e **hooks**. Nenhuma configuração extra é necessária.
 
-If you are using a [custom template](/more/create-expo/#--template) or an existing project that doesn't include a **src** directory, follow the steps below to set it up.
+Se você estiver usando um [template personalizado](/more/create-expo/#--template) ou um projeto existente que não tenha um diretório **src**, siga os passos abaixo para configurá-lo.
 
-## Using a top-level src directory
+## Usando um diretório src no nível superior
 
 <Step label="1">
 
-Move your **app** directory to **src/app**.
+Mova seu diretório **app** para **src/app**.
 
 <FileTree
   files={['src/app/_layout.tsx', 'src/app/index.tsx', 'src/components/button.tsx', 'package.json']}
@@ -25,7 +25,7 @@ Move your **app** directory to **src/app**.
 
 <Step label="2">
 
-Update [TypeScript path aliases](/guides/typescript#path-aliases-optional) in the **tsconfig.json** file to point to the **src** directory instead of the root directory. If you use the default `@/*` alias, set it to **./src/\***:
+Atualize os [aliases de caminho do TypeScript](/guides/typescript#path-aliases-optional) no arquivo **tsconfig.json** para apontar para o diretório **src** em vez do diretório raiz. Se você usa o alias padrão `@/*`, defina-o como **./src/\***:
 
 ```json tsconfig.json
 {
@@ -37,13 +37,13 @@ Update [TypeScript path aliases](/guides/typescript#path-aliases-optional) in th
 }
 ```
 
-This keeps `@/` imports working after moving your app directory into **src**.
+Isso mantém os imports com `@/` funcionando depois de mover seu diretório app para **src**.
 
 </Step>
 
 <Step label="3">
 
-Restart your development server.
+Reinicie seu servidor de desenvolvimento.
 
 {/* prettier-ignore */}
 <Terminal
@@ -77,19 +77,19 @@ Restart your development server.
 
 </Step>
 
-### Notes
+### Observações
 
-- The config files (**app.config.ts**, **app.json**, **package.json**, **metro.config.js**, **tsconfig.json**) should remain in the root directory.
-- The **src/app** directory takes higher precedence than the root **app** directory. Only the **src/app** directory will be used if you have both.
-- The **public** directory should remain in the root directory.
-- Static rendering will automatically use the **src/app** directory if it exists.
-- You may consider updating any [type aliases](/guides/typescript#path-aliases-optional) to point to the **src** directory instead of the root directory.
+- Os arquivos de configuração (**app.config.ts**, **app.json**, **package.json**, **metro.config.js**, **tsconfig.json**) devem permanecer no diretório raiz.
+- O diretório **src/app** tem prioridade maior que o diretório **app** da raiz. Apenas **src/app** será usado se você tiver os dois.
+- O diretório **public** deve permanecer no diretório raiz.
+- A renderização estática usará automaticamente o diretório **src/app** se ele existir.
+- Você pode considerar atualizar quaisquer [aliases de tipo](/guides/typescript#path-aliases-optional) para apontar para o diretório **src** em vez do diretório raiz.
 
-## Custom directory
+## Diretório personalizado
 
-> **warning** Changing the default root directory is highly discouraged. We will not accept bug reports regarding projects with custom root directories.
+> **warning** Alterar o diretório raiz padrão é altamente desencorajado. Não aceitaremos relatórios de bugs de projetos com diretórios raiz personalizados.
 
-You can dangerously customize the root directory using the Expo Router Config Plugin. The following will change the root directory to **src/routes**, relative to the project root.
+Você pode, por sua conta e risco, personalizar o diretório raiz usando o plugin de configuração do Expo Router. O exemplo a seguir muda o diretório raiz para **src/routes**, relativo à raiz do projeto.
 
 ```json app.json
 {
@@ -104,4 +104,6 @@ You can dangerously customize the root directory using the Expo Router Config Pl
 }
 ```
 
-This may lead to unexpected behavior. Many tools assume the root directory to be either **app** or **src/app**. Only tools in the exact version of Expo CLI will respect the config plugin.
+Isso pode levar a comportamentos inesperados. Muitas ferramentas assumem que o diretório raiz é **app** ou **src/app**. Apenas as ferramentas da versão exata da Expo CLI respeitam o plugin de configuração.
+
+{/* ia-translate: true */}

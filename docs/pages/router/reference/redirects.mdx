@@ -1,15 +1,15 @@
 ---
-title: Redirects and rewrites
-description: Learn how to redirect and rewrite URLs in Expo Router, in the app and on the server.
+title: Redirecionamentos e reescritas
+description: Saiba como redirecionar e reescrever URLs no Expo Router, no app e no servidor.
 ---
 
-You can redirect or rewrite an incoming request to a different URL. Expo Router supports this for both in-app navigation and for server requests.
+Você pode redirecionar ou reescrever uma requisição recebida para uma URL diferente. O Expo Router oferece suporte a isso tanto para a navegação dentro do app quanto para requisições ao servidor.
 
-## In-app redirects
+## Redirecionamentos dentro do app
 
-### Using `<Redirect>`
+### Usando `<Redirect>`
 
-You can immediately redirect from a particular screen by using [`<Redirect>`](/versions/latest/sdk/router/link/#redirect):
+Você pode redirecionar imediatamente a partir de uma tela específica usando o [`<Redirect>`](/versions/latest/sdk/router/link/#redirect):
 
 ```tsx
 import { View, Text } from 'react-native';
@@ -36,9 +36,9 @@ export default function Page() {
 }
 ```
 
-### Using `useRouter`
+### Usando `useRouter`
 
-You can also redirect imperatively with the [`useRouter`](/versions/latest/sdk/router/#userouter) hook:
+Você também pode redirecionar de forma imperativa com o hook [`useRouter`](/versions/latest/sdk/router/#userouter):
 
 ```tsx
 import { Text } from 'react-native';
@@ -58,11 +58,11 @@ function MyScreen() {
 }
 ```
 
-## Server redirects
+## Redirecionamentos no servidor
 
-Use the `redirects` option of the `expo-router` config plugin in your [app config](/workflow/configuration/) to redirect routes that no longer exist in your **app** directory. The server matches each rule against the request URL, not the screen name, and responds with a redirect status code and a `Location` header.
+Use a opção `redirects` do plugin de configuração `expo-router` na sua [app config](/workflow/configuration/) para redirecionar rotas que não existem mais no seu diretório **app**. O servidor compara cada regra com a URL da requisição, não com o nome da tela, e responde com um código de status de redirecionamento e um cabeçalho `Location`.
 
-> **info** For redirects that depend on properties of the request, such as headers or cookies, use [middleware](/router/web/middleware/).
+> **info** Para redirecionamentos que dependem de propriedades da requisição, como cabeçalhos ou cookies, use o [middleware](/router/web/middleware/).
 
 ```json app.json
 {
@@ -86,15 +86,15 @@ Use the `redirects` option of the `expo-router` config plugin in your [app confi
 }
 ```
 
-See [`RedirectConfig`](/versions/latest/sdk/router/#redirectconfig-1) in the API reference for the properties of a redirect rule.
+Consulte o [`RedirectConfig`](/versions/latest/sdk/router/#redirectconfig-1) na referência da API para as propriedades de uma regra de redirecionamento.
 
-### Rules
+### Regras
 
-`source` and `destination` are URL paths, not the route files on disk. Do not add the `/index` suffix for a directory route or `+api` for an API route.
+`source` e `destination` são caminhos de URL, não os arquivos de rota no disco. Não adicione o sufixo `/index` para uma rota de diretório nem `+api` para uma rota de API.
 
-### Permanent redirects
+### Redirecionamentos permanentes
 
-Set `permanent` to `true` when the resource has a new permanent URL. Clients should then use `destination` for all future requests, and can cache the redirect. The default is `false`, which means the resource is temporarily at a different URL.
+Defina `permanent` como `true` quando o recurso tiver uma nova URL permanente. Os clientes devem então usar `destination` em todas as requisições futuras e podem armazenar o redirecionamento em cache. O padrão é `false`, que significa que o recurso está temporariamente em outra URL.
 
 ```json app.json
 {
@@ -115,16 +115,16 @@ Set `permanent` to `true` when the resource has a new permanent URL. Clients sho
 }
 ```
 
-The status code depends on `permanent` and on the request method:
+O código de status depende de `permanent` e do método da requisição:
 
-| Request method | `permanent: false` (default) | `permanent: true` |
-| -------------- | ---------------------------- | ----------------- |
-| `GET`, `HEAD`  | 302                          | 301               |
-| Other methods  | 307                          | 308               |
+| Método da requisição | `permanent: false` (padrão) | `permanent: true` |
+| -------------------- | --------------------------- | ----------------- |
+| `GET`, `HEAD`        | 302                         | 301               |
+| Outros métodos       | 307                         | 308               |
 
-### Dynamic segments
+### Segmentos dinâmicos
 
-`source` and `destination` can use the [dynamic route syntax](/router/basics/notation/#square-brackets). A segment name that appears in both `source` and `destination` keeps its value.
+`source` e `destination` podem usar a [sintaxe de rota dinâmica](/router/basics/notation/#square-brackets). Um nome de segmento que aparece em `source` e em `destination` mantém o seu valor.
 
 ```json app.json
 {
@@ -144,7 +144,7 @@ The status code depends on `permanent` and on the request method:
 }
 ```
 
-A segment that only appears in `source` becomes a query parameter of the destination.
+Um segmento que aparece apenas em `source` vira um parâmetro de query do destino.
 
 ```json app.json
 {
@@ -164,9 +164,9 @@ A segment that only appears in `source` becomes a query parameter of the destina
 }
 ```
 
-With the rule above, the server redirects `/redirect/apple/carrot/beef` to `/target/carrot/apple?meat=beef`.
+Com a regra acima, o servidor redireciona `/redirect/apple/carrot/beef` para `/target/carrot/apple?meat=beef`.
 
-A catch-all segment matches the rest of the path.
+Um segmento catch-all corresponde ao restante do caminho.
 
 ```json app.json
 {
@@ -186,11 +186,11 @@ A catch-all segment matches the rest of the path.
 }
 ```
 
-With the rule above, the server redirects `/redirect/docs/router/intro` to `/guides/router/intro`.
+Com a regra acima, o servidor redireciona `/redirect/docs/router/intro` para `/guides/router/intro`.
 
-### HTTP methods
+### Métodos HTTP
 
-To redirect only some HTTP methods, list them in `methods`. Screen requests use the `GET` method. The supported values are `GET`, `POST`, `PUT`, `DELETE`, `PATCH`, `OPTIONS`, and `HEAD`.
+Para redirecionar apenas alguns métodos HTTP, liste-os em `methods`. Requisições de telas usam o método `GET`. Os valores suportados são `GET`, `POST`, `PUT`, `DELETE`, `PATCH`, `OPTIONS` e `HEAD`.
 
 ```json app.json
 {
@@ -211,11 +211,11 @@ To redirect only some HTTP methods, list them in `methods`. Screen requests use 
 }
 ```
 
-## Server rewrites
+## Reescritas no servidor
 
-> **warning** Rewrites only work with `web.output: "server"`. Static output does not support them. See [Server rules in the app](#server-rules-in-the-app) for the in-app behavior.
+> **warning** As reescritas só funcionam com `web.output: "server"`. A saída estática não oferece suporte a elas. Veja [Regras do servidor dentro do app](#server-rules-in-the-app) para o comportamento dentro do app.
 
-Use the `rewrites` option of the `expo-router` config plugin to serve one route at another URL. The server handles a request for `source` as if the client had requested `destination`. The URL in the browser does not change, and the server does not send a redirect status code.
+Use a opção `rewrites` do plugin de configuração `expo-router` para servir uma rota em outra URL. O servidor trata uma requisição para `source` como se o cliente tivesse pedido `destination`. A URL no navegador não muda, e o servidor não envia um código de status de redirecionamento.
 
 ```json app.json
 {
@@ -235,15 +235,17 @@ Use the `rewrites` option of the `expo-router` config plugin to serve one route 
 }
 ```
 
-See [`RewriteConfig`](/versions/latest/sdk/router/#rewriteconfig) in the API reference for the properties of a rewrite rule. The [rules](#rules) for redirects also apply to rewrites, with one difference: an external URL is not a valid `destination`.
+Consulte o [`RewriteConfig`](/versions/latest/sdk/router/#rewriteconfig) na referência da API para as propriedades de uma regra de reescrita. As [regras](#rules) dos redirecionamentos também valem para as reescritas, com uma diferença: uma URL externa não é um `destination` válido.
 
-Dynamic segments work the same way as in [redirects](#dynamic-segments).
+Os segmentos dinâmicos funcionam da mesma forma que em [redirecionamentos](#dynamic-segments).
 
-## Server rules in the app
+## Regras do servidor dentro do app
 
-The app reads the `redirects` and `rewrites` rules from the app config at runtime on Android, iOS, and web. It applies them to the initial URL, to incoming deep links, and to every navigation call, such as `router.push()` or a `Link` press. This keeps the behavior consistent between a server request and in-app navigation. The in-app behavior differs from the server in the following ways:
+O app lê as regras `redirects` e `rewrites` da app config em tempo de execução no Android, iOS e web. Ele as aplica à URL inicial, aos deep links recebidos e a cada chamada de navegação, como `router.push()` ou um toque em `Link`. Isso mantém o comportamento consistente entre uma requisição ao servidor e a navegação dentro do app. O comportamento dentro do app difere do servidor nos seguintes pontos:
 
-- The app treats a rewrite rule as a redirect rule. Navigation to a rewrite `source` goes to its `destination`, and the URL changes.
-- The app ignores `permanent` and `methods`. There is no HTTP response in the app.
-- The app opens an external `destination` with the device's URL handler instead of navigating.
-- The app drops a dynamic segment that only appears in `source`. It does not add the segment as a query parameter.
+- O app trata uma regra de reescrita como uma regra de redirecionamento. A navegação para o `source` de uma reescrita vai para o seu `destination`, e a URL muda.
+- O app ignora `permanent` e `methods`. Não existe resposta HTTP dentro do app.
+- O app abre um `destination` externo com o manipulador de URL do dispositivo em vez de navegar.
+- O app descarta um segmento dinâmico que aparece apenas em `source`. Ele não adiciona o segmento como parâmetro de query.
+
+{/* ia-translate: true */}

@@ -67,6 +67,6 @@ No exemplo acima, a rota `home` é a rota padrão do grupo `home` e do app. A ro
 
 - Você só pode fornecer grupos para o navigator atual.
 - Ao usar a sintaxe de array, se houver dois grupos (por exemplo, `(one)/(two)`), somente o segmento do último grupo é usado para casar a rota.
-- Se houver pelo menos duas âncoras de grupo, mas nenhuma `anchor` padrão for fornecida, a âncora do primeiro grupo é usada.
+- Se o grupo atual não tiver uma `anchor` própria, a `anchor` padrão é usada. Se não houver uma `anchor` padrão, o grupo não tem âncora. Âncoras de outros grupos não são usadas.
 
 {/* ia-translate: true */}

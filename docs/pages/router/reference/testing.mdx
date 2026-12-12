@@ -1,32 +1,32 @@
 ---
-title: Testing configuration for Expo Router
-sidebar_title: Testing
-description: Learn how to create integration tests for your app when using Expo Router.
+title: Configuração de testes para o Expo Router
+sidebar_title: Testes
+description: Saiba como criar testes de integração para o seu app quando usar o Expo Router.
 ---
 
 import { PaddedAPIBox } from '~/components/plugins/PaddedAPIBox';
 
-> **info** This guide covers SDK 58 and later. In SDK 57, `expo-router/testing-library` works only with `@testing-library/react-native` version 13. If you're upgrading from SDK 57, see the [Router testing migration guide](/router/migrate/sdk-57-to-58/#update-router-tests).
+> **info** Este guia cobre a SDK 58 e posteriores. Na SDK 57, `expo-router/testing-library` funciona apenas com `@testing-library/react-native` na versão 13. Se você está atualizando a partir da SDK 57, veja o [guia de migração de testes do Router](/router/migrate/sdk-57-to-58/#update-router-tests).
 
-Expo Router relies on your file system, which can present challenges when setting up mocks for integration tests. Expo Router's submodule, `expo-router/testing-library`, is a set of testing utilities built on top of the popular [`@testing-library/react-native`](https://callstack.github.io/react-native-testing-library/) and allows you to quickly create in-memory Expo Router apps that are pre-configured for testing.
+O Expo Router depende do seu sistema de arquivos, o que pode dificultar a configuração de mocks para testes de integração. O submódulo do Expo Router, `expo-router/testing-library`, é um conjunto de utilitários de teste construído sobre a popular [`@testing-library/react-native`](https://callstack.github.io/react-native-testing-library/) e permite criar rapidamente apps do Expo Router em memória, pré-configurados para testes.
 
-## Configuration
+## Configuração
 
-Before you proceed, ensure you have set up `jest-expo` according to the [Unit testing with Jest](/develop/unit-testing/) and [`@testing-library/react-native`](https://callstack.github.io/react-native-testing-library/docs/start/quick-start) in your project. `expo-router/testing-library` requires `@testing-library/react-native` version 14 or newer.
+Antes de prosseguir, garanta que você configurou o `jest-expo` de acordo com [Testes unitários com Jest](/develop/unit-testing/) e o [`@testing-library/react-native`](https://callstack.github.io/react-native-testing-library/docs/start/quick-start) no seu projeto. O `expo-router/testing-library` requer o `@testing-library/react-native` na versão 14 ou mais recente.
 
-> **Note**: When using Expo Router, do not put your test files inside the **app** directory. All files inside your **app** directory must be either routes or layout files. Instead, use the **\_\_tests\_\_** directory or a separate directory. This approach is explained in [Unit testing with Jest](/develop/unit-testing/#structure-your-tests).
+> **Note**: Ao usar o Expo Router, não coloque seus arquivos de teste dentro do diretório **app**. Todos os arquivos dentro do diretório **app** devem ser rotas ou arquivos de layout. Em vez disso, use o diretório **\_\_tests\_\_** ou um diretório separado. Essa abordagem é explicada em [Testes unitários com Jest](/develop/unit-testing/#structure-your-tests).
 
 ## `renderRouter`
 
-`renderRouter` extends the functionality of [`render`](https://callstack.github.io/react-native-testing-library/docs/api#render) to simplify testing with Expo Router. The returned promise is fulfilled with the same query object as `render`. You can also use [`screen`](https://callstack.github.io/react-native-testing-library/docs/api#screen) and the standard [query API](https://callstack.github.io/react-native-testing-library/docs/api/queries) to locate components.
+`renderRouter` estende a funcionalidade do [`render`](https://callstack.github.io/react-native-testing-library/docs/api#render) para simplificar testes com o Expo Router. A promise retornada é resolvida com o mesmo objeto de consulta do `render`. Você também pode usar o [`screen`](https://callstack.github.io/react-native-testing-library/docs/api#screen) e a [API de consultas](https://callstack.github.io/react-native-testing-library/docs/api/queries) padrão para localizar componentes.
 
-`renderRouter` accepts the same [options](https://callstack.github.io/react-native-testing-library/docs/api#render-options) as `render` and introduces an additional option `initialUrl`, which sets an initial route for simulating deep-linking.
+`renderRouter` aceita as mesmas [opções](https://callstack.github.io/react-native-testing-library/docs/api#render-options) do `render` e introduz uma opção adicional `initialUrl`, que define uma rota inicial para simular deep linking.
 
-<PaddedAPIBox header="Inline file system">
+<PaddedAPIBox header="Sistema de arquivos inline">
 
 `renderRouter(mock: Record<string, ReactComponent>, options: RenderOptions)`
 
-`renderRouter` can provide inline-mocking of a file system by passing an object to this function as the first parameter. The keys of the object are the mock filesystem paths. **Do not use leading relative (`./`) or absolute (`/`) notation when defining these paths and exclude file extension.**
+`renderRouter` pode fornecer mock inline de um sistema de arquivos passando um objeto para essa função como primeiro parâmetro. As chaves do objeto são os caminhos do sistema de arquivos simulado. **Não use notação relativa inicial (`./`) nem absoluta (`/`) ao definir esses caminhos, e exclua a extensão do arquivo.**
 
 ```tsx app.test.tsx
 import { renderRouter, screen } from 'expo-router/testing-library';
@@ -52,11 +52,11 @@ it('my-test', async () => {
 
 </PaddedAPIBox>
 
-<PaddedAPIBox header="Inline file system with `null` components">
+<PaddedAPIBox header="Sistema de arquivos inline com componentes `null`">
 
 `renderRouter(mock: string[], options: RenderOptions)`
 
-Providing an array of strings to `renderRouter` will create an inline mock filesystem with `null` components (`{ default: () => null }`). This is useful for testing scenarios where you do not need to test the output of a route.
+Fornecer um array de strings ao `renderRouter` criará um sistema de arquivos simulado inline com componentes `null` (`{ default: () => null }`). Isso é útil para cenários de teste em que você não precisa testar a saída de uma rota.
 
 ```tsx app.test.tsx
 import { renderRouter, screen } from 'expo-router/testing-library';
@@ -72,11 +72,11 @@ it('my-test', async () => {
 
 </PaddedAPIBox>
 
-<PaddedAPIBox header="Path to fixture">
+<PaddedAPIBox header="Caminho para o fixture">
 
 `renderRouter(fixturePath: string, options: RenderOptions)`
 
-`renderRouter` can accept a directory path to mock an existing fixture. The path is relative to the directory where you run Jest, which is usually your project root.
+`renderRouter` pode aceitar um caminho de diretório para simular um fixture existente. O caminho é relativo ao diretório onde você executa o Jest, que geralmente é a raiz do projeto.
 
 ```tsx app.test.tsx
 import { renderRouter } from 'expo-router/testing-library';
@@ -90,11 +90,11 @@ it('my-test', async () => {
 
 </PaddedAPIBox>
 
-<PaddedAPIBox header="Path to the fixture with overrides">
+<PaddedAPIBox header="Caminho para o fixture com substituições">
 
 `renderRouter({ appDir: string, overrides: Record<string, ReactComponent>}, options: RenderOptions)`
 
-For more complex testing scenarios, `renderRouter` can use both directory path and inline-mocking methods simultaneously. The `appDir` parameter takes a path to a directory, relative to the directory where you run Jest. The overrides parameter is an inline mock that can be used to override specific paths within the `appDir`. This combination allows for fine-tuned control over the mock environment.
+Para cenários de teste mais complexos, o `renderRouter` pode usar simultaneamente o caminho de diretório e o mock inline. O parâmetro `appDir` recebe o caminho de um diretório, relativo ao diretório onde você executa o Jest. O parâmetro `overrides` é um mock inline que pode ser usado para substituir caminhos específicos dentro de `appDir`. Essa combinação permite um controle refinado do ambiente de mock.
 
 ```tsx app.test.tsx
 import { renderRouter } from 'expo-router/testing-library';
@@ -113,9 +113,9 @@ it('my-test', async () => {
 
 </PaddedAPIBox>
 
-## Navigation helpers
+## Auxiliares de navegação
 
-Await `renderRouter` and the `testRouter` methods `navigate`, `push`, `replace`, `back`, `setParams`, and `dismissAll` before asserting on the result. The `testRouter.canGoBack()` method remains synchronous.
+Aguarde o `renderRouter` e os métodos do `testRouter` `navigate`, `push`, `replace`, `back`, `setParams` e `dismissAll` antes de fazer asserções sobre o resultado. O método `testRouter.canGoBack()` continua síncrono.
 
 ```tsx app.test.tsx
 import { renderRouter, screen, testRouter } from 'expo-router/testing-library';
@@ -128,13 +128,13 @@ it('navigates to the profile', async () => {
 });
 ```
 
-## Jest matchers
+## Matchers do Jest
 
-The following matches have been added to `expect` and can be used to assert values on `screen`.
+Os seguintes matchers foram adicionados ao `expect` e podem ser usados para verificar valores em `screen`.
 
 <PaddedAPIBox header="toHavePathname()">
 
-Assert the current pathname against a given string. The matcher uses the value of the [`usePathname`](/versions/latest/sdk/router/#usepathname) hook on the current `screen`.
+Verifica o pathname atual em relação a uma string informada. O matcher usa o valor do hook [`usePathname`](/versions/latest/sdk/router/#usepathname) no `screen` atual.
 
 ```tsx app.test.tsx
 expect(screen).toHavePathname('/my-router');
@@ -144,7 +144,7 @@ expect(screen).toHavePathname('/my-router');
 
 <PaddedAPIBox header="toHavePathnameWithParams()">
 
-Assert the current pathname, including URL parameters, against a given string. This is useful to assert the appearance of URL in a web browser.
+Verifica o pathname atual, incluindo os parâmetros de URL, em relação a uma string informada. Isso é útil para verificar a URL exibida em um navegador web.
 
 ```tsx app.test.tsx
 expect(screen).toHavePathnameWithParams('/my-router?hello=world');
@@ -154,7 +154,7 @@ expect(screen).toHavePathnameWithParams('/my-router?hello=world');
 
 <PaddedAPIBox header="toHaveSegments()">
 
-Assert the current segments against an array of strings. The matcher uses the value of the [`useSegments`](/versions/latest/sdk/router/#usesegments) hook on the current `screen`.
+Verifica os segmentos atuais em relação a um array de strings. O matcher usa o valor do hook [`useSegments`](/versions/latest/sdk/router/#usesegments) no `screen` atual.
 
 ```tsx app.test.tsx
 expect(screen).toHaveSegments(['[id]']);
@@ -163,7 +163,7 @@ expect(screen).toHaveSegments(['[id]']);
 </PaddedAPIBox>
 <PaddedAPIBox header="toHaveSearchParams()">
 
-Assert the current global URL parameters against an object. The matcher uses the value of the [`useGlobalSearchParams`](/versions/latest/sdk/router/#useglobalsearchparams) hook on the current `screen`.
+Verifica os parâmetros de URL globais atuais em relação a um objeto. O matcher usa o valor do hook [`useGlobalSearchParams`](/versions/latest/sdk/router/#useglobalsearchparams) no `screen` atual.
 
 ```tsx app.test.tsx
 expect(screen).toHaveSearchParams({ first: 'abc' });
@@ -173,7 +173,7 @@ expect(screen).toHaveSearchParams({ first: 'abc' });
 
 <PaddedAPIBox header="toHaveRouterState()">
 
-An advanced matcher that asserts the current router state against an object.
+Um matcher avançado que verifica o estado atual do router em relação a um objeto.
 
 ```tsx app.test.tsx
 expect(screen).toHaveRouterState({
@@ -182,3 +182,5 @@ expect(screen).toHaveRouterState({
 ```
 
 </PaddedAPIBox>
+
+{/* ia-translate: true */}

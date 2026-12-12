@@ -1,15 +1,15 @@
 ---
-title: Sitemap
-description: Learn how to use the sitemap to debug your app with Expo Router.
+title: Mapa do site
+description: Saiba como usar o sitemap para depurar seu app com o Expo Router.
 hideTOC: true
 ---
 
 import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 import { Terminal } from '~/ui/components/Snippet';
 
-On native, you can use the [`uri-scheme`](https://www.npmjs.com/package/uri-scheme) CLI to test opening native links on a device.
+No nativo, você pode usar a CLI do [`uri-scheme`](https://www.npmjs.com/package/uri-scheme) para testar a abertura de links nativos em um dispositivo.
 
-For example, if you want to launch the Expo Go app on iOS to the `/form-sheet` route, run:
+Por exemplo, se você quiser abrir o app Expo Go no iOS na rota `/form-sheet`, execute:
 
 <Terminal
   cmd={{
@@ -20,21 +20,21 @@ For example, if you want to launch the Expo Go app on iOS to the `/form-sheet` r
   }}
 />
 
-> Replace `192.168.87.39:19000` with the IP address shown when running `npx expo start`.
+> Substitua `192.168.87.39:19000` pelo endereço IP exibido ao executar `npx expo start`.
 
-You can also enter links directly in a browser like Safari or Chrome to test deep linking on physical devices. Learn more about [testing deep links](/linking/into-your-app/#test-the-deep-link).
+Você também pode digitar links diretamente em um navegador como Safari ou Chrome para testar deep linking em dispositivos físicos. Saiba mais sobre [testar deep links](/linking/into-your-app/#test-the-deep-link).
 
-## Sitemap
+## Mapa do site
 
 <ContentSpotlight
-  alt="Directory structure"
+  alt="Estrutura de diretórios"
   src="/static/images/expo-router/directory.webp"
   className="max-w-[720px]"
 />
 
-Expo Router currently injects a **/\_sitemap** automatically that provides a list of all routes in the app. This is useful for debugging.
+Atualmente, o Expo Router injeta automaticamente um **/\_sitemap** que fornece uma lista de todas as rotas do app. Isso é útil para depuração.
 
-The sitemap can be removed by adding `sitemap: false` to the `expo-router` config plugin in the app config:
+O sitemap pode ser removido adicionando `sitemap: false` ao plugin de configuração `expo-router` na app config:
 
 ```json app.json
 {
@@ -50,3 +50,5 @@ The sitemap can be removed by adding `sitemap: false` to the `expo-router` confi
   ]
 }
 ```
+
+{/* ia-translate: true */}

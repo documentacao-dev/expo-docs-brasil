@@ -1,28 +1,28 @@
 ---
-title: Zoom transition
-description: Learn how to use the zoom transition to create fluid animations between screens when using Expo Router for iOS.
+title: Transição de zoom
+description: Aprenda a usar a transição de zoom para criar animações fluidas entre telas ao usar o Expo Router no iOS.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
 import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 import { CODE } from '~/ui/components/Text';
 
-> **important** Zoom transition is an [alpha](/more/release-statuses/#alpha) API available on **iOS only** in **Expo SDK 55** and later. The API is subject to breaking changes.
+> **important** A transição de zoom é uma API [alpha](/more/release-statuses/#alpha) disponível apenas no **iOS** a partir do **Expo SDK 55**. A API está sujeita a mudanças que quebram a compatibilidade.
 
 <ContentSpotlight
-  alt="A video presenting simple gallery with zoom transitions."
+  alt="Um vídeo mostrando uma galeria simples com transições de zoom."
   file="expo-router/zoom-transition.mp4"
 />
 
-Zoom transitions provide a fluid animation effect when navigating between screens by zooming from a source element to the destination screen. This feature leverages iOS 18+ native zoom transition API to create shared, interactive transitions that produce a sense of spatial awareness between routes. For example, a card thumbnail may transition to become a full-width banner on the next route.
+As transições de zoom proporcionam um efeito de animação fluido ao navegar entre telas, ampliando a partir de um elemento de origem até a tela de destino. Este recurso usa a API nativa de transição de zoom do iOS 18+ para criar transições compartilhadas e interativas, que transmitem uma sensação de percepção espacial entre as rotas. Por exemplo, a miniatura de um card pode se transformar em um banner de largura total na próxima rota.
 
-## Get started
+## Primeiros passos
 
-To implement zoom transitions, you need to use the `Link.AppleZoom` component to mark the source element and optionally `Link.AppleZoomTarget` to specify the target alignment on the destination screen.
+Para implementar transições de zoom, você precisa usar o componente `Link.AppleZoom` para marcar o elemento de origem e, opcionalmente, o `Link.AppleZoomTarget` para especificar o alinhamento do alvo na tela de destino.
 
-### Basic example
+### Exemplo básico
 
-To activate zoom transition for a link, wrap the source (`Image`) element with `Link.AppleZoom` in your screen:
+Para ativar a transição de zoom em um link, envolva o elemento de origem (`Image`) com `Link.AppleZoom` na sua tela:
 
 ```tsx src/app/index.tsx
 import { View, Text, StyleSheet, Pressable } from 'react-native';
@@ -47,7 +47,7 @@ export default function HomeScreen() {
 }
 ```
 
-In the destination screen, define the `Image` component:
+Na tela de destino, defina o componente `Image`:
 
 ```tsx src/app/image.tsx
 import { View, Text, StyleSheet } from 'react-native';
@@ -58,9 +58,9 @@ export default function DetailsScreen() {
 }
 ```
 
-## Using `Link.AppleZoom`
+## Usando `Link.AppleZoom`
 
-The `Link.AppleZoom` component wraps the element you want to zoom from. It is useful for marking the source of the zoom transition, if you want to include additional elements alongside the zoomed content.
+O componente `Link.AppleZoom` envolve o elemento do qual você quer ampliar. Ele é útil para marcar a origem da transição de zoom, caso você queira incluir elementos adicionais junto com o conteúdo ampliado.
 
 ```tsx
 <Link href="/image" asChild>
@@ -73,11 +73,11 @@ The `Link.AppleZoom` component wraps the element you want to zoom from. It is us
 </Link>
 ```
 
-> **info** `Link.AppleZoom` only accepts a single child component. If you need to wrap multiple children, use a `View` or another container component.
+> **info** `Link.AppleZoom` aceita apenas um único componente filho. Se precisar envolver vários filhos, use um `View` ou outro componente de contêiner.
 
-### Customizing alignment
+### Personalizando o alinhamento
 
-You can specify the alignment of the zoomed element on the destination screen by using `Link.AppleZoomTarget` element.
+Você pode especificar o alinhamento do elemento ampliado na tela de destino usando o elemento `Link.AppleZoomTarget`.
 
 ```tsx src/app/image.tsx
 export default function ImageScreen() {
@@ -91,9 +91,9 @@ export default function ImageScreen() {
 }
 ```
 
-If you need more control over the alignment rectangle, you can pass an `alignmentRect` prop to `Link.AppleZoom`. However, this is normally not necessary if you use `Link.AppleZoomTarget`.
+Se precisar de mais controle sobre o retângulo de alinhamento, você pode passar uma prop `alignmentRect` para o `Link.AppleZoom`. No entanto, isso normalmente não é necessário se você usar o `Link.AppleZoomTarget`.
 
-> **info** The `alignmentRect` prop internally relies on [`alignmentRectProvider`](https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectprovider) API.
+> **info** A prop `alignmentRect` usa internamente a API [`alignmentRectProvider`](https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectprovider).
 
 ```tsx
 <Link.AppleZoom alignmentRect={{ x: 0, y: 0, width: 200, height: 300 }}>
@@ -101,9 +101,9 @@ If you need more control over the alignment rectangle, you can pass an `alignmen
 </Link.AppleZoom>
 ```
 
-## Complete example
+## Exemplo completo
 
-Here's a more complex example showing a gallery grid with zoom transitions to detail views. The source screen component (**src/app/index.tsx**) uses `Link.AppleZoom` to wrap an `Image` component:
+Aqui está um exemplo mais complexo, mostrando uma grade de galeria com transições de zoom para as visualizações de detalhe. O componente da tela de origem (**src/app/index.tsx**) usa `Link.AppleZoom` para envolver um componente `Image`:
 
 ```tsx src/app/index.tsx
 import { Image } from 'expo-image';
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
 });
 ```
 
-In the destination screen, the `Link.AppleZoomTarget` is used to specify the alignment of the zoomed element:
+Na tela de destino, o `Link.AppleZoomTarget` é usado para especificar o alinhamento do elemento ampliado:
 
 ```tsx src/app/image/[id].tsx
 import { Image } from 'expo-image';
@@ -232,13 +232,13 @@ const styles = StyleSheet.create({
 });
 ```
 
-## Controlling dismissal gestures
+## Controlando os gestos de fechamento
 
-The [`usePreventZoomTransitionDismissal`](/versions/latest/sdk/router/link/#usepreventzoomtransitiondismissal_options) hook allows you to control the interactive swipe-to-dismiss gesture on screens using zoom transitions. This is useful when you want to prevent accidental dismissals or restrict dismissal to specific screen areas.
+O hook [`usePreventZoomTransitionDismissal`](/versions/latest/sdk/router/link/#usepreventzoomtransitiondismissal_options) permite controlar o gesto interativo de deslizar para fechar nas telas que usam transições de zoom. Isso é útil quando você quer evitar fechamentos acidentais ou restringir o fechamento a áreas específicas da tela.
 
-### Disabling dismissal completely
+### Desativando o fechamento por completo
 
-Call the hook without any options to completely disable the swipe-to-dismiss gesture:
+Chame o hook sem nenhuma opção para desativar completamente o gesto de deslizar para fechar:
 
 ```tsx src/app/detail.tsx
 import { usePreventZoomTransitionDismissal } from 'expo-router';
@@ -250,9 +250,9 @@ export default function DetailScreen() {
 }
 ```
 
-### Restricting dismissal to a specific area
+### Restringindo o fechamento a uma área específica
 
-Use the `unstable_dismissalBoundsRect` option to define a rectangle where dismissal gestures are allowed. This is useful for image viewers where you want dismissal only from the image area:
+Use a opção `unstable_dismissalBoundsRect` para definir um retângulo no qual os gestos de fechamento são permitidos. Isso é útil em visualizadores de imagens, nos quais você quer permitir o fechamento apenas a partir da área da imagem:
 
 ```tsx src/app/image.tsx
 import { usePreventZoomTransitionDismissal } from 'expo-router';
@@ -294,39 +294,39 @@ const styles = StyleSheet.create({
 });
 ```
 
-> **info** The `unstable_dismissalBoundsRect` option internally relies on the [`interactiveDismissShouldBegin`](https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactivedismissshouldbegin) API.
+> **info** A opção `unstable_dismissalBoundsRect` usa internamente a API [`interactiveDismissShouldBegin`](https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactivedismissshouldbegin).
 
-## Platform support
+## Suporte a plataformas
 
-Zoom transitions is only available on iOS 18 and later. On older iOS versions or other platforms, the component will render normally without the zoom animation effect.
+As transições de zoom estão disponíveis apenas no iOS 18 e em versões posteriores. Em versões mais antigas do iOS ou em outras plataformas, o componente é renderizado normalmente, sem o efeito de animação de zoom.
 
-The zoom transition components automatically detect platform support and gracefully degrade to standard navigation on unsupported platforms.
+Os componentes de transição de zoom detectam automaticamente o suporte da plataforma e recorrem à navegação padrão em plataformas sem suporte.
 
-## Known limitations
+## Limitações conhecidas
 
-<Collapsible summary="Using zoom transition with headers">
+<Collapsible summary="Usando transição de zoom com cabeçalhos">
 
-We recommend avoiding the use of zoom transitions when navigating between screens that have a header (navigation bar). There are known issues with the native iOS zoom transition API that can lead to visual glitches or unexpected behavior when headers are involved.
-
-</Collapsible>
-
-<Collapsible summary="Using zoom transition with Link.Preview">
-
-When using `Link.Preview` in combination with zoom transitions, the target screen must use the modal presentation, for example, `presentation: 'fullScreenModal'`. This is the limitation of the underlying iOS zoom transition API. When navigating to a non-modal screen from a `Link.Preview`, the zoom transition will not work as expected and will fall back to a standard navigation transition.
+Recomendamos evitar o uso de transições de zoom ao navegar entre telas que têm um cabeçalho (barra de navegação). Há problemas conhecidos com a API nativa de transição de zoom do iOS que podem causar falhas visuais ou comportamentos inesperados quando há cabeçalhos envolvidos.
 
 </Collapsible>
 
-<Collapsible summary={<><CODE>usePreventZoomTransitionDismissal</CODE> cannot be used in screens with modal presentation</>}>
+<Collapsible summary="Usando transição de zoom com Link.Preview">
 
-The `usePreventZoomTransitionDismissal` hook cannot be used in screens that have a modal presentation, for example, `presentation: 'fullScreenModal'`. When used in a modal screen, the hook will not have any effect and dismissal gestures will function as normal.
+Ao usar `Link.Preview` em conjunto com transições de zoom, a tela de destino precisa usar a apresentação modal, por exemplo, `presentation: 'fullScreenModal'`. Essa é uma limitação da API nativa de transição de zoom do iOS. Ao navegar para uma tela não modal a partir de um `Link.Preview`, a transição de zoom não funcionará como esperado e recorrerá à transição de navegação padrão.
 
 </Collapsible>
 
-<Collapsible summary="Single child requirement">
+<Collapsible summary={<><CODE>usePreventZoomTransitionDismissal</CODE> não pode ser usado em telas com apresentação modal</>}>
 
-Both `Link.AppleZoom` and `Link.AppleZoomTarget` only accept a single child component. If you attempt to pass multiple children, a warning will be logged and the component will not render properly.
+O hook `usePreventZoomTransitionDismissal` não pode ser usado em telas que têm apresentação modal, por exemplo, `presentation: 'fullScreenModal'`. Quando usado em uma tela modal, o hook não terá efeito e os gestos de fechamento funcionarão normalmente.
 
-**Incorrect:**
+</Collapsible>
+
+<Collapsible summary="Requisito de filho único">
+
+Tanto o `Link.AppleZoom` quanto o `Link.AppleZoomTarget` aceitam apenas um único componente filho. Se você tentar passar vários filhos, um aviso será registrado e o componente não será renderizado corretamente.
+
+**Incorreto:**
 
 ```tsx
 <Link.AppleZoom>
@@ -335,7 +335,7 @@ Both `Link.AppleZoom` and `Link.AppleZoomTarget` only accept a single child comp
 </Link.AppleZoom>
 ```
 
-**Correct:**
+**Correto:**
 
 ```tsx
 <Link.AppleZoom>
@@ -348,29 +348,31 @@ Both `Link.AppleZoom` and `Link.AppleZoomTarget` only accept a single child comp
 
 </Collapsible>
 
-<Collapsible summary="Noticeable delay when opening or dismissing screens">
+<Collapsible summary="Atraso perceptível ao abrir ou fechar telas">
 
-You may experience a noticeable delay (approximately 1 second) when navigating to or dismissing screens that use zoom transitions, especially when performing rapid open/close/open gestures. This latency is higher than what you would see with native iOS apps using the same zoom transition API.
+Você pode notar um atraso perceptível (cerca de 1 segundo) ao navegar até telas que usam transições de zoom ou ao fechá-las, especialmente ao fazer gestos rápidos de abrir, fechar e abrir de novo. Essa latência é maior do que a que você veria em apps nativos do iOS usando a mesma API de transição de zoom.
 
-This is an upstream issue in `react-native-screens` related to how it handles transitions on iOS. The Expo team is actively working with the `react-native-screens` team to improve this. See this [GitHub Issue](https://github.com/expo/expo/issues/42797) for updates and more details.
-
-</Collapsible>
-
-<Collapsible summary="Supported only within router's Stack navigator">
-
-The zoom transition feature is only supported when using the router's built-in Stack navigator.
-If you attempt to use Link with zoom transition to a screen that is not part of a Stack navigator, the zoom transition will not work as expected.
+Isso é um problema na própria biblioteca `react-native-screens`, relacionado à forma como ela trata transições no iOS. A equipe da Expo está trabalhando ativamente com a equipe do `react-native-screens` para melhorar isso. Veja esta [issue no GitHub](https://github.com/expo/expo/issues/42797) para acompanhar atualizações e mais detalhes.
 
 </Collapsible>
 
-<Collapsible summary="Must be used within a Link">
+<Collapsible summary="Suportado apenas dentro do Stack navigator do router">
 
-`Link.AppleZoom` must be used as a direct or indirect child of a `Link` component with the `asChild` prop. Using it outside this context will result in an error.
+O recurso de transição de zoom é suportado apenas ao usar o Stack navigator integrado do router.
+Se você tentar usar o Link com transição de zoom para uma tela que não faz parte de um Stack navigator, a transição de zoom não funcionará como esperado.
+
+</Collapsible>
+
+<Collapsible summary="Deve ser usado dentro de um Link">
+
+O `Link.AppleZoom` deve ser usado como filho direto ou indireto de um componente `Link` com a prop `asChild`. Usá-lo fora desse contexto resultará em erro.
 
 </Collapsible>
 
-<Collapsible summary="iOS 18+ only">
+<Collapsible summary="Apenas iOS 18+">
 
-The zoom transition feature requires iOS 18 or later. While the components will render on older versions, the zoom animation will not be applied.
+O recurso de transição de zoom exige iOS 18 ou posterior. Embora os componentes sejam renderizados em versões mais antigas, a animação de zoom não será aplicada.
 
 </Collapsible>
+
+{/* ia-translate: true */}
