@@ -1,40 +1,40 @@
 ---
-title: Migrate from React Navigation
+title: Migrar do React Navigation
 sidebar_title: React Navigation
-description: Learn how to migrate a project using React Navigation to Expo Router.
+description: Aprenda a migrar um projeto que usa o React Navigation para o Expo Router.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
 import { FileTree } from '~/ui/components/FileTree';
 import { DiffBlock } from '~/ui/components/Snippet';
 
-> **info** This guide targets **SDK 56 and later**. In SDK 56, Expo Router stopped accepting application-code imports from `@react-navigation/*`. They now come from `expo-router/*` entry points. If you are upgrading an existing Expo Router app from SDK 55 or earlier, follow the [SDK 55 to 56 migration guide](/router/migrate/sdk-55-to-56). The samples below already use the SDK 56 and later import paths.
+> **info** Este guia se aplica ao **SDK 56 e versões posteriores**. No SDK 56, o Expo Router deixou de aceitar imports de código da aplicação a partir de `@react-navigation/*`. Eles agora vêm dos entry points `expo-router/*`. Se você estiver atualizando um app existente do Expo Router a partir do SDK 55 ou anterior, siga o [guia de migração do SDK 55 para o 56](/router/migrate/sdk-55-to-56). Os exemplos abaixo já usam os caminhos de import do SDK 56 e posteriores.
 
-## Pitch
+## Argumentos a favor
 
-Along with all the benefits of React Navigation, Expo Router enables automatic deep linking, [type safety](/router/reference/typed-routes), [deferred bundling](/router/web/async-routes), [static rendering on web](/router/web/static-rendering), and more.
+Junto com todos os benefícios do React Navigation, o Expo Router habilita deep linking automático, [segurança de tipos](/router/reference/typed-routes), [bundling adiado](/router/web/async-routes), [renderização estática na web](/router/web/static-rendering) e mais.
 
-## Anti-pitch
+## Argumentos contra
 
-If your app uses a custom `getPathFromState` or `getStateFromPath` component, it may not be a good fit for Expo Router. If you're using these functions to support [shared routes](/router/advanced/shared-routes) then you should be fine as Expo Router has built-in support for this.
+Se o seu app usa um `getPathFromState` ou `getStateFromPath` personalizado, ele pode não ser uma boa opção para o Expo Router. Se você usa essas funções para oferecer suporte a [rotas compartilhadas](/router/advanced/shared-routes), tudo bem, pois o Expo Router tem suporte nativo para isso.
 
-## Recommendations
+## Recomendações
 
-We recommend making the following modifications to your codebase before beginning the migration:
+Recomendamos fazer as seguintes modificações na sua base de código antes de começar a migração:
 
-- Split React Navigation screen components into individual files. For example, if you have `<Stack.Screen component={HomeScreen} />`, then ensure the `HomeScreen` component is in its own file.
-- Convert the project to [TypeScript](/guides/typescript/#migrating-existing-javascript-project). This will make it easier to spot errors that may occur during the migration.
-- Convert relative imports to [typed aliases](/guides/typescript/#path-aliases-optional). For example, `../../components/button.tsx` to `@/components/button` before starting the migration. This makes it easier to move screens around the filesystem without having to update the relative paths.
-- Migrate away from `resetRoot`. This is used to "restart" the app while running. This is generally considered bad practice, and you should restructure your app's navigation so this never needs to happen.
-- Rename the initial route to `index`. Expo Router considers the route that is opened on launch to match `/`, React Navigation users will generally use something such as "Home" for the initial route.
+- Separe os componentes de tela do React Navigation em arquivos individuais. Por exemplo, se você tem `<Stack.Screen component={HomeScreen} />`, garanta que o componente `HomeScreen` esteja no próprio arquivo.
+- Converta o projeto para [TypeScript](/guides/typescript/#migrating-existing-javascript-project). Isso facilita identificar erros que possam surgir durante a migração.
+- Converta imports relativos para [aliases tipados](/guides/typescript/#path-aliases-optional). Por exemplo, troque `../../components/button.tsx` por `@/components/button` antes de começar a migração. Isso facilita mover telas pela estrutura de arquivos sem precisar atualizar os caminhos relativos.
+- Migre para longe do `resetRoot`. Ele é usado para "reiniciar" o app durante a execução. Isso geralmente é considerado uma má prática, e você deve reestruturar a navegação do app para que isso nunca precise acontecer.
+- Renomeie a rota inicial para `index`. O Expo Router considera a rota aberta na inicialização como equivalente a `/`. Usuários do React Navigation geralmente usam algo como "Home" para a rota inicial.
 
-### Refactor search parameters
+### Refatore os parâmetros de busca
 
-Refactor screens to [use serializable top-level query parameters](https://reactnavigation.org/docs/params/#what-should-be-in-params). We recommend this in React Navigation as well.
+Refatore as telas para [usar parâmetros de query de nível superior serializáveis](https://reactnavigation.org/docs/params/#what-should-be-in-params). Recomendamos isso também no React Navigation.
 
-In Expo Router, search parameters can only serialize top-level values such as `number`, `boolean`, and `string`. React Navigation doesn't have the same restrictions, so users can sometimes pass invalid parameters like Functions, Objects, Maps, and so on.
+No Expo Router, os parâmetros de busca só podem serializar valores de nível superior, como `number`, `boolean` e `string`. O React Navigation não tem essas mesmas restrições, então os usuários às vezes passam parâmetros inválidos, como funções, objetos, Maps e assim por diante.
 
-If your code has something similar to the below:
+Se o seu código tiver algo semelhante ao exemplo abaixo:
 
 ```js
 import { useNavigation } from '@react-navigation/native';
@@ -48,31 +48,31 @@ navigation.push('Followers', {
 });
 ```
 
-Consider restructuring so the function can be accessed from the "followers" screen. In this case, you can access the router and push directly from the "followers" screen.
+Considere reestruturar para que a função possa ser acessada a partir da tela "followers". Nesse caso, você pode acessar o router e fazer o push diretamente a partir da tela "followers".
 
-### Eagerly load UI
+### Carregue a UI antecipadamente
 
-It's common in React Native apps to `return null` from the root component while assets and fonts are loading. This is bad practice and generally unsupported in Expo Router. If you absolutely must defer rendering, then ensure you don't attempt to navigate to any screens.
+É comum em apps React Native fazer `return null` no componente raiz enquanto assets e fontes estão carregando. Isso é uma má prática e geralmente não é suportado no Expo Router. Se você realmente precisar adiar a renderização, garanta que não tente navegar para nenhuma tela.
 
-Historically this pattern exists because React Native will throw errors if you use custom fonts that haven't loaded yet. We changed this upstream in React Native 0.72 (SDK 49) so the default behavior is to swap the default font when the custom font loads. If you'd like to hide individual text elements until a font has finished loading, write a wrapper `<Text>`, which returns null until the font has loaded.
+Historicamente, esse padrão existe porque o React Native lança erros se você usar fontes personalizadas que ainda não foram carregadas. Mudamos isso no React Native 0.72 (SDK 49), então o comportamento padrão agora é trocar a fonte padrão quando a fonte personalizada carregar. Se você quiser ocultar elementos de texto individuais até que uma fonte termine de carregar, escreva um wrapper de `<Text>` que retorne null até que a fonte esteja carregada.
 
-On web, returning `null` from the root will cause [static rendering](/router/web/static-rendering) to skip all of the children, resulting in no searchable content. This can be tested by using "View Page Source" in Chrome, or by disabling JavaScript and reloading the page.
+Na web, retornar `null` a partir da raiz fará com que a [renderização estática](/router/web/static-rendering) ignore todos os filhos, resultando em nenhum conteúdo pesquisável. Isso pode ser testado usando "View Page Source" no Chrome, ou desativando o JavaScript e recarregando a página.
 
-## Migration
+## Migração
 
-### Delete unused or managed code
+### Exclua código não utilizado ou gerenciado
 
-Expo Router automatically adds `react-native-safe-area-context` support.
+O Expo Router adiciona automaticamente suporte ao `react-native-safe-area-context`.
 
 <DiffBlock source="/static/diffs/router/migrate-from-react-navigation/remove-safe-area-provider.diff" />
 
-Expo Router **does not** add `react-native-gesture-handler` (as of v3), so you'll have to add this yourself if you are using Gesture Handler or `<Drawer />` layout. Avoid using this package on web since it adds a lot of JavaScript that is often unused.
+O Expo Router **não** adiciona o `react-native-gesture-handler` (a partir da v3), então você terá que adicioná-lo manualmente se estiver usando o Gesture Handler ou o layout `<Drawer />`. Evite usar esse pacote na web, pois ele adiciona muito JavaScript que frequentemente não é usado.
 
-### Copy screens to the app directory
+### Copie as telas para o diretório app
 
-Create an **app** directory inside a root **src** directory. Expo Router automatically detects the **src/app** directory as the root of your routes.
+Crie um diretório **app** dentro de um diretório raiz **src**. O Expo Router detecta automaticamente o **src/app** como raiz das rotas.
 
-Ensure your **tsconfig.json** and **app.json** are properly configured
+Garanta que o **tsconfig.json** e o **app.json** estejam configurados corretamente:
 
 ```json tsconfig.json
 {
@@ -88,7 +88,7 @@ Ensure your **tsconfig.json** and **app.json** are properly configured
 }
 ```
 
-Also ensure your **app.json** has the `expo-router` plugin configured:
+Também garanta que o **app.json** tenha o plugin `expo-router` configurado:
 
 ```json app.json
 {
@@ -100,9 +100,9 @@ Also ensure your **app.json** has the `expo-router` plugin configured:
 }
 ```
 
-Layout the structure of your app by creating files according to the [application of Expo Router rules](/router/basics/core-concepts/#the-rules-of-expo-router-applied). Kebab-case and lowercase letters are considered best practice for route filenames.
+Organize a estrutura do seu app criando arquivos de acordo com [as regras de aplicação do Expo Router](/router/basics/core-concepts/#the-rules-of-expo-router-applied). Letras minúsculas e kebab-case são consideradas a melhor prática para nomes de arquivos de rotas.
 
-Replace navigators with directories, for example:
+Substitua navegadores por diretórios, por exemplo:
 
 {/* prettier-ignore */}
 ```jsx React Navigation
@@ -149,9 +149,9 @@ function App() {
 
 **Expo Router:**
 
-- Rename the "main" route from **Home** to **index** to ensure it matches the `/` path.
-- Convert names to lowercase.
-- Move all the screens to the appropriate file locations inside the app directory. This may take some experimenting.
+- Renomeie a rota "principal" de **Home** para **index** para garantir que ela corresponda ao caminho `/`.
+- Converta os nomes para minúsculas.
+- Mova todas as telas para os locais de arquivo apropriados dentro do diretório app. Isso pode exigir alguns experimentos.
 
 <FileTree
   files={[
@@ -183,7 +183,7 @@ export default function RootLayout() {
 }
 ```
 
-The tab navigator will be moved to a subdirectory.
+O navegador de abas será movido para um subdiretório.
 
 ```tsx src/app/(home)/_layout.tsx
 import { Tabs } from 'expo-router/js-tabs';
@@ -193,25 +193,25 @@ export default function HomeLayout() {
 }
 ```
 
-### Use Expo Router hooks
+### Use os hooks do Expo Router
 
-React Navigation v6 and lower will pass the props `{ navigation, route }` to every screen. This pattern is going away in React Navigation, and we never introduced it to the Expo Router.
+O React Navigation v6 e versões anteriores passam as props `{ navigation, route }` para todas as telas. Esse padrão está sendo descontinuado no React Navigation, e nunca o introduzimos no Expo Router.
 
-Instead, migrate `navigation` to the `useRouter` hook.
+Em vez disso, migre o `navigation` para o hook `useRouter`.
 
 <DiffBlock source="/static/diffs/router/migrate-from-react-navigation/use-router-hook.diff" />
 
-Similarly, migrate from the `route` prop to the [`useLocalSearchParams`](/versions/latest/sdk/router/#uselocalsearchparams) hook.
+De forma semelhante, migre da prop `route` para o hook [`useLocalSearchParams`](/versions/latest/sdk/router/#uselocalsearchparams).
 
 <DiffBlock source="/static/diffs/router/migrate-from-react-navigation/use-local-search-params.diff" />
 
-To access the [`navigation.navigate`](https://reactnavigation.org/docs/navigation-object/#navigate), import the `navigation` prop from [`useNavigation`](/versions/latest/sdk/router/#usenavigationparent) hook.
+Para acessar o [`navigation.navigate`](https://reactnavigation.org/docs/navigation-object/#navigate), importe a prop `navigation` do hook [`useNavigation`](/versions/latest/sdk/router/#usenavigationparent).
 
 <DiffBlock source="/static/diffs/router/migrate-from-react-navigation/use-navigation-hook.diff" />
 
-### Migrate the Link component
+### Migre o componente Link
 
-React Navigation and Expo Router both provide Link components. However, Expo's Link component uses `href` instead of [`to`](https://reactnavigation.org/docs/use-link-props/#to).
+O React Navigation e o Expo Router fornecem componentes Link. No entanto, o Link do Expo usa `href` em vez de [`to`](https://reactnavigation.org/docs/use-link-props/#to).
 
 ```jsx
 // React Navigation
@@ -221,37 +221,37 @@ React Navigation and Expo Router both provide Link components. However, Expo's L
 <Link href="/settings" />
 ```
 
-React Navigation users will often create a custom Link component with the `useLinkProps` hook to control the child component. This isn't necessary in Expo Router, instead, use the `asChild` prop.
+Usuários do React Navigation costumam criar um componente Link personalizado com o hook `useLinkProps` para controlar o componente filho. Isso não é necessário no Expo Router. Em vez disso, use a prop `asChild`.
 
-### Share screens across navigators
+### Compartilhe telas entre navegadores
 
-It's common for React Navigation apps to reuse a set of routes across multiple navigators. This is generally used with tabs to ensure each tab can push any screen.
+É comum em apps React Navigation reutilizar um conjunto de rotas em vários navegadores. Isso geralmente é usado com abas para garantir que cada aba possa fazer push de qualquer tela.
 
-In Expo Router, you can either migrate to [shared routes](/router/advanced/shared-routes) or create multiple files and re-export the same component from them.
+No Expo Router, você pode migrar para [rotas compartilhadas](/router/advanced/shared-routes) ou criar vários arquivos e reexportar o mesmo componente a partir deles.
 
-When you use groups or shared routes, you can navigate to specific tabs by using the fully qualified route name, for example, `/(home)/settings` instead of `/settings`.
+Ao usar grupos ou rotas compartilhadas, você pode navegar para abas específicas usando o nome completo da rota, por exemplo, `/(home)/settings` em vez de `/settings`.
 
-### Migrate screen tracking events
+### Migre os eventos de rastreamento de telas
 
-You may have your screen tracking setup according to our [React Navigation screen tracking guide](https://reactnavigation.org/docs/screen-tracking/), update it according to the [Expo Router screen tracking guide](/router/reference/screen-tracking).
+Se você tiver o rastreamento de telas configurado de acordo com nosso [guia de rastreamento de telas do React Navigation](https://reactnavigation.org/docs/screen-tracking/), atualize-o de acordo com o [guia de rastreamento de telas do Expo Router](/router/reference/screen-tracking).
 
-### Use platform-specific components for screens
+### Use componentes específicos de plataforma para telas
 
-Refer to the [platform-specific modules](/router/advanced/platform-specific-modules) guide for info on switching UI based on the platform.
+Consulte o guia de [módulos específicos de plataforma](/router/advanced/platform-specific-modules) para informações sobre como trocar a UI de acordo com a plataforma.
 
-### Replace the `NavigationContainer`
+### Substitua o `NavigationContainer`
 
-The global React Navigation [`<NavigationContainer />`](https://reactnavigation.org/docs/navigation-container/) is completely managed in Expo Router. Expo Router provides systems for achieving the same functionality as the `NavigationContainer` without needing to use it directly.
+O [`<NavigationContainer />`](https://reactnavigation.org/docs/navigation-container/) global do React Navigation é totalmente gerenciado no Expo Router. O Expo Router oferece sistemas para obter a mesma funcionalidade do `NavigationContainer` sem precisar usá-lo diretamente.
 
-<Collapsible summary="API substitutions">
+<Collapsible summary="Substituições de API">
 
 ### Ref
 
-The `NavigationContainer` ref should not be accessed directly. Use the following methods instead.
+A ref do `NavigationContainer` não deve ser acessada diretamente. Use os métodos a seguir no lugar.
 
 #### `resetRoot​`
 
-Navigate to the initial route of the application. For example, if your app starts at `/` (recommended), then you can replace the current route with `/` using this method.
+Navega para a rota inicial da aplicação. Por exemplo, se o seu app começa em `/` (recomendado), você pode substituir a rota atual por `/` usando este método.
 
 ```jsx
 import { useRouter } from 'expo-router';
@@ -277,63 +277,63 @@ Use `useRootNavigationState()`.
 
 #### `getCurrentRoute`
 
-Unlike React Navigation, Expo Router can reliably represent any route with a string. Use the [`usePathname()`](/versions/latest/sdk/router/#usepathname) or [`useSegments()`](/versions/latest/sdk/router/#usesegments) hooks to identify the current route.
+Diferentemente do React Navigation, o Expo Router consegue representar qualquer rota de forma confiável com uma string. Use os hooks [`usePathname()`](/versions/latest/sdk/router/#usepathname) ou [`useSegments()`](/versions/latest/sdk/router/#usesegments) para identificar a rota atual.
 
 #### `getCurrentOptions`
 
-Use the [`useLocalSearchParams()`](/versions/latest/sdk/router/#uselocalsearchparams) hook to get the current route's query parameters.
+Use o hook [`useLocalSearchParams()`](/versions/latest/sdk/router/#uselocalsearchparams) para obter os parâmetros de query da rota atual.
 
 #### `addListener`
 
-The following events can be migrated:
+Os seguintes eventos podem ser migrados:
 
 #### `state`
 
-Use the [`usePathname()`](/versions/latest/sdk/router/#usepathname) or [`useSegments()`](/versions/latest/sdk/router/#usesegments) hooks to identify the current route. Use in conjunction with `useEffect(() => {}, [...])` to observe changes.
+Use os hooks [`usePathname()`](/versions/latest/sdk/router/#usepathname) ou [`useSegments()`](/versions/latest/sdk/router/#usesegments) para identificar a rota atual. Use em conjunto com `useEffect(() => {}, [...])` para observar mudanças.
 
 #### `options`
 
-Use the [`useLocalSearchParams()`](/versions/latest/sdk/router/#uselocalsearchparams) hook to get the current route's query parameters. Use in conjunction with `useEffect(() => {}, [...])` to observe changes.
+Use o hook [`useLocalSearchParams()`](/versions/latest/sdk/router/#uselocalsearchparams) para obter os parâmetros de query da rota atual. Use em conjunto com `useEffect(() => {}, [...])` para observar mudanças.
 
 ### props
 
-Migrate the following `<NavigationContainer />` props:
+Migre as seguintes props do `<NavigationContainer />`:
 
 #### `initialState`
 
-In Expo Router, you can rehydrate your application state from a route string (for example, `/user/evanbacon`). Use [redirects](/router/reference/redirects/) to handle initial states. See [shared routes](/router/advanced/shared-routes/) for advanced redirects.
+No Expo Router, você pode reidratar o estado do seu aplicativo a partir de uma string de rota (por exemplo, `/user/evanbacon`). Use [redirecionamentos](/router/reference/redirects/) para tratar estados iniciais. Veja [rotas compartilhadas](/router/advanced/shared-routes/) para redirecionamentos avançados.
 
-Avoid using this pattern in favor of deep linking (for example, a user opens your app to `/profile` rather than from the home screen) as it is most analogous to the web. If an app crashes due to a particular screen, it's best to avoid automatically navigating back to that exact screen when the app starts as it may require reinstalling the app to fix.
+Evite esse padrão e prefira deep linking (por exemplo, um usuário abre o seu app em `/profile` em vez de pela tela inicial), pois ele é o mais análogo à web. Se um app travar por causa de uma tela específica, é melhor evitar navegar automaticamente de volta para essa tela exata ao iniciar o app, pois pode ser necessário reinstalar o app para corrigir o problema.
 
 #### `onStateChange`
 
-Use the [`usePathname()`](/versions/latest/sdk/router/#usepathname), [`useSegments()`](/versions/latest/sdk/router/#usesegments), and [`useGlobalSearchParams()`](/versions/latest/sdk/router/#useglobalsearchparams) hooks to identify the current route state. Use in conjunction with `useEffect(() => {}, [...])` to observe changes.
+Use os hooks [`usePathname()`](/versions/latest/sdk/router/#usepathname), [`useSegments()`](/versions/latest/sdk/router/#usesegments) e [`useGlobalSearchParams()`](/versions/latest/sdk/router/#useglobalsearchparams) para identificar o estado da rota atual. Use em conjunto com `useEffect(() => {}, [...])` para observar mudanças.
 
-- If you're attempting to track screen changes, follow the [Screen Tracking guide](/router/reference/screen-tracking/).
-- React Navigation recommends avoiding [`onStateChange`](https://reactnavigation.org/docs/navigation-container/#onstatechange).
+- Se você estiver tentando rastrear mudanças de tela, siga o [guia de Rastreamento de telas](/router/reference/screen-tracking/).
+- O React Navigation recomenda evitar o [`onStateChange`](https://reactnavigation.org/docs/navigation-container/#onstatechange).
 
 #### `onReady`
 
-In React Navigation, [`onReady`](https://reactnavigation.org/docs/navigation-container/#onready) is most often used to determine when the splash screen should hide or when to track screens using analytics. Expo Router has special handling for both of these use cases. Assume the navigation is always ready for navigation events in the Expo Router.
+No React Navigation, o [`onReady`](https://reactnavigation.org/docs/navigation-container/#onready) é mais usado para determinar quando a splash screen deve ser ocultada ou para rastrear telas com analytics. O Expo Router tem tratamento especial para esses dois casos de uso. Considere que a navegação está sempre pronta para eventos de navegação no Expo Router.
 
-- See the [Screen Tracking guide](/router/reference/screen-tracking/) for info on migrating analytics from React Navigation.
-- See the [Splash Screen feature](/develop/user-interface/splash-screen-and-app-icon/) for info on handling the splash screen.
+- Veja o [guia de Rastreamento de telas](/router/reference/screen-tracking/) para informações sobre como migrar analytics do React Navigation.
+- Veja o recurso [Splash Screen](/develop/user-interface/splash-screen-and-app-icon/) para informações sobre como tratar a splash screen.
 
 #### `onUnhandledAction`
 
-Actions are always handled in Expo Router. Use [dynamic routes](/router/basics/notation/#square-brackets) and [404 screens](/router/error-handling/#unmatched-routes) in favor of [`onUnhandledAction`](https://reactnavigation.org/docs/navigation-container/#onunhandledaction).
+As ações são sempre tratadas no Expo Router. Use [rotas dinâmicas](/router/basics/notation/#square-brackets) e [telas 404](/router/error-handling/#unmatched-routes) no lugar do [`onUnhandledAction`](https://reactnavigation.org/docs/navigation-container/#onunhandledaction).
 
 #### `linking`
 
-The [`linking`](https://reactnavigation.org/docs/navigation-container/#linking) prop is automatically constructed based on the files to the **app** directory.
+A prop [`linking`](https://reactnavigation.org/docs/navigation-container/#linking) é construída automaticamente com base nos arquivos do diretório **app**.
 
 #### `fallback`
 
-The [`fallback`](https://reactnavigation.org/docs/navigation-container/#fallback) prop is automatically handled by Expo Router. Learn more in the [Splash Screen](/versions/latest/sdk/splash-screen/) reference.
+A prop [`fallback`](https://reactnavigation.org/docs/navigation-container/#fallback) é tratada automaticamente pelo Expo Router. Saiba mais na referência de [Splash Screen](/versions/latest/sdk/splash-screen/).
 
 #### `theme`
 
-In React Navigation, you set the theme for the entire app using the [`<NavigationContainer />`](https://reactnavigation.org/docs/navigation-container/#theme) component. Expo Router manages the root container for you, so instead you should set the theme using the `ThemeProvider` directly.
+No React Navigation, você define o tema de todo o app usando o componente [`<NavigationContainer />`](https://reactnavigation.org/docs/navigation-container/#theme). O Expo Router gerencia o contêiner raiz para você, então, em vez disso, você deve definir o tema diretamente usando o `ThemeProvider`.
 
 ```tsx src/app/_layout.tsx
 import { ThemeProvider, DarkTheme, DefaultTheme, useTheme } from 'expo-router/react-navigation';
@@ -350,31 +350,31 @@ export default function RootLayout() {
 }
 ```
 
-You can use this technique at any layer of the app to set the theme for a specific layout. The current theme can be accessed with the `useTheme` hook from `expo-router/react-navigation`.
+Você pode usar essa técnica em qualquer camada do app para definir o tema de um layout específico. O tema atual pode ser acessado com o hook `useTheme` a partir de `expo-router/react-navigation`.
 
 #### `children`
 
-The `children` prop is automatically populated based on the files in the **app** directory and the currently open URL.
+A prop `children` é preenchida automaticamente com base nos arquivos do diretório **app** e na URL aberta no momento.
 
 #### `independent`
 
-Expo Router does not support [`independent`](https://reactnavigation.org/docs/navigation-container/#independent) containers. This is because the router is responsible for managing the single `<NavigationContainer />`. Any additional containers will not be automatically managed by Expo Router.
+O Expo Router não oferece suporte a contêineres [`independent`](https://reactnavigation.org/docs/navigation-container/#independent). Isso acontece porque o router é responsável por gerenciar o único `<NavigationContainer />`. Contêineres adicionais não serão gerenciados automaticamente pelo Expo Router.
 
 #### `documentTitle`
 
-Use the [Head component](/router/web/static-rendering#meta-tags) to set the webpage title.
+Use o componente [Head](/router/web/static-rendering#meta-tags) para definir o título da página web.
 
 #### `ref`
 
-Use the `useNavigationContainerRef()` hook instead.
+Use o hook `useNavigationContainerRef()`.
 
 </Collapsible>
 
-### Migrate a custom navigator
+### Migre um navegador personalizado
 
-> **info** The stable APIs in this section are available in **SDK 58 and later**. In SDK 56 and SDK 57, use `unstable_createStandardRouterNavigator` and `unstable_integrateWithRouter` instead.
+> **info** As APIs estáveis desta seção estão disponíveis no **SDK 58 e versões posteriores**. No SDK 56 e no SDK 57, use `unstable_createStandardRouterNavigator` e `unstable_integrateWithRouter`.
 
-Use `createStandardRouterNavigator` when the navigator belongs to your app:
+Use `createStandardRouterNavigator` quando o navegador pertencer ao seu app:
 
 ```tsx src/components/CustomTabs.tsx
 import { createStandardRouterNavigator, TabRouter } from 'expo-router';
@@ -383,19 +383,19 @@ import { CustomTabsContent } from './CustomTabsContent';
 export const CustomTabs = createStandardRouterNavigator(CustomTabsContent, TabRouter);
 ```
 
-If a library already exposes a `standard-navigation` navigator, use `integrateWithRouter` instead. See [Custom navigators](/router/advanced/custom-navigators/) for the complete integration and the JavaScript stack, JavaScript tabs, and native stack helpers.
+Se uma biblioteca já expõe um navegador `standard-navigation`, use `integrateWithRouter`. Veja [Navegadores personalizados](/router/advanced/custom-navigators/) para a integração completa e os helpers de JavaScript stack, JavaScript tabs e native stack.
 
-### Use Expo Router's Splash Screen wrapper
+### Use o wrapper da Splash Screen do Expo Router
 
-Expo Router wraps `expo-splash-screen` and adds special handling to ensure it's hidden after the navigation mounts, and whenever an unexpected error is caught. Simply migrate from importing `expo-splash-screen` to importing `SplashScreen` from `expo-router`.
+O Expo Router envolve o `expo-splash-screen` e adiciona tratamento especial para garantir que ela seja ocultada após a montagem da navegação e sempre que um erro inesperado for capturado. Basta migrar da importação de `expo-splash-screen` para importar `SplashScreen` de `expo-router`.
 
-### Navigation state observation
+### Observação do estado de navegação
 
-If you're observing the navigation state directly, migrate to the [`usePathname`](/versions/latest/sdk/router/#usepathname), [`useSegments`](/versions/latest/sdk/router/#usesegments), and [`useGlobalSearchParams`](/versions/latest/sdk/router/#useglobalsearchparams) hooks.
+Se você estiver observando o estado de navegação diretamente, migre para os hooks [`usePathname`](/versions/latest/sdk/router/#usepathname), [`useSegments`](/versions/latest/sdk/router/#usesegments) e [`useGlobalSearchParams`](/versions/latest/sdk/router/#useglobalsearchparams).
 
-### Pass params to nested screens
+### Passe parâmetros para telas aninhadas
 
-Instead of using the [nested screen navigation events](https://reactnavigation.org/docs/params/#passing-params-to-nested-navigators), use a qualified href:
+Em vez de usar os [eventos de navegação de telas aninhadas](https://reactnavigation.org/docs/params/#passing-params-to-nested-navigators), use um href qualificado:
 
 ```js
 // React Navigation
@@ -408,15 +408,15 @@ navigation.navigate('Account', {
 router.push({ pathname: '/account/settings', params: { user: 'jane' } });
 ```
 
-### Set initial routes for deep linking and server navigation
+### Defina rotas iniciais para deep linking e navegação no servidor
 
-In React Navigation, you can use the `initialRouteName` property of the linking configuration. In Expo Router, use [layout settings](/router/advanced/router-settings).
+No React Navigation, você pode usar a propriedade `initialRouteName` da configuração de linking. No Expo Router, use [configurações de layout](/router/advanced/router-settings).
 
-### Reset navigation state
+### Redefina o estado de navegação
 
-You can use the [`reset`](https://reactnavigation.org/docs/navigation-actions/#reset) action from the React Navigation library to reset the navigation state. It is dispatched using the [`useNavigation`](/versions/latest/sdk/router/#usenavigationparent) hook from Expo Router to access the `navigation` prop.
+Você pode usar a ação [`reset`](https://reactnavigation.org/docs/navigation-actions/#reset) da biblioteca React Navigation para redefinir o estado de navegação. Ela é disparada usando o hook [`useNavigation`](/versions/latest/sdk/router/#usenavigationparent) do Expo Router para acessar a prop `navigation`.
 
-In the below example, the `navigation` prop is accessible from the `useNavigation` hook and the `CommonActions.reset` action from `expo-router/react-navigation`. The object specified in the `reset` action replaces the existing navigation state with the new one.
+No exemplo abaixo, a prop `navigation` é acessível pelo hook `useNavigation`, e a ação `CommonActions.reset` vem de `expo-router/react-navigation`. O objeto especificado na ação `reset` substitui o estado de navegação existente pelo novo.
 
 {/* prettier-ignore */}
 ```tsx src/app/screen.tsx
@@ -441,15 +441,15 @@ export default function Screen() {
 }
 ```
 
-### Migrate TypeScript types
+### Migre os tipos do TypeScript
 
-Expo Router can automatically generate [statically typed routes](/router/reference/typed-routes), this will ensure you can only navigate to valid routes.
+O Expo Router consegue gerar automaticamente [rotas tipadas estaticamente](/router/reference/typed-routes), o que garante que você só possa navegar para rotas válidas.
 
-## Additional information
+## Informações adicionais
 
-### React Navigation themes
+### Temas do React Navigation
 
-React Navigation navigators `<Stack>`, `<Drawer>`, and `<Tabs>` use a shared appearance provider. In React Navigation, you set the theme for the entire app using the `<NavigationContainer />` component. Expo Router manages the root container so that you can set the theme using the `ThemeProvider` directly.
+Os navegadores do React Navigation `<Stack>`, `<Drawer>` e `<Tabs>` usam um provider de aparência compartilhado. No React Navigation, você define o tema de todo o app usando o componente `<NavigationContainer />`. O Expo Router gerencia o contêiner raiz, então você pode definir o tema diretamente usando o `ThemeProvider`.
 
 ```tsx src/app/_layout.tsx
 /* @info Import theme APIs from React Navigation directly. */
@@ -468,16 +468,18 @@ export default function RootLayout() {
 }
 ```
 
-You can use this technique at any layer of the app to set the theme for a specific layout. The current theme can be accessed via `useTheme` hook from `expo-router/react-navigation`.
+Você pode usar essa técnica em qualquer camada do app para definir o tema de um layout específico. O tema atual pode ser acessado pelo hook `useTheme` a partir de `expo-router/react-navigation`.
 
 ### React Navigation Elements
 
-The [React Navigation Elements](https://reactnavigation.org/docs/elements/) library provides a set of UI elements and helpers that can be used to build a navigation UI. These components are designed to be composable and customizable. You can reuse the default functionality from the library or build your navigator's UI on top of it.
+A biblioteca [React Navigation Elements](https://reactnavigation.org/docs/elements/) oferece um conjunto de elementos de UI e helpers que podem ser usados para construir a interface de navegação. Esses componentes foram projetados para serem combináveis e personalizáveis. Você pode reutilizar a funcionalidade padrão da biblioteca ou construir a UI do seu navegador sobre ela.
 
-In SDK 56 and later, this library is re-exported from `expo-router/react-navigation` and there is no separate package to install:
+No SDK 56 e versões posteriores, essa biblioteca é reexportada a partir de `expo-router/react-navigation` e não há nenhum pacote separado para instalar:
 
 ```tsx
 import { Header, HeaderBackButton } from 'expo-router/react-navigation';
 ```
 
-To learn more about the components and utilities the library provides, see [Elements library](https://reactnavigation.org/docs/elements/) documentation.
+Para saber mais sobre os componentes e utilitários que a biblioteca oferece, consulte a documentação da [Elements library](https://reactnavigation.org/docs/elements/).
+
+{/* ia-translate: true */}

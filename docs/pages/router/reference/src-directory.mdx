@@ -11,7 +11,7 @@ Projetos criados com o [template padrão](/get-started/create-a-project/) na SDK
 
 Se você estiver usando um [template personalizado](/more/create-expo/#--template) ou um projeto existente que não tenha um diretório **src**, siga os passos abaixo para configurá-lo.
 
-## Usando um diretório src no nível superior
+## Usando um diretório src no nível superior \{#using-a-top-level-src-directory}
 
 <Step label="1">
 
@@ -77,7 +77,7 @@ Reinicie seu servidor de desenvolvimento.
 
 </Step>
 
-### Observações
+### Observações \{#notes}
 
 - Os arquivos de configuração (**app.config.ts**, **app.json**, **package.json**, **metro.config.js**, **tsconfig.json**) devem permanecer no diretório raiz.
 - O diretório **src/app** tem prioridade maior que o diretório **app** da raiz. Apenas **src/app** será usado se você tiver os dois.
@@ -85,7 +85,7 @@ Reinicie seu servidor de desenvolvimento.
 - A renderização estática usará automaticamente o diretório **src/app** se ele existir.
 - Você pode considerar atualizar quaisquer [aliases de tipo](/guides/typescript#path-aliases-optional) para apontar para o diretório **src** em vez do diretório raiz.
 
-## Diretório personalizado
+## Diretório personalizado \{#custom-directory}
 
 > **warning** Alterar o diretório raiz padrão é altamente desencorajado. Não aceitaremos relatórios de bugs de projetos com diretórios raiz personalizados.
 

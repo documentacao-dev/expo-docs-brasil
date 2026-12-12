@@ -1,32 +1,32 @@
 ---
 title: Color
-description: Access platform-specific colors with type safety in Expo Router.
+description: Acesse cores específicas de cada plataforma com segurança de tipos no Expo Router.
 ---
 
 import { DocsLogo } from '@expo/styleguide';
 
 import { BoxLink } from '~/ui/components/BoxLink';
 
-The `Color` API provides type-safe access to platform-specific colors on Android and iOS. It wraps React Native's `PlatformColor` with full TypeScript support, enabling autocomplete and compile-time type checking for system colors.
+A API `Color` oferece acesso com segurança de tipos a cores específicas de cada plataforma no Android e no iOS. Ela encapsula o `PlatformColor` do React Native com suporte completo ao TypeScript, permitindo autocomplete e verificação de tipos em tempo de compilação para cores do sistema.
 
-## Usage
+## Uso
 
 ```tsx
 import { Color } from 'expo-router';
 ```
 
-The `Color` object has two platform-specific namespaces:
+O objeto `Color` tem dois namespaces específicos de plataforma:
 
-- `Color.android.*` - Android colors including base colors, attributes, and Material Design 3 colors
-- `Color.ios.*` - iOS system colors from UIKit
+- `Color.android.*` - cores do Android, incluindo cores base, atributos e cores do Material Design 3
+- `Color.ios.*` - cores do sistema do iOS, do UIKit
 
-## Android colors
+## Cores do Android
 
-Android provides four categories of colors through the `Color.android` namespace.
+O Android oferece quatro categorias de cores pelo namespace `Color.android`.
 
-### Base colors
+### Cores base
 
-Access Android system colors through `Color.android.*`. These map to `@android:color/` resources.
+Acesse as cores do sistema Android por `Color.android.*`. Elas correspondem aos recursos `@android:color/`.
 
 ```tsx
 import { Color } from 'expo-router';
@@ -41,11 +41,11 @@ Color.android.background_dark;
 Color.android.background_light;
 ```
 
-See the [Android R.color documentation](https://developer.android.com/reference/android/R.color) for the full list of available colors.
+Veja a [documentação do Android R.color](https://developer.android.com/reference/android/R.color) para a lista completa de cores disponíveis.
 
-### Attribute colors
+### Cores de atributo
 
-Access Android theme attributes through `Color.android.attr.*`. These resolve colors from the current theme using `?attr/` syntax.
+Acesse os atributos de tema do Android por `Color.android.attr.*`. Eles resolvem cores a partir do tema atual usando a sintaxe `?attr/`.
 
 ```tsx
 import { Color } from 'expo-router';
@@ -57,11 +57,11 @@ Color.android.attr.colorAccent;
 Color.android.attr.colorBackground;
 ```
 
-See the [Android R.attr documentation](https://developer.android.com/reference/android/R.attr) for more information.
+Veja a [documentação do Android R.attr](https://developer.android.com/reference/android/R.attr) para mais informações.
 
-### Material Design 3 static colors
+### Cores estáticas do Material Design 3
 
-Access Material Design 3 static colors through `Color.android.material.*`. These use the standard Material 3 Light/Dark theme colors.
+Acesse as cores estáticas do Material Design 3 por `Color.android.material.*`. Elas usam as cores padrão dos temas Light e Dark do Material 3.
 
 ```tsx
 import { Color } from 'expo-router';
@@ -77,11 +77,11 @@ Color.android.material.surface;
 Color.android.material.onSurface;
 ```
 
-See the [Material Design 3 color roles documentation](https://m3.material.io/styles/color/roles) for more information about each color role.
+Veja a [documentação dos papéis de cor do Material Design 3](https://m3.material.io/styles/color/roles) para mais informações sobre cada papel de cor.
 
-### Material Design 3 dynamic colors
+### Cores dinâmicas do Material Design 3
 
-Access Material Design 3 dynamic colors through `Color.android.dynamic.*`. Dynamic colors adapt to the user's wallpaper using Android's [Dynamic Color feature](https://m3.material.io/styles/color/dynamic/user-generated-source), available on Android 12+ (API 31+).
+Acesse as cores dinâmicas do Material Design 3 por `Color.android.dynamic.*`. As cores dinâmicas se adaptam ao papel de parede do usuário, usando o [recurso Dynamic Color](https://m3.material.io/styles/color/dynamic/user-generated-source) do Android, disponível no Android 12+ (API 31+).
 
 ```tsx
 import { Color } from 'expo-router';
@@ -93,11 +93,11 @@ Color.android.dynamic.surface;
 Color.android.dynamic.onSurface;
 ```
 
-The available colors are the same as [Material 3 static colors](#material-design-3-static-colors).
+As cores disponíveis são as mesmas das [cores estáticas do Material 3](#material-design-3-static-colors).
 
-### Responding to theme changes on Android
+### Reagindo a mudanças de tema no Android
 
-Android Material colors (both static and dynamic) respond to the system's light/dark mode. To ensure your component re-renders when the theme changes, use the `useColorScheme()` hook from React Native.
+As cores Material do Android (estáticas e dinâmicas) respondem ao modo claro e escuro do sistema. Para garantir que seu componente seja renderizado novamente quando o tema mudar, use o hook `useColorScheme()` do React Native.
 
 ```tsx
 import { Color } from 'expo-router';
@@ -115,13 +115,13 @@ function MyComponent() {
 }
 ```
 
-Without using `useColorScheme()`, the colors may not update when the user switches between light and dark mode.
+Sem usar `useColorScheme()`, as cores podem não ser atualizadas quando o usuário alternar entre o modo claro e o escuro.
 
-> This is especially important when using React Compiler, which can memoize components and skip re-renders unless `useColorScheme()` is called.
+> Isso é especialmente importante ao usar o React Compiler, que pode memorizar componentes e pular re-renderizações a menos que `useColorScheme()` seja chamado.
 
-## iOS colors
+## Cores do iOS
 
-Access iOS system colors through `Color.ios.*`. These map directly to UIKit's [standard colors](https://developer.apple.com/documentation/uikit/standard-colors) and [UI element colors](https://developer.apple.com/documentation/uikit/ui-element-colors).
+Acesse as cores do sistema iOS por `Color.ios.*`. Elas correspondem diretamente às [cores padrão](https://developer.apple.com/documentation/uikit/standard-colors) e às [cores de elementos de UI](https://developer.apple.com/documentation/uikit/ui-element-colors) do UIKit.
 
 ```tsx
 import { Color } from 'expo-router';
@@ -136,11 +136,11 @@ function MyComponent() {
 }
 ```
 
-iOS colors automatically adapt to the system appearance (light/dark mode) and accessibility settings.
+As cores do iOS se adaptam automaticamente à aparência do sistema (modo claro e escuro) e às configurações de acessibilidade.
 
-## Cross-platform usage
+## Uso multiplataforma
 
-The `Color` API is platform-specific. Use `Platform.select` to select the appropriate color for each platform:
+A API `Color` é específica de cada plataforma. Use `Platform.select` para escolher a cor apropriada para cada plataforma:
 
 ```tsx
 import { Platform, View, Text } from 'react-native';
@@ -167,11 +167,13 @@ function MyComponent() {
 }
 ```
 
-## API reference
+## Referência da API
 
 <BoxLink
-  title="Color API reference"
-  description="For the full list of available types and colors, see Expo Router's Color API reference."
+  title="Referência da API Color"
+  description="Para a lista completa de tipos e cores disponíveis, veja a referência da API Color do Expo Router."
   href="/versions/latest/sdk/router/color/"
   Icon={DocsLogo}
 />
+
+{/* ia-translate: true */}

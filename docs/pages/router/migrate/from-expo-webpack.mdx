@@ -1,80 +1,80 @@
 ---
-title: Migrate from Expo Webpack
+title: Migrar do Expo Webpack
 sidebar_title: Expo Webpack
-description: Learn how to migrate a website using Expo Webpack to Expo Router.
+description: Aprenda a migrar um site que usa o Expo Webpack para o Expo Router.
 ---
 
 import { NoIcon, PendingIcon, YesIcon } from '~/ui/components/DocIcons';
 import { Terminal } from '~/ui/components/Snippet';
 
-The original **Expo for web** version was based on Webpack 4 and focused primarily on building single-page applications (SPAs). This approach was based on [Create React App](https://create-react-app.dev/) and enabled building simple web apps with Expo SDK and React Native for web.
+A versão original do **Expo for web** era baseada no Webpack 4 e focava principalmente na criação de single-page applications (SPAs). Essa abordagem era baseada no [Create React App](https://create-react-app.dev/) e permitia criar apps web simples com o Expo SDK e o React Native for web.
 
-Expo Router is the new approach to building powerful universal apps that run on web and native. This guide will help you migrate your existing website to Expo Router.
+O Expo Router é a nova abordagem para criar apps universais poderosos, que rodam na web e no nativo. Este guia vai ajudar você a migrar o seu site existente para o Expo Router.
 
-## Pitch
+## Argumentos a favor
 
-> **warning** `@expo/webpack-config` is [deprecated](/more/release-statuses/#deprecated) and not receiving any new feature updates.
+> **warning** O `@expo/webpack-config` está [descontinuado](/more/release-statuses/#deprecated) e não recebe mais novas funcionalidades.
 
-Expo Router supports [static rendering on web](/router/web/static-rendering), which enables search engine optimization (SEO), social media previews, and faster loading times, unlike Expo Webpack. Along with the benefits of React Navigation, it enables automatic deep linking, [type safety](/router/reference/typed-routes), [deferred bundling](/router/web/async-routes), [modular HTML templates](/router/web/static-rendering#root-html), [static rendering on web](/router/web/static-rendering), and more.
+O Expo Router oferece [renderização estática na web](/router/web/static-rendering), que habilita otimização para mecanismos de busca (SEO), prévias em redes sociais e tempos de carregamento mais rápidos, diferentemente do Expo Webpack. Junto com os benefícios do React Navigation, ele habilita deep linking automático, [segurança de tipos](/router/reference/typed-routes), [bundling adiado](/router/web/async-routes), [templates HTML modulares](/router/web/static-rendering#root-html), [renderização estática na web](/router/web/static-rendering) e mais.
 
-Expo Router is also designed to fix the main cross-platform issue with Expo Webpack by sharing navigation between web and native without compromising functionality or performance.
+O Expo Router também foi projetado para resolver o principal problema multiplataforma do Expo Webpack, compartilhando a navegação entre web e nativo sem comprometer a funcionalidade ou o desempenho.
 
-## Anti-pitch
+## Argumentos contra
 
-Expo Router uses a custom bundler stack based on [Metro](https://metrobundler.dev/). It is the same bundler used by React Native. This is great for ensuring maximum code reusability and solves many forked behavior issues from using different bundlers across platforms. This also means certain bundling features may not be available in Expo Router yet.
+O Expo Router usa uma stack de bundler própria, baseada no [Metro](https://metrobundler.dev/). É o mesmo bundler usado pelo React Native. Isso é ótimo para garantir o máximo reuso de código e resolve muitos problemas de comportamento divergente causados pelo uso de bundlers diferentes em cada plataforma. Também significa que alguns recursos de bundling podem ainda não estar disponíveis no Expo Router.
 
-Expo Router is a full universal framework, and `@expo/webpack-config` is only a bundler integration. Use Expo Router for all new Expo web projects.
+O Expo Router é um framework universal completo, enquanto o `@expo/webpack-config` é apenas uma integração de bundler. Use o Expo Router em todos os novos projetos web com Expo.
 
 ## Expo CLI
 
-Unlike `@expo/webpack-config`, Expo Router uses the same CLI commands and features for web and native. Refer to the table below for more information on the differences between Expo Router and `@expo/webpack-config`.
+Diferentemente do `@expo/webpack-config`, o Expo Router usa os mesmos comandos e recursos da CLI para web e nativo. Consulte a tabela abaixo para mais informações sobre as diferenças entre o Expo Router e o `@expo/webpack-config`.
 
-| Feature                  | Expo Router                                       | `@expo/webpack-config` |
+| Recurso                  | Expo Router                                       | `@expo/webpack-config` |
 | ------------------------ | ------------------------------------------------- | ---------------------- |
-| Start command            | `npx expo start`                                  | `npx expo start`       |
-| Bundle command           | `npx expo export`                                 | `npx expo export:web`  |
-| Output directory         | **dist**                                          | **web-build**          |
-| Static directory         | **public**                                        | **web**                |
-| Config file              | **metro.config.js**                               | **webpack.config.js**  |
-| Default config           | `@expo/metro-config`                              | `@expo/webpack-config` |
-| Bundle Splitting         | <YesIcon /> (SDK 50 • web)                        | <YesIcon />            |
-| Global CSS               | <YesIcon /> (SDK 50 • web)                        | <YesIcon />            |
+| Comando de início        | `npx expo start`                                  | `npx expo start`       |
+| Comando de bundle        | `npx expo export`                                 | `npx expo export:web`  |
+| Diretório de saída       | **dist**                                          | **web-build**          |
+| Diretório estático       | **public**                                        | **web**                |
+| Arquivo de configuração  | **metro.config.js**                               | **webpack.config.js**  |
+| Configuração padrão      | `@expo/metro-config`                              | `@expo/webpack-config` |
+| Divisão de bundle        | <YesIcon /> (SDK 50 • web)                        | <YesIcon />            |
+| CSS global               | <YesIcon /> (SDK 50 • web)                        | <YesIcon />            |
 | CSS Modules              | <YesIcon /> (SDK 50 • web)                        | <NoIcon />             |
-| Static Font Optimization | <YesIcon /> (SDK 50 • web)                        | <NoIcon />             |
-| API Routes               | <YesIcon /> (SDK 50)                              | <NoIcon />             |
-| Multi-platform           | <YesIcon />                                       | <NoIcon />             |
+| Otimização estática de fontes | <YesIcon /> (SDK 50 • web)                   | <NoIcon />             |
+| Rotas de API             | <YesIcon /> (SDK 50)                              | <NoIcon />             |
+| Multiplataforma          | <YesIcon />                                       | <NoIcon />             |
 | Fast Refresh             | <YesIcon />                                       | <NoIcon />             |
-| Error Overlay            | <YesIcon />                                       | <NoIcon />             |
-| Lazy bundling            | <YesIcon />                                       | <NoIcon />             |
-| Static Generation        | <YesIcon />                                       | <NoIcon />             |
-| Environment Variables    | <YesIcon />                                       | <NoIcon />             |
-| `tsconfig.json` paths    | <YesIcon />                                       | <NoIcon />             |
-| Tree Shaking             | <PendingIcon /> ([Partial support][tree-shaking]) | <YesIcon />            |
+| Overlay de erros         | <YesIcon />                                       | <NoIcon />             |
+| Bundling sob demanda     | <YesIcon />                                       | <NoIcon />             |
+| Geração estática         | <YesIcon />                                       | <NoIcon />             |
+| Variáveis de ambiente    | <YesIcon />                                       | <NoIcon />             |
+| Caminhos do `tsconfig.json` | <YesIcon />                                    | <NoIcon />             |
+| Tree shaking             | <PendingIcon /> ([Suporte parcial][tree-shaking]) | <YesIcon />            |
 
-## HTML template
+## Template HTML
 
-In `@expo/webpack-config` all routes shared a single HTML file. This file was based on the template in `web/index.html` which was then modified by the `@expo/webpack-config` to include the necessary scripts and stylesheets.
+No `@expo/webpack-config`, todas as rotas compartilhavam um único arquivo HTML. Esse arquivo era baseado no template em `web/index.html`, que era então modificado pelo `@expo/webpack-config` para incluir os scripts e as folhas de estilo necessários.
 
-In Expo Router, there are two different rendering patterns:
+No Expo Router, há dois padrões de renderização diferentes:
 
-- **Recommended**: `web.output: "static"` which outputs a new HTML file for each route in the app. This approach lets you [dynamically generate the entire HTML template using the **src/app/+html.tsx** file](/router/web/static-rendering#root-html).
-- **Not recommended**: `web.output: "single"` which outputs a single-page application. This approach lets you use `public/index.html` as the template HTML file.
+- **Recomendado**: `web.output: "static"`, que gera um novo arquivo HTML para cada rota do app. Essa abordagem permite [gerar dinamicamente todo o template HTML usando o arquivo **src/app/+html.tsx**](/router/web/static-rendering#root-html).
+- **Não recomendado**: `web.output: "single"`, que gera uma single-page application. Essa abordagem permite usar o `public/index.html` como o template HTML.
 
-## Static resources
+## Recursos estáticos
 
-In `@expo/webpack-config`, you could host static files in the `web` directory, which would be served from the website's root. For example, `web/favicon.ico` was served from `https://example.com/favicon.ico`.
+No `@expo/webpack-config`, você podia hospedar arquivos estáticos no diretório `web`, que eram servidos a partir da raiz do site. Por exemplo, `web/favicon.ico` era servido em `https://example.com/favicon.ico`.
 
-In Expo Router, you can use the **public** directory to host static files. For example, **public/favicon.ico** is served from `https://example.com/favicon.ico`. Unlike Webpack, Expo Router's hosting works on native too. Make sure to host the files from a server before using them in production.
+No Expo Router, você pode usar o diretório **public** para hospedar arquivos estáticos. Por exemplo, **public/favicon.ico** é servido em `https://example.com/favicon.ico`. Diferentemente do Webpack, a hospedagem do Expo Router também funciona no nativo. Garanta que os arquivos sejam hospedados em um servidor antes de usá-los em produção.
 
-## Bundling for production
+## Gerando o bundle para produção
 
-In `@expo/webpack-config`, you could bundle your website for production using `npx expo export:web`. This would output a bundle to the **web-build** directory.
+No `@expo/webpack-config`, você podia gerar o bundle do seu site para produção usando `npx expo export:web`. Isso gerava um bundle no diretório **web-build**.
 
-In Expo Router, use the `npx expo export --platform web` command to export to the **dist** directory. You can generate sourcemaps with the `--dump-sourcemap` flag. On build, the contents of the **public** directory will be copied to the **dist** directory.
+No Expo Router, use o comando `npx expo export --platform web` para exportar para o diretório **dist**. Você pode gerar sourcemaps com a flag `--dump-sourcemap`. Na build, o conteúdo do diretório **public** é copiado para o diretório **dist**.
 
-## Babel configuration
+## Configuração do Babel
 
-Like before, the root [**babel.config.js**](/versions/latest/config/babel/) file is used for both web and native. You can change the preset by using the `platform` property in the API caller:
+Como antes, o arquivo raiz [**babel.config.js**](/versions/latest/config/babel/) é usado tanto para web quanto para nativo. Você pode trocar o preset usando a propriedade `platform` no chamador da API:
 
 ```js babel.config.js
 module.exports = api => {
@@ -93,21 +93,21 @@ module.exports = api => {
 
 ## Dev server
 
-In Expo Router, all platforms are hosted from the same dev server on the same port. This is convenient for emulating the production behavior of the app. All logs and hot module reloading go through the same port as well.
+No Expo Router, todas as plataformas são hospedadas no mesmo dev server, na mesma porta. Isso é prático para emular o comportamento de produção do app. Todos os logs e o hot module reloading também passam pela mesma porta.
 
-Due to limitations on native, hosting with fake HTTPS is not currently supported. This feature is less important now than in 2018, as you can test secure features such as camera and location on localhost using a web browser like Chrome.
+Devido a limitações no nativo, hospedar com HTTPS falso não é suportado no momento. Esse recurso é menos importante hoje do que era em 2018, pois você pode testar recursos seguros, como câmera e localização, em localhost usando um navegador como o Chrome.
 
-## Expo constants
+## Constantes do Expo
 
-The [`expo-constants`](/versions/latest/sdk/constants/) library can be used to access the **app.json** in-app. Behind the scenes, this is accomplished by setting `process.env.APP_MANIFEST` with the stringified contents of the **app.json** file.
+A biblioteca [`expo-constants`](/versions/latest/sdk/constants/) pode ser usada para acessar o **app.json** dentro do app. Por trás dos panos, isso é feito definindo `process.env.APP_MANIFEST` com o conteúdo do arquivo **app.json** serializado como string.
 
-In Expo Router, this is done using Babel with the `babel-preset-expo`. If you modify the **app.json**, restart the Babel cache with `npx expo start --clear` to see the updates.
+No Expo Router, isso é feito usando o Babel com o `babel-preset-expo`. Se você modificar o **app.json**, reinicie o cache do Babel com `npx expo start --clear` para ver as atualizações.
 
-## Base path and subpath hosting
+## Hospedagem com caminho base e subcaminho
 
-> **important** [Experimental](/more/release-statuses/#experimental) functionality.
+> **important** Funcionalidade [experimental](/more/release-statuses/#experimental).
 
-In `@expo/webpack-config`, you could bundle your website to be hosted from a subpath by using the `PUBLIC_URL` environment variable or the `homepage` field in the project's **package.json**:
+No `@expo/webpack-config`, você podia gerar o bundle do seu site para ser hospedado a partir de um subcaminho, usando a variável de ambiente `PUBLIC_URL` ou o campo `homepage` do **package.json** do projeto:
 
 ```json package.json
 {
@@ -115,7 +115,7 @@ In `@expo/webpack-config`, you could bundle your website to be hosted from a sub
 }
 ```
 
-In Expo Router, you can use the experimental `baseUrl` field in the project's **app.json**:
+No Expo Router, você pode usar o campo experimental `baseUrl` no **app.json** do projeto:
 
 ```json app.json
 {
@@ -127,13 +127,13 @@ In Expo Router, you can use the experimental `baseUrl` field in the project's **
 }
 ```
 
-Unlike the previous system, this will also update the routing to account for the base path. For example, if you have a route `/profile` and you set the base path to `/evanbacon/my-website`, then the route will be `/evanbacon/my-website/profile`.
+Diferentemente do sistema anterior, isso também atualiza o roteamento para considerar o caminho base. Por exemplo, se você tiver uma rota `/profile` e definir o caminho base como `/evanbacon/my-website`, a rota será `/evanbacon/my-website/profile`.
 
-See [hosting with sub-paths](/more/expo-cli#hosting-with-sub-paths) for more information.
+Veja [hospedando com subcaminhos](/more/expo-cli#hosting-with-sub-paths) para mais informações.
 
 ## Fast refresh
 
-In `@expo/webpack-config` you could install `@pmmmwh/react-refresh-webpack-plugin` and add the following to the **webpack.config.js**:
+No `@expo/webpack-config`, você podia instalar o `@pmmmwh/react-refresh-webpack-plugin` e adicionar o seguinte ao **webpack.config.js**:
 
 ```js webpack.config.js
 const createExpoWebpackConfigAsync = require('@expo/webpack-config');
@@ -151,21 +151,21 @@ module.exports = async function (env, argv) {
 };
 ```
 
-In Expo Router, **Fast Refresh is enabled by default** using the official Fast Refresh implementation by Meta.
+No Expo Router, o **Fast Refresh já vem habilitado por padrão**, usando a implementação oficial do Fast Refresh feita pela Meta.
 
 ## Favicons
 
-Like `@expo/webpack-config`, Expo Router supports generating the **favicon.ico** file based on the `web.favicon` field in the **app.json**.
+Assim como no `@expo/webpack-config`, o Expo Router permite gerar o arquivo **favicon.ico** com base no campo `web.favicon` do **app.json**.
 
 ## Service workers
 
-> **warning** Be careful adding service workers as they are known to cause unexpected behavior on web. If you accidentally ship a service worker that aggressively caches your website, users cannot request updates easily. For the best offline mobile experience, create a native app with Expo. Unlike websites with service workers, native apps can be updated through the app store to clear the cached experience. This would be similar to resetting the user's native browser (which they may have to do if the service worker is aggressive enough). See [why service workers are suboptimal](https://github.com/facebook/create-react-app/issues/2398) for more information.
+> **warning** Tenha cuidado ao adicionar service workers, pois eles são conhecidos por causar comportamentos inesperados na web. Se você enviar acidentalmente um service worker que faça cache agressivo do seu site, os usuários não conseguem solicitar atualizações facilmente. Para a melhor experiência offline no celular, crie um app nativo com o Expo. Diferentemente de sites com service workers, apps nativos podem ser atualizados pela store para limpar a experiência em cache. Isso é semelhante a redefinir o navegador nativo do usuário (o que ele pode precisar fazer se o service worker for agressivo o suficiente). Veja [por que service workers são subótimos](https://github.com/facebook/create-react-app/issues/2398) para mais informações.
 
-Expo Webpack didn't have built-in service worker support. However, you could add it yourself by using the `workbox-webpack-plugin` and adding it to the **webpack.config.js**.
+O Expo Webpack não tinha suporte nativo a service workers. No entanto, você podia adicioná-lo manualmente usando o `workbox-webpack-plugin` e incluindo-o no **webpack.config.js**.
 
-Workbox doesn't have a Metro integration, but because Workbox doesn't require one of the core features of a bundler (transformation, resolution, serialization), it can easily be used as a post-build step. Follow the guide for [using Workbox CLI](https://developer.chrome.com/docs/workbox/modules/workbox-cli/), and wherever it refers to a "build script" use `npx expo export -p web` instead.
+O Workbox não tem integração com o Metro, mas, como ele não exige uma das funções centrais de um bundler (transformação, resolução e serialização), pode ser facilmente usado como uma etapa pós-build. Siga o guia para [usar a CLI do Workbox](https://developer.chrome.com/docs/workbox/modules/workbox-cli/) e, sempre que ele mencionar um "build script", use `npx expo export -p web`.
 
-For example, here's a possible flow for setting up Workbox. Create a new project with the following command:
+Por exemplo, veja um possível fluxo para configurar o Workbox. Crie um novo projeto com o seguinte comando:
 
 <Terminal
   cmd={{
@@ -176,7 +176,7 @@ For example, here's a possible flow for setting up Workbox. Create a new project
   }}
 />
 
-Next, create a root HTML file for the app and add the service worker registration script:
+Em seguida, crie um arquivo HTML raiz para o app e adicione o script de registro do service worker:
 
 ```tsx src/app/+html.tsx
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
@@ -229,7 +229,7 @@ if ('serviceWorker' in navigator) {
 `;
 ```
 
-Now build the app before running the wizard:
+Agora, faça a build do app antes de executar o assistente:
 
 <Terminal
   cmd={{
@@ -240,7 +240,7 @@ Now build the app before running the wizard:
   }}
 />
 
-Run the wizard command, select `dist` as the root of the app, and the defaults for everything else:
+Execute o comando do assistente, selecione `dist` como raiz do app e os padrões para todo o resto:
 
 <Terminal
   cmd={{
@@ -283,7 +283,7 @@ Run the wizard command, select `dist` as the root of the app, and the defaults f
   }}
 />
 
-Finally, run `npx workbox-cli generateSW workbox-config.js` to generate the service worker config. Going forward, you can add a build script in **package.json** to run both scripts in the correct order:
+Por fim, execute `npx workbox-cli generateSW workbox-config.js` para gerar a configuração do service worker. A partir de agora, você pode adicionar um build script no **package.json** para executar os dois scripts na ordem correta:
 
 ```json package.json
 {
@@ -293,9 +293,9 @@ Finally, run `npx workbox-cli generateSW workbox-config.js` to generate the serv
 }
 ```
 
-## PWA manifests
+## Manifests de PWA
 
-Unlike `@expo/webpack-config`, Expo Router does not automatically attempt to generate the PWA manifest configuration. You can create one in **public/manifest.json**:
+Diferentemente do `@expo/webpack-config`, o Expo Router não tenta gerar automaticamente a configuração do manifest de PWA. Você pode criá-la em **public/manifest.json**:
 
 ```json
 {
@@ -325,7 +325,7 @@ Unlike `@expo/webpack-config`, Expo Router does not automatically attempt to gen
 }
 ```
 
-You can link this in your HTML file using the `link` tag:
+Você pode vincular o manifest no seu arquivo HTML usando a tag `link`:
 
 ```tsx src/app/+html.tsx
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
@@ -366,16 +366,18 @@ export default function Root({ children }: PropsWithChildren) {
 }
 ```
 
-## Bundler plugins
+## Plugins do bundler
 
-If you were using custom bundler plugins, see [Expo Metro config](/versions/latest/config/metro) for adding custom functionality to your bundler pipeline.
+Se você usava plugins personalizados do bundler, veja a [configuração do Metro do Expo](/versions/latest/config/metro) para adicionar funcionalidades personalizadas ao pipeline do bundler.
 
-## Navigation
+## Navegação
 
-If you used React Navigation for navigating between screens in `@expo/webpack-config`, see the [migration guide for React Navigation](/router/migrate/from-react-navigation).
+Se você usava o React Navigation para navegar entre telas no `@expo/webpack-config`, veja o [guia de migração do React Navigation](/router/migrate/from-react-navigation).
 
-## Deployment
+## Deploy
 
-Check out [Publishing websites](/guides/publishing-websites) on how to deploy Expo Router websites to various hosting providers.
+Confira [Publicando sites](/guides/publishing-websites) para saber como fazer o deploy de sites com Expo Router em diversos provedores de hospedagem.
 
 [tree-shaking]: /guides/tree-shaking
+
+{/* ia-translate: true */}

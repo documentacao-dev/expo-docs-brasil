@@ -10,13 +10,13 @@ import { PaddedAPIBox } from '~/components/plugins/PaddedAPIBox';
 
 O Expo Router depende do seu sistema de arquivos, o que pode dificultar a configuração de mocks para testes de integração. O submódulo do Expo Router, `expo-router/testing-library`, é um conjunto de utilitários de teste construído sobre a popular [`@testing-library/react-native`](https://callstack.github.io/react-native-testing-library/) e permite criar rapidamente apps do Expo Router em memória, pré-configurados para testes.
 
-## Configuração
+## Configuração \{#configuration}
 
 Antes de prosseguir, garanta que você configurou o `jest-expo` de acordo com [Testes unitários com Jest](/develop/unit-testing/) e o [`@testing-library/react-native`](https://callstack.github.io/react-native-testing-library/docs/start/quick-start) no seu projeto. O `expo-router/testing-library` requer o `@testing-library/react-native` na versão 14 ou mais recente.
 
 > **Note**: Ao usar o Expo Router, não coloque seus arquivos de teste dentro do diretório **app**. Todos os arquivos dentro do diretório **app** devem ser rotas ou arquivos de layout. Em vez disso, use o diretório **\_\_tests\_\_** ou um diretório separado. Essa abordagem é explicada em [Testes unitários com Jest](/develop/unit-testing/#structure-your-tests).
 
-## `renderRouter`
+## `renderRouter` \{#renderrouter}
 
 `renderRouter` estende a funcionalidade do [`render`](https://callstack.github.io/react-native-testing-library/docs/api#render) para simplificar testes com o Expo Router. A promise retornada é resolvida com o mesmo objeto de consulta do `render`. Você também pode usar o [`screen`](https://callstack.github.io/react-native-testing-library/docs/api#screen) e a [API de consultas](https://callstack.github.io/react-native-testing-library/docs/api/queries) padrão para localizar componentes.
 
@@ -113,7 +113,7 @@ it('my-test', async () => {
 
 </PaddedAPIBox>
 
-## Auxiliares de navegação
+## Auxiliares de navegação \{#navigation-helpers}
 
 Aguarde o `renderRouter` e os métodos do `testRouter` `navigate`, `push`, `replace`, `back`, `setParams` e `dismissAll` antes de fazer asserções sobre o resultado. O método `testRouter.canGoBack()` continua síncrono.
 
@@ -128,7 +128,7 @@ it('navigates to the profile', async () => {
 });
 ```
 
-## Matchers do Jest
+## Matchers do Jest \{#jest-matchers}
 
 Os seguintes matchers foram adicionados ao `expect` e podem ser usados para verificar valores em `screen`.
 
