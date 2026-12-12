@@ -8,7 +8,7 @@ import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 > **important** A pré-visualização de link é um recurso exclusivo do iOS, disponível no SDK 54 e versões posteriores.
 
 <ContentSpotlight
-  alt="A video presenting the link preview feature in Expo Router."
+  alt="Um vídeo apresentando o recurso de pré-visualização de link no Expo Router."
   file="expo-router/link-preview.mp4"
 />
 
@@ -48,14 +48,14 @@ Você pode usar `width` e `height` para sugerir um tamanho de pré-visualizaçã
 O exemplo a seguir mostra um tamanho de pré-visualização personalizado no iOS:
 
 <ContentSpotlight
-  alt="A screenshot of a custom link preview size."
+  alt="Uma captura de tela de um tamanho personalizado de pré-visualização de link."
   src="/static/images/expo-router/link-preview-custom-size.webp"
   className="max-h-[400px]"
 />
 
 ### Pré-visualização personalizada \{#custom-preview}
 
-Se você não quiser mostrar a pré-visualização padrão, pode passar um conteúdo personalizado para o componente `Link.Preview` por meio de `children`. Esse conteúdo vai substituir a pré-visualização padrão do destino do link.
+Se você não quiser mostrar a pré-visualização padrão, pode passar um conteúdo personalizado para o componente `Link.Preview` por meio de children. Esse conteúdo vai substituir a pré-visualização padrão do destino do link.
 
 ```tsx
 export default function Page() {
@@ -81,7 +81,7 @@ export default function Page() {
 O exemplo a seguir mostra uma pré-visualização de link personalizada no iOS:
 
 <ContentSpotlight
-  alt="A screenshot of a custom link preview."
+  alt="Uma captura de tela de uma pré-visualização de link personalizada."
   src="/static/images/expo-router/link-preview-custom-content.webp"
   className="max-h-[400px]"
 />
@@ -103,7 +103,7 @@ Para renderizar um menu de contexto ao lado da pré-visualização, adicione um 
 O exemplo a seguir mostra uma pré-visualização de link personalizada no iOS:
 
 <ContentSpotlight
-  alt="A screenshot of an iOS context menu."
+  alt="Uma captura de tela de um menu de contexto do iOS."
   src="/static/images/expo-router/link-preview-menu.webp"
   className="max-h-[400px]"
 />
@@ -131,7 +131,7 @@ Você pode especificar um ícone para cada ação do menu usando [SF Symbols](ht
 O exemplo a seguir mostra um menu de contexto com quatro elementos, cada um usando um ícone diferente no iOS:
 
 <ContentSpotlight
-  alt="A screenshot of context menu with four elements."
+  alt="Uma captura de tela de um menu de contexto com quatro elementos."
   src="/static/images/expo-router/link-preview-icons.webp"
   className="max-h-[400px]"
 />
@@ -156,7 +156,7 @@ Você pode aninhar menus colocando um [`Link.Menu`](/versions/latest/sdk/router/
 O exemplo a seguir mostra um menu de contexto aninhado no iOS:
 
 <ContentSpotlight
-  alt="A screenshot of a nested context menu."
+  alt="Uma captura de tela de um menu de contexto aninhado."
   src="/static/images/expo-router/link-preview-nested-menu.webp"
   className="max-h-[400px]"
 />
@@ -170,7 +170,7 @@ Para explorar todas as opções de personalização disponíveis, consulte a doc
 Quando você pressiona e segura um link que usa `asChild`, o iOS eleva o filho direto de `Link.Trigger` e aplica cantos arredondados. Para preservar o raio original dos cantos, defina `borderRadius` nesse filho. Um filho com `borderRadius: 0` ainda recebe cantos arredondados.
 
 <ContentSpotlight
-  alt="Square cards at rest and a lifted card with rounded corners."
+  alt="Cartões quadrados em repouso e um cartão elevado com cantos arredondados."
   src="/static/images/expo-router/link-preview-corner-radius-1.webp"
 />
 
@@ -188,7 +188,7 @@ O exemplo a seguir define `borderRadius` no `Pressable`:
 ```
 
 <ContentSpotlight
-  alt="Rounded cards at rest and a lifted card with the same corners."
+  alt="Cartões arredondados em repouso e um cartão elevado com os mesmos cantos."
   src="/static/images/expo-router/link-preview-corner-radius-2.webp"
 />
 
@@ -209,7 +209,7 @@ Se uma view aninhada tiver um `borderRadius`, defina o mesmo valor no `Pressable
 ```
 
 <ContentSpotlight
-  alt="Rounded cards with labels at rest and a lifted card with the same corners."
+  alt="Cartões arredondados com rótulos em repouso e um cartão elevado com os mesmos cantos."
   src="/static/images/expo-router/link-preview-corner-radius-3.webp"
 />
 
