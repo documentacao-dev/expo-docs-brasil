@@ -260,7 +260,7 @@ export default function RootLayout() {
 }
 ```
 
-Replace `initialParams` with defaults where the screen reads its params:
+Substitua `initialParams` por valores padrão onde a tela lê os seus parâmetros:
 
 ```tsx app/feed.tsx
 import { useLocalSearchParams } from 'expo-router';
@@ -271,9 +271,9 @@ export default function Feed() {
 }
 ```
 
-### Declare tabs and drawer screens
+### Declare as telas de tabs e de drawer
 
-JavaScript tabs, top tabs, drawer, headless tabs, and native tabs now show only screens declared in the layout. Declare every route that should appear in the navigator UI:
+Tabs em JavaScript, top tabs, drawer, headless tabs e native tabs agora mostram apenas as telas declaradas no layout. Declare cada rota que deve aparecer na interface do navigator:
 
 ```tsx app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';
@@ -289,25 +289,25 @@ export default function TabLayout() {
 }
 ```
 
-For JavaScript tabs, declare screens with `href: null` to keep them in the tabs layout while hiding their buttons. Links, programmatic navigation, and deep links still open these screens in SDK 58. See [Hiding a tab](/router/advanced/tabs/#hiding-a-tab).
+Nas tabs em JavaScript, declare telas com `href: null` para mantê-las no layout de tabs enquanto os botões delas ficam ocultos. Links, navegação programática e deep links ainda abrem essas telas no SDK 58. Veja [Ocultando uma aba](/router/advanced/tabs/#hiding-a-tab).
 
-### Update protected routes
+### Atualize as rotas protegidas
 
-Most apps that use protected routes do not need to make changes. Protected routes remain registered in their navigator in SDK 58. A route whose guard fails renders a redirect instead of being removed from the route tree.
+A maioria dos apps que usam rotas protegidas não precisa de alterações. As rotas protegidas continuam registradas no navigator no SDK 58. Uma rota cuja guarda falha renderiza um redirecionamento em vez de ser removida da árvore de rotas.
 
-Without `redirectTo`, a navigation to a protected route does nothing if its navigator is already mounted. When Expo Router needs to choose a fallback for a protected screen, it uses the navigator's anchor if it is accessible. Otherwise, it chooses another accessible route.
+Sem `redirectTo`, uma navegação para uma rota protegida não faz nada se o navigator dela já estiver montado. Quando o Expo Router precisa escolher um fallback para uma tela protegida, ele usa a âncora do navigator se ela estiver acessível. Caso contrário, escolhe outra rota acessível.
 
-> **warning** If your app relied on `Screen` declaration order to choose a fallback in SDK 57, it can open a different screen in SDK 58. To specify the destination, set `redirectTo` on the `Protected` component to the name of an accessible route in the same navigator.
+> **warning** Se o seu app dependia da ordem de declaração de `Screen` para escolher um fallback no SDK 57, ele pode abrir outra tela no SDK 58. Para especificar o destino, defina `redirectTo` no componente `Protected` com o nome de uma rota acessível no mesmo navigator.
 
-See [Protected routes](/router/advanced/protected/) for guard patterns.
+Veja [Rotas protegidas](/router/advanced/protected/) para os padrões de guarda.
 
-### Replace web modals
+### Substitua os modais web
 
-The experimental web modal implementation is removed. Follow [Build custom web modals](/router/advanced/web-modals/) to render modal overlays with a custom navigator. Custom implementations can import `NativeStackView` from `expo-router` for the native stack view.
+A implementação experimental de modais na web foi removida. Siga [Crie modais web personalizados](/router/advanced/web-modals/) para renderizar overlays de modal com um navigator personalizado. Implementações personalizadas podem importar `NativeStackView` de `expo-router` para a visualização da pilha nativa.
 
-### Replace `freezeOnBlur`
+### Substitua `freezeOnBlur`
 
-The `freezeOnBlur` option has no effect in SDK 58. Remove it from your screen configuration. To preserve state while cleaning up effects after a screen loses focus, set `activityEnabled` on the navigator or a declared screen. A value of `1` hides the screen content as soon as another screen is focused:
+A opção `freezeOnBlur` não tem efeito no SDK 58. Remova-a da configuração das suas telas. Para preservar o estado e, ao mesmo tempo, limpar os efeitos depois que uma tela perde o foco, defina `activityEnabled` no navigator ou em uma tela declarada. O valor `1` oculta o conteúdo da tela assim que outra tela recebe o foco:
 
 ```tsx app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -324,13 +324,13 @@ export default function RootLayout() {
 }
 ```
 
-When `activityEnabled` is `true`, a stack hides a screen's content once two screens sit above that screen. Tabs and drawers hide a screen's content as soon as it loses focus. Stack navigators and screens also accept a positive number to override that threshold.
+Quando `activityEnabled` é `true`, uma pilha oculta o conteúdo de uma tela quando duas telas ficam acima dela. Tabs e drawers ocultam o conteúdo de uma tela assim que ela perde o foco. Os navigators e as telas de pilha também aceitam um número positivo para substituir esse limite.
 
-To hide only part of a screen, wrap that content in `NavigationAwareActivity` instead. Its `hideWhenNestedAtLevel` prop uses the same threshold behavior and defaults to `2`.
+Para ocultar apenas parte de uma tela, envolva esse conteúdo em `NavigationAwareActivity`. A prop `hideWhenNestedAtLevel` dele usa o mesmo comportamento de limite e tem `2` como padrão.
 
-### Install optional native dependencies
+### Instale as dependências nativas opcionais
 
-SDK 58 makes `expo-symbols` and `@expo/ui` optional peer dependencies of Expo Router. Install only the dependency required by the APIs your app uses:
+O SDK 58 torna `expo-symbols` e `@expo/ui` peer dependencies opcionais do Expo Router. Instale apenas a dependência exigida pelas APIs que o seu app usa:
 
 <Terminal
   cmd={{
@@ -361,13 +361,13 @@ SDK 58 makes `expo-symbols` and `@expo/ui` optional peer dependencies of Expo Ro
   }}
 />
 
-After installing either dependency, rebuild development builds that use the affected native API.
+Depois de instalar qualquer uma das dependências, gere novamente os development builds que usam a API nativa afetada.
 
-### Prevent a screen from being removed
+### Impeça que uma tela seja removida
 
-Existing `usePreventRemove` calls only need changes when their callback repeats or replaces the blocked action. To continue the exact blocked action, set the prevention condition to `false` and call the callback's `repeat` function.
+Chamadas existentes de `usePreventRemove` só precisam de mudanças quando o callback repete ou substitui a ação bloqueada. Para continuar exatamente a ação bloqueada, defina a condição de prevenção como `false` e chame a função `repeat` do callback.
 
-Use `usePreventRemove` from `expo-router` to block removal while a screen has unsaved data:
+Use `usePreventRemove` do `expo-router` para bloquear a remoção enquanto uma tela tem dados não salvos:
 
 ```tsx app/edit-profile.tsx
 import { usePreventRemove } from 'expo-router';
@@ -395,15 +395,15 @@ export default function EditProfile() {
 }
 ```
 
-To navigate somewhere other than the blocked destination, retain the `disablePrevention` function returned by `usePreventRemove`. Set the prevention condition to `false`, call `disablePrevention()`, and then navigate. Do not dispatch from a raw `removePrevented` listener while prevention is still active because the action can be blocked again.
+Para navegar para outro lugar que não seja o destino bloqueado, guarde a função `disablePrevention` retornada por `usePreventRemove`. Defina a condição de prevenção como `false`, chame `disablePrevention()` e então navegue. Não despache a partir de um listener `removePrevented` puro enquanto a prevenção ainda estiver ativa, porque a ação pode ser bloqueada de novo.
 
-> **warning** Always update the boolean passed to `usePreventRemove` when calling `disablePrevention()`. If it remains `true`, the hook warns and does not re-enable prevention until the boolean changes.
+> **warning** Sempre atualize o booleano passado para `usePreventRemove` ao chamar `disablePrevention()`. Se ele continuar `true`, o hook exibe um aviso e não reativa a prevenção até que o booleano mude.
 
-### Review the iOS header appearance
+### Revise a aparência do header no iOS
 
-In SDK 58, `Stack` headers on iOS 26 and later use the system bar appearance by default. The header is transparent with Liquid Glass, and screen content goes under the header. The default value of `headerTransparent` is `{ ios: true, android: false, web: false }`. On iOS, this default applies only when Liquid Glass is available and the screen does not set `headerStyle.backgroundColor` or `headerBackground`. Earlier iOS versions keep the opaque header. Apps that turn off Liquid Glass also keep the opaque header. Android headers are unchanged.
+No SDK 58, os headers de `Stack` no iOS 26 e versões posteriores usam a aparência da barra do sistema por padrão. O header fica transparente com Liquid Glass, e o conteúdo da tela passa por baixo dele. O valor padrão de `headerTransparent` é `{ ios: true, android: false, web: false }`. No iOS, esse padrão só se aplica quando o Liquid Glass está disponível e a tela não define `headerStyle.backgroundColor` nem `headerBackground`. Versões anteriores do iOS mantêm o header opaco. Apps que desativam o Liquid Glass também mantêm o header opaco. Os headers do Android não mudam.
 
-If content is hidden under the header, add `contentInsetAdjustmentBehavior="automatic"` to the root `ScrollView`, `FlatList`, or `SectionList` of the screen:
+Se o conteúdo ficar escondido sob o header, adicione `contentInsetAdjustmentBehavior="automatic"` ao `ScrollView`, `FlatList` ou `SectionList` raiz da tela:
 
 ```tsx app/index.tsx
 import { ScrollView, Text } from 'react-native';
@@ -417,11 +417,11 @@ export default function Home() {
 }
 ```
 
-For a screen without a scroll view, set `headerTransparent: false` in its options. The header is then opaque, and the screen content starts below it. Do not use `SafeAreaView` from `react-native-safe-area-context` to move content below the header. It applies only the status bar inset. With a transparent header, content stays under the header. With an opaque header, `SafeAreaView` adds a second top inset.
+Para uma tela sem scroll view, defina `headerTransparent: false` nas opções dela. O header fica então opaco, e o conteúdo da tela começa abaixo dele. Não use `SafeAreaView` de `react-native-safe-area-context` para mover o conteúdo para baixo do header. Ele aplica apenas o inset da barra de status. Com um header transparente, o conteúdo continua por baixo do header. Com um header opaco, o `SafeAreaView` adiciona um segundo inset no topo.
 
-On iOS 26 and later, headers now use the system fonts instead of the theme fonts. To keep a custom font, set `fontFamily` in `headerTitleStyle`, `headerBackTitleStyle`, or `headerLargeTitleStyle`.
+No iOS 26 e versões posteriores, os headers agora usam as fontes do sistema em vez das fontes do tema. Para manter uma fonte personalizada, defina `fontFamily` em `headerTitleStyle`, `headerBackTitleStyle` ou `headerLargeTitleStyle`.
 
-To restore the previous header appearance on iOS 26 and later for all screens, call `enableLegacyHeaderAppearance()` at the top level of the root layout:
+Para restaurar a aparência anterior do header no iOS 26 e versões posteriores em todas as telas, chame `enableLegacyHeaderAppearance()` no nível superior do layout raiz:
 
 ```tsx app/_layout.tsx
 import { enableLegacyHeaderAppearance, Stack } from 'expo-router';
@@ -433,13 +433,13 @@ export default function RootLayout() {
 }
 ```
 
-`enableLegacyHeaderAppearance()` is deprecated. In a future release, the native iOS header appearance becomes the only behavior and this function will be removed.
+`enableLegacyHeaderAppearance()` está obsoleta. Em uma versão futura, a aparência nativa do header no iOS passará a ser o único comportamento, e essa função será removida.
 
-### Review native tabs search activation on iOS
+### Revise a ativação da busca em native tabs no iOS
 
-In SDK 58, a `NativeTabs.Trigger` with `role="search"` is a native search tab on iOS 26.1 and later. When the screen has a search bar, selecting this tab activates the search bar of its nested stack and opens the keyboard. See [Tabbar search input](/router/advanced/native-tabs/#tabbar-search-input) for the setup.
+No SDK 58, um `NativeTabs.Trigger` com `role="search"` é uma aba de busca nativa no iOS 26.1 e versões posteriores. Quando a tela tem uma barra de busca, selecionar essa aba ativa a barra de busca da pilha aninhada dela e abre o teclado. Veja [Campo de busca na tabbar](/router/advanced/native-tabs/#tabbar-search-input) para a configuração.
 
-To leave the search field inactive when the tab is selected, set `disableAutomaticSearchActivation` on the layout trigger:
+Para deixar o campo de busca inativo quando a aba for selecionada, defina `disableAutomaticSearchActivation` no trigger do layout:
 
 ```tsx app/_layout.tsx
 import { NativeTabs } from 'expo-router/native-tabs';
@@ -458,17 +458,17 @@ export default function TabLayout() {
 }
 ```
 
-On iOS 27, this prop also removes the separate placement of the search tab.
+No iOS 27, essa prop também remove o posicionamento separado da aba de busca.
 
-> **warning** If `role` changes to or from `"search"` while the tab is rendered, Expo Router remounts the tab and resets its local state.
+> **warning** Se `role` mudar para `"search"` ou deixar de ser `"search"` enquanto a aba estiver renderizada, o Expo Router remonta a aba e reinicia o estado local dela.
 
-## Advanced migrations
+## Migrações avançadas
 
-### Update `navigation.dispatch`
+### Atualize o `navigation.dispatch`
 
-`navigation.dispatch` and navigation helper actions are now queued until after the current React commit. Use `navigation.dispatchSync(action)` only when an integration must apply an action immediately.
+`navigation.dispatch` e as ações auxiliares de navegação agora ficam na fila até depois do commit atual do React. Use `navigation.dispatchSync(action)` apenas quando uma integração precisar aplicar uma ação imediatamente.
 
-Dispatch functions are no longer supported. Read the state first, compute an action, and dispatch the action object:
+Funções de dispatch não são mais suportadas. Leia o estado primeiro, calcule uma ação e despache o objeto da ação:
 
 <DiffBlock
   raw={`diff --git a/navigation.ts b/navigation.ts
@@ -492,19 +492,19 @@ Dispatch functions are no longer supported. Read the state first, compute an act
 +navigation.dispatch(action);`}
 />
 
-The read and deferred dispatch are not atomic. Use `dispatchSync(action)` deliberately if other navigation work cannot happen between them.
+A leitura e o dispatch adiado não são atômicos. Use `dispatchSync(action)` de forma deliberada se outro trabalho de navegação não puder acontecer entre eles.
 
-`CommonActions.reset` needs a state with `stale: false` and the navigator's current `routeNames`. See [Include `routeKeySeq` in complete state](#include-routekeyseq-in-complete-state).
+`CommonActions.reset` precisa de um estado com `stale: false` e dos `routeNames` atuais do navigator. Veja [Inclua `routeKeySeq` no estado completo](#include-routekeyseq-in-complete-state).
 
-### Replace `navigationKey`
+### Substitua `navigationKey`
 
-Layout `Screen` and `Group` components no longer accept `navigationKey`. There is no direct replacement. Use route and layout identity, protected routes, or explicit href navigation based on why the key was used.
+Os componentes `Screen` e `Group` de layout não aceitam mais `navigationKey`. Não há substituto direto. Use a identidade de rotas e layouts, rotas protegidas ou navegação explícita por href, conforme o motivo pelo qual a chave era usada.
 
-### Replace `beforeRemove` and `__unsafe_action__`
+### Substitua `beforeRemove` e `__unsafe_action__`
 
-The `beforeRemove` and `__unsafe_action__` events are removed. Use `removed` to observe a completed removal and `removePrevented` to observe an action blocked by `usePreventRemove`.
+Os eventos `beforeRemove` e `__unsafe_action__` foram removidos. Use `removed` para observar uma remoção concluída e `removePrevented` para observar uma ação bloqueada por `usePreventRemove`.
 
-The `removed` event fires after the route unmounts. Defer cleanup of its listener so it can receive that event:
+O evento `removed` é disparado depois que a rota é desmontada. Adie a limpeza do listener dele para que ele possa receber esse evento:
 
 ```tsx
 useEffect(() => {
@@ -516,11 +516,11 @@ useEffect(() => {
 }, [navigation]);
 ```
 
-Do not update the removed screen's state from this listener because the screen has already unmounted.
+Não atualize o estado da tela removida a partir desse listener, porque a tela já foi desmontada.
 
-### Move `useNavigation` inside a navigator
+### Mova o `useNavigation` para dentro de um navigator
 
-`useNavigation` now throws when it is called outside a navigator. If you render `ExpoRoot` manually, this includes components rendered by its `wrapper` prop. Move the hook into a route or layout rendered inside the navigation tree.
+`useNavigation` agora lança um erro quando é chamado fora de um navigator. Se você renderiza o `ExpoRoot` manualmente, isso inclui os componentes renderizados pela prop `wrapper` dele. Mova o hook para uma rota ou layout renderizado dentro da árvore de navegação.
 
 ### Read navigation state
 
