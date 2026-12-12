@@ -1,21 +1,21 @@
 ---
-title: Handle screen focus
-description: Run effects, render UI, and respond to navigation events when an Expo Router screen is focused.
+title: Lidar com o foco da tela
+description: Execute efeitos, renderize a interface e responda a eventos de navegação quando uma tela do Expo Router recebe o foco.
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 
-Expo Router provides three ways to respond when a screen gains or loses focus:
+O Expo Router oferece três formas de responder quando uma tela ganha ou perde o foco:
 
-| If you want to                                    | Use                           |
-| ------------------------------------------------- | ----------------------------- |
-| Start and clean up work while a screen is focused | `useFocusEffect`              |
-| Update the UI when focus changes                  | `useIsFocused`                |
-| Listen for a specific focus or blur event         | `useNavigation().addListener` |
+| Se você quiser                                       | Use                           |
+| ---------------------------------------------------- | ----------------------------- |
+| Iniciar e limpar um trabalho enquanto a tela está focada | `useFocusEffect`              |
+| Atualizar a interface quando o foco mudar            | `useIsFocused`                |
+| Escutar um evento específico de foco ou de blur      | `useNavigation().addListener` |
 
-## Run an effect when a screen is focused
+## Executar um efeito quando a tela estiver focada \{#run-an-effect-when-a-screen-is-focused}
 
-Use `useFocusEffect` for work that should run only while a screen is focused, such as a subscription. Wrap the callback in `useCallback` so the effect does not run on every render.
+Use `useFocusEffect` para trabalho que deve rodar apenas enquanto a tela está focada, como uma assinatura. Envolva o callback em `useCallback` para que o efeito não rode a cada renderização.
 
 <FileTree files={['src/app/profile.tsx']} />
 
@@ -36,13 +36,13 @@ export default function Profile() {
 }
 ```
 
-The callback runs when the screen comes into focus. While the screen remains focused, it also runs again if any of its dependencies change.
+O callback roda quando a tela entra em foco. Enquanto a tela continuar focada, ele também roda de novo se alguma das suas dependências mudar.
 
-Return a cleanup function to stop the work when the screen loses focus, the dependencies change, or the component unmounts.
+Retorne uma função de limpeza para interromper o trabalho quando a tela perder o foco, quando as dependências mudarem ou quando o componente for desmontado.
 
-### Pass dependencies to `useFocusEffect`
+### Passar dependências para `useFocusEffect` \{#pass-dependencies-to-usefocuseffect}
 
-`useFocusEffect` accepts only one argument. Put dependencies in the `useCallback` dependency array:
+`useFocusEffect` aceita apenas um argumento. Coloque as dependências no array de dependências do `useCallback`:
 
 ```tsx
 useFocusEffect(
@@ -53,9 +53,9 @@ useFocusEffect(
 );
 ```
 
-## Render based on focus
+## Renderizar de acordo com o foco \{#render-based-on-focus}
 
-Use `useIsFocused` when the rendered UI depends on whether the screen is focused. It returns a boolean and re-renders the component when focus changes.
+Use `useIsFocused` quando a interface renderizada depender de a tela estar focada ou não. Ele retorna um booleano e faz o componente renderizar de novo quando o foco muda.
 
 ```tsx src/app/profile.tsx
 import { useIsFocused } from 'expo-router';
@@ -67,11 +67,11 @@ export default function Profile() {
 }
 ```
 
-## Listen for focus and blur events
+## Escutar eventos de foco e de blur \{#listen-for-focus-and-blur-events}
 
-> **info** Prefer `useFocusEffect` whenever possible. Use `useNavigation().addListener` only when you cannot express the work as an effect tied to screen focus.
+> **info** Prefira `useFocusEffect` sempre que possível. Use `useNavigation().addListener` apenas quando não conseguir expressar o trabalho como um efeito ligado ao foco da tela.
 
-Use `useNavigation` to run code for a specific `focus` or `blur` event. Subscribe in an effect and remove both listeners in its cleanup:
+Use `useNavigation` para executar código em um evento `focus` ou `blur` específico. Assine em um efeito e remova os dois listeners na função de limpeza:
 
 ```tsx src/app/profile.tsx
 import { useEffect } from 'react';
@@ -93,3 +93,5 @@ export default function Profile() {
   return null;
 }
 ```
+
+{/* ia-translate: true */}

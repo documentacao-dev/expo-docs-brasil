@@ -1,16 +1,16 @@
 ---
-title: Migrate Expo Router from SDK 55 to SDK 56
-sidebar_title: SDK 55 to 56
-description: Learn how to migrate Expo Router from SDK 55 to 56 using a codemod or manually.
+title: Migrar o Expo Router do SDK 55 para o SDK 56
+sidebar_title: SDK 55 para 56
+description: Aprenda a migrar o Expo Router do SDK 55 para o 56 usando um codemod ou manualmente.
 ---
 
 import { Terminal } from '~/ui/components/Snippet';
 
-In **SDK 56 and later**, Expo Router no longer supports importing from external `@react-navigation/*` packages in application code. Update those imports to the matching `expo-router` entry points. The runtime API is unchanged - only the module specifiers move.
+No **SDK 56 e versões posteriores**, o Expo Router não oferece mais suporte a imports de pacotes externos `@react-navigation/*` no código do app. Atualize esses imports para os entry points correspondentes do `expo-router`. A API em tempo de execução não muda: apenas os especificadores de módulo mudam.
 
-## Automated migration
+## Migração automatizada \{#automated-migration}
 
-Run the codemod from the root of your project. It rewrites `@react-navigation/*` imports in your application code to the matching `expo-router` entry points.
+Execute o codemod na raiz do projeto. Ele reescreve os imports de `@react-navigation/*` no código do app para os entry points correspondentes do `expo-router`.
 
 <Terminal
   cmd={{
@@ -21,11 +21,11 @@ Run the codemod from the root of your project. It rewrites `@react-navigation/*`
   }}
 />
 
-Replace `src` with the directory or glob that contains your application code.
+Substitua `src` pelo diretório ou glob que contém o código do seu app.
 
-## Manual migration
+## Migração manual \{#manual-migration}
 
-If you cannot run the codemod, repoint each import by hand:
+Se você não puder executar o codemod, altere cada import manualmente:
 
 ```tsx
 // Before (SDK 55)
@@ -37,9 +37,9 @@ import { ThemeProvider, DarkTheme } from 'expo-router/react-navigation';
 import { createMaterialTopTabNavigator } from 'expo-router/js-top-tabs';
 ```
 
-Use the following table to map each React Navigation import in your code to its `expo-router` equivalent:
+Use a tabela a seguir para mapear cada import do React Navigation no seu código para o equivalente no `expo-router`:
 
-| React Navigation source               | Expo Router target                                                                |
+| Origem no React Navigation            | Destino no Expo Router                                                            |
 | ------------------------------------- | --------------------------------------------------------------------------------- |
 | `@react-navigation/native`            | `expo-router/react-navigation`                                                    |
 | `@react-navigation/core`              | `expo-router/react-navigation`                                                    |
@@ -48,22 +48,15 @@ Use the following table to map each React Navigation import in your code to its 
 | `@react-navigation/stack`             | `expo-router/js-stack`                                                            |
 | `@react-navigation/bottom-tabs`       | `expo-router/js-tabs`                                                             |
 | `@react-navigation/material-top-tabs` | `expo-router/js-top-tabs`                                                         |
-| `@react-navigation/native-stack`      | No direct equivalent. Use the [`Stack`](/router/advanced/stack) layout instead.   |
-| `@react-navigation/drawer`            | No direct equivalent. Use the [`Drawer`](/router/advanced/drawer) layout instead. |
+| `@react-navigation/native-stack`      | Não há equivalente direto. Use o layout [`Stack`](/router/advanced/stack) no lugar. |
+| `@react-navigation/drawer`            | Não há equivalente direto. Use o layout [`Drawer`](/router/advanced/drawer) no lugar. |
 
-## Libraries
+## Bibliotecas \{#libraries}
 
-Many third-party libraries still import from `@react-navigation/core`. To ease the SDK 56 transition, Expo CLI automatically rewrites those imports to `expo-router` when they originate from **node_modules**. Your application code is unaffected by this rewrite.
+No **SDK 56 e 57**, a Expo CLI reescreve imports de `@react-navigation/core` a partir de **node_modules** para `expo-router/react-navigation` em projetos que usam o Expo Router.
 
-This is a temporary compatibility shim. A dedicated library migration guide will explain the replacement before the automatic rewrite is removed.
+Nesses SDKs, defina `EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1` antes de iniciar o bundler para desativar tanto a reescrita quanto o erro do bundler que bloqueia imports de `@react-navigation/*` no código da aplicação.
 
-To opt out, set `EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1` in your environment before starting the bundler. This also disables the bundler error for application code that imports from `@react-navigation/*`.
+A Expo CLI removeu a reescrita, a verificação do bundler e a variável de ambiente no **SDK 58**. Para atualizar uma biblioteca para o SDK 58, veja [Atualizar navegadores personalizados](/router/migrate/sdk-57-to-58/#update-custom-navigators).
 
-<Terminal
-  cmd={{
-    npm: ['$ EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1 npx expo start'],
-    yarn: ['$ EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1 yarn expo start'],
-    pnpm: ['$ EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1 pnpm expo start'],
-    bun: ['$ EXPO_ROUTER_DISABLE_RN_NAVIGATION_CHECK=1 bun expo start'],
-  }}
-/>
+{/* ia-translate: true */}

@@ -15,7 +15,7 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
 ## Visão geral \{#overview}
 
-As telas protegidas permitem impedir que os usuários acessem determinadas rotas usando a navegação no lado do cliente. Se um usuário tentar navegar até uma tela protegida, ou se uma tela se tornar protegida enquanto estiver ativa, ele será redirecionado para a rota âncora (normalmente a tela index) ou para a primeira tela disponível na stack.
+As telas protegidas permitem impedir que os usuários acessem determinadas rotas usando a navegação no lado do cliente. Se um usuário tentar abrir uma tela cujo guard falha e que não tem `redirectTo`, a navegação não faz nada. Se a tela ativa se tornar protegida, a stack volta para a tela disponível mais próxima abaixo dela. Se não restar nenhuma, o Expo Router abre a rota âncora (normalmente a tela index) ou a primeira tela disponível.
 
 <FileTree
   files={[
@@ -50,7 +50,7 @@ export function AppLayout() {
 }
 ```
 
-Neste exemplo, a rota `/private` fica inacessível porque o `guard` é falso. Quando um usuário tenta acessar `/private`, ele é redirecionado para a rota âncora, que é a tela **index**.
+Neste exemplo, a rota `/private` fica inacessível porque o `guard` é falso. Quando um usuário tenta navegar até `/private`, a navegação não faz nada. Quando o app abre em `/private`, ele mostra a rota âncora, que é a tela **index**.
 
 Além disso, se o usuário estiver em `/private/page` e a condição do `guard` mudar para **false**, ele será redirecionado automaticamente.
 
@@ -112,7 +112,9 @@ Nesse caso:
 
 ## Usar o redirecionamento padrão \{#use-the-default-redirect}
 
-Se o acesso for negado, o navigator redireciona para a rota âncora ou para a primeira tela disponível.
+Se o app abrir em uma rota protegida, o navigator mostra a rota âncora ou a primeira tela disponível. Se um guard mudar enquanto a tela protegida estiver sendo exibida, a stack volta para a tela disponível mais próxima abaixo dela, ou para a rota âncora quando não restar nenhuma. Uma navegação para uma rota protegida sem `redirectTo` não faz nada.
+
+> **info** A navegação não faz nada somente quando o navigator que contém o componente `Protected` já está montado. Uma navegação para um layout que ainda não foi montado abre a rota âncora desse layout. Isso inclui um push que adiciona uma nova cópia de um layout à stack.
 
 <FileTree
   files={[
@@ -151,7 +153,7 @@ Neste exemplo, a tela **index** está protegida e o `guard` é **false**, então
 
 > **info** Disponível no **SDK 58 e posterior**.
 
-Use a prop `redirectTo` quando uma rota protegida precisar redirecionar para uma rota específica. Ela aceita o mesmo href, em string ou em objeto, usado pelo [`Link`](/router/basics/navigation/#links-and-buttons).
+Use a prop `redirectTo` quando uma rota protegida precisar redirecionar para uma rota específica. Defina-a com o nome de uma rota do mesmo navigator, como `login`:
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -161,7 +163,7 @@ const isLoggedIn = false;
 export function AppLayout() {
   return (
     <Stack>
-      <Stack.Protected guard={isLoggedIn} redirectTo="/login">
+      <Stack.Protected guard={isLoggedIn} redirectTo="login">
         <Stack.Screen name="private" />
       </Stack.Protected>
 
@@ -170,6 +172,8 @@ export function AppLayout() {
   );
 }
 ```
+
+> **warning** Um link em `redirectTo`, como `/login`, está obsoleto. Em desenvolvimento, o roteador mostra um aviso uma vez por layout para cada link, e somente quando o guard falha. Um guard que passa não mostra aviso. Uma versão futura vai remover o suporte a links em `redirectTo`. Use, em vez disso, o nome de uma rota do mesmo navigator.
 
 Quando telas protegidas estão aninhadas, o guard mais externo que falha decide o redirecionamento. Se esse guard não tiver `redirectTo`, o roteador usa o [redirecionamento padrão](#use-the-default-redirect), mesmo que um guard interno tenha `redirectTo`.
 
@@ -182,8 +186,8 @@ const isSubscribed = false;
 export default function AppLayout() {
   return (
     <Stack>
-      <Stack.Protected guard={isLoggedIn} redirectTo="/login">
-        <Stack.Protected guard={isSubscribed} redirectTo="/upgrade">
+      <Stack.Protected guard={isLoggedIn} redirectTo="login">
+        <Stack.Protected guard={isSubscribed} redirectTo="upgrade">
           <Stack.Screen name="premium" />
         </Stack.Protected>
       </Stack.Protected>
@@ -195,7 +199,7 @@ export default function AppLayout() {
 }
 ```
 
-Neste exemplo, os dois guards falham, então o roteador redireciona **premium** para **login**. Se você definir `isLoggedIn` como `true`, apenas o guard interno falha, e o roteador redireciona para **upgrade**. Se você remover `redirectTo` do `Stack.Protected` externo e os dois guards falharem, o roteador usa o redirecionamento padrão e ignora `/upgrade`.
+Neste exemplo, os dois guards falham, então o roteador redireciona **premium** para **login**. Se você definir `isLoggedIn` como `true`, apenas o guard interno falha, e o roteador redireciona para **upgrade**. Se você remover `redirectTo` do `Stack.Protected` externo e os dois guards falharem, o roteador usa o redirecionamento padrão e ignora `upgrade`.
 
 ## Tabs e Drawer \{#tabs-and-drawer}
 
@@ -231,6 +235,15 @@ Navigators criados com `createStandardRouterNavigator` ou `integrateWithRouter` 
 
 ## Considerações sobre renderização estática \{#static-rendering-considerations}
 
-As telas protegidas são avaliadas somente no lado do cliente. Durante a geração de site estático, nenhum arquivo HTML é criado para as rotas protegidas. No entanto, se os usuários souberem as URLs dessas rotas, ainda poderão solicitar diretamente os arquivos HTML ou JavaScript correspondentes. As telas protegidas não substituem a autenticação nem o controle de acesso no servidor.
+Uma exportação estática gera um arquivo HTML para cada rota protegida. Se o guard falhar no momento do build, esse arquivo contém a tela que o app abre nessa URL, como a rota âncora. Veja [Usar o redirecionamento padrão](#use-the-default-redirect). Se o guard passar no momento do build, o arquivo HTML contém o conteúdo da tela protegida.
+
+Depois que o app carrega, o Expo Router avalia os guards no navegador. Os usuários podem solicitar os arquivos exportados diretamente, por isso use autenticação e controle de acesso no servidor para proteger dados sensíveis.
+
+## Limitações \{#limitations}
+
+- Na primeira renderização da tela substituta, hooks de rota como `usePathname` ainda podem retornar os valores da tela removida.
+- Se um handler alterar um guard e depois navegar, a mudança do guard é aplicada primeiro. Por exemplo, se o handler então chamar `router.push('/settings')`, a stack coloca a tela de configurações acima da tela substituta.
+- `usePreventRemove` não consegue impedir que um guard remova uma tela.
+- Em um navigator de tabs, declare uma tab para a rota substituta. Caso contrário, o navigator mostra brevemente nenhuma tela antes de trocar para a primeira tab visível, se houver uma disponível.
 
 {/* ia-translate: true */}

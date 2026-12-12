@@ -1,6 +1,6 @@
 ---
 title: Stack
-description: Learn how to use the Stack navigator in Expo Router.
+description: Aprenda a usar o navegador Stack no Expo Router.
 hasVideoLink: true
 ---
 
@@ -15,26 +15,26 @@ import { VideoBoxLink } from '~/ui/components/VideoBoxLink';
 
 <VideoBoxLink
   videoId="izZv6a99Roo"
-  title="Using a Stack Navigator with Expo Router"
-  description="Navigate between screens, pass params between screens, create dynamic routes, and configure the screen titles and animations."
+  title="Usando um navegador Stack com o Expo Router"
+  description="Navegue entre telas, passe params entre telas, crie rotas dinâmicas e configure os títulos e as animações das telas."
   className="mb-6"
 />
 
-A stack navigator is the foundational way of navigating between routes in an app. On Android, a stacked route animates on top of the current screen. On iOS, a stacked route animates from the right. Expo Router provides a `Stack` navigation component that creates a navigation stack and allows you to add new routes in your app.
+Um navegador de pilha (stack) é a forma básica de navegar entre rotas em um app. No Android, uma rota empilhada é animada por cima da tela atual. No iOS, ela é animada a partir da direita. O Expo Router oferece o componente de navegação `Stack`, que cria uma pilha de navegação e permite adicionar novas rotas no seu app.
 
-This guide provides information on how you can create a `Stack` navigator in your project and customize an individual route's options and header.
+Este guia mostra como criar um navegador `Stack` no seu projeto e como personalizar as opções e o cabeçalho de uma rota individual.
 
 <TabsGroup>
 
-## Get started
+## Primeiros passos \{#get-started}
 
-You can use file-based routing to create a stack navigator. Here's an example file structure:
+Você pode usar o roteamento baseado em arquivos para criar um navegador de pilha. Veja um exemplo de estrutura de arquivos:
 
 <FileTree files={['src/app/_layout.tsx', 'src/app/index.tsx', 'src/app/details.tsx']} />
 
-This file structure produces a layout where the `index` route is the first route in the stack, and the `details` route is pushed on top of the `index` route when navigated.
+Essa estrutura de arquivos gera um layout em que a rota `index` é a primeira rota da pilha, e a rota `details` é empilhada sobre a `index` quando ela é navegada.
 
-You can use the **src/app/\_layout.tsx** file to define your app's `Stack` navigator with these two routes:
+Você pode usar o arquivo **src/app/\_layout.tsx** para definir o navegador `Stack` do seu app com essas duas rotas:
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -44,13 +44,13 @@ export default function Layout() {
 }
 ```
 
-## Screen options and header configuration
+## Configuração das opções e do cabeçalho da tela \{#screen-options-and-header-configuration}
 
-Starting in SDK 55, you can configure screen options and the header using either the options-based API or the new composition components API. Both APIs can be used interchangeably in your project.
+A partir do SDK 55, você pode configurar as opções da tela e o cabeçalho usando a API baseada em options ou a nova API de componentes de composição. As duas APIs podem ser usadas de forma intercambiável no seu projeto.
 
-### Statically configure route options
+### Configure as opções da rota estaticamente \{#statically-configure-route-options}
 
-You can use the `<Stack.Screen name={routeName} />` component in the layout component route to statically configure a route's options.
+Você pode usar o componente `<Stack.Screen name={routeName} />` no componente de layout da rota para configurar as opções de uma rota de forma estática.
 
 ```tsx src/app/_layout.tsx|collapseHeight=440
 import { Stack } from 'expo-router';
@@ -74,9 +74,9 @@ export default function Layout() {
 }
 ```
 
-### Configure header bar
+### Configure a barra do cabeçalho \{#configure-header-bar}
 
-You can configure the header bar for all routes in a `Stack` navigator by using the `screenOptions` prop. This is useful for setting a common header style across all routes.
+Você pode configurar a barra do cabeçalho de todas as rotas de um navegador `Stack` usando a prop `screenOptions`. Isso é útil para definir um estilo de cabeçalho comum a todas as rotas.
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -98,11 +98,11 @@ export default function Layout() {
 }
 ```
 
-### Set the native header's interface style
+### Defina o estilo de interface do cabeçalho nativo \{#set-the-native-headers-interface-style}
 
-> **info** This option is available only on iOS in **SDK 58 and later**.
+> **info** Esta opção está disponível apenas no iOS, a partir do **SDK 58**.
 
-Use `headerUserInterfaceStyle` to set a screen's native header to `'light'` or `'dark'` without changing the navigation theme. For example, a detail screen can use a dark header while the rest of the stack keeps its theme-based style:
+Use `headerUserInterfaceStyle` para definir o cabeçalho nativo de uma tela como `'light'` ou `'dark'` sem alterar o tema de navegação. Por exemplo, uma tela de detalhes pode usar um cabeçalho escuro enquanto o restante da pilha mantém o estilo do tema:
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -117,11 +117,11 @@ export default function Layout() {
 }
 ```
 
-You can also set this option in `screenOptions` for the whole stack. A `Stack.Screen` option overrides it for that screen. When the option is omitted, the native header follows the navigation theme. The native header does not support changes to this option while the screen is visible. This option affects the native header only. Set header colors separately if needed.
+Você também pode definir essa opção em `screenOptions` para a pilha inteira. Uma opção em `Stack.Screen` sobrescreve a configuração para aquela tela. Quando a opção é omitida, o cabeçalho nativo segue o tema de navegação. O cabeçalho nativo não aceita alterações nessa opção enquanto a tela está visível. Essa opção afeta apenas o cabeçalho nativo. Se precisar, defina as cores do cabeçalho separadamente.
 
-### Set screen options dynamically
+### Defina as opções da tela dinamicamente \{#set-screen-options-dynamically}
 
-To configure a route's options dynamically, you can use either the composition components or the options-based API.
+Para configurar as opções de uma rota de forma dinâmica, você pode usar os componentes de composição ou a API baseada em options.
 
 <Tabs>
 
@@ -163,9 +163,9 @@ const styles = StyleSheet.create({
 ```
 
 </Tab>
-<Tab label="Composition components">
+<Tab label="Componentes de composição">
 
-> **important** Screen composition API is in [alpha](/more/release-statuses/#alpha) and available in SDK 55 and later.
+> **important** A API de componentes de composição de telas está em [alpha](/more/release-statuses/#alpha) e está disponível a partir do SDK 55.
 
 ```tsx src/app/details.tsx
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -201,19 +201,19 @@ const styles = StyleSheet.create({
 </Tab>
 </Tabs>
 
-### Available header options
+### Opções de cabeçalho disponíveis \{#available-header-options}
 
-The `Stack` navigator supports comprehensive header configuration options. Below are all the header-related options available:
+O navegador `Stack` oferece opções completas de configuração do cabeçalho. Abaixo estão todas as opções relacionadas ao cabeçalho:
 
 <ReactNavigationOptions category="header" />
 
-### Header buttons
+### Botões do cabeçalho \{#header-buttons}
 
-You can add buttons to the header by using the `headerLeft` and `headerRight` options or `<Stack.Toolbar>` component. These options accept a React component that renders in the header.
+Você pode adicionar botões ao cabeçalho usando as opções `headerLeft` e `headerRight` ou o componente `<Stack.Toolbar>`. Essas opções aceitam um componente React que é renderizado no cabeçalho.
 
 <BoxLink
   title="Stack Toolbar"
-  description="Configure iOS header toolbar with support for Liquid Glass."
+  description="Configure a barra de ferramentas do cabeçalho do iOS com suporte ao Liquid Glass."
   href="/router/advanced/stack-toolbar/"
   Icon={RouterLogo}
 />
@@ -258,9 +258,9 @@ const styles = StyleSheet.create({
 ```
 
 </Tab>
-<Tab label="Composition components">
+<Tab label="Componentes de composição">
 
-> **important** Screen composition API is in [alpha](/more/release-statuses/#alpha) and available in SDK 55 and later.
+> **important** A API de componentes de composição de telas está em [alpha](/more/release-statuses/#alpha) e está disponível a partir do SDK 55.
 
 ```tsx src/app/index.tsx
 import { Stack } from 'expo-router';
@@ -300,17 +300,17 @@ const styles = StyleSheet.create({
 </Tab>
 </Tabs>
 
-### Other screen options
+### Outras opções de tela \{#other-screen-options}
 
-For a complete list of all available other screen options including animations, gestures, and other configurations:
+Para ver a lista completa de outras opções de tela, incluindo animações, gestos e outras configurações:
 
 <ReactNavigationOptions excludeCategories={['header']} />
 
-## Custom push behavior
+## Comportamento personalizado ao empilhar \{#custom-push-behavior}
 
-By default, the `Stack` navigator removes duplicate screens when pushing a route that is already in the stack. For example, if you push the same screen twice, the second push will be ignored. You can change this push behavior by providing a custom `getId()` function to the `<Stack.Screen>`.
+Por padrão, o navegador `Stack` remove telas duplicadas ao empilhar uma rota que já está na pilha. Por exemplo, se você empilhar a mesma tela duas vezes, o segundo empilhamento será ignorado. Você pode mudar esse comportamento fornecendo uma função `getId()` personalizada para o `<Stack.Screen>`.
 
-For example, the `index` route in the following layout structure shows a list of different user profiles in the app. Let's make the `[details]` route a [dynamic route](/router/basics/notation/#square-brackets) so that the app user can navigate to see a profile's details.
+Por exemplo, a rota `index` na estrutura de layout a seguir mostra uma lista de perfis de usuários diferentes no app. Vamos transformar a rota `[details]` em uma [rota dinâmica](/router/basics/notation/#square-brackets) para que o usuário do app possa navegar e ver os detalhes de um perfil.
 
 <FileTree
   files={[
@@ -320,9 +320,9 @@ For example, the `index` route in the following layout structure shows a list of
   ]}
 />
 
-The `Stack` navigator will push a new screen every time the app user navigates to a different profile but will fail. If you provide a `getId()` function that returns a new ID every time, the `Stack` will push a new screen every time the app user navigates to a profile.
+O navegador `Stack` vai empilhar uma nova tela sempre que o usuário navegar para um perfil diferente, mas isso falha. Se você fornecer uma função `getId()` que retorna um novo ID a cada vez, o `Stack` vai empilhar uma nova tela sempre que o usuário navegar para um perfil.
 
-You can use the `<Stack.Screen name="[profile]" getId={}>` component in the layout component route to modify the push behavior:
+Você pode usar o componente `<Stack.Screen name="[profile]" getId={}>` no componente de layout da rota para modificar o comportamento de empilhamento:
 
 ```tsx src/app/_layout.tsx
 import { Stack } from 'expo-router';
@@ -343,17 +343,17 @@ export default function Layout() {
 }
 ```
 
-## Removing stack screens
+## Remoção de telas da pilha \{#removing-stack-screens}
 
-There are different actions you can use to dismiss and remove one or many routes from a stack.
+Há diferentes ações que você pode usar para descartar e remover uma ou várias rotas de uma pilha.
 
-### `dismiss` action
+### Ação `dismiss` \{#dismiss-action}
 
-Dismisses the last screen in the closest stack. If the current screen is the only route in the stack, it will dismiss the entire stack.
+Descarta a última tela do `Stack` mais próximo. Se a tela atual for a única rota da pilha, ela descarta a pilha inteira.
 
-You can optionally pass a positive number to dismiss up to that specified number of screens.
+Você pode, opcionalmente, passar um número positivo para descartar até a quantidade de telas especificada.
 
-Dismiss is different from `back` as it targets the closest stack and not the current navigator. If you have nested navigators, calling `dismiss` will take you back multiple screens.
+`dismiss` é diferente de `back`, pois ele tem como alvo a pilha mais próxima, e não o navegador atual. Se você tiver navegadores aninhados, chamar `dismiss` vai voltar várias telas.
 
 {/* prettier-ignore */}
 ```tsx src/app/settings.tsx
@@ -383,13 +383,13 @@ export default function Settings() {
 }
 ```
 
-### `dismissTo` action
+### Ação `dismissTo` \{#dismissto-action}
 
-> `dismissTo` was added in Expo Router `4.0.8`. It operates similarly to the `navigation` function in Expo Router v3.
+> `dismissTo` foi adicionada no Expo Router `4.0.8`. Ela funciona de forma semelhante à função `navigation` do Expo Router v3.
 
-Dismisses screens in the current `<Stack />` until the specified `Href` is reached. If the `Href` is absent in the history, the current screen is replaced with the specified `Href` instead.
+Descarta telas no `<Stack />` atual até que o `Href` especificado seja alcançado. Se o `Href` não estiver no histórico, a tela atual é substituída pelo `Href` especificado.
 
-For example, consider the history of `/one`, `/two`, `/three` routes, where `/three` is the current route. The action `router.dismissTo('/one')` will cause the history to go back twice, while `router.dismissTo('/four')` will replace the current `/three` route with the `/four` route.
+Por exemplo, considere o histórico das rotas `/one`, `/two` e `/three`, em que `/three` é a rota atual. A ação `router.dismissTo('/one')` fará o histórico voltar duas vezes, enquanto `router.dismissTo('/four')` substituirá a rota atual `/three` pela rota `/four`.
 
 {/* prettier-ignore */}
 ```tsx src/app/settings.tsx
@@ -419,11 +419,11 @@ export default function Settings() {
 }
 ```
 
-### `dismissAll` action
+### Ação `dismissAll` \{#dismissall-action}
 
-The `dismissAll` action dismisses every screen above the first screen in the closest stack, returning to that first screen.
+A ação `dismissAll` descarta todas as telas acima da primeira tela do `Stack` mais próximo, voltando para essa primeira tela.
 
-For example, the `home` route is the first screen, and the `settings` is the last. To go from `settings` to `home` route you'll have to go back to `details`. However, using the `dismissAll` action, you can go from `settings` to `home` and dismiss any screen in between.
+Por exemplo, a rota `home` é a primeira tela, e `settings` é a última. Para ir de `settings` para `home`, você precisaria voltar pela `details`. Mas, usando a ação `dismissAll`, você pode ir de `settings` para `home` e descartar qualquer tela no meio.
 
 {/* prettier-ignore */}
 ```tsx src/app/settings.tsx
@@ -453,9 +453,9 @@ export default function Settings() {
 }
 ```
 
-### `canDismiss` action
+### Ação `canDismiss` \{#candismiss-action}
 
-To check if it is possible to dismiss the current screen. Returns `true` if the router is within a stack with more than one screen in the stack's history.
+Para verificar se é possível descartar a tela atual. Retorna `true` se o router estiver dentro de uma pilha com mais de uma tela no histórico da pilha.
 
 {/* prettier-ignore */}
 ```tsx src/app/settings.tsx|collapseHeight=410
@@ -489,15 +489,15 @@ export default function Settings() {
 }
 ```
 
-## iOS 26 Liquid Glass headers
+## Cabeçalhos Liquid Glass no iOS 26 \{#ios-26-liquid-glass-headers}
 
-Starting from iOS 26, navigation headers adopt the system's "Liquid Glass" effect by default. It cannot be disabled per screen, so you need to opt out using a global configuration.
+A partir do iOS 26, os cabeçalhos de navegação adotam por padrão o efeito "Liquid Glass" do sistema. Ele não pode ser desativado por tela, então você precisa desativá-lo usando uma configuração global.
 
-### Method 1: Use `UIDesignRequiresCompatibility`
+### Método 1: use `UIDesignRequiresCompatibility` \{#method-1-use-uidesignrequirescompatibility}
 
-> **Note**: Not supported in Expo Go. This method is a temporary workaround. From iOS 27, this option will be removed by Apple and you cannot opt out of the Liquid Glass effect.
+> **Note**: Não é compatível com o Expo Go. Este método é uma solução temporária. A partir do iOS 27, essa opção será removida pela Apple e você não poderá desativar o efeito Liquid Glass.
 
-Create a [development build](/develop/development-builds/introduction/#how-would-you-like-to-build-your-development-build) and set the [`UIDesignRequiresCompatibility`](https://developer.apple.com/documentation/BundleResources/Information-Property-List/UIDesignRequiresCompatibility) property to `true` in [app config](/workflow/configuration/):
+Crie um [development build](/develop/development-builds/introduction/#how-would-you-like-to-build-your-development-build) e defina a propriedade [`UIDesignRequiresCompatibility`](https://developer.apple.com/documentation/BundleResources/Information-Property-List/UIDesignRequiresCompatibility) como `true` no [app config](/workflow/configuration/):
 
 ```json app.json
 {
@@ -509,9 +509,9 @@ Create a [development build](/develop/development-builds/introduction/#how-would
 }
 ```
 
-### Method 2: Use JavaScript-based navigation stack
+### Método 2: use uma pilha de navegação em JavaScript \{#method-2-use-javascript-based-navigation-stack}
 
-Swap the native stack for the JavaScript-driven stack shipped at `expo-router/js-stack`. This gives you full control over the header UI, at the cost of the performance benefits of the highly optimized iOS navigation views and controllers:
+Troque a pilha nativa pela pilha controlada por JavaScript disponível em `expo-router/js-stack`. Isso dá controle total sobre a interface do cabeçalho, ao custo dos benefícios de desempenho das views e dos controladores de navegação altamente otimizados do iOS:
 
 ```tsx src/app/_layout.tsx
 import { Stack as JsStack } from 'expo-router/js-stack';
@@ -521,15 +521,15 @@ export default function Layout() {
 }
 ```
 
-The `expo-router/js-stack` entry point is the SDK 56 replacement for the `@react-navigation/stack` library. See the [SDK 55 to 56 migration guide](/router/migrate/sdk-55-to-56) for more information.
+O ponto de entrada `expo-router/js-stack` é a substituição, no SDK 56, da biblioteca `@react-navigation/stack`. Veja o [guia de migração do SDK 55 para o 56](/router/migrate/sdk-55-to-56) para mais informações.
 
-## Common problems
+## Problemas comuns \{#common-problems}
 
-<Collapsible summary="Large title does not collapse when scrolling">
+<Collapsible summary="O título grande não recolhe ao rolar">
 
-When using `headerLargeTitle: true` (or `<Stack.Title large>`) with a `ScrollView` or `FlatList`, the large title may not collapse on scroll. This happens when the scrollable view is not the direct first child of the screen component.
+Ao usar `headerLargeTitle: true` (ou `<Stack.Title large>`) com um `ScrollView` ou `FlatList`, o título grande pode não recolher ao rolar. Isso acontece quando a view rolável não é o primeiro filho direto do componente da tela.
 
-To fix this, ensure `ScrollView` or `FlatList` is the first child rendered by your screen component. If you need a wrapper, set `collapsable={false}` on it:
+Para corrigir, garanta que `ScrollView` ou `FlatList` seja o primeiro filho renderizado pelo componente da tela. Se precisar de um wrapper, defina `collapsable={false}` nele:
 
 ```tsx src/app/index.tsx
 import { Stack } from 'expo-router';
@@ -547,7 +547,7 @@ export default function Home() {
 /* @end */
 ```
 
-If you need to wrap the `ScrollView`, set `collapsable={false}` on the wrapper:
+Se você precisar envolver o `ScrollView`, defina `collapsable={false}` no wrapper:
 
 ```tsx src/app/index.tsx
 import { Stack } from 'expo-router';
@@ -569,11 +569,11 @@ export default function Home() {
 
 </Collapsible>
 
-<Collapsible summary="White background flashes when navigating between screens">
+<Collapsible summary="Um fundo branco pisca ao navegar entre telas">
 
-A white flash between screen transitions usually means the navigation stack is using a light background while your app uses a dark theme.
+Um flash branco entre as transições de tela normalmente significa que a pilha de navegação está usando um fundo claro enquanto o app usa um tema escuro.
 
-To fix this, wrap your root layout with Expo Router's `<ThemeProvider>` and pass the appropriate theme:
+Para corrigir, envolva o layout raiz com o `<ThemeProvider>` do Expo Router e passe o tema adequado:
 
 ```tsx src/app/_layout.tsx
 import { ThemeProvider, DarkTheme, DefaultTheme, Stack } from 'expo-router';
@@ -592,7 +592,7 @@ export default function RootLayout() {
 }
 ```
 
-For apps that are always dark-themed:
+Para apps que usam sempre o tema escuro:
 
 ```tsx src/app/_layout.tsx
 import { ThemeProvider, DarkTheme, Stack } from 'expo-router';
@@ -609,3 +609,5 @@ export default function RootLayout() {
 </Collapsible>
 
 </TabsGroup>
+
+{/* ia-translate: true */}

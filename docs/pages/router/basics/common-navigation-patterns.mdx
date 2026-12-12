@@ -250,7 +250,7 @@ export default function RootLayout() {
 
 Assim, você pode buscar o estado de autenticação de um store e mostrar as telas apropriadas. Se o estado de autenticação mudar, o layout será renderizado novamente, então, se `isLoggedIn` mudar de `false` para `true`, o app navegará automaticamente para a raiz do grupo `(tabs)`.
 
-Outro benefício das rotas protegidas é que elas são verificadas mesmo se você abrir uma página diretamente por deep link. Por exemplo, se um usuário não autenticado abrir por deep link a tela de modal acima, ele será redirecionado para a página de login.
+Outro benefício das rotas protegidas é que elas são verificadas mesmo se você abrir uma página diretamente por deep link. Por exemplo, se um usuário não autenticado abrir o app com um deep link para a tela de modal acima, ele será redirecionado para a página de login. Em um app já em execução, o deep link não faz nada.
 
 Rotas protegidas também podem ser usadas para mostrar condicionalmente tabs inferiores. Neste exemplo, a tab `vip` só será mostrada para usuários autenticados que são membros VIP:
 

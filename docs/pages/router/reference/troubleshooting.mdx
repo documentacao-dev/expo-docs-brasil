@@ -1,6 +1,6 @@
 ---
-title: Troubleshooting
-description: Fixing common issues with Expo Router setup.
+title: Solução de problemas
+description: Como corrigir problemas comuns na configuração do Expo Router.
 ---
 
 import { FAQ } from '~/ui/components/FAQ';
@@ -8,19 +8,19 @@ import { Terminal } from '~/ui/components/Snippet';
 
 <FAQ>
 
-## Missing files or source maps in React Native DevTools
+## Arquivos ou source maps ausentes no React Native DevTools \{#missing-files-or-source-maps-in-react-native-devtools}
 
-This can happen if your Chrome DevTools has exclusions within its ignore list. To fix the issue, use [React Native DevTools](https://reactnative.dev/docs/react-native-devtools):
+Isso pode acontecer se o seu Chrome DevTools tiver exclusões na lista de ignorados. Para corrigir o problema, use o [React Native DevTools](https://reactnative.dev/docs/react-native-devtools):
 
-1. Start the React Native DevTools by pressing <kbd>J</kbd> from the development server running in the terminal window
-2. Open **Settings** by clicking the gear icon
-3. Under **Extensions**, click **Restore defaults and reload**
-4. Open **Settings** again, and go to **Ignore List** tab
-5. Uncheck any exclusions for `/node_modules/`
+1. Inicie o React Native DevTools pressionando <kbd>J</kbd> no servidor de desenvolvimento em execução na janela do terminal
+2. Clique no ícone de engrenagem para abrir as **Settings**
+3. Em **Extensions**, clique em **Restore defaults and reload**
+4. Abra as **Settings** novamente e vá para a aba **Ignore List**
+5. Desmarque quaisquer exclusões para `/node_modules/`
 
-## `EXPO_ROUTER_APP_ROOT` not defined
+## `EXPO_ROUTER_APP_ROOT` não definido \{#expo_router_app_root-not-defined}
 
-If `process.env.EXPO_ROUTER_APP_ROOT` is not defined you'll see the following error:
+Se `process.env.EXPO_ROUTER_APP_ROOT` não estiver definido, você verá o seguinte erro:
 
 <Terminal
   cmd={[
@@ -28,7 +28,7 @@ If `process.env.EXPO_ROUTER_APP_ROOT` is not defined you'll see the following er
   ]}
 />
 
-This can happen when the Babel plugin `expo-router/babel` is not used in the project **babel.config.js**. You can try clearing the cache with:
+Isso pode acontecer quando o plugin Babel `expo-router/babel` não é usado no **babel.config.js** do projeto. Você pode tentar limpar o cache com:
 
 <Terminal
   cmd={{
@@ -39,7 +39,7 @@ This can happen when the Babel plugin `expo-router/babel` is not used in the pro
   }}
 />
 
-Alternatively, you can circumvent this issue by creating an **index.js** file in the root of your project with the following contents:
+Como alternativa, você pode contornar esse problema criando um arquivo **index.js** na raiz do seu projeto com o seguinte conteúdo:
 
 ```jsx index.js
 import { registerRootComponent } from 'expo';
@@ -54,7 +54,7 @@ export function App() {
 registerRootComponent(App);
 ```
 
-Then, update your app's main entry point in **package.json**:
+Em seguida, atualize o ponto de entrada principal do app no **package.json**:
 
 ```json package.json
 {
@@ -63,15 +63,15 @@ Then, update your app's main entry point in **package.json**:
 }
 ```
 
-> Do not use this to change the root directory (**app**) as it won't account for usage in any other places.
+> Não use isso para alterar o diretório raiz (**app**), pois isso não considerará o uso em outros lugares.
 
-## `require.context` not enabled
+## `require.context` não habilitado \{#requirecontext-not-enabled}
 
-This can happen when using a custom version of `@expo/metro-config` that does not enable context modules. Expo Router requires the project **metro.config.js** to use `expo-router/metro` as the default configuration. Delete the **metro.config.js**, or extend `expo/metro-config`. See [Customizing metro](/guides/customizing-metro/) for more information.
+Isso pode acontecer ao usar uma versão personalizada do `@expo/metro-config` que não habilita módulos de contexto. O Expo Router exige que o **metro.config.js** do projeto use `expo-router/metro` como configuração padrão. Exclua o **metro.config.js** ou estenda o `expo/metro-config`. Veja [Personalizando o metro](/guides/customizing-metro/) para mais informações.
 
-## Missing back button
+## Botão de voltar ausente \{#missing-back-button}
 
-If you set up a modal or another screen that is expected to have a back button, then you'll need to add [`unstable_settings`](/router/advanced/router-settings/) to the route's layout to ensure the anchor is configured. Anchor routes are somewhat unique to mobile apps and fit awkwardly in the system — improvements pending.
+Se você configurou um modal ou outra tela que deveria ter um botão de voltar, adicione [`unstable_settings`](/router/advanced/router-settings/) ao layout da rota para garantir que a âncora esteja configurada. Rotas de âncora são um tanto peculiares em apps mobile e se encaixam de forma desajeitada no sistema. Melhorias estão pendentes.
 
 ```tsx src/app/_layout.tsx
 export const unstable_settings = {
@@ -80,3 +80,5 @@ export const unstable_settings = {
 ```
 
 </FAQ>
+
+{/* ia-translate: true */}

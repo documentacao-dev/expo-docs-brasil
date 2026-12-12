@@ -28,7 +28,9 @@ export default function Home() {
 }
 ```
 
-Apps do Expo Router usam navegação em stack por padrão, em que navegar para uma nova rota empilha uma tela na stack, e voltar dessa rota desempilha a tela. Normalmente, você vai querer usar a função `router.navigate`. Ela empilha uma nova página na stack ou volta para uma rota existente na stack. No entanto, você também pode chamar `router.push` para empilhar explicitamente uma nova página, `router.back` para voltar à página anterior, ou `router.replace` para substituir a página atual na stack.
+Apps do Expo Router usam navegação em stack por padrão, em que navegar para uma nova rota empilha uma tela na stack, e voltar dessa rota desempilha a tela. Normalmente, você vai querer usar a função `router.navigate`. Em uma stack, ela empilha uma nova página na stack. Se o destino for a página atual, ela atualiza a página atual. Ela não volta para uma página que está abaixo na stack. Para voltar a uma página anterior, use [`router.dismissTo`](#go-back-to-an-earlier-page).
+
+Você também pode chamar `router.push` para empilhar uma nova página mesmo quando o destino for a página atual. Use `router.back` para voltar à página anterior, ou `router.replace` para substituir a página atual na stack.
 
 No Expo Router, você se refere às páginas pela URL ou pela posição relativa ao diretório **src/app**. Veja a estrutura de arquivos a seguir e como você navegaria até cada página:
 
@@ -103,6 +105,43 @@ export default function Page() {
   href="/router/reference/link-preview/"
   Icon={RouterLogo}
 />
+
+## Voltar para uma página anterior \{#go-back-to-an-earlier-page}
+
+Por padrão, `router.navigate` e `Link` não voltam para uma página que está abaixo na stack. Eles empilham uma nova página. Para voltar a uma página anterior e remover as páginas acima dela, use `router.dismissTo` ou a prop `dismissTo` do `Link`.
+
+Considere um app com três páginas em uma mesma stack:
+
+<FileTree
+  files={[
+    ['src/app/_layout.tsx', 'Layout da stack'],
+    ['src/app/index.tsx', 'Início'],
+    ['src/app/about.tsx', 'Sobre'],
+    ['src/app/profile.tsx', 'Perfil'],
+  ]}
+/>
+
+Comece em Início (`/`), depois navegue até Sobre (`/about`) e Perfil (`/profile`). A partir de Perfil, use `dismissTo` para voltar a Início e remover Sobre e Perfil da stack:
+
+```tsx src/app/profile.tsx
+import { Button, View } from 'react-native';
+import { Link, useRouter } from 'expo-router';
+
+export default function Profile() {
+  const router = useRouter();
+
+  return (
+    <View>
+      <Button title="Back to Home" onPress={() => router.dismissTo('/')} />
+      <Link dismissTo href="/">
+        Back to Home
+      </Link>
+    </View>
+  );
+}
+```
+
+Se o destino não estiver na stack, `dismissTo` substitui a página atual pelo destino. Para mais informações, veja [ação `dismissTo`](/router/advanced/stack/#dismissto-action).
 
 ## Rotas relativas \{#relative-routes}
 
@@ -267,11 +306,14 @@ Quando `prefetch` está definido, o Expo Router tenta renderizar a tela de desti
 - **Navigators do Expo Router**: renderizam a tela de destino fora da tela para habilitar o pré-carregamento.
 - **Navigators customizados**: podem implementar o pré-carregamento de forma diferente ou não oferecer suporte a ele.
 
-Quando uma tela é pré-carregada em um navigator de stack, ela terá algumas limitações:
+Chamadas a `useRouter().prefetch()` feitas por uma tela pré-carregada são ignoradas até que a tela seja aberta. Adicione `router` às dependências do effect para executar a chamada novamente depois que a tela for aberta.
+
+Quando uma tela é pré-carregada em um navigator de stack, ela terá algumas limitações adicionais:
 
 - Ela não pode usar a API imperativa `router`.
-- Ela não pode atualizar opções com `useNavigation().setOptions()`.
 - Ela não pode ouvir eventos do navigator (por exemplo, focus, tabPress e assim por diante).
+
+Você pode chamar `useNavigation().setOptions()` a partir de uma tela pré-carregada. As opções que você define para essa tela durante o pré-carregamento, como o título do header, continuam valendo quando a tela é aberta.
 
 O objeto de navegação será atualizado quando você navegar até a tela. Assim, se você tem um event listener em um hook useEffect e depende de navigation, ele adicionará os listeners quando a tela for acessada:
 
@@ -287,16 +329,6 @@ useEffect(() => {
     unsubscribe();
   };
 }, [navigation]);
-```
-
-Da mesma forma, para disparar ações ou atualizar opções, você pode verificar se a tela está em foco antes de fazer isso:
-
-```tsx
-const navigation = useNavigation();
-
-if (navigation.isFocused()) {
-  navigation.setOptions({ title: 'Updated title' });
-}
 ```
 
 ## Deep links \{#deep-links}

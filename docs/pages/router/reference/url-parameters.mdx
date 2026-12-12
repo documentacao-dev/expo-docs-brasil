@@ -1,39 +1,39 @@
 ---
-title: Using URL parameters
-description: Learn how to access and modify route and search parameters in your app.
-sidebar_title: URL parameters
+title: Usando parâmetros de URL
+description: Saiba como acessar e modificar parâmetros de rota e de busca no seu app.
+sidebar_title: Parâmetros de URL
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-URL parameters include both **route parameters** and **search parameters**. Expo Router provides hooks for accessing and modifying these parameters.
+Os parâmetros de URL incluem tanto **parâmetros de rota** quanto **parâmetros de busca**. O Expo Router oferece hooks para acessar e modificar esses parâmetros.
 
-## Difference between route and search parameters
+## Diferença entre parâmetros de rota e de busca \{#difference-between-route-and-search-parameters}
 
-Route parameters are dynamic segments defined in a URL path, such as `/profile/[user]`, where `user` is a route parameter. They are used to match a route.
+Parâmetros de rota são segmentos dinâmicos definidos em um caminho de URL, como `/profile/[user]`, em que `user` é um parâmetro de rota. Eles são usados para corresponder a uma rota.
 
-Search parameters (also known as query params) are serializable fields that can be appended to a URL, such as `/profile?extra=info`, where `extra` is a search parameter. They are commonly used to pass data between pages.
+Parâmetros de busca (também conhecidos como query params) são campos serializáveis que podem ser anexados a uma URL, como `/profile?extra=info`, em que `extra` é um parâmetro de busca. Eles são comumente usados para passar dados entre páginas.
 
-## Local versus global URL parameters
+## Parâmetros de URL locais versus globais \{#local-versus-global-url-parameters}
 
-In apps with nested navigators, you'll often have **multiple pages mounted** at the same time. For example, a stack has the previous page and current page in memory when a new route is pushed. Because of this, Expo Router provides two different hooks for accessing URL parameters:
+Em apps com navigators aninhados, você frequentemente terá **várias páginas montadas** ao mesmo tempo. Por exemplo, uma stack mantém na memória a página anterior e a página atual quando uma nova rota é empilhada. Por isso, o Expo Router oferece dois hooks diferentes para acessar parâmetros de URL:
 
-- **useLocalSearchParams**: Returns the URL parameters for the current component. It only updates when the global URL conforms to the route.
-- **useGlobalSearchParams**: Returns the global URL regardless of the component. It updates on every URL param change and might cause components to update extraneously in the background.
+- **useLocalSearchParams**: Retorna os parâmetros de URL do componente atual. Ele só é atualizado quando a URL global corresponde à rota.
+- **useGlobalSearchParams**: Retorna a URL global, independentemente do componente. Ele é atualizado a cada mudança de parâmetro de URL e pode fazer componentes atualizarem de forma desnecessária em segundo plano.
 
-The hooks `useGlobalSearchParams` and `useLocalSearchParams` allow you to access these parameters within your components, enabling you to retrieve and utilize both types of URL parameters.
+Os hooks `useGlobalSearchParams` e `useLocalSearchParams` permitem acessar esses parâmetros dentro dos seus componentes, possibilitando recuperar e utilizar os dois tipos de parâmetros de URL.
 
-Both hooks are typed and accessed the same way. However, the only difference is how frequently they update.
+Ambos os hooks são tipados e acessados da mesma forma. No entanto, a única diferença é a frequência com que são atualizados.
 
-The example below demonstrates the difference between `useLocalSearchParams` and `useGlobalSearchParams`. It uses the following **app** directory structure:
+O exemplo abaixo demonstra a diferença entre `useLocalSearchParams` e `useGlobalSearchParams`. Ele usa a seguinte estrutura de diretórios **app**:
 
 <FileTree files={['src/app/_layout.tsx', 'src/app/index.tsx', 'src/app/[user].tsx']} />
 
 <Step label="1">
 
-    The Root Layout is a stack navigator:
+    O Root Layout é um stack navigator:
 
     ```tsx src/app/_layout.tsx
     import { Stack } from 'expo-router';
@@ -47,7 +47,7 @@ The example below demonstrates the difference between `useLocalSearchParams` and
 
 <Step label="2">
 
-    The initial route redirects to the dynamic route **src/app/[user].tsx**, with **user=evanbacon**:
+    A rota inicial redireciona para a rota dinâmica **src/app/[user].tsx**, com **user=evanbacon**:
 
     ```tsx src/app/index.tsx
     import { Redirect } from 'expo-router';
@@ -61,7 +61,7 @@ The example below demonstrates the difference between `useLocalSearchParams` and
 
 <Step label="3">
 
-    The dynamic route **src/app/[user]** prints out the global and local URL parameters (route parameters, in this case). It also allows for pushing new instances of the same route with different **route parameters**:
+    A rota dinâmica **src/app/[user]** imprime os parâmetros de URL global e local (parâmetros de rota, neste caso). Ela também permite empilhar novas instâncias da mesma rota com diferentes **parâmetros de rota**:
 
     ```tsx src/app/[user].tsx
     import { Text, View } from 'react-native';
@@ -92,11 +92,11 @@ The example below demonstrates the difference between `useLocalSearchParams` and
 
 <Step label="4">
 
-When the app starts, the following log is printed:
+Quando o app inicia, o seguinte log é impresso:
 
 <Terminal cmd={['Local: evanbacon Global: evanbacon']} />
 
-Pressing "Visit charlie" pushes a new instance of `/[user]` with **user=charlie**, and logs the following:
+Pressionar "Visit charlie" empilha uma nova instância de `/[user]` com **user=charlie**, e imprime o seguinte:
 
 <Terminal
   cmd={[
@@ -107,7 +107,7 @@ Pressing "Visit charlie" pushes a new instance of `/[user]` with **user=charlie*
   ]}
 />
 
-Pressing "Visit james" has a similar effect:
+Pressionar "Visit james" tem um efeito semelhante:
 
 <Terminal
   cmd={[
@@ -120,17 +120,17 @@ Pressing "Visit james" has a similar effect:
   ]}
 />
 
-    **Results:**
+    **Resultados:**
 
-    - `useGlobalSearchParams` made the background screens re-render when the URL **route parameters** changed. It can cause performance issues if overused.
-    - Global re-renders are executed in order of the stack, so the first screen is re-rendered first, then the **user=charlie** screen is re-rendered after.
-    - `useLocalSearchParams` remained the same, even when the global URL **route parameters** changed. You can leverage this behavior for data fetching to ensure the previous screen's data is still available when you navigate back.
+    - `useGlobalSearchParams` fez as telas em segundo plano renderizarem novamente quando os **parâmetros de rota** da URL mudaram. Isso pode causar problemas de desempenho se for usado em excesso.
+    - As re-renderizações globais são executadas na ordem da stack, então a primeira tela é renderizada novamente primeiro, e a tela **user=charlie** é renderizada novamente depois.
+    - `useLocalSearchParams` permaneceu o mesmo, mesmo quando os **parâmetros de rota** globais da URL mudaram. Você pode aproveitar esse comportamento para buscar dados e garantir que os dados da tela anterior continuem disponíveis quando você voltar.
 
 </Step>
 
-## Statically-typed URL parameters
+## Parâmetros de URL tipados estaticamente \{#statically-typed-url-parameters}
 
-Both the `useLocalSearchParams` and `useGlobalSearchParams` can be statically typed using a generic. The following is an example for the `user` route parameter:
+Tanto o `useLocalSearchParams` quanto o `useGlobalSearchParams` podem ser tipados estaticamente usando um genérico. A seguir, um exemplo para o parâmetro de rota `user`:
 
 ```tsx src/app/[user].tsx
 import { Text } from 'react-native';
@@ -146,7 +146,7 @@ export default function Route() {
 // The following is returned: { user: "evanbacon" }
 ```
 
-Any search parameters (for example, `?query=...`) can be typed optionally:
+Quaisquer parâmetros de busca (por exemplo, `?query=...`) podem ser tipados opcionalmente:
 
 ```tsx src/app/[user].tsx
 const { user, query } = useLocalSearchParams<{ user: string; query?: string }>();
@@ -155,7 +155,7 @@ const { user, query } = useLocalSearchParams<{ user: string; query?: string }>()
 // The following is returned: { user: "evanbacon", query: "hello" }
 ```
 
-When used with the rest syntax (`...`), route parameters are returned as a string array:
+Quando usado com a sintaxe de rest (`...`), os parâmetros de rota são retornados como um array de strings:
 
 ```tsx src/app/[...everything].tsx
 import { Text } from 'react-native';
@@ -176,7 +176,7 @@ export default function Route() {
 // The following is returned: { everything: ["evanbacon", "123"] }
 ```
 
-Any search parameters will continue to be returned as individual strings:
+Quaisquer parâmetros de busca continuarão sendo retornados como strings individuais:
 
 {/* prettier-ignore */}
 ```tsx src/app/[...everything].tsx
@@ -202,11 +202,11 @@ export default function Route() {
 // The following is returned: { everything: ["evanbacon", "123"], query: "hello", query2: "world" }
 ```
 
-## Updating URL parameters
+## Atualizar parâmetros de URL \{#updating-url-parameters}
 
-URL parameters can be updated using the **router.setParams** function from the imperative API. Updating a URL parameter will not push anything new to the history stack.
+Os parâmetros de URL podem ser atualizados usando a função **router.setParams** da API imperativa. Atualizar um parâmetro de URL não adiciona nada novo à pilha de histórico.
 
-The following example uses a `<TextInput>` to update the search parameter **q**:
+O exemplo a seguir usa um `<TextInput>` para atualizar o parâmetro de busca **q**:
 
 ```tsx src/app/search.tsx
 import { useLocalSearchParams, router } from 'expo-router';
@@ -241,7 +241,7 @@ export default function Page() {
 }
 ```
 
-Here is an example using an `onPress` event to update the route parameter **user**:
+Aqui está um exemplo usando um evento `onPress` para atualizar o parâmetro de rota **user**:
 
 ```tsx src/app/[user].tsx
 import { useLocalSearchParams, router } from 'expo-router';
@@ -259,9 +259,9 @@ export default function User() {
 }
 ```
 
-## Route parameters versus search parameters
+## Parâmetros de rota versus parâmetros de busca \{#route-parameters-versus-search-parameters}
 
-Route parameters are used to match a route, while search parameters are used to pass data between routes. Consider the following structure, where a route parameter is used to match the _user_ route:
+Parâmetros de rota são usados para corresponder a uma rota, enquanto parâmetros de busca são usados para passar dados entre rotas. Considere a seguinte estrutura, em que um parâmetro de rota é usado para corresponder à rota _user_:
 
 <FileTree
   files={[
@@ -275,7 +275,7 @@ Route parameters are used to match a route, while search parameters are used to 
   ]}
 />
 
-When the `src/app/[user]` route is matched, the `user` parameter is passed to the component and never a nullish value. Both search and route parameters can be used together and are accessible with the `useLocalSearchParams` and `useGlobalSearchParams` hooks:
+Quando a rota `src/app/[user]` é correspondida, o parâmetro `user` é passado ao componente e nunca tem um valor nulo. Tanto parâmetros de busca quanto de rota podem ser usados juntos e são acessíveis com os hooks `useLocalSearchParams` e `useGlobalSearchParams`:
 
 ```tsx src/app/[user].tsx
 import { useLocalSearchParams } from 'expo-router';
@@ -298,7 +298,7 @@ export default function User() {
 }
 ```
 
-Whenever a route parameter is changed, the component will re-mount.
+Sempre que um parâmetro de rota for alterado, o componente será remontado.
 
 ```tsx src/app/[user].tsx
 import { Text } from 'react-native';
@@ -336,9 +336,9 @@ export default function Route() {
 
 \*/}
 
-## Hash support
+## Suporte a hash \{#hash-support}
 
-The URL [hash](https://developer.mozilla.org/en-US/docs/Web/API/URL/hash) is a string that follows the `#` symbol in a URL. It is commonly used on websites to link to a specific section of a page, but it can also be used to store data. Expo Router treats the hash as a special search parameter using the name `#`. It can be accessed and modified using the same hooks and APIs from [search parameters](#local-versus-global-url-parameters).
+O [hash](https://developer.mozilla.org/en-US/docs/Web/API/URL/hash) da URL é uma string que segue o símbolo `#` em uma URL. Ele é comumente usado em sites para apontar para uma seção específica de uma página, mas também pode ser usado para armazenar dados. O Expo Router trata o hash como um parâmetro de busca especial usando o nome `#`. Ele pode ser acessado e modificado usando os mesmos hooks e APIs dos [parâmetros de busca](#local-versus-global-url-parameters).
 
 {/* prettier-ignore */}
 ```tsx src/app/hash.tsx
@@ -359,11 +359,13 @@ export default function User() {
 }
 ```
 
-## Reserved parameters
+## Parâmetros reservados \{#reserved-parameters}
 
-Certain URL parameters are reserved for internal use by Expo Router and React Navigation. Avoid using the following names for your own parameters to prevent conflicts:
+Certos parâmetros de URL são reservados para uso interno pelo Expo Router e pelo React Navigation. Evite usar os seguintes nomes para seus próprios parâmetros para prevenir conflitos:
 
 - `screen`
 - `params`
 - `initial`
 - `state`
+
+{/* ia-translate: true */}

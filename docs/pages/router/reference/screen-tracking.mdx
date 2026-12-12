@@ -1,15 +1,15 @@
 ---
-title: Screen tracking for analytics
-description: Learn how to enable screen tracking for analytics when using Expo Router.
+title: Rastreamento de telas para analytics
+description: Saiba como ativar o rastreamento de telas para analytics ao usar o Expo Router.
 hideTOC: true
 ---
 
 import { FileTree } from '~/ui/components/FileTree';
 
-Unlike React Navigation, Expo Router always has access to a URL. This means screen tracking is as easy as the web.
+Diferente do React Navigation, o Expo Router sempre tem acesso a uma URL. Isso significa que rastrear telas é tão simples quanto na web.
 
-1. Create a higher-order component that observes the currently selected URL
-2. Track the URL in your analytics provider
+1. Crie um componente de ordem superior que observa a URL selecionada no momento
+2. Registre a URL no seu provedor de analytics
 
 <FileTree files={['src/app/_layout.tsx']} />
 
@@ -31,15 +31,15 @@ export default function Layout() {
 }
 ```
 
-Now when the user changes routes, the analytics provider will be notified.
+Agora, quando o usuário mudar de rota, o provedor de analytics será notificado.
 
-## Tracking focused screens
+## Rastrear telas em foco \{#tracking-focused-screens}
 
-> **info** Available in **SDK 58 and later**.
+> **info** Disponível no **SDK 58 e versões posteriores**.
 
-Expo Router records performance marks for navigation events. You can observe these marks and send their details to your analytics provider. This is useful when you need to track when a screen becomes focused, including when a previously mounted screen regains focus.
+O Expo Router registra marcas de performance para eventos de navegação. Você pode observar essas marcas e enviar os detalhes delas para o seu provedor de analytics. Isso é útil quando você precisa saber quando uma tela ganha o foco, inclusive quando uma tela já montada recupera o foco.
 
-Enable the experimental performance integration before the root layout mounts. Observe `expo-router:page-focused` marks and send their details to your provider:
+Ative a integração de performance experimental antes de o layout raiz ser montado. Observe as marcas `expo-router:page-focused` e envie os detalhes delas para o seu provedor:
 
 ```tsx src/app/_layout.tsx
 import { useEffect } from 'react';
@@ -74,10 +74,12 @@ export default function Layout() {
 }
 ```
 
-Replace `analytics.track` with your provider's event method. The `buffered` option includes marks recorded before the observer starts, including the initial screen. A preloaded screen does not produce a focus mark until the user navigates to it. Each mark also has a `startTime` in milliseconds, measured from `performance.timeOrigin`. If your provider expects a Unix timestamp, send `performance.timeOrigin + entry.startTime`.
+Substitua `analytics.track` pelo método de evento do seu provedor. A opção `buffered` inclui as marcas registradas antes de o observer começar, inclusive a tela inicial. Uma tela pré-carregada não gera uma marca de foco até o usuário navegar até ela. Cada marca também tem um `startTime` em milissegundos, medido a partir de `performance.timeOrigin`. Se o seu provedor espera um timestamp Unix, envie `performance.timeOrigin + entry.startTime`.
 
-Expo Router also records `expo-router:page-preloaded`, `expo-router:page-blurred`, `expo-router:page-removed`, `expo-router:action-enqueued`, and `expo-router:action-dispatched` marks. Observe these names if your solution needs more navigation events. This API is experimental and its names may change.
+O Expo Router também registra as marcas `expo-router:page-preloaded`, `expo-router:page-blurred`, `expo-router:page-removed`, `expo-router:action-enqueued` e `expo-router:action-dispatched`. Observe esses nomes se a sua solução precisar de mais eventos de navegação. Esta API é experimental e os nomes podem mudar.
 
-## Migrating from React Navigation
+## Migrando do React Navigation \{#migrating-from-react-navigation}
 
-React Navigation's [screen tracking guide](https://reactnavigation.org/docs/screen-tracking/) cannot make the same assumptions about the navigation state that Expo Router can. As a result, the implementation requires the use of `onReady` and `onStateChange` callbacks. Avoid using these methods if possible as the root `<NavigationContainer />` is not directly exposed and allows cascading in Expo Router.
+O [guia de rastreamento de telas](https://reactnavigation.org/docs/screen-tracking/) do React Navigation não pode fazer as mesmas suposições sobre o estado de navegação que o Expo Router pode. Por isso, a implementação exige o uso dos callbacks `onReady` e `onStateChange`. Evite usar esses métodos se possível, já que o `<NavigationContainer />` raiz não é exposto diretamente e permite efeitos em cascata no Expo Router.
+
+{/* ia-translate: true */}

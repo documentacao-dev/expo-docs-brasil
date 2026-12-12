@@ -1,6 +1,6 @@
 ---
-title: Server rendering
-description: Learn how to render Expo Router routes dynamically at request time using server-side rendering (SSR).
+title: Renderização no servidor
+description: Aprenda a renderizar rotas do Expo Router dinamicamente no momento da requisição usando renderização no servidor (SSR).
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
@@ -10,19 +10,19 @@ import { FileTree } from '~/ui/components/FileTree';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **important** Server rendering is stable in SDK 58 and later. For SDK 55–57, enable `unstable_useServerRendering` in the `expo-router` config plugin. It requires a [deployed server](/router/web/api-routes/#deployment) for production use.
+> **important** A renderização no servidor é estável no SDK 58 e posteriores. Para o SDK 55–57, habilite `unstable_useServerRendering` no config plugin `expo-router`. Ela exige um [servidor no ar](/router/web/api-routes/#deployment) para uso em produção.
 
-Server-side rendering (SSR) generates HTML dynamically on each request, as opposed to [static rendering](/router/web/static-rendering), which pre-renders HTML at build time. This guide walks you through enabling server rendering for your Expo Router app.
+A renderização no servidor (SSR) gera HTML dinamicamente a cada requisição, diferente da [renderização estática](/router/web/static-rendering), que pré-renderiza o HTML em tempo de build. Este guia mostra como habilitar a renderização no servidor no seu app do Expo Router.
 
-> **info** With server-side rendering, [data loaders](/router/web/data-loaders) are executed on the server for each request and the result is embedded in the HTML response.
+> **info** Com a renderização no servidor, os [data loaders](/router/web/data-loaders) são executados no servidor a cada requisição e o resultado é incorporado na resposta HTML.
 
-## Setup
+## Configuração \{#setup}
 
-To keep the behavior of `web.output: "server"` from SDK 57 and earlier, use `web.output: "static"` with `apiRoutes: true` in the `expo-router` config plugin. This combines [prerendered HTML with API routes](/router/web/api-routes/#create-an-api-route).
+Para manter o comportamento de `web.output: "server"` do SDK 57 e anteriores, use `web.output: "static"` com `apiRoutes: true` no config plugin `expo-router`. Isso combina [HTML pré-renderizado com API routes](/router/web/api-routes/#create-an-api-route).
 
 <Step label="1">
 
-Set `web.output` to `server` in your project's [app config](/versions/latest/config/app/) to enable server rendering:
+Defina `web.output` como `server` na [app config](/versions/latest/config/app/) do seu projeto para habilitar a renderização no servidor:
 
 ```json app.json
 {
@@ -41,7 +41,7 @@ Set `web.output` to `server` in your project's [app config](/versions/latest/con
 
 <Step label="2">
 
-Start the development server:
+Inicie o servidor de desenvolvimento:
 
 <Terminal
   cmd={{
@@ -54,9 +54,9 @@ Start the development server:
 
 </Step>
 
-## Production
+## Produção \{#production}
 
-To export your app for production, run the export command:
+Para exportar seu app para produção, execute o comando de exportação:
 
 <Terminal
   cmd={{
@@ -67,7 +67,7 @@ To export your app for production, run the export command:
   }}
 />
 
-This creates a **dist** directory with your server-rendered application. Unlike static rendering, no HTML files are pre-generated. Instead, the output includes a similar directory structure as shown below:
+Isso cria um diretório **dist** com o seu app renderizado no servidor. Diferente da renderização estática, nenhum arquivo HTML é pré-gerado. Em vez disso, a saída inclui uma estrutura de diretórios semelhante à mostrada abaixo:
 
 <FileTree
   files={[
@@ -78,12 +78,12 @@ This creates a **dist** directory with your server-rendered application. Unlike 
   ]}
 />
 
-In output above includes the following directories inside **dist** directory:
+A saída acima inclui os seguintes diretórios dentro do diretório **dist**:
 
-- **client** directory: Contains JavaScript and CSS bundles for client-side hydration
-- **server** directory: Contains the routes manifest and server rendering module
+- **client**: diretório com os bundles de JavaScript e CSS para a hidratação no cliente
+- **server**: diretório com o manifesto de rotas e o módulo de renderização no servidor
 
-You can test the production build locally by running the following command and opening the linked URL in your browser:
+Você pode testar o build de produção localmente executando o comando a seguir e abrindo a URL indicada no seu navegador:
 
 <Terminal
   cmd={{
@@ -94,11 +94,11 @@ You can test the production build locally by running the following command and o
   }}
 />
 
-The above command starts a local server that renders pages on each request, simulating a production environment.
+O comando acima inicia um servidor local que renderiza as páginas a cada requisição, simulando um ambiente de produção.
 
-## Dynamic routes
+## Rotas dinâmicas \{#dynamic-routes}
 
-With server rendering, dynamic routes are rendered on the fly, and the [`generateStaticParams`](/router/web/static-rendering/#generatestaticparams) export is not needed and should be removed. If your route file exports `generateStaticParams`, those routes will be handled dynamically instead. The route is rendered at request time with the actual parameters from the URL.
+Com a renderização no servidor, as rotas dinâmicas são renderizadas na hora, e a exportação [`generateStaticParams`](/router/web/static-rendering/#generatestaticparams) não é necessária e deve ser removida. Se o seu arquivo de rota exportar `generateStaticParams`, essas rotas serão tratadas dinamicamente. A rota é renderizada no momento da requisição com os parâmetros reais da URL.
 
 ```tsx src/app/blog/[id].tsx
 import { Text } from 'react-native';
@@ -113,20 +113,20 @@ export default function Page() {
 }
 ```
 
-In the above example, when the app user visits `/blog/my-post`, the page is rendered on the server with `id` set to `"my-post"`.
+No exemplo acima, quando o usuário do app acessa `/blog/my-post`, a página é renderizada no servidor com `id` definido como `"my-post"`.
 
-## Root HTML
+## HTML raiz \{#root-html}
 
-You can customize the root HTML document by creating a **src/app/+html.tsx** file. This component wraps all routes and runs only on the server.
+Você pode personalizar o documento HTML raiz criando um arquivo **src/app/+html.tsx**. Este componente envolve todas as rotas e roda somente no servidor.
 
-The [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) hook from `expo-router/html` provides metadata and asset nodes that the server renderer injects into the document. You must spread these values into your HTML to ensure metadata, fonts, CSS, and JavaScript bundles are included in the response:
+O hook [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) de `expo-router/html` fornece os nós de metadados e de assets que o renderizador do servidor injeta no documento. Você deve incluir (com spread) esses valores no seu HTML para garantir que metadados, fontes, CSS e bundles de JavaScript sejam incluídos na resposta:
 
-- `htmlAttributes`: attributes to add to the `<html>` element
-- `bodyAttributes`: attributes to add to the `<body>` element
-- `headNodes`: React nodes for the `<head>` element (metadata, CSS, and other assets)
-- `bodyNodes`: React nodes for the `<body>` element (fonts and JavaScript bundles required for hydration). Omitting these prevents the app from hydrating and becoming interactive.
+- `htmlAttributes`: atributos a adicionar ao elemento `<html>`
+- `bodyAttributes`: atributos a adicionar ao elemento `<body>`
+- `headNodes`: nós React para o elemento `<head>` (metadados, CSS e outros assets)
+- `bodyNodes`: nós React para o elemento `<body>` (fontes e bundles de JavaScript necessários para a hidratação). Omiti-los impede que o app seja hidratado e se torne interativo.
 
-> **info** When creating a custom **+html.tsx** template, you must use all properties returned to you by [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext). Otherwise, your server-side rendered HTML may appear broken or your app may not function correctly.
+> **info** Ao criar um template **+html.tsx** personalizado, você deve usar todas as propriedades retornadas por [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext). Caso contrário, o HTML renderizado no servidor pode aparecer quebrado, ou o seu app pode não funcionar corretamente.
 
 ```tsx src/app/+html.tsx
 import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
@@ -165,21 +165,21 @@ export default function Root({ children }: { children: ReactNode }) {
 }
 ```
 
-The **+html.tsx** file is only used by the server renderer and never by client code. This means:
+O arquivo **+html.tsx** é usado somente pelo renderizador do servidor e nunca pelo código do cliente. Isso significa que:
 
-- It will be run by `expo-server` during server rendering
-- It is not rehydrated on the client, and should only use [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) React hook
-- You may not import global CSS in `+html.tsx` (use the [Root Layout](/router/basics/navigation-layouts/#root-layout) for styles)
-- You may not call browser APIs like `window` or `document` in your `+html.tsx`
-- The `pathname` and `params` props contain the rendered route's pathname and URL parameters. Available in **SDK 58 and later**.
+- Ele é executado pelo `expo-server` durante a renderização no servidor
+- Ele não é reidratado no cliente e deve usar apenas o hook React [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext)
+- Você não pode importar CSS global em `+html.tsx` (use o [Root Layout](/router/basics/navigation-layouts/#root-layout) para os estilos)
+- Você não pode chamar APIs do navegador como `window` ou `document` no seu `+html.tsx`
+- As props `pathname` e `params` contêm o pathname da rota renderizada e os parâmetros de URL. Disponíveis no **SDK 58 e posteriores**.
 
-All `+html.tsx` components are expected to render the `children` prop they receive in their JSX content.
+Todos os componentes `+html.tsx` devem renderizar a prop `children` que recebem no seu JSX.
 
-## Metadata
+## Metadados \{#metadata}
 
-Routes may export a [`generateMetadata`](/versions/latest/sdk/server/#generatemetadatafunctionrequest-params) function to define per-page metadata such as title, description, and [Open Graph](https://ogp.me/) tags. This function runs on the server before rendering begins, and its result is injected into the `<head>` of the HTML document via the `headNodes` provided by [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) in your [Root HTML](#root-html) component.
+As rotas podem exportar uma função [`generateMetadata`](/versions/latest/sdk/server/#generatemetadatafunctionrequest-params) para definir metadados por página, como título, descrição e tags [Open Graph](https://ogp.me/). Essa função roda no servidor antes de a renderização começar, e o resultado é injetado no `<head>` do documento HTML por meio dos `headNodes` fornecidos por [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) no seu componente [HTML raiz](#root-html).
 
-Export a [`generateMetadata`](/versions/latest/sdk/server/#generatemetadatafunctionrequest-params) function from your route file and return a [`Metadata`](/versions/latest/sdk/server/#metadata) object. The function receives the incoming request and route parameters, which you can use to generate metadata dynamically:
+Exporte uma função [`generateMetadata`](/versions/latest/sdk/server/#generatemetadatafunctionrequest-params) do seu arquivo de rota e retorne um objeto [`Metadata`](/versions/latest/sdk/server/#metadata). A função recebe a requisição recebida e os parâmetros da rota, que você pode usar para gerar metadados dinamicamente:
 
 ```tsx src/app/blog/[id].tsx
 import { Text } from 'react-native';
@@ -207,30 +207,30 @@ export default function BlogPost() {
 }
 ```
 
-The `generateMetadata` function executes on the server and is stripped from the client bundle, similar to [data loaders](/router/web/data-loaders). For a full list of supported metadata fields, see the [`Metadata`](/versions/latest/sdk/server/#metadata) type in the `expo-server` API reference.
+A função `generateMetadata` é executada no servidor e é removida do bundle do cliente, de forma semelhante aos [data loaders](/router/web/data-loaders). Para ver a lista completa de campos de metadados suportados, consulte o tipo [`Metadata`](/versions/latest/sdk/server/#metadata) na referência da API do `expo-server`.
 
-### Using `<Head>` with server rendering
+### Usando `<Head>` com renderização no servidor \{#using-head-with-server-rendering}
 
-You can also use the `<Head>` component from `expo-router/head` to add `<meta>` tags. Both approaches can co-exist in the same route. However, `generateMetadata` is the recommended approach for server rendering because it resolves metadata before the HTML stream begins, ensuring that `<meta>` tags are included in the earliest bytes of the response. `<Head>` can be used to update `<meta>` tags dynamically after the app has hydrated.
+Você também pode usar o componente `<Head>` de `expo-router/head` para adicionar tags `<meta>`. As duas abordagens podem coexistir na mesma rota. No entanto, `generateMetadata` é a abordagem recomendada para a renderização no servidor, porque resolve os metadados antes de o stream de HTML começar, garantindo que as tags `<meta>` estejam nos primeiros bytes da resposta. O `<Head>` pode ser usado para atualizar as tags `<meta>` dinamicamente depois que o app for hidratado.
 
-## Deployment
+## Deploy \{#deployment}
 
-Server-side rendering requires a runtime server to render pages on each request. Server-side rendered Expo apps **cannot** be deployed to static hosting services like GitHub Pages.
+A renderização no servidor exige um servidor de runtime para renderizar as páginas a cada requisição. Apps do Expo renderizados no servidor **não podem** ser publicados em serviços de hospedagem estática, como o GitHub Pages.
 
-### Supported platforms
+### Plataformas suportadas \{#supported-platforms}
 
-| Platform                                   | Adapter                       |
+| Plataforma                                 | Adaptador                     |
 | ------------------------------------------ | ----------------------------- |
-| [Expo Hosting](/eas/hosting/introduction/) | Built-in                      |
+| [Expo Hosting](/eas/hosting/introduction/) | Integrado                     |
 | Node.js/Express                            | `expo-server/adapter/express` |
 | Cloudflare Workers                         | `expo-server/adapter/workerd` |
 | Vercel Edge Functions                      | `expo-server/adapter/vercel`  |
 | Netlify Edge Functions                     | `expo-server/adapter/netlify` |
 | Bun                                        | `expo-server/adapter/bun`     |
 
-<Collapsible summary="Example: Deployment with Expo Hosting">
+<Collapsible summary="Exemplo: deploy com o Expo Hosting">
 
-Expo Hosting supports server rendering out of the box. Export your app and deploy with:
+O Expo Hosting oferece suporte à renderização no servidor nativamente. Exporte seu app e faça o deploy com:
 
 <Terminal
   cmd={{
@@ -243,45 +243,47 @@ Expo Hosting supports server rendering out of the box. Export your app and deplo
 
 </Collapsible>
 
-## Comparison with static rendering
+## Comparação com a renderização estática \{#comparison-with-static-rendering}
 
-| Feature            |     | Static rendering                                                                      | Server rendering                |
+| Recurso            |     | Renderização estática                                                                 | Renderização no servidor        |
 | ------------------ | :-- | ------------------------------------------------------------------------------------- | ------------------------------- |
-| HTML generation    |     | Build time                                                                            | Request time                    |
-| HTML delivery      |     | Complete document                                                                     | Streamed progressively          |
-| Configuration      |     | `web.output: 'static'`                                                                | `web.output: 'server'`          |
-| Dynamic routes     |     | Requires [`generateStaticParams`](/router/web/static-rendering/#generatestaticparams) | Works automatically             |
-| Metadata           |     | [`generateMetadata`](/router/web/static-rendering/#meta-tags)                         | [`generateMetadata`](#metadata) |
-| Server required    |     | <NoIcon />                                                                            | <YesIcon />                     |
-| Time to First Byte |     | Fastest (cached)                                                                      | Slower (rendered per request)   |
-| Hosting            |     | Any static host                                                                       | Server runtime required         |
+| Geração do HTML    |     | Em tempo de build                                                                     | Em tempo de requisição          |
+| Entrega do HTML    |     | Documento completo                                                                    | Enviado em stream, progressivamente |
+| Configuração       |     | `web.output: 'static'`                                                                | `web.output: 'server'`          |
+| Rotas dinâmicas    |     | Exige [`generateStaticParams`](/router/web/static-rendering/#generatestaticparams)    | Funciona automaticamente        |
+| Metadados          |     | [`generateMetadata`](/router/web/static-rendering/#meta-tags)                         | [`generateMetadata`](#metadata) |
+| Servidor necessário |     | <NoIcon />                                                                            | <YesIcon />                     |
+| Time to First Byte |     | Mais rápido (em cache)                                                                | Mais lento (renderizado a cada requisição) |
+| Hospedagem         |     | Qualquer host estático                                                                | Exige servidor de runtime       |
 
-## Common questions
+## Perguntas frequentes \{#common-questions}
 
 <FAQ>
 
-<Collapsible summary="Can I use data loaders with server rendering?">
+<Collapsible summary="Posso usar data loaders com renderização no servidor?">
 
-Yes. Server rendering works with [data loaders](/router/web/data-loaders) to fetch data on the server before rendering.
-
-</Collapsible>
-
-<Collapsible summary="Can I mix server and static rendering?">
-
-Currently, Expo Router does not support mixing server and static rendering in the same project. Choose a single output mode based on your requirements.
+Sim. A renderização no servidor funciona com [data loaders](/router/web/data-loaders) para buscar dados no servidor antes da renderização.
 
 </Collapsible>
 
-<Collapsible summary="How do I cache server-rendered responses?">
+<Collapsible summary="Posso combinar renderização no servidor e estática?">
 
-Caching is handled at the server or CDN level. Configure your deployment platform to cache responses based on URL patterns or cache headers.
+Atualmente, o Expo Router não oferece suporte à combinação de renderização no servidor e estática no mesmo projeto. Escolha um único modo de saída com base nos seus requisitos.
 
 </Collapsible>
 
-<Collapsible summary="Does server rendering work with API routes?">
+<Collapsible summary="Como faço cache das respostas renderizadas no servidor?">
 
-Yes. [API routes](/router/web/api-routes/) work independently of the rendering mode. They are always executed on the server.
+O cache é feito no nível do servidor ou da CDN. Configure sua plataforma de deploy para armazenar respostas em cache com base em padrões de URL ou em cabeçalhos de cache.
+
+</Collapsible>
+
+<Collapsible summary="A renderização no servidor funciona com API routes?">
+
+Sim. As [API routes](/router/web/api-routes/) funcionam independentemente do modo de renderização. Elas são sempre executadas no servidor.
 
 </Collapsible>
 
 </FAQ>
+
+{/* ia-translate: true */}

@@ -170,7 +170,7 @@ As opções compatíveis com a barra de tabs estão listadas abaixo:
 
 ### Ocultar uma tab \{#hiding-a-tab}
 
-Às vezes você quer que uma rota exista, mas sem aparecer na barra de tabs. Você pode passar `href: null` para desativar o botão:
+Defina `href: null` nas opções de uma tela de tab para ocultar o botão dela. Você ainda pode abrir a tela dentro do layout de tabs com um link, uma chamada a `router.push` ou um deep link.
 
 ```tsx src/app/(tabs)/_layout.tsx
 import { Tabs } from 'expo-router';

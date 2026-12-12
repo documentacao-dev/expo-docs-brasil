@@ -1,6 +1,6 @@
 ---
 title: Stack Toolbar
-description: Learn how to use the native toolbar in Stack navigation with Expo Router.
+description: Aprenda a usar a barra de ferramentas nativa na navegação Stack com o Expo Router.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
@@ -8,13 +8,13 @@ import { ContentSpotlight } from '~/ui/components/ContentSpotlight';
 import { Terminal } from '~/ui/components/Snippet';
 import { Tabs, Tab } from '~/ui/components/Tabs';
 
-> **info** `Stack.Toolbar` is available on Android in **Expo SDK 56** and later, and on iOS in **Expo SDK 55** and later.
+> **info** `Stack.Toolbar` está disponível no Android no **Expo SDK 56** e posteriores, e no iOS no **Expo SDK 55** e posteriores.
 
-[`Stack.Toolbar`](/versions/latest/sdk/router/stack/#stacktoolbar) lets you add native toolbar items to your Stack screens on Android and iOS. You can place buttons, menus, and custom views in the header (left or right side) or in the bottom toolbar.
+[`Stack.Toolbar`](/versions/latest/sdk/router/stack/#stacktoolbar) permite adicionar itens de barra de ferramentas nativa às telas do seu Stack, no Android e no iOS. Você pode colocar botões, menus e views personalizadas no cabeçalho (lado esquerdo ou direito) ou na barra inferior.
 
-## Adding header buttons
+## Adicionando botões ao cabeçalho \{#adding-header-buttons}
 
-Use [`Stack.Toolbar.Button`](/versions/latest/sdk/router/stack/#stacktoolbarbutton) within `Stack.Toolbar` with `placement="right"` or `placement="left"` to add buttons to the navigation header. This is useful for actions like favoriting, sharing, or editing content.
+Use [`Stack.Toolbar.Button`](/versions/latest/sdk/router/stack/#stacktoolbarbutton) dentro de `Stack.Toolbar` com `placement="right"` ou `placement="left"` para adicionar botões ao cabeçalho de navegação. Isso é útil para ações como favoritar, compartilhar ou editar conteúdo.
 
 <Tabs>
 
@@ -93,13 +93,13 @@ export default function NoteScreen() {
 
 </Tabs>
 
-## Icons
+## Ícones \{#icons}
 
-Toolbar buttons accept SF Symbols (iOS only) and custom images (Android and iOS).
+Os botões da barra de ferramentas aceitam SF Symbols (somente iOS) e imagens personalizadas (Android e iOS).
 
-### SF Symbols (iOS only)
+### SF Symbols (somente iOS) \{#sf-symbols-ios-only}
 
-The easiest way to add icons on iOS is to use [SF Symbols](https://developer.apple.com/sf-symbols/), Apple's built-in icon library. Pass the symbol name directly to the `icon` prop:
+A forma mais fácil de adicionar ícones no iOS é usar os [SF Symbols](https://developer.apple.com/sf-symbols/), a biblioteca de ícones integrada da Apple. Passe o nome do símbolo diretamente para a prop `icon`:
 
 ```tsx
 <Stack.Toolbar.Button icon="star.fill" onPress={() => {}} />
@@ -107,13 +107,13 @@ The easiest way to add icons on iOS is to use [SF Symbols](https://developer.app
 <Stack.Toolbar.Menu icon="ellipsis.circle">{/* ... */}</Stack.Toolbar.Menu>
 ```
 
-You can browse available symbols in Apple's SF Symbols app.
+Você pode navegar pelos símbolos disponíveis no app SF Symbols da Apple.
 
-> **info** SF Symbols are an iOS-only feature.
+> **info** SF Symbols é um recurso exclusivo do iOS.
 
-### Material Symbols (Android only)
+### Material Symbols (somente Android) \{#material-symbols-android-only}
 
-The recommended source of icons for Android is [`@expo/material-symbols`](https://www.npmjs.com/package/@expo/material-symbols) library. It ships Google's [Material Symbols](https://fonts.google.com/icons) as individual asset subpaths, so Metro only bundles the icons you actually import.
+A fonte de ícones recomendada para Android é a biblioteca [`@expo/material-symbols`](https://www.npmjs.com/package/@expo/material-symbols). Ela distribui os [Material Symbols](https://fonts.google.com/icons) do Google como subcaminhos de asset individuais, então o Metro só empacota os ícones que você realmente importa.
 
 <Terminal
   cmd={{
@@ -124,7 +124,7 @@ The recommended source of icons for Android is [`@expo/material-symbols`](https:
   }}
 />
 
-Import any icon directly from its own subpath and pass it to the `icon` prop:
+Importe qualquer ícone diretamente do seu próprio subcaminho e passe-o para a prop `icon`:
 
 ```tsx
 import Star from '@expo/material-symbols/star.xml';
@@ -136,13 +136,13 @@ import MoreVert from '@expo/material-symbols/more_vert.xml';
 <Stack.Toolbar.Menu icon={MoreVert}>{/* ... */}</Stack.Toolbar.Menu>
 ```
 
-Vector drawables are tinted with the toolbar's tint color by default. Pass `iconRenderingMode="original"` to preserve the source colors.
+Os vector drawables são coloridos com a cor de tint da barra de ferramentas por padrão. Passe `iconRenderingMode="original"` para preservar as cores originais.
 
-> **info** Material Symbols XML drawables are an Android-only feature. On iOS, use SF Symbols instead.
+> **info** Os drawables XML do Material Symbols são um recurso exclusivo do Android. No iOS, use SF Symbols.
 
-#### Using the same icon on Android and iOS
+#### Usando o mesmo ícone no Android e no iOS \{#using-the-same-icon-on-android-and-ios}
 
-`Stack.Toolbar.Button`'s `icon` prop accepts both an `ImageSourcePropType` (Android) and an SF Symbol name (iOS). To use a single component for both platforms, branch on `process.env.EXPO_OS` and pass the platform-appropriate value. Metro replaces `process.env.EXPO_OS` with a string literal at build time, then tree-shakes the branch that doesn't match the current platform — so the Material Symbols XML drawable never ships in the iOS bundle, and the SF Symbol name never ships in the Android bundle:
+A prop `icon` de `Stack.Toolbar.Button` aceita tanto um `ImageSourcePropType` (Android) quanto o nome de um SF Symbol (iOS). Para usar um único componente nas duas plataformas, use uma condição em `process.env.EXPO_OS` e passe o valor adequado para cada plataforma. O Metro substitui `process.env.EXPO_OS` por um literal de string durante o build e, em seguida, remove por tree-shaking o ramo que não corresponde à plataforma atual. Assim, o drawable XML do Material Symbols nunca entra no bundle do iOS, e o nome do SF Symbol nunca entra no bundle do Android:
 
 ```tsx
 import Star from '@expo/material-symbols/star.xml';
@@ -153,15 +153,15 @@ import Star from '@expo/material-symbols/star.xml';
 />;
 ```
 
-### Custom images
+### Imagens personalizadas \{#custom-images}
 
-You can also use custom images. The API for passing them differs by platform:
+Você também pode usar imagens personalizadas. A API para passá-las é diferente em cada plataforma:
 
 <Tabs>
 
 <Tab label="Android">
 
-Pass an image to the `icon` prop:
+Passe uma imagem para a prop `icon`:
 
 ```tsx
 import { Stack } from 'expo-router';
@@ -178,7 +178,7 @@ export default function Page() {
 }
 ```
 
-Image-source icons are tinted with the toolbar's tint color by default (`iconRenderingMode` defaults to `'template'`). Pass `iconRenderingMode="original"` to keep the source's original colors, useful for multi-color icons:
+Ícones definidos por uma fonte de imagem são coloridos com a cor de tint da barra de ferramentas por padrão (`iconRenderingMode` tem como padrão `'template'`). Passe `iconRenderingMode="original"` para manter as cores originais da fonte, útil para ícones multicoloridos:
 
 ```tsx
 import { Stack } from 'expo-router';
@@ -203,9 +203,9 @@ export default function Page() {
 
 <Tab label="iOS">
 
-iOS uses two different APIs depending on placement: pass an image source directly to `icon` for header toolbars, and use `useImage` with the `image` prop for the bottom toolbar.
+No iOS, há duas APIs diferentes dependendo do placement: passe uma fonte de imagem diretamente para `icon` nas barras do cabeçalho, e use o hook `useImage` com a prop `image` na barra inferior.
 
-> **info** Using custom images inside submenus (`Stack.Toolbar.Menu`) in header placements requires `react-native-screens` 4.24.0 or later. SDK 55 bundles `~4.23.0`, so you need to install `react-native-screens@~4.24.0` manually to use this feature. SDK 56 bundles a compatible version by default.
+> **info** Usar imagens personalizadas dentro de submenus (`Stack.Toolbar.Menu`) em placements de cabeçalho exige `react-native-screens` 4.24.0 ou posterior. O SDK 55 inclui `~4.23.0`, então você precisa instalar `react-native-screens@~4.24.0` manualmente para usar esse recurso. O SDK 56 inclui uma versão compatível por padrão.
 
 ```tsx
 import { Stack } from 'expo-router';
@@ -222,7 +222,7 @@ export default function Page() {
 }
 ```
 
-In the bottom toolbar, use the `useImage` hook from `expo-image` and pass the result to the `image` prop:
+Na barra inferior, use o hook `useImage` do `expo-image` e passe o resultado para a prop `image`:
 
 ```tsx
 import { Stack } from 'expo-router';
@@ -245,17 +245,17 @@ export default function Page() {
 }
 ```
 
-> **info** The `useImage` and `image` prop pattern for bottom toolbar custom images is iOS-only and is a temporary API that may change in future releases.
+> **info** O padrão do hook `useImage` com a prop `image` para imagens personalizadas na barra inferior é exclusivo do iOS e é uma API temporária que pode mudar em versões futuras.
 
 </Tab>
 
 </Tabs>
 
-## Building action menus
+## Criando menus de ações \{#building-action-menus}
 
-For screens with multiple actions, use [`Stack.Toolbar.Menu`](/versions/latest/sdk/router/stack/#stacktoolbarmenu) to group them into a dropdown menu:
+Para telas com várias ações, use [`Stack.Toolbar.Menu`](/versions/latest/sdk/router/stack/#stacktoolbarmenu) para agrupá-las em um menu suspenso:
 
-> **info** Some [`Stack.Toolbar.Menu`](/versions/latest/sdk/router/stack/#stacktoolbarmenu) and [`Stack.Toolbar.MenuAction`](/versions/latest/sdk/router/stack/#stacktoolbarmenuaction) props are iOS-only. See the API reference for per-prop platform availability.
+> **info** Algumas props de [`Stack.Toolbar.Menu`](/versions/latest/sdk/router/stack/#stacktoolbarmenu) e [`Stack.Toolbar.MenuAction`](/versions/latest/sdk/router/stack/#stacktoolbarmenuaction) são exclusivas do iOS. Veja a referência da API para a disponibilidade de cada prop por plataforma.
 
 <Tabs>
 
@@ -356,9 +356,9 @@ export default function EmailScreen() {
 
 </Tabs>
 
-### Nested submenus
+### Submenus aninhados \{#nested-submenus}
 
-For more complex menus, nest `Stack.Toolbar.Menu` inside another menu. Use the `inline` prop to display submenu items directly without collapsing:
+Para menus mais complexos, aninhe um `Stack.Toolbar.Menu` dentro de outro menu. Use a prop `inline` para exibir os itens do submenu diretamente, sem recolhê-los:
 
 <Tabs>
 
@@ -454,9 +454,9 @@ export default function EmailScreen() {
 
 </Tabs>
 
-## Using the bottom toolbar
+## Usando a barra inferior \{#using-the-bottom-toolbar}
 
-Bottom toolbars are commonly used on iOS for primary screen actions, such as the toolbars in the Photos and Mail apps. To add one, use `Stack.Toolbar` without a placement prop, it defaults to `"bottom"`:
+Barras inferiores são usadas com frequência no iOS para as principais ações da tela, como as barras dos apps Fotos e Mail. Para adicionar uma, use `Stack.Toolbar` sem a prop placement. Ela assume `"bottom"` por padrão:
 
 <Tabs>
 
@@ -514,18 +514,18 @@ export default function PhotosScreen() {
 
 </Tabs>
 
-> **info** Bottom toolbars can only be used inside page components, not in layout files.
+> **info** Barras inferiores só podem ser usadas dentro de componentes de página, não em arquivos de layout.
 
-## Spacers
+## Espaçadores \{#spacers}
 
-Use [`Stack.Toolbar.Spacer`](/versions/latest/sdk/router/stack/#stacktoolbarspacer) to add space between toolbar items. Behavior differs by platform:
+Use [`Stack.Toolbar.Spacer`](/versions/latest/sdk/router/stack/#stacktoolbarspacer) para adicionar espaço entre os itens da barra. O comportamento varia por plataforma:
 
-- **Android**: `Stack.Toolbar.Spacer` always requires an explicit `width`. There is no flexible-fill spacer at the moment.
-- **iOS**: a `Stack.Toolbar.Spacer` without a `width` creates flexible space between items, pushing them to opposite sides. This is useful for layouts like buttons on both ends of the toolbar. Pass a `width` for fixed-size spacing.
+- **Android**: `Stack.Toolbar.Spacer` sempre exige um `width` explícito. Por enquanto, não há espaçador flexível que preencha o espaço.
+- **iOS**: um `Stack.Toolbar.Spacer` sem `width` cria um espaço flexível entre os itens, empurrando-os para lados opostos. Isso é útil para layouts como botões nas duas extremidades da barra. Passe um `width` para um espaçamento fixo.
 
-## Adding badges to buttons
+## Adicionando badges aos botões \{#adding-badges-to-buttons}
 
-In header toolbars, you can add badges to indicate counts or status. Use [`Stack.Toolbar.Icon`](/versions/latest/sdk/router/stack/#stacktoolbaricon), [`Stack.Toolbar.Label`](/versions/latest/sdk/router/stack/#stacktoolbarlabel), and [`Stack.Toolbar.Badge`](/versions/latest/sdk/router/stack/#stacktoolbarbadge) to compose the button content:
+Nas barras do cabeçalho, você pode adicionar badges para indicar contagens ou status. Use [`Stack.Toolbar.Icon`](/versions/latest/sdk/router/stack/#stacktoolbaricon), [`Stack.Toolbar.Label`](/versions/latest/sdk/router/stack/#stacktoolbarlabel) e [`Stack.Toolbar.Badge`](/versions/latest/sdk/router/stack/#stacktoolbarbadge) para compor o conteúdo do botão:
 
 ```tsx src/app/inbox.tsx
 import { Stack } from 'expo-router';
@@ -550,11 +550,11 @@ export default function InboxScreen() {
 }
 ```
 
-> **info** Badges only work in header placements (`left` or `right`), not in the bottom toolbar.
+> **info** Badges funcionam apenas em placements de cabeçalho (`left` ou `right`), não na barra inferior.
 
-## Choosing button background colors on Android
+## Escolhendo cores de fundo dos botões no Android \{#choosing-button-background-colors-on-android}
 
-On Android, header buttons have no container by default. Set `buttonContainerColor` on a header `Stack.Toolbar` to draw each button and menu button on a round Material icon button container in that color:
+No Android, os botões do cabeçalho não têm contêiner por padrão. Defina `buttonContainerColor` em um `Stack.Toolbar` de cabeçalho para desenhar cada botão e botão de menu sobre um contêiner circular de ícone do Material na cor informada:
 
 ```tsx src/app/map.tsx
 import { Stack } from 'expo-router';
@@ -575,16 +575,16 @@ export default function MapScreen() {
 ```
 
 <ContentSpotlight
-  alt="A screenshot of a header toolbar with each button on a dark round container over a background image."
+  alt="Uma captura de tela de uma barra de ferramentas do cabeçalho, com cada botão em um contêiner circular escuro sobre uma imagem de fundo."
   src="/static/images/expo-router/stack-toolbar-button-container-color.webp"
   className="max-w-[540px]"
 />
 
-> **info** `buttonContainerColor` is available on Android only, and only in header placements (`left` or `right`). It does not change the back button. On iOS 26 and later, header buttons already have a Liquid Glass background.
+> **info** `buttonContainerColor` está disponível apenas no Android e somente em placements de cabeçalho (`left` ou `right`). Ele não altera o botão de voltar. No iOS 26 e posteriores, os botões do cabeçalho já têm um fundo Liquid Glass.
 
-## Embedding custom views
+## Incorporando views personalizadas \{#embedding-custom-views}
 
-When you need something beyond buttons and menus, use [`Stack.Toolbar.View`](/versions/latest/sdk/router/stack/#stacktoolbarview) to embed any React Native component:
+Quando você precisar de algo além de botões e menus, use [`Stack.Toolbar.View`](/versions/latest/sdk/router/stack/#stacktoolbarview) para incorporar qualquer componente do React Native:
 
 ```tsx src/app/search.tsx
 import { Stack } from 'expo-router';
@@ -617,9 +617,9 @@ export default function SearchScreen() {
 }
 ```
 
-## Showing and hiding items dynamically
+## Mostrando e ocultando itens dinamicamente \{#showing-and-hiding-items-dynamically}
 
-Use the `hidden` prop to toggle toolbar items based on state:
+Use a prop `hidden` para alternar itens da barra com base em estado:
 
 <Tabs>
 
@@ -681,11 +681,11 @@ export default function DocumentScreen() {
 
 </Tabs>
 
-## Keeping an item in the horizontal bar on iPhone Duo
+## Mantendo um item na barra horizontal no iPhone Duo \{#keeping-an-item-in-the-horizontal-bar-on-iphone-duo}
 
-> **info** `axisBehavior` is not available in a published `expo-router` release yet.
+> **info** `axisBehavior` ainda não está disponível em uma versão publicada do `expo-router`.
 
-On iPhone Duo, iOS 27.1 can move a header or toolbar item into the vertical bar when the item has an icon. A titled item with no icon stays in the horizontal bar. Set `axisBehavior="horizontalOnly"` on `Stack.Toolbar.Button` or `Stack.Toolbar.Menu` to keep an item with an icon in that bar. `verticalPreferred` prefers the vertical bar. `automatic`, the default, leaves the choice to the system. `axisBehavior` requires iOS 27.1 or later and an app built against the iOS 27.1 SDK or later, included with Xcode 27.1 or later.
+No iPhone Duo, o iOS 27.1 pode mover um item do cabeçalho ou da barra para a barra vertical quando o item tem um ícone. Um item com título e sem ícone permanece na barra horizontal. Defina `axisBehavior="horizontalOnly"` em `Stack.Toolbar.Button` ou `Stack.Toolbar.Menu` para manter um item com ícone nessa barra. `verticalPreferred` prefere a barra vertical. `automatic`, o padrão, deixa a escolha para o sistema. `axisBehavior` exige iOS 27.1 ou posterior e um app compilado com o SDK do iOS 27.1 ou posterior, incluído no Xcode 27.1 ou posterior.
 
 ```tsx
 <Stack.Toolbar placement="bottom">
@@ -698,17 +698,17 @@ On iPhone Duo, iOS 27.1 can move a header or toolbar item into the vertical bar 
 </Stack.Toolbar>
 ```
 
-`horizontalOnly` on one item in a bottom toolbar keeps the whole toolbar horizontal. iOS hides a `horizontalOnly` item when no horizontal bar is present. Android ignores `axisBehavior`.
+`horizontalOnly` em um item da barra inferior mantém a barra inteira horizontal. O iOS oculta um item `horizontalOnly` quando não há uma barra horizontal presente. O Android ignora `axisBehavior`.
 
-For header items (`placement="left"` or `placement="right"`), Expo Router passes `axisBehavior` to `react-native-screens`. Until a release of that library reads `axisBehavior`, header items stay on `automatic`. The bottom toolbar applies `axisBehavior` without that release.
+Para itens do cabeçalho (`placement="left"` ou `placement="right"`), o Expo Router repassa `axisBehavior` para o `react-native-screens`. Até que uma versão dessa biblioteca leia `axisBehavior`, os itens do cabeçalho permanecem em `automatic`. A barra inferior aplica `axisBehavior` sem essa versão.
 
-## Common problems
+## Problemas comuns \{#common-problems}
 
-<Collapsible summary="Liquid glass toolbar buttons flicker in dark mode on iOS 26">
+<Collapsible summary="Botões da barra com Liquid Glass piscam no modo escuro do iOS 26">
 
-Toolbar buttons with liquid glass styling may flicker or flash their background when navigating between screens in dark mode on iOS 26. This happens because the default theme doesn't match the system dark mode, causing visual artifacts in the liquid glass rendering.
+Botões da barra com estilo Liquid Glass podem piscar ou exibir um flash no fundo ao navegar entre telas no modo escuro do iOS 26. Isso acontece porque o tema padrão não corresponde ao modo escuro do sistema, o que causa artefatos visuais na renderização do Liquid Glass.
 
-To fix this, wrap your root layout with `<ThemeProvider>` from `expo-router` using the appropriate theme:
+Para corrigir, envolva o layout raiz com `<ThemeProvider>` do `expo-router` usando o tema adequado:
 
 ```tsx src/app/_layout.tsx
 import { ThemeProvider, DarkTheme, DefaultTheme, Stack } from 'expo-router';
@@ -729,11 +729,11 @@ export default function RootLayout() {
 
 </Collapsible>
 
-<Collapsible summary="White background flashes when navigating between screens">
+<Collapsible summary="Um fundo branco pisca ao navegar entre telas">
 
-A white flash between screen transitions usually means the navigation stack is using a light background while your app uses a dark theme. This is especially noticeable when screens contain toolbar items, as the flash contrasts with the toolbar styling.
+Um flash branco entre as transições de tela normalmente significa que a pilha de navegação está usando um fundo claro enquanto o app usa um tema escuro. Isso é especialmente perceptível quando as telas têm itens da barra, já que o flash contrasta com o estilo da barra.
 
-To fix this, wrap your root layout with Expo Router's `<ThemeProvider>` and pass the appropriate theme:
+Para corrigir, envolva o layout raiz com o `<ThemeProvider>` do Expo Router e passe o tema adequado:
 
 ```tsx src/app/_layout.tsx
 import { ThemeProvider, DarkTheme, DefaultTheme, Stack } from 'expo-router';
@@ -754,11 +754,11 @@ export default function RootLayout() {
 
 </Collapsible>
 
-<Collapsible summary="Large title does not collapse when scrolling">
+<Collapsible summary="O título grande não recolhe ao rolar">
 
-When using `headerLargeTitle: true` (or `<Stack.Title large>`) alongside `Stack.Toolbar`, the large title may not collapse on scroll. This happens when the scrollable view is not the direct first child of the screen component.
+Ao usar `headerLargeTitle: true` (ou `<Stack.Title large>`) junto com `Stack.Toolbar`, o título grande pode não recolher ao rolar. Isso acontece quando a view rolável não é o primeiro filho direto do componente da tela.
 
-To fix this, ensure `ScrollView` or `FlatList` is the first child rendered by your screen component. If you need a wrapper, set `collapsable={false}` on it:
+Para corrigir, garanta que `ScrollView` ou `FlatList` seja o primeiro filho renderizado pelo componente da tela. Se precisar de um wrapper, defina `collapsable={false}` nele:
 
 ```tsx src/app/index.tsx
 import { Stack } from 'expo-router';
@@ -776,7 +776,7 @@ export default function Home() {
 /* @end */
 ```
 
-If you need to wrap the `ScrollView`, set `collapsable={false}` on the wrapper:
+Se você precisar envolver o `ScrollView`, defina `collapsable={false}` no wrapper:
 
 ```tsx src/app/index.tsx
 import { Stack } from 'expo-router';
@@ -798,58 +798,60 @@ export default function Home() {
 
 </Collapsible>
 
-## Known limitations
+## Limitações conhecidas \{#known-limitations}
 
-<Collapsible summary="Native only">
+<Collapsible summary="Somente nativo">
 
-`Stack.Toolbar` only renders on Android and iOS. Web has no standard toolbar, so you need to implement your own if you need toolbar behavior there.
-
-</Collapsible>
-
-<Collapsible summary="Android icons must be image sources">
-
-On Android, `icon` must be an `ImageSourcePropType`. For example `require('./icon.png')` or `{ uri: '...' }`.
-
-You can also use [`Stack.Toolbar.Icon`](/versions/latest/sdk/router/stack/#stacktoolbaricon) with the `src` prop to provide cross-platform icons.
+`Stack.Toolbar` só é renderizado no Android e no iOS. A web não tem barra de ferramentas padrão, então você precisa implementar a sua própria se precisar desse comportamento lá.
 
 </Collapsible>
 
-<Collapsible summary="Spacer requires an explicit width on Android">
+<Collapsible summary="Ícones no Android precisam ser fontes de imagem">
 
-Flexible spacers (`<Stack.Toolbar.Spacer />` with no `width`) are iOS-only. On Android, a `Stack.Toolbar.Spacer` without a `width` renders nothing — pass a fixed `width` such as `<Stack.Toolbar.Spacer width={24} />` in every placement.
+No Android, `icon` precisa ser um `ImageSourcePropType`. Por exemplo, `require('./icon.png')` ou `{ uri: '...' }`.
 
-</Collapsible>
-
-<Collapsible summary="Bottom toolbar only in page components">
-
-The bottom toolbar can only be used inside page components, not in layout files. This is because the bottom toolbar needs to be associated with a specific screen's content.
+Você também pode usar [`Stack.Toolbar.Icon`](/versions/latest/sdk/router/stack/#stacktoolbaricon) com a prop `src` para fornecer ícones multiplataforma.
 
 </Collapsible>
 
-<Collapsible summary="Cannot nest toolbars">
+<Collapsible summary="Espaçador exige um width explícito no Android">
 
-You cannot nest `Stack.Toolbar` components inside each other.
-
-</Collapsible>
-
-<Collapsible summary="Badge only in header placements">
-
-`Stack.Toolbar.Badge` is only supported when using `placement="left"` or `placement="right"`. Badges are not displayed in the bottom toolbar.
+Espaçadores flexíveis (`<Stack.Toolbar.Spacer />` sem `width`) são exclusivos do iOS. No Android, um `Stack.Toolbar.Spacer` sem `width` não renderiza nada. Passe um `width` fixo, como `<Stack.Toolbar.Spacer width={24} />`, em todos os placements.
 
 </Collapsible>
 
-<Collapsible summary="Label primitive is not supported on Android">
+<Collapsible summary="Barra inferior somente em componentes de página">
 
-On Android, `Stack.Toolbar.Button` renders only its icon and badge — the `Stack.Toolbar.Label` children are dropped. If you need label-like UI on Android, embed a custom component using [`Stack.Toolbar.View`](/versions/latest/sdk/router/stack/#stacktoolbarview).
-
-</Collapsible>
-
-<Collapsible summary="SearchBarSlot is not supported on Android">
-
-`Stack.Toolbar.SearchBarSlot` renders nothing on Android. Use [`Stack.SearchBar`](/versions/latest/sdk/router/stack/#stacksearchbar) for cross-platform search bar support.
+A barra inferior só pode ser usada dentro de componentes de página, não em arquivos de layout. Isso acontece porque a barra inferior precisa estar associada ao conteúdo de uma tela específica.
 
 </Collapsible>
 
-## Learn more
+<Collapsible summary="Não é possível aninhar barras">
 
-For complete API documentation, including all available props, see the [`Stack.Toolbar` API reference](/versions/latest/sdk/router/stack/#stacktoolbar).
+Você não pode aninhar componentes `Stack.Toolbar` uns dentro dos outros.
+
+</Collapsible>
+
+<Collapsible summary="Badge somente em placements de cabeçalho">
+
+`Stack.Toolbar.Badge` só é compatível quando usado com `placement="left"` ou `placement="right"`. Badges não são exibidos na barra inferior.
+
+</Collapsible>
+
+<Collapsible summary="O primitivo Label não é compatível com Android">
+
+No Android, `Stack.Toolbar.Button` renderiza apenas seu ícone e seu badge. Os filhos `Stack.Toolbar.Label` são descartados. Se precisar de uma interface semelhante a um rótulo no Android, incorpore um componente personalizado usando [`Stack.Toolbar.View`](/versions/latest/sdk/router/stack/#stacktoolbarview).
+
+</Collapsible>
+
+<Collapsible summary="SearchBarSlot não é compatível com Android">
+
+`Stack.Toolbar.SearchBarSlot` não renderiza nada no Android. Use [`Stack.SearchBar`](/versions/latest/sdk/router/stack/#stacksearchbar) para ter suporte à barra de busca em todas as plataformas.
+
+</Collapsible>
+
+## Saiba mais \{#learn-more}
+
+Para a documentação completa da API, incluindo todas as props disponíveis, veja a [referência da API de `Stack.Toolbar`](/versions/latest/sdk/router/stack/#stacktoolbar).
+
+{/* ia-translate: true */}

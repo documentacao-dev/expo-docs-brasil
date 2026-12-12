@@ -1,6 +1,6 @@
 ---
-title: Server headers
-description: Learn how to set global and path-specific HTTP headers in Expo Router.
+title: Cabeçalhos do servidor
+description: Saiba como definir cabeçalhos HTTP globais e específicos por caminho no Expo Router.
 ---
 
 import { RouterLogo } from '@expo/styleguide';
@@ -10,15 +10,15 @@ import { Collapsible } from '~/ui/components/Collapsible';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **important** Server headers are available in SDK 54 and later, and requires [`expo-server`](/versions/latest/sdk/server/) to serve your exported application.
+> **important** Os cabeçalhos do servidor estão disponíveis na SDK 54 e posteriores, e requerem o [`expo-server`](/versions/latest/sdk/server/) para servir seu app exportado.
 
-Server headers in Expo Router allow you to set custom HTTP headers for security, caching, cookies, and custom metadata on route responses. Global `headers` apply to HTML, API route, and data loader responses. In SDK 58 and later, use `pageHeaders` to configure headers for specific HTML pages. These options do not apply to static assets such as images, fonts, or JavaScript bundles.
+Os cabeçalhos do servidor no Expo Router permitem definir cabeçalhos HTTP personalizados para segurança, cache, cookies e metadados personalizados nas respostas das rotas. Os `headers` globais se aplicam às respostas de HTML, de rotas de API e de data loaders. Na SDK 58 e posteriores, use `pageHeaders` para configurar cabeçalhos de páginas HTML específicas. Essas opções não se aplicam a recursos estáticos, como imagens, fontes ou bundles JavaScript.
 
-## Setup
+## Configuração \{#setup}
 
 <Step label="1">
 
-Configure headers in the `expo-router` plugin in your [app config](/versions/latest/config/app/):
+Configure os cabeçalhos no plugin `expo-router` da sua [app config](/versions/latest/config/app/):
 
 ```json app.json
 {
@@ -41,7 +41,7 @@ Configure headers in the `expo-router` plugin in your [app config](/versions/lat
 
 <Step label="2">
 
-Start the development server or export for production:
+Inicie o servidor de desenvolvimento ou exporte para produção:
 
 <Terminal
   cmd={{
@@ -52,13 +52,13 @@ Start the development server or export for production:
   }}
 />
 
-The server automatically applies these headers to HTML, API route, and data loader responses.
+O servidor aplica automaticamente esses cabeçalhos às respostas de HTML, de rotas de API e de data loaders.
 
 </Step>
 
-## Configuration
+## Configuração \{#configuration}
 
-Headers are configured as an object where keys are header names and values are either strings or arrays of strings.
+Os cabeçalhos são configurados como um objeto em que as chaves são nomes de cabeçalhos e os valores são strings ou arrays de strings.
 
 ```json app.json
 {
@@ -79,9 +79,9 @@ Headers are configured as an object where keys are header names and values are e
 }
 ```
 
-### Path-specific headers
+### Cabeçalhos específicos por caminho \{#path-specific-headers}
 
-In SDK 58 and later, use `pageHeaders` in the `expo-router` config plugin to apply headers to matching HTML pages:
+Na SDK 58 e posteriores, use `pageHeaders` no plugin `expo-router` para aplicar cabeçalhos a páginas HTML correspondentes:
 
 ```json app.json
 {
@@ -110,15 +110,15 @@ In SDK 58 and later, use `pageHeaders` in the `expo-router` config plugin to app
 }
 ```
 
-The `source` uses Expo Router path syntax: `/blog/[slug]` matches a single segment, and `/account/[...path]` matches nested paths. An exact path such as `/about` applies only to that page.
+O `source` usa a sintaxe de caminhos do Expo Router: `/blog/[slug]` corresponde a um único segmento, e `/account/[...path]` corresponde a caminhos aninhados. Um caminho exato, como `/about`, se aplica apenas a essa página.
 
-`pageHeaders` does not apply to API routes. Use global `headers` or set headers in the API route's response instead.
+`pageHeaders` não se aplica a rotas de API. Use os `headers` globais ou defina os cabeçalhos na resposta da rota de API.
 
-## Examples
+## Exemplos \{#examples}
 
-<Collapsible summary="Security headers">
+<Collapsible summary="Cabeçalhos de segurança">
 
-Add common security headers to protect your application:
+Adicione cabeçalhos de segurança comuns para proteger sua aplicação:
 
 ```json app.json
 {
@@ -142,9 +142,9 @@ Add common security headers to protect your application:
 
 </Collapsible>
 
-<Collapsible summary="Cross-Origin headers for SharedArrayBuffer">
+<Collapsible summary="Cabeçalhos Cross-Origin para SharedArrayBuffer">
 
-Some web APIs like [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer) require specific Cross-Origin headers. This is required for features like [`expo-sqlite` on web](/versions/latest/sdk/sqlite/#web-setup).
+Alguns recursos da web, como [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/SharedArrayBuffer), exigem cabeçalhos Cross-Origin específicos. Isso é necessário para recursos como o [`expo-sqlite` na web](/versions/latest/sdk/sqlite/#web-setup).
 
 ```json app.json
 {
@@ -166,9 +166,9 @@ Some web APIs like [`SharedArrayBuffer`](https://developer.mozilla.org/en-US/doc
 
 </Collapsible>
 
-<Collapsible summary="Cache-Control headers">
+<Collapsible summary="Cabeçalhos Cache-Control">
 
-Set caching policies for your responses:
+Defina políticas de cache para suas respostas:
 
 ```json app.json
 {
@@ -189,9 +189,9 @@ Set caching policies for your responses:
 
 </Collapsible>
 
-<Collapsible summary="Custom headers">
+<Collapsible summary="Cabeçalhos personalizados">
 
-Add custom headers with metadata about your app:
+Adicione cabeçalhos personalizados com metadados sobre seu app:
 
 ```json app.json
 {
@@ -213,46 +213,48 @@ Add custom headers with metadata about your app:
 
 </Collapsible>
 
-## How it works
+## Como funciona \{#how-it-works}
 
-### Output modes
+### Modos de saída \{#output-modes}
 
-Server headers work with both output modes configured in your app config:
+Os cabeçalhos do servidor funcionam com os dois modos de saída configurados na sua app config:
 
-- **`static`**: [`expo-server`](/versions/latest/sdk/server/) applies headers when serving pre-rendered HTML and loader data files
-- **`server`**: The server applies headers to dynamically rendered HTML, API route, and data loader responses
+- **`static`**: o [`expo-server`](/versions/latest/sdk/server/) aplica os cabeçalhos ao servir HTML pré-renderizado e arquivos de dados de loader
+- **`server`**: o servidor aplica os cabeçalhos ao HTML renderizado dinamicamente, às respostas de rotas de API e de data loaders
 
-The development server and `npx expo serve` support global and path-specific headers. For production deployments, use `expo-server` or Expo Hosting to apply these headers. Other static hosts need their own header configuration. For loader caching defaults and development behavior, see [Data loaders: Cache defaults](/router/web/data-loaders/#cache-defaults).
+O servidor de desenvolvimento e o `npx expo serve` oferecem suporte a cabeçalhos globais e específicos por caminho. Para implantações em produção, use o `expo-server` ou o Expo Hosting para aplicar esses cabeçalhos. Outros hosts estáticos precisam de configuração própria de cabeçalhos. Para os padrões de cache de loaders e o comportamento em desenvolvimento, veja [Data loaders: padrões de cache](/router/web/data-loaders/#cache-defaults).
 
-### Header precedence
+### Precedência de cabeçalhos \{#header-precedence}
 
-For a header with a string value, the following order applies, from highest to lowest priority:
+Para um cabeçalho com valor string, a seguinte ordem se aplica, da maior para a menor prioridade:
 
-1. Headers set by the route response.
-2. Matching `pageHeaders` rules, for HTML pages.
-3. Global `headers`.
+1. Cabeçalhos definidos pela resposta da rota.
+2. Regras `pageHeaders` correspondentes, para páginas HTML.
+3. `headers` globais.
 
-When multiple `pageHeaders` rules match, later rules override earlier rules for the same header. Header names are case-insensitive. The server appends array values, allowing multiple values such as `Set-Cookie` headers.
+Quando várias regras `pageHeaders` correspondem, regras posteriores sobrescrevem regras anteriores para o mesmo cabeçalho. Os nomes dos cabeçalhos não diferenciam maiúsculas de minúsculas. O servidor acrescenta valores de array, permitindo múltiplos valores como cabeçalhos `Set-Cookie`.
 
-For example, suppose global `headers` sets `Cache-Control: public, max-age=3600`. A matching `pageHeaders` rule can override it with `private, max-age=60`. If the page response sets `no-store`, that value takes precedence over both settings.
+Por exemplo, suponha que os `headers` globais definam `Cache-Control: public, max-age=3600`. Uma regra `pageHeaders` correspondente pode sobrescrevê-lo com `private, max-age=60`. Se a resposta da página definir `no-store`, esse valor tem precedência sobre as duas configurações.
 
-## Known limitations
+## Limitações conhecidas \{#known-limitations}
 
-- **Redirects**: Headers do not apply to redirect responses
-- **Static assets**: These options do not apply to images, fonts, or JavaScript bundles
+- **Redirecionamentos**: os cabeçalhos não se aplicam a respostas de redirecionamento
+- **Recursos estáticos**: essas opções não se aplicam a imagens, fontes ou bundles JavaScript
 
-## Related
+## Relacionados \{#related}
 
 <BoxLink
-  title="API Routes"
-  description="Learn how to create server endpoints with Expo Router."
+  title="Rotas de API"
+  description="Saiba como criar endpoints de servidor com o Expo Router."
   href="/router/web/api-routes"
   Icon={RouterLogo}
 />
 
 <BoxLink
-  title="Server middleware"
-  description="Learn how to create middleware that runs for every request to the server."
+  title="Middleware de servidor"
+  description="Saiba como criar middleware que roda para cada requisição ao servidor."
   href="/router/web/middleware"
   Icon={RouterLogo}
 />
+
+{/* ia-translate: true */}

@@ -1,6 +1,6 @@
 ---
 title: Data loaders
-description: Learn how to fetch data on the server using data loaders in Expo Router.
+description: Aprenda a buscar dados no servidor usando data loaders no Expo Router.
 ---
 
 import { Collapsible } from '~/ui/components/Collapsible';
@@ -9,15 +9,15 @@ import { RelatedSkills } from '~/ui/components/RelatedSkills';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **important** Data loaders are stable in SDK 58 and later. For SDK 55–57, enable `unstable_useServerDataLoaders` in the `expo-router` config plugin. They require either [static rendering](/router/web/static-rendering) or [server rendering](/router/web/server-rendering).
+> **important** Data loaders são estáveis no SDK 58 e posteriores. Para o SDK 55–57, habilite `unstable_useServerDataLoaders` no config plugin `expo-router`. Eles exigem [renderização estática](/router/web/static-rendering) ou [renderização no servidor](/router/web/server-rendering).
 
-Data loaders enable server-side data fetching for your routes. By exporting a `loader` function from a route file, you can fetch data on the server and access it in your component using the [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) hook. This lets you keep sensitive data and API keys on the server while providing your components with the data they need.
+Data loaders habilitam a busca de dados no servidor para as suas rotas. Ao exportar uma função `loader` de um arquivo de rota, você pode buscar dados no servidor e acessá-los no seu componente usando o hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata). Isso permite manter dados sensíveis e chaves de API no servidor e, ao mesmo tempo, fornecer aos seus componentes os dados de que precisam.
 
-## Setup
+## Configuração \{#setup}
 
 <Step label="1">
 
-Configure your web output mode. Data loaders work with both [static rendering](/router/web/static-rendering) (`web.output: 'static'`) and [server rendering](/router/web/server-rendering) (`web.output: 'server'`):
+Configure o modo de saída para web. Data loaders funcionam tanto com [renderização estática](/router/web/static-rendering) (`web.output: 'static'`) quanto com [renderização no servidor](/router/web/server-rendering) (`web.output: 'server'`):
 
 ```json app.json
 {
@@ -39,7 +39,7 @@ Configure your web output mode. Data loaders work with both [static rendering](/
 
 <Step label="2">
 
-Start the development server:
+Inicie o servidor de desenvolvimento:
 
 <Terminal
   cmd={{
@@ -52,15 +52,15 @@ Start the development server:
 
 </Step>
 
-## Expo Skills for AI agents
+## Expo Skills para agentes de IA \{#expo-skills-for-ai-agents}
 
-If you use an AI agent, install [Expo Skills](/skills/) to teach it data fetching patterns, including data loaders:
+Se você usa um agente de IA, instale o [Expo Skills](/skills/) para ensinar a ele padrões de busca de dados, incluindo data loaders:
 
 <RelatedSkills names={['expo-data-fetching']} />
 
-## Basic example
+## Exemplo básico \{#basic-example}
 
-Export a `loader` function from your route file and use the [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) hook to access the data in your component:
+Exporte uma função `loader` do seu arquivo de rota e use o hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) para acessar os dados no seu componente:
 
 ```tsx src/app/index.tsx
 import { Text, View } from 'react-native';
@@ -83,15 +83,15 @@ export default function Home() {
 }
 ```
 
-The `loader` function executes on the server, and its return value is serialized and passed to your component. This means you can safely use server-side secrets, database connections, and other resources that should not be exposed to the client. When using TypeScript, passing `typeof loader` as the generic parameter to [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) allows the hook to infer the return type from your loader function.
+A função `loader` é executada no servidor, e o seu valor de retorno é serializado e passado ao seu componente. Isso significa que você pode usar com segurança segredos do servidor, conexões com banco de dados e outros recursos que não devem ser expostos ao cliente. Ao usar TypeScript, passar `typeof loader` como parâmetro genérico para [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) permite que o hook infira o tipo de retorno a partir da sua função loader.
 
-> **info** The [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) hook does not need to be called in the route component itself. It can be called in any child component within the route's component tree.
+> **info** O hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) não precisa ser chamado no próprio componente da rota. Ele pode ser chamado em qualquer componente filho na árvore de componentes da rota.
 
-### Using Suspense
+### Usando Suspense \{#using-suspense}
 
-When a component calls the [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) hook while data is still loading, React suspends that component. The loading state cascades up the component tree until it reaches the nearest [`<Suspense>`](https://react.dev/reference/react/Suspense) boundary, which then renders its fallback.
+Quando um componente chama o hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) enquanto os dados ainda estão carregando, o React suspende esse componente. O estado de carregamento sobe pela árvore de componentes até encontrar o limite [`<Suspense>`](https://react.dev/reference/react/Suspense) mais próximo, que então renderiza o seu fallback.
 
-This lets you control exactly where loading fallbacks appear by placing [`<Suspense>`](https://react.dev/reference/react/Suspense) boundaries in your component tree:
+Isso permite controlar exatamente onde os fallbacks de carregamento aparecem, posicionando limites [`<Suspense>`](https://react.dev/reference/react/Suspense) na sua árvore de componentes:
 
 ```tsx src/app/index.tsx
 import { Suspense } from 'react';
@@ -120,11 +120,11 @@ function DataSection() {
 }
 ```
 
-In the above example, [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) is in a child component of `<Home>` and wrapped it with [`<Suspense>`](https://react.dev/reference/react/Suspense) to show a loading state.
+No exemplo acima, [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) está em um componente filho de `<Home>` e foi envolvido com [`<Suspense>`](https://react.dev/reference/react/Suspense) para mostrar um estado de carregamento.
 
-### Error handling
+### Tratamento de erros \{#error-handling}
 
-When a loader throws an error, it propagates to the nearest [error boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary). You can export an [`ErrorBoundary`](/versions/latest/sdk/router/#errorboundary) component from the same route file to handle loader errors:
+Quando um loader lança um erro, ele se propaga até o [error boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) mais próximo. Você pode exportar um componente [`ErrorBoundary`](/versions/latest/sdk/router/#errorboundary) do mesmo arquivo de rota para tratar os erros do loader:
 
 ```tsx src/app/data.tsx
 import { Text, View } from 'react-native';
@@ -157,11 +157,11 @@ export default function DataPage() {
 }
 ```
 
-When no `ErrorBoundary` is exported, the error propagates to the nearest parent route's error boundary. You can also use custom error boundary components within your route to catch errors at specific points in the component tree.
+Quando nenhum `ErrorBoundary` é exportado, o erro se propaga até o error boundary da rota pai mais próxima. Você também pode usar componentes de error boundary personalizados dentro da sua rota para capturar erros em pontos específicos da árvore de componentes.
 
-## Dynamic routes
+## Rotas dinâmicas \{#dynamic-routes}
 
-Loaders receive route parameters as the second argument:
+Loaders recebem os parâmetros da rota como segundo argumento:
 
 ```tsx src/app/posts/[postId].tsx
 import { Text, View } from 'react-native';
@@ -184,11 +184,11 @@ export default function Post() {
 }
 ```
 
-## Accessing the request
+## Acessando a requisição \{#accessing-the-request}
 
-> **warning** The `request` parameter is `undefined` when using static rendering because there is no HTTP request at build-time.
+> **warning** O parâmetro `request` é `undefined` ao usar renderização estática, porque não existe requisição HTTP em tempo de build.
 
-When using [server rendering](/router/web/server-rendering), loaders receive the incoming HTTP request as the first argument. This allows you to access headers, cookies, and other request information:
+Ao usar [renderização no servidor](/router/web/server-rendering), os loaders recebem a requisição HTTP recebida como primeiro argumento. Isso permite acessar cabeçalhos, cookies e outras informações da requisição:
 
 ```tsx src/app/profile.tsx
 import { Text, View } from 'react-native';
@@ -225,9 +225,9 @@ export default function Profile() {
 }
 ```
 
-## Returning data
+## Retornando dados \{#returning-data}
 
-Loaders can return data as plain JSON, which is easily deserialized using [`JSON.parse`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse). This includes objects, arrays or any other primitive that can be serialized with [`JSON.stringify`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
+Loaders podem retornar dados como JSON simples, que é facilmente desserializado usando [`JSON.parse`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse). Isso inclui objetos, arrays ou qualquer outro primitivo que possa ser serializado com [`JSON.stringify`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
 
 ```tsx src/app/index.tsx
 export async function loader() {
@@ -236,9 +236,9 @@ export async function loader() {
 }
 ```
 
-If your loader returns `undefined` or `null`, the value is normalized to `null`.
+Se o seu loader retornar `undefined` ou `null`, o valor é normalizado para `null`.
 
-In SDK 58 and later, you can also return a `Response` with a JSON body to set response headers. The `useLoaderData` hook reads the JSON data from the response:
+No SDK 58 e posteriores, você também pode retornar um `Response` com corpo JSON para definir cabeçalhos de resposta. O hook `useLoaderData` lê os dados JSON da resposta:
 
 ```tsx src/app/posts.tsx
 export async function loader() {
@@ -251,11 +251,11 @@ export async function loader() {
 }
 ```
 
-Use `public` only for data that can be shared between users. For personalized data, use `private` or `no-store` as appropriate. See [Caching and revalidation](#caching-and-revalidation) for how these headers affect navigation and static exports.
+Use `public` apenas para dados que podem ser compartilhados entre usuários. Para dados personalizados, use `private` ou `no-store`, conforme apropriado. Veja [Cache e revalidação](#caching-and-revalidation) para entender como esses cabeçalhos afetam a navegação e as exportações estáticas.
 
-## Runtime API
+## API de runtime \{#runtime-api}
 
-Data loaders have full access to the [Runtime API](/router/web/api-routes/#runtime-api) from [`expo-server`](/versions/latest/sdk/server/). This includes utilities for setting response headers, throwing HTTP errors, and running background tasks:
+Data loaders têm acesso completo à [Runtime API](/router/web/api-routes/#runtime-api) do [`expo-server`](/versions/latest/sdk/server/). Isso inclui utilitários para definir cabeçalhos de resposta, lançar erros HTTP e executar tarefas em segundo plano:
 
 ```tsx src/app/example.tsx
 import { setResponseHeaders, StatusError } from 'expo-server';
@@ -273,37 +273,37 @@ export async function loader(request) {
 }
 ```
 
-See the [Runtime API documentation](/router/web/api-routes/#runtime-api) for a full list of available functions.
+Veja a [documentação da Runtime API](/router/web/api-routes/#runtime-api) para a lista completa de funções disponíveis.
 
-## Caching and revalidation
+## Cache e revalidação \{#caching-and-revalidation}
 
-> **info** This section describes SDK 58 and later. In SDK 55–57, Expo Router caches loader data on the client during navigation.
+> **info** Esta seção descreve o SDK 58 e posteriores. No SDK 55–57, o Expo Router armazena em cache os dados do loader no cliente durante a navegação.
 
-Expo Router uses loader data from the initial HTML response for hydration. When you revisit a route after it unmounts, `useLoaderData` fetches its data again. The platform HTTP cache uses `Cache-Control` to decide whether to reuse a cached response, revalidate it, or request fresh data. Expo Router does not keep a permanent in-memory data cache across route visits.
+O Expo Router usa os dados do loader da resposta HTML inicial para a hidratação. Quando você volta a uma rota depois que ela foi desmontada, `useLoaderData` busca os dados novamente. O cache HTTP da plataforma usa `Cache-Control` para decidir se reutiliza uma resposta em cache, se a revalida ou se solicita dados novos. O Expo Router não mantém um cache de dados permanente em memória entre as visitas às rotas.
 
-A revisit can display a Suspense fallback while the fetch completes, even when the platform serves a cached response. Retrying a loader error through the route's `ErrorBoundary` also fetches again.
+Uma nova visita pode exibir um fallback de Suspense enquanto a busca é concluída, mesmo quando a plataforma serve uma resposta em cache. Tentar novamente um erro do loader pelo `ErrorBoundary` da rota também faz uma nova busca.
 
-### Cache defaults
+### Padrões de cache \{#cache-defaults}
 
-When a loader does not declare `Cache-Control`, these defaults apply:
+Quando um loader não declara `Cache-Control`, estes padrões se aplicam:
 
-| Mode          | Default `Cache-Control`               | Applies to                                                 |
-| ------------- | ------------------------------------- | ---------------------------------------------------------- |
-| Development   | `no-store`                            | Loader responses                                           |
-| Server export | `no-store`                            | Loader responses                                           |
-| Static export | `private, must-revalidate, max-age=0` | Loader data files and the HTML pages that embed their data |
+| Modo               | `Cache-Control` padrão                | Aplica-se a                                                      |
+| ------------------ | ------------------------------------- | ---------------------------------------------------------------- |
+| Desenvolvimento    | `no-store`                            | Respostas do loader                                              |
+| Exportação de servidor | `no-store`                           | Respostas do loader                                              |
+| Exportação estática | `private, must-revalidate, max-age=0` | Arquivos de dados do loader e as páginas HTML que incorporam esses dados |
 
-If the loader returns a `Cache-Control` header, it takes precedence over these defaults.
+Se o loader retornar um cabeçalho `Cache-Control`, ele tem precedência sobre esses padrões.
 
-### Static exports
+### Exportações estáticas \{#static-exports}
 
-In a static export, a loader's `Cache-Control` header applies to both the data file and the HTML page that embeds the data. Static exports keep only the `Cache-Control` header from loader responses.
+Em uma exportação estática, o cabeçalho `Cache-Control` do loader se aplica tanto ao arquivo de dados quanto à página HTML que incorpora os dados. Exportações estáticas mantêm apenas o cabeçalho `Cache-Control` das respostas do loader.
 
-The `expo-server` package, Expo Hosting, and `npx expo serve` apply these rules when serving your export. Other static hosts need their own header configuration. HTTP caching does not rerun a static loader. Its data changes only when you export and deploy the app again.
+O pacote `expo-server`, o Expo Hosting e o `npx expo serve` aplicam essas regras ao servir a sua exportação. Outros hosts estáticos precisam de configuração própria de cabeçalhos. O cache HTTP não executa novamente um loader estático. Os dados dele só mudam quando você exporta e faz o deploy do app novamente.
 
-## Environment variables
+## Variáveis de ambiente \{#environment-variables}
 
-Loaders run on the server and have access to `process.env`. Environment variables used in loaders are never exposed to the client bundle. This is useful for accessing API keys and other secrets:
+Loaders rodam no servidor e têm acesso a `process.env`. Variáveis de ambiente usadas em loaders nunca são expostas ao bundle do cliente. Isso é útil para acessar chaves de API e outros segredos:
 
 ```tsx src/app/api-data.tsx
 import { Text, View } from 'react-native';
@@ -332,47 +332,47 @@ export default function ApiData() {
 }
 ```
 
-## Difference between static and server rendering
+## Diferença entre renderização estática e no servidor \{#difference-between-static-and-server-rendering}
 
-Data loaders behave differently depending on your [`web.output`](/versions/latest/config/app/#output) configuration:
+Data loaders se comportam de forma diferente dependendo da configuração [`web.output`](/versions/latest/config/app/#output):
 
-| Aspect              | Static rendering                      | Server rendering                                                    |
+| Aspecto             | Renderização estática                 | Renderização no servidor                                            |
 | ------------------- | ------------------------------------- | ------------------------------------------------------------------- |
-| Loader execution    | Build time                            | Request time                                                        |
-| `request` parameter | `undefined`                           | [`ImmutableRequest`](/versions/latest/sdk/server/#immutablerequest) |
-| Best for            | Blogs, marketing pages, documentation | Personalized content, authentication-dependent pages                |
+| Execução do loader  | Em tempo de build                     | Em tempo de requisição                                              |
+| Parâmetro `request` | `undefined`                           | [`ImmutableRequest`](/versions/latest/sdk/server/#immutablerequest) |
+| Ideal para          | Blogs, páginas de marketing, documentação | Conteúdo personalizado, páginas que dependem de autenticação    |
 
-### Static rendering
+### Renderização estática \{#static-rendering}
 
-With static rendering, loaders execute during when exporting your app with `npx expo export`. The data is embedded in the generated HTML and JSON files. This means:
+Com a renderização estática, os loaders são executados durante a exportação do seu app com `npx expo export`. Os dados são incorporados nos arquivos HTML e JSON gerados. Isso significa que:
 
-- Data is determined at build-time and does not change until the next build
-- The `request` parameter is `undefined` because there is no HTTP request during the build
-- Ideal for content that does not change frequently
+- Os dados são determinados em tempo de build e não mudam até o próximo build
+- O parâmetro `request` é `undefined`, porque não há requisição HTTP durante o build
+- Ideal para conteúdo que não muda com frequência
 
-### Server rendering
+### Renderização no servidor \{#server-rendering}
 
-With server rendering, loaders execute on every request. This means:
+Com a renderização no servidor, os loaders são executados a cada requisição. Isso significa que:
 
-- The `request` parameter contains an immutable version of the incoming HTTP request
-- Requires [`expo-server`](/versions/latest/sdk/server/) for production deployment
+- O parâmetro `request` contém uma versão imutável da requisição HTTP recebida
+- Exige o [`expo-server`](/versions/latest/sdk/server/) para o deploy em produção
 
-## Native apps
+## Apps nativos \{#native-apps}
 
-On native, a loader still runs on the server. The app fetches its data from that server, like an [API route](/router/web/api-routes/) request.
+Em nativo, um loader ainda roda no servidor. O app busca os seus dados nesse servidor, como em uma requisição a uma [API route](/router/web/api-routes/).
 
-- **Development**: The app fetches loader data from the development server that `npx expo start` runs.
-- **Production**: Deploy your server. See [Native deployment](/router/web/api-routes/#native-deployment) for more details.
+- **Desenvolvimento**: o app busca os dados do loader no servidor de desenvolvimento que o `npx expo start` executa.
+- **Produção**: faça o deploy do seu servidor. Veja [Deploy nativo](/router/web/api-routes/#native-deployment) para mais detalhes.
 
-Unlike web, native apps do not use server rendering, so loader data is not available on the first render. The first time a route renders, [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) fetches its data and suspends. Add a [`<Suspense>`](#using-suspense) boundary, or a layout [`SuspenseFallback`](/router/error-handling/#loading-states-with-suspense-fallback) to show a loading state while the data loads.
+Diferente da web, apps nativos não usam renderização no servidor, então os dados do loader não estão disponíveis na primeira renderização. Na primeira vez que uma rota é renderizada, [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) busca os seus dados e suspende. Adicione um limite [`<Suspense>`](#using-suspense) ou um [`SuspenseFallback`](/router/error-handling/#loading-states-with-suspense-fallback) de layout para mostrar um estado de carregamento enquanto os dados são carregados.
 
-## Typed loader functions
+## Funções de loader tipadas \{#typed-loader-functions}
 
-`expo-server` provides two helper functions that create loaders with improved type safety. They narrow the callback signature so you only receive the parameters relevant to your rendering mode.
+`expo-server` fornece duas funções auxiliares que criam loaders com segurança de tipos aprimorada. Elas restringem a assinatura do callback para que você receba apenas os parâmetros relevantes ao seu modo de renderização.
 
-### `createStaticLoader`
+### `createStaticLoader` \{#createstaticloader}
 
-Use [`createStaticLoader`](/versions/latest/sdk/server/#createstaticloaderfn) for routes that only need route parameters. The callback only receives the route params, and is safe to use with both static and server rendering:
+Use [`createStaticLoader`](/versions/latest/sdk/server/#createstaticloaderfn) para rotas que precisam apenas de parâmetros de rota. O callback recebe somente os parâmetros da rota e é seguro de usar tanto com renderização estática quanto com renderização no servidor:
 
 ```tsx src/app/posts/[postId].tsx
 import { Text, View } from 'react-native';
@@ -395,9 +395,9 @@ export default function Post() {
 }
 ```
 
-### `createServerLoader`
+### `createServerLoader` \{#createserverloader}
 
-Use [`createServerLoader`](/versions/latest/sdk/server/#createserverloaderfn) for routes that need access to the incoming HTTP request. The callback receives an [`ImmutableRequest`](/versions/latest/sdk/server/#immutablerequest) and the route params as arguments:
+Use [`createServerLoader`](/versions/latest/sdk/server/#createserverloaderfn) para rotas que precisam acessar a requisição HTTP recebida. O callback recebe um [`ImmutableRequest`](/versions/latest/sdk/server/#immutablerequest) e os parâmetros da rota como argumentos:
 
 ```tsx src/app/profile.tsx
 import { Text, View } from 'react-native';
@@ -433,11 +433,11 @@ export default function Profile() {
 }
 ```
 
-> **warning** `createServerLoader` will throw an error if called during static site generation (SSG) because there is no HTTP request at build time. Use `createStaticLoader` when using static rendering.
+> **warning** `createServerLoader` lança um erro se for chamado durante a geração estática de sites (SSG), porque não existe requisição HTTP em tempo de build. Use `createStaticLoader` ao usar renderização estática.
 
-### Using `LoaderFunction` directly
+### Usando `LoaderFunction` diretamente \{#using-loaderfunction-directly}
 
-You can also type loaders directly using the [`LoaderFunction`](/versions/latest/sdk/server/#loaderfunctionrequest-params) type from `expo-router/server`. This gives you full control over the function signature, including both `request` and `params`:
+Você também pode tipar loaders diretamente usando o tipo [`LoaderFunction`](/versions/latest/sdk/server/#loaderfunctionrequest-params) de `expo-router/server`. Isso dá controle total sobre a assinatura da função, incluindo `request` e `params`:
 
 ```tsx src/app/posts/[postId].tsx
 import { Text, View } from 'react-native';
@@ -466,32 +466,34 @@ export default function Post() {
 }
 ```
 
-## Known limitations
+## Limitações conhecidas \{#known-limitations}
 
-- Loaders **must** return JSON-serializable data or a `Response` with a JSON body. Streaming loader data is not supported.
-- There is no public API to invalidate loader data for a route that remains mounted. Use `Cache-Control` to control HTTP caching when the route fetches again.
-- A `loader` export in a native-only route file, such as **index.ios.tsx**, does not run. Put the `loader` in **index.web.tsx** if that file exists, or in **index.tsx** if it does not.
+- Loaders **devem** retornar dados serializáveis em JSON ou um `Response` com corpo JSON. Dados de loader em streaming não são suportados.
+- Não existe API pública para invalidar os dados do loader de uma rota que continua montada. Use `Cache-Control` para controlar o cache HTTP quando a rota buscar os dados novamente.
+- Uma exportação `loader` em um arquivo de rota somente para nativo, como **index.ios.tsx**, não é executada. Coloque o `loader` em **index.web.tsx**, se esse arquivo existir, ou em **index.tsx**, se não existir.
 
-## Common questions
+## Perguntas frequentes \{#common-questions}
 
 <FAQ>
 
-<Collapsible summary="Can I use data loaders without server rendering?">
+<Collapsible summary="Posso usar data loaders sem renderização no servidor?">
 
-Yes. Data loaders work with both static rendering (`web.output: 'static'`) and server rendering (`web.output: 'server'`).
-
-</Collapsible>
-
-<Collapsible summary="Can I use data loaders in native apps?">
-
-Yes. The loader runs on the server, and the app fetches the data from that server. A production build needs a deployed server. See [Native apps](#native-apps).
+Sim. Data loaders funcionam tanto com renderização estática (`web.output: 'static'`) quanto com renderização no servidor (`web.output: 'server'`).
 
 </Collapsible>
 
-<Collapsible summary="Are loaders included in the client bundle?">
+<Collapsible summary="Posso usar data loaders em apps nativos?">
 
-No, `loader` exports are dropped from the client bundle. However, if another module contains server-side logic and is imported by client-side code outside of the **src/app** directory, it may be included in your client-side bundle.
+Sim. O loader roda no servidor, e o app busca os dados desse servidor. Um build de produção precisa de um servidor no ar. Veja [Apps nativos](#native-apps).
+
+</Collapsible>
+
+<Collapsible summary="Loaders são incluídos no bundle do cliente?">
+
+Não, exportações `loader` são removidas do bundle do cliente. No entanto, se outro módulo contiver lógica do servidor e for importado por código do cliente fora do diretório **src/app**, ele pode ser incluído no seu bundle do cliente.
 
 </Collapsible>
 
 </FAQ>
+
+{/* ia-translate: true */}
