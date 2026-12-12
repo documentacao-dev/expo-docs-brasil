@@ -12,13 +12,13 @@ import { Terminal } from '~/ui/components/Snippet';
 
 O Expo Router pode dividir automaticamente seu bundle JavaScript com base nos arquivos de rota usando o [React Suspense](https://react.dev/reference/react/Suspense). Isso permite um desenvolvimento mais rápido, pois apenas as rotas para as quais você navega serão empacotadas ou carregadas na memória. Isso também pode ser útil para reduzir o tamanho inicial do bundle do seu app.
 
-Apps que usam o Hermes Engine não se beneficiarão tanto da divisão de bundles, pois o bytecode já é mapeado em memória com antecedência. No entanto, ela melhorará suas atualizações OTA, React Server Components e o suporte à web.
+Apps que usam o Hermes Engine não se beneficiarão tanto da divisão de bundles, pois o bytecode já é mapeado em memória com antecedência. No entanto, ela melhorará seus OTA updates, React Server Components e o suporte à web.
 
-> Ao gerar o bundle para produção **em plataformas nativas**, todas as fronteiras de suspense **serão desabilitadas** e não haverá estados de carregamento.
+> Ao gerar o bundle para produção **em plataformas nativas**, todas as suspense boundaries **serão desabilitadas** e não haverá estados de carregamento.
 
 ## Como funciona \{#how-it-works}
 
-Todas as rotas são envolvidas por uma fronteira de suspense e são carregadas de forma assíncrona. Isso significa que, na primeira vez que você navegar para uma rota, ela levará um pouco mais de tempo para carregar. No entanto, depois de carregada, ela ficará em cache e as visitas seguintes serão instantâneas.
+Todas as rotas são envolvidas por uma suspense boundary e são carregadas de forma assíncrona. Isso significa que, na primeira vez que você navegar para uma rota, ela levará um pouco mais de tempo para carregar. No entanto, depois de carregada, ela ficará em cache e as visitas seguintes serão instantâneas.
 
 {/* The [Suspense fallback](https://react.dev/reference/react/Suspense#displaying-a-fallback-while-content-is-loading) or loading state **cannot be customized** at this time. We plan to add support in the future via a **route+loading.js** file. */}
 
@@ -30,9 +30,9 @@ Para quem conhece técnicas avançadas de bundling, o recurso de rotas assíncro
 
 ## Configuração \{#setup}
 
-Na SDK 58 e posteriores, as rotas assíncronas são habilitadas por padrão na web, em desenvolvimento e produção. As plataformas nativas têm como padrão desabilitado. Na SDK 57 e anteriores, as rotas assíncronas exigem adesão explícita em todas as plataformas.
+Na SDK 58 e posteriores, as rotas assíncronas são habilitadas por padrão na web, em desenvolvimento e produção. Nas plataformas nativas, o padrão é desabilitado. Na SDK 57 e anteriores, as rotas assíncronas exigem adesão explícita em todas as plataformas.
 
-Configure `asyncRoutes` no plugin de configuração do Expo Router na sua [app config](/workflow/configuration/). Para desabilitar rotas assíncronas na web, defina `asyncRoutes` como `{ "web": false }`. Definir `asyncRoutes` como `false` desabilita o recurso em todas as plataformas:
+Configure `asyncRoutes` no config plugin do Expo Router na sua [app config](/workflow/configuration/). Para desabilitar rotas assíncronas na web, defina `asyncRoutes` como `{ "web": false }`. Definir `asyncRoutes` como `false` desabilita o recurso em todas as plataformas:
 
 ```json app.json
 {
@@ -104,7 +104,7 @@ Remova `experiments.chunking` ou defina seu `mode` como `legacy` para restaurar 
 
 ## Renderização estática \{#static-rendering}
 
-A renderização estática é suportada em apps web de produção, renderizando todas as fronteiras de Suspense de forma síncrona no Node.js e, em seguida, vinculando todos os chunks assíncronos no HTML com base em todas as rotas selecionadas para um determinado arquivo HTML. Isso garante que você não encontre uma cascata de estados de carregamento em navegações pelo servidor. As navegações seguintes carregarão recursivamente os chunks que faltarem.
+A renderização estática é suportada em apps web de produção, renderizando todas as suspense boundaries de forma síncrona no Node.js e, em seguida, vinculando todos os chunks assíncronos no HTML com base em todas as rotas selecionadas para um determinado arquivo HTML. Isso garante que você não encontre uma cascata de estados de carregamento em navegações pelo servidor. As navegações seguintes carregarão recursivamente os chunks que faltarem.
 
 Para garantir uma primeira renderização consistente, todas as rotas de layout que levam até a rota folha de uma URL serão incluídas na resposta inicial do servidor.
 
@@ -116,6 +116,6 @@ As seguintes limitações se aplicam às rotas assíncronas:
 
 - Rotas assíncronas ainda não oferecem suporte a apps nativos de produção.
 - Em desenvolvimento, o JavaScript de runtime é empacotado de forma preguiçosa, então você pode encontrar casos em que o HTML não corresponde ao JavaScript disponível.
-- Exportações personalizadas de [`SuspenseFallback`](/router/error-handling/#loading-states-with-suspense-fallback) não funcionam com rotas assíncronas. Na SDK 58 e posteriores, apps web usam o fallback de carregamento padrão, a menos que as rotas assíncronas estejam desabilitadas. Para manter um fallback personalizado, defina `asyncRoutes: { web: false }` no plugin de configuração `expo-router`. Veja o [guia de migração](/router/migrate/sdk-57-to-58/#review-async-route-defaults) para um exemplo de app config.
+- Exportações personalizadas de [`SuspenseFallback`](/router/error-handling/#loading-states-with-suspense-fallback) não funcionam com rotas assíncronas. Na SDK 58 e posteriores, apps web usam o fallback de carregamento padrão, a menos que as rotas assíncronas estejam desabilitadas. Para manter um fallback personalizado, defina `asyncRoutes: { web: false }` no config plugin `expo-router`. Veja o [guia de migração](/router/migrate/sdk-57-to-58/#review-async-route-defaults) para um exemplo de app config.
 
 {/* ia-translate: true */}

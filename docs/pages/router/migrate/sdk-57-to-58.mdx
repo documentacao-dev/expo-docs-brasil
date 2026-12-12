@@ -21,13 +21,13 @@ Use a lista a seguir para encontrar as seções que se aplicam ao seu app:
 
 > **info** Este guia cobre as mudanças com mais chances de exigir atualizações no app. Veja o [changelog do `expo-router`](https://github.com/expo/expo/blob/main/packages/expo-router/CHANGELOG.md#5800--2026-09-10) para a lista completa de mudanças do SDK 58.
 
-## Migrações comuns
+## Migrações comuns \{#common-migrations}
 
-### Use CSS para o espaçamento de safe area na web
+### Use CSS para o espaçamento de safe area na web \{#use-css-for-web-safe-area-spacing}
 
 Substitua o espaçamento na web baseado em `SafeAreaView` ou `useSafeAreaInsets()` por CSS. Siga as [instruções para web do guia de safe areas](/develop/user-interface/safe-areas/#usage-with-web) para a configuração e as mudanças de comportamento do SDK 58.
 
-### Revise o comportamento da renderização no servidor
+### Revise o comportamento da renderização no servidor \{#review-server-rendering-behavior}
 
 No SDK 58, `web.output: "server"` renderiza as páginas HTML a cada requisição, em vez de pré-renderizá-las durante a exportação.
 
@@ -46,7 +46,7 @@ Para manter o comportamento de `web.output: "server"` do SDK 57 e anteriores, de
 
 Isso combina HTML pré-renderizado com rotas de API e ainda exige um [servidor implantado](/router/web/api-routes/#deployment). Para renderizar HTML a cada requisição, mantenha `web.output: "server"` e siga o [guia de renderização no servidor](/router/web/server-rendering/).
 
-### Migre os metadados estáticos das páginas
+### Migre os metadados estáticos das páginas \{#migrate-static-page-metadata}
 
 No SDK 58, apps que usam `web.output: "static"` sem React Server Components usam o renderizador por streaming para gerar o HTML. As tags renderizadas por meio de `expo-router/head` não são mais incluídas no HTML estático inicial. O componente `Head` continua atualizando os metadados depois que o JavaScript carrega.
 
@@ -90,7 +90,7 @@ Mova quaisquer atributos de `<html>` ou `<body>` definidos antes pelo `Head` par
 
 Veja [Renderização estática: Meta tags](/router/web/static-rendering/#meta-tags) para a API atual de metadados.
 
-### Atualize os componentes Root HTML personalizados
+### Atualize os componentes Root HTML personalizados \{#update-custom-root-html-components}
 
 Se o seu app usa `web.output: "static"` ou `"server"` e tem um arquivo **src/app/+html.tsx**, confirme que ele chama `useServerDocumentContext()` de `expo-router/html`. Aplique `htmlAttributes` e `bodyAttributes` com spread nos respectivos elementos e renderize `headNodes` dentro de `<head>` e `bodyNodes` depois de `children` dentro de `<body>`.
 
@@ -100,7 +100,7 @@ Sem esses nós, o HTML renderizado não inclui os metadados gerados, os estilos,
 
 O componente root HTML também recebe as props `pathname` e `params` da rota renderizada. Use essas props, em vez de hooks de navegação, para personalizar o HTML com base no pathname e nos parâmetros de URL da rota.
 
-### Remova as flags de servidor obsoletas
+### Remova as flags de servidor obsoletas \{#remove-deprecated-server-flags}
 
 Remova as opções a seguir do plugin de configuração `expo-router` na sua app config. No SDK 58, elas não têm efeito e emitem um aviso de obsolescência sempre que estiverem presentes, inclusive quando definidas como `false`:
 
@@ -112,7 +112,7 @@ Remova as opções a seguir do plugin de configuração `expo-router` na sua app
 
 Definir essas flags como `false` não desativa mais o recurso correspondente. Para manter o HTML pré-renderizado com rotas de API, siga [Revise o comportamento da renderização no servidor](#review-server-rendering-behavior).
 
-### Revise os padrões das rotas assíncronas
+### Revise os padrões das rotas assíncronas \{#review-async-route-defaults}
 
 No SDK 58, as rotas assíncronas ficam ativadas por padrão na web, em desenvolvimento e em produção. Os padrões nativos não mudam, e os builds nativos de produção continuam carregando as rotas de forma síncrona.
 
@@ -130,11 +130,11 @@ Isso restaura o carregamento síncrono das rotas e o suporte a fallbacks de carr
 
 Depois de atualizar ou alterar `asyncRoutes`, limpe o cache do Metro com `expo start --clear` ou `expo export --clear`.
 
-### Mova os hooks de navegação para fora do HTML raiz
+### Mova os hooks de navegação para fora do HTML raiz \{#move-navigation-hooks-out-of-the-root-html}
 
 No SDK 58, hooks de navegação, como `usePathname`, `useSegments`, `useLocalSearchParams` e `useRouter`, não funcionam mais no componente [HTML raiz](/router/web/static-rendering/#root-html) em **app/+html.tsx**. Use-os no [layout raiz](/router/basics/navigation-layouts/#root-layout), em **app/\_layout.tsx**, no lugar.
 
-### Atualize os testes do Router
+### Atualize os testes do Router \{#update-router-tests}
 
 No SDK 58, `expo-router/testing-library` exige o `@testing-library/react-native` na versão 14 ou posterior. Atualize essa dependência ao atualizar o seu app.
 
@@ -163,7 +163,7 @@ Substitua imports e chamadas de `renderRouterAsync` por `renderRouter`, mantendo
 
 Veja [Testes com o Expo Router](/router/reference/testing/) para os helpers de teste e [Testes unitários com Jest](/develop/unit-testing/) para as instruções de configuração.
 
-### Prefira `useRouter` nos componentes
+### Prefira `useRouter` nos componentes \{#prefer-userouter-in-components}
 
 Prefira o router retornado por `useRouter()` a `useNavigation().navigate()` ou ao `router` do nível do módulo para navegação baseada em href a partir de um componente. O hook fica vinculado à raiz do Expo Router que renderizou o componente.
 
@@ -171,7 +171,7 @@ O `router` do nível do módulo continua disponível, mas lança um erro antes d
 
 `useRouter()` inclui os métodos de navegação comuns, como `push`, `navigate`, `replace`, `back`, `dismiss`, `dismissTo`, `dismissAll`, `canGoBack`, `canDismiss`, `setParams` e `prefetch`. Se algum método de navegação necessário estiver faltando, [abra uma issue](https://github.com/expo/expo/issues).
 
-### Navegue com hrefs completos
+### Navegue com hrefs completos \{#navigate-with-complete-hrefs}
 
 No SDK 57, o React Navigation podia interpretar `screen`, `params` e `initial` como instruções para montar um estado aninhado. No SDK 58, eles são parâmetros comuns do usuário. Navegue para um href completo:
 
@@ -198,7 +198,7 @@ Veja [Navegue até uma tela em um navigator aninhado](/router/advanced/nesting-n
 
 Os parâmetros das rotas ancestrais também não são mais copiados para as rotas descendentes durante a navegação imperativa. Se o seu app depende de uma rota descendente receber um parâmetro da rota pai, inclua o valor no href de destino. Assim, a navegação imperativa fica consistente com a abertura do mesmo href a partir de um deep link ou de um início a frio.
 
-### Mova `initialRouteName` para `unstable_settings`
+### Mova `initialRouteName` para `unstable_settings` \{#move-initialroutename-to-unstable_settings}
 
 A prop de navigator `initialRouteName` foi removida. Para adicionar um destino de volta ao fazer deep link para uma pilha, exporte `unstable_settings.anchor` do layout dessa pilha:
 
@@ -225,7 +225,7 @@ O Expo Router agora monta o estado inicial completo a partir da URL. Por exemplo
 
 Veja [Configurações do router](/router/advanced/router-settings/) para o comportamento da rota inicial e da âncora.
 
-### Substitua `redirect` e `initialParams`
+### Substitua `redirect` e `initialParams` \{#replace-redirect-and-initialparams}
 
 Os componentes `Screen` de layout não aceitam mais `redirect` nem `initialParams`.
 
@@ -271,7 +271,7 @@ export default function Feed() {
 }
 ```
 
-### Declare as telas de tabs e de drawer
+### Declare as telas de tabs e de drawer \{#declare-tabs-and-drawer-screens}
 
 Tabs em JavaScript, top tabs, drawer, headless tabs e native tabs agora mostram apenas as telas declaradas no layout. Declare cada rota que deve aparecer na interface do navigator:
 
@@ -291,7 +291,7 @@ export default function TabLayout() {
 
 Nas tabs em JavaScript, declare telas com `href: null` para mantê-las no layout de tabs enquanto os botões delas ficam ocultos. Links, navegação programática e deep links ainda abrem essas telas no SDK 58. Veja [Ocultando uma aba](/router/advanced/tabs/#hiding-a-tab).
 
-### Atualize as rotas protegidas
+### Atualize as rotas protegidas \{#update-protected-routes}
 
 A maioria dos apps que usam rotas protegidas não precisa de alterações. As rotas protegidas continuam registradas no navigator no SDK 58. Uma rota cuja guarda falha renderiza um redirecionamento em vez de ser removida da árvore de rotas.
 
@@ -301,11 +301,11 @@ Sem `redirectTo`, uma navegação para uma rota protegida não faz nada se o nav
 
 Veja [Rotas protegidas](/router/advanced/protected/) para os padrões de guarda.
 
-### Substitua os modais web
+### Substitua os modais web \{#replace-web-modals}
 
 A implementação experimental de modais na web foi removida. Siga [Crie modais web personalizados](/router/advanced/web-modals/) para renderizar overlays de modal com um navigator personalizado. Implementações personalizadas podem importar `NativeStackView` de `expo-router` para a visualização da pilha nativa.
 
-### Substitua `freezeOnBlur`
+### Substitua `freezeOnBlur` \{#replace-freezeonblur}
 
 A opção `freezeOnBlur` não tem efeito no SDK 58. Remova-a da configuração das suas telas. Para preservar o estado e, ao mesmo tempo, limpar os efeitos depois que uma tela perde o foco, defina `activityEnabled` no navigator ou em uma tela declarada. O valor `1` oculta o conteúdo da tela assim que outra tela recebe o foco:
 
@@ -328,7 +328,7 @@ Quando `activityEnabled` é `true`, uma pilha oculta o conteúdo de uma tela qua
 
 Para ocultar apenas parte de uma tela, envolva esse conteúdo em `NavigationAwareActivity`. A prop `hideWhenNestedAtLevel` dele usa o mesmo comportamento de limite e tem `2` como padrão.
 
-### Instale as dependências nativas opcionais
+### Instale as dependências nativas opcionais \{#install-optional-native-dependencies}
 
 O SDK 58 torna `expo-symbols` e `@expo/ui` peer dependencies opcionais do Expo Router. Instale apenas a dependência exigida pelas APIs que o seu app usa:
 
@@ -363,7 +363,7 @@ O SDK 58 torna `expo-symbols` e `@expo/ui` peer dependencies opcionais do Expo R
 
 Depois de instalar qualquer uma das dependências, gere novamente os development builds que usam a API nativa afetada.
 
-### Impeça que uma tela seja removida
+### Impeça que uma tela seja removida \{#prevent-a-screen-from-being-removed}
 
 Chamadas existentes de `usePreventRemove` só precisam de mudanças quando o callback repete ou substitui a ação bloqueada. Para continuar exatamente a ação bloqueada, defina a condição de prevenção como `false` e chame a função `repeat` do callback.
 
@@ -399,7 +399,7 @@ Para navegar para outro lugar que não seja o destino bloqueado, guarde a funç�
 
 > **warning** Sempre atualize o booleano passado para `usePreventRemove` ao chamar `disablePrevention()`. Se ele continuar `true`, o hook exibe um aviso e não reativa a prevenção até que o booleano mude.
 
-### Revise a aparência do header no iOS
+### Revise a aparência do header no iOS \{#review-the-ios-header-appearance}
 
 No SDK 58, os headers de `Stack` no iOS 26 e versões posteriores usam a aparência da barra do sistema por padrão. O header fica transparente com Liquid Glass, e o conteúdo da tela passa por baixo dele. O valor padrão de `headerTransparent` é `{ ios: true, android: false, web: false }`. No iOS, esse padrão só se aplica quando o Liquid Glass está disponível e a tela não define `headerStyle.backgroundColor` nem `headerBackground`. Versões anteriores do iOS mantêm o header opaco. Apps que desativam o Liquid Glass também mantêm o header opaco. Os headers do Android não mudam.
 
@@ -435,7 +435,7 @@ export default function RootLayout() {
 
 `enableLegacyHeaderAppearance()` está obsoleta. Em uma versão futura, a aparência nativa do header no iOS passará a ser o único comportamento, e essa função será removida.
 
-### Revise a ativação da busca em native tabs no iOS
+### Revise a ativação da busca em native tabs no iOS \{#review-native-tabs-search-activation-on-ios}
 
 No SDK 58, um `NativeTabs.Trigger` com `role="search"` é uma aba de busca nativa no iOS 26.1 e versões posteriores. Quando a tela tem uma barra de busca, selecionar essa aba ativa a barra de busca da pilha aninhada dela e abre o teclado. Veja [Campo de busca na tabbar](/router/advanced/native-tabs/#tabbar-search-input) para a configuração.
 
@@ -462,9 +462,9 @@ No iOS 27, essa prop também remove o posicionamento separado da aba de busca.
 
 > **warning** Se `role` mudar para `"search"` ou deixar de ser `"search"` enquanto a aba estiver renderizada, o Expo Router remonta a aba e reinicia o estado local dela.
 
-## Migrações avançadas
+## Migrações avançadas \{#advanced-migrations}
 
-### Atualize o `navigation.dispatch`
+### Atualize o `navigation.dispatch` \{#update-navigationdispatch}
 
 `navigation.dispatch` e as ações auxiliares de navegação agora ficam na fila até depois do commit atual do React. Use `navigation.dispatchSync(action)` apenas quando uma integração precisar aplicar uma ação imediatamente.
 
@@ -496,11 +496,11 @@ A leitura e o dispatch adiado não são atômicos. Use `dispatchSync(action)` de
 
 `CommonActions.reset` precisa de um estado com `stale: false` e dos `routeNames` atuais do navigator. Veja [Inclua `routeKeySeq` no estado completo](#include-routekeyseq-in-complete-state).
 
-### Substitua `navigationKey`
+### Substitua `navigationKey` \{#replace-navigationkey}
 
 Os componentes `Screen` e `Group` de layout não aceitam mais `navigationKey`. Não há substituto direto. Use a identidade de rotas e layouts, rotas protegidas ou navegação explícita por href, conforme o motivo pelo qual a chave era usada.
 
-### Substitua `beforeRemove` e `__unsafe_action__`
+### Substitua `beforeRemove` e `__unsafe_action__` \{#replace-beforeremove-and-__unsafe_action__}
 
 Os eventos `beforeRemove` e `__unsafe_action__` foram removidos. Use `removed` para observar uma remoção concluída e `removePrevented` para observar uma ação bloqueada por `usePreventRemove`.
 
@@ -518,17 +518,17 @@ useEffect(() => {
 
 Não atualize o estado da tela removida a partir desse listener, porque a tela já foi desmontada.
 
-### Mova o `useNavigation` para dentro de um navigator
+### Mova o `useNavigation` para dentro de um navigator \{#move-usenavigation-inside-a-navigator}
 
 `useNavigation` agora lança um erro quando é chamado fora de um navigator. Se você renderiza o `ExpoRoot` manualmente, isso inclui os componentes renderizados pela prop `wrapper` dele. Mova o hook para uma rota ou layout renderizado dentro da árvore de navegação.
 
-### Read navigation state
+### Leia o estado de navegação \{#read-navigation-state}
 
-Navigation state is an implementation detail. Prefer `usePathname`, `useSegments`, and `useGlobalSearchParams` when you need URL or route information.
+O estado de navegação é um detalhe de implementação. Prefira `usePathname`, `useSegments` e `useGlobalSearchParams` quando precisar de informações de URL ou de rota.
 
-#### Handle optional `type` and `history`
+#### Trate `type` e `history` opcionais \{#handle-optional-type-and-history}
 
-The navigation state `type` is optional for custom routers. `history` is optional in tab and drawer state. Add fallback values before reading them:
+O `type` do estado de navegação é opcional para routers personalizados. `history` é opcional no estado de tabs e de drawer. Adicione valores de fallback antes de lê-los:
 
 ```ts
 const history = state.history ?? [];
@@ -538,18 +538,18 @@ if (state.type === 'tab') {
 }
 ```
 
-#### Read stack preloaded routes from `routes`
+#### Leia as rotas pré-carregadas da stack em `routes` \{#read-stack-preloaded-routes-from-routes}
 
-`StackNavigationState.preloadedRoutes` is removed. Preloaded routes are appended to `state.routes` after the focused index:
+`StackNavigationState.preloadedRoutes` foi removido. As rotas pré-carregadas são adicionadas a `state.routes` depois do índice focado:
 
 ```ts
 const activeRoutes = state.routes.slice(0, state.index + 1);
 const preloadedRoutes = state.routes.slice(state.index + 1);
 ```
 
-#### Use `routeNames` for tab order
+#### Use `routeNames` para a ordem das tabs \{#use-routenames-for-tab-order}
 
-`TabNavigationState.preloadedRouteKeys` is removed. Preloaded tabs are unfocused entries in `state.routes` with `isPreloaded: true`, and lazy routes may be absent from that array. Iterate over `state.routeNames` when you need the declared tab order:
+`TabNavigationState.preloadedRouteKeys` foi removido. As tabs pré-carregadas são entradas sem foco em `state.routes` com `isPreloaded: true`, e rotas lazy podem estar ausentes desse array. Itere sobre `state.routeNames` quando precisar da ordem de tabs declarada:
 
 ```ts
 for (const routeName of state.routeNames) {
@@ -558,44 +558,44 @@ for (const routeName of state.routeNames) {
 }
 ```
 
-#### Remove drawer `default`
+#### Remova o `default` do drawer \{#remove-drawer-default}
 
-`DrawerNavigationState.default` is removed. In a component, use `useDrawerStatus` from `expo-router/drawer` to read whether the drawer is open or closed. `getDrawerStatusFromState` is deprecated and now requires the router's default status as its second argument.
+`DrawerNavigationState.default` foi removido. Em um componente, use `useDrawerStatus` de `expo-router/drawer` para ler se o drawer está aberto ou fechado. `getDrawerStatusFromState` está obsoleto e agora exige o status padrão do router como segundo argumento.
 
-#### Include `routeKeySeq` in complete state
+#### Inclua `routeKeySeq` no estado completo \{#include-routekeyseq-in-complete-state}
 
-Persisted initial state must be complete. Every nested state needs a state key, route keys, `routeKeySeq`, `routeNames`, `index`, and `stale: false`. Expo Router throws when it receives incomplete persisted initial state.
+O estado inicial persistido precisa estar completo. Cada estado aninhado precisa de uma chave de estado, chaves de rota, `routeKeySeq`, `routeNames`, `index` e `stale: false`. O Expo Router lança um erro quando recebe um estado inicial persistido incompleto.
 
-Navigation state returned by a custom router extension still contains `routeKeySeq`, but the extension does not update it directly. Preserve the current state with `...state` and use the `nextKey` function provided by `extendRouter`. The wrapper writes the updated sequence into the returned state.
+O estado de navegação retornado por uma extensão de router personalizado ainda contém `routeKeySeq`, mas a extensão não o atualiza diretamente. Preserve o estado atual com `...state` e use a função `nextKey` fornecida pelo `extendRouter`. O wrapper grava a sequência atualizada no estado retornado.
 
-`CommonActions.reset` also requires state with `stale: false`, but the router generates omitted route keys and fills an omitted `routeKeySeq` from the current state.
+`CommonActions.reset` também exige um estado com `stale: false`, mas o router gera as chaves de rota omitidas e preenche um `routeKeySeq` omitido a partir do estado atual.
 
-Use `...state` to preserve the current navigator's keys, route names, and key sequence when resetting its state. See the example in [Update `navigation.dispatch`](#update-navigationdispatch).
+Use `...state` para preservar as chaves, os nomes de rota e a sequência de chaves do navigator atual ao redefinir o estado dele. Veja o exemplo em [Atualize o `navigation.dispatch`](#update-navigationdispatch).
 
-Persisted state must retain valid keys and route names at every nested level.
+O estado persistido deve manter chaves e nomes de rota válidos em todos os níveis aninhados.
 
-### Update custom routers
+### Atualize os routers personalizados \{#update-custom-routers}
 
-In SDK 58, create custom routers by extending `StackRouter` or `TabRouter` with `extendRouter` or `extendRouterActions`. Expo Router builds the complete initial state, while the wrapper preserves the base router's behavior and state invariants.
+No SDK 58, crie routers personalizados estendendo `StackRouter` ou `TabRouter` com `extendRouter` ou `extendRouterActions`. O Expo Router monta o estado inicial completo, enquanto o wrapper preserva o comportamento do router base e os invariantes de estado.
 
-#### Update the router interface
+#### Atualize a interface do router \{#update-the-router-interface}
 
-Move the parts of an existing custom router that differ from its base router into an extension. Members that the extension does not override are inherited:
+Mova para uma extensão as partes de um router personalizado existente que diferem do router base. Os membros que a extensão não sobrescreve são herdados:
 
-| SDK 57 API                    | SDK 58 migration                                                             |
+| API do SDK 57                 | Migração no SDK 58                                                           |
 | ----------------------------- | ---------------------------------------------------------------------------- |
-| `getInitialState`             | Remove it. Expo Router builds initial state.                                 |
-| `getRehydratedState`          | Remove it. Persisted data must provide complete state.                       |
-| `getStateForRouteNamesChange` | Inherit the base behavior, or handle `ROUTE_NAMES_CHANGED` in the extension. |
-| `routeParamList`              | Remove it from `RouterConfigOptions`. Put parameter defaults in route code.  |
-| `RouterActionOptions`         | Use `RouterConfigOptions` in `getStateForAction`.                            |
-| Other router members          | Inherit them from the base router unless the extension changes the behavior. |
+| `getInitialState`             | Remova. O Expo Router monta o estado inicial.                                 |
+| `getRehydratedState`          | Remova. Os dados persistidos devem fornecer o estado completo.                       |
+| `getStateForRouteNamesChange` | Herde o comportamento base ou trate `ROUTE_NAMES_CHANGED` na extensão. |
+| `routeParamList`              | Remova de `RouterConfigOptions`. Coloque os valores padrão dos parâmetros no código da rota.  |
+| `RouterActionOptions`         | Use `RouterConfigOptions` em `getStateForAction`.                            |
+| Outros membros do router          | Herde-os do router base, a menos que a extensão altere o comportamento. |
 
-The base stack and tab routers handle `PUSH`. If an extension overrides `getStateForAction`, delegate actions that it does not handle to the provided `baseRouter`.
+Os routers base de stack e de tabs tratam `PUSH`. Se uma extensão sobrescrever `getStateForAction`, delegue ao `baseRouter` fornecido as ações que ela não tratar.
 
-#### Return the affected route key
+#### Retorne a chave da rota afetada \{#return-the-affected-route-key}
 
-`getStateForAction` now returns the next state together with the key of the route affected by the action:
+`getStateForAction` agora retorna o próximo estado junto com a chave da rota afetada pela ação:
 
 <DiffBlock
   raw={`diff --git a/custom-router.ts b/custom-router.ts
@@ -610,11 +610,11 @@ The base stack and tab routers handle `PUSH`. If an extension overrides `getStat
 +};`}
 />
 
-Set `affectedRouteKey` to the route selected or changed by that specific action, which is not always the focused route. Return `RouterActionHandling.Unhandled` when the router cannot handle an action. Returning `null` is deprecated.
+Defina `affectedRouteKey` como a rota selecionada ou alterada por aquela ação específica, que nem sempre é a rota focada. Retorne `RouterActionHandling.Unhandled` quando o router não puder tratar uma ação. Retornar `null` está obsoleto.
 
-#### Check handled actions with `isActionHandled`
+#### Verifique as ações tratadas com `isActionHandled` \{#check-handled-actions-with-isactionhandled}
 
-Built-in routers and routers created with `extendRouter` or `extendRouterActions` now return `RouterActionHandling.Unhandled` instead of `null` when they do not handle an action. Replace `null` checks on a `getStateForAction` result with `isActionHandled`:
+Os routers nativos e os routers criados com `extendRouter` ou `extendRouterActions` agora retornam `RouterActionHandling.Unhandled` em vez de `null` quando não tratam uma ação. Substitua as verificações de `null` sobre o resultado de `getStateForAction` por `isActionHandled`:
 
 <DiffBlock
   raw={`diff --git a/custom-router.ts b/custom-router.ts
@@ -628,9 +628,9 @@ Built-in routers and routers created with `extendRouter` or `extendRouterActions
  }`}
 />
 
-#### Extend a built-in router
+#### Estenda um router nativo \{#extend-a-built-in-router}
 
-`extendRouter` receives the base router and a `nextKey` function. `nextKey` generates deterministic route keys, and the wrapper writes the updated `routeKeySeq` into returned state:
+`extendRouter` recebe o router base e uma função `nextKey`. O `nextKey` gera chaves de rota determinísticas, e o wrapper grava o `routeKeySeq` atualizado no estado retornado:
 
 ```ts
 import {
@@ -680,15 +680,15 @@ const CustomStackRouter = extendRouter(StackRouter, ({ nextKey }) => ({
 }));
 ```
 
-Use `extendRouterActions` when only `getStateForAction` needs customization. Its reducer returns the same values. Returning `null` or `undefined` instead of a `RouterActionHandling` value is deprecated and logs a warning in development.
+Use `extendRouterActions` quando apenas `getStateForAction` precisar de personalização. O reducer dele retorna os mesmos valores. Retornar `null` ou `undefined` em vez de um valor de `RouterActionHandling` está obsoleto e registra um aviso em desenvolvimento.
 
-#### Make the router type optional when appropriate
+#### Torne o tipo do router opcional quando apropriado \{#make-the-router-type-optional-when-appropriate}
 
-`extendRouter` inherits the base router's `type`. If an extension changes the state to require a different type, pass that type in the wrapper's options. An extension whose state type is optional can omit it.
+`extendRouter` herda o `type` do router base. Se uma extensão mudar o estado para exigir outro tipo, passe esse tipo nas opções do wrapper. Uma extensão cujo tipo de estado é opcional pode omiti-lo.
 
-### Update custom navigators
+### Atualize os navigators personalizados \{#update-custom-navigators}
 
-For new custom integrations, use `createStandardRouterNavigator` in an app or `integrateWithRouter` in a reusable library. These APIs use the `standard-navigation` contract to keep navigator state, descriptors, actions, and events aligned with Expo Router.
+Para novas integrações personalizadas, use `createStandardRouterNavigator` em um app ou `integrateWithRouter` em uma biblioteca reutilizável. Essas APIs usam o contrato `standard-navigation` para manter o estado do navigator, os descritores, as ações e os eventos alinhados com o Expo Router.
 
 <DiffBlock
   raw={`diff --git a/src/expo-router.ts b/src/expo-router.ts
@@ -704,52 +704,52 @@ For new custom integrations, use `createStandardRouterNavigator` in an app or `i
 +export const Tabs = createStandardRouterNavigator(TabNavigatorContent, TabRouter);`}
 />
 
-`withLayoutContext` remains supported for existing React Navigation navigators. Remove its former third `useOnlyUserDefinedScreens` argument if your integration uses it. Filesystem routes remain registered. Use descriptor `routeSource` when navigator UI needs to distinguish layout-declared routes from filesystem routes.
+`withLayoutContext` continua com suporte para navigators existentes do React Navigation. Remova o antigo terceiro argumento `useOnlyUserDefinedScreens` se a sua integração o usar. As rotas de arquivo continuam registradas. Use o `routeSource` do descritor quando a interface do navigator precisar distinguir as rotas declaradas no layout das rotas de arquivo.
 
-The example assumes `TabNavigatorContent` has been converted from a React Navigation navigator factory to a component that accepts `NavigatorContentProps`. Library authors should instead create a framework-independent navigator with `createStandardNavigator` from `standard-navigation`, then pass that navigator to `integrateWithRouter`.
+O exemplo presume que `TabNavigatorContent` foi convertido de uma factory de navigator do React Navigation para um componente que aceita `NavigatorContentProps`. Autores de bibliotecas devem, em vez disso, criar um navigator independente de framework com `createStandardNavigator` de `standard-navigation` e então passar esse navigator para `integrateWithRouter`.
 
-The `createStackNavigator` export is removed from `expo-router/js-stack`. This does not affect `createNativeStackNavigator` from `expo-router/native-stack`, which remains available. For new stack integrations, prefer a standard navigator with `createStandardRouterNavigator`, or pass it to `integrateWithRouter` with the matching props helper:
+O export `createStackNavigator` foi removido de `expo-router/js-stack`. Isso não afeta o `createNativeStackNavigator` de `expo-router/native-stack`, que continua disponível. Para novas integrações de stack, prefira um navigator padrão com `createStandardRouterNavigator` ou passe-o para `integrateWithRouter` com o helper de props correspondente:
 
 | Navigator                       | `createProps` helper     |
 | ------------------------------- | ------------------------ |
-| Custom stack                    | `createBaseStackProps`   |
-| Expo Router JavaScript stack    | `createJSStackProps`     |
-| Expo Router native stack        | `createNativeStackProps` |
-| Custom tab                      | `createBaseTabProps`     |
-| Expo Router JavaScript tabs     | `createJSTabsProps`      |
-| Expo Router JavaScript top tabs | `createJSTopTabsProps`   |
-| Expo Router native tabs         | `createNativeTabsProps`  |
+| Stack customizado               | `createBaseStackProps`   |
+| Stack JavaScript do Expo Router | `createJSStackProps`     |
+| Stack nativo do Expo Router     | `createNativeStackProps` |
+| Tabs customizado                | `createBaseTabProps`     |
+| Tabs JavaScript do Expo Router  | `createJSTabsProps`      |
+| Top tabs JavaScript do Expo Router | `createJSTopTabsProps`   |
+| Tabs nativas do Expo Router     | `createNativeTabsProps`  |
 
-Import the base and native stack helpers from `expo-router`. Import the navigator-specific helpers from the corresponding `expo-router/js-stack`, `expo-router/js-tabs`, `expo-router/js-top-tabs`, or `expo-router/native-tabs` entry point.
+Importe os helpers de stack base e nativa de `expo-router`. Importe os helpers específicos de cada navigator do entry point correspondente: `expo-router/js-stack`, `expo-router/js-tabs`, `expo-router/js-top-tabs` ou `expo-router/native-tabs`.
 
-The `key` on `descriptor.route` can be `undefined` for a declared route that does not yet have a live state route. Update custom navigator code to handle that case.
+O `key` em `descriptor.route` pode ser `undefined` para uma rota declarada que ainda não tem uma rota no estado ativo. Atualize o código do navigator personalizado para tratar esse caso.
 
-A custom navigator that uses `TabRouter` needs to call `unstable_useReconcileTabHistory` in its content component, to save the back history in the navigation state. See [Tab back history](/router/advanced/custom-navigators/#tab-back-history).
+Um navigator personalizado que usa `TabRouter` precisa chamar `unstable_useReconcileTabHistory` no componente de conteúdo dele, para salvar o histórico de volta no estado de navegação. Veja [Histórico de volta das tabs](/router/advanced/custom-navigators/#tab-back-history).
 
-See [Custom navigators](/router/advanced/custom-navigators/) for standard navigator concepts.
+Veja [Navigators personalizados](/router/advanced/custom-navigators/) para os conceitos de navigator padrão.
 
-### Review removed `expo-router/react-navigation` exports
+### Revise as exportações removidas de `expo-router/react-navigation` \{#review-removed-expo-routerreact-navigation-exports}
 
-The following compatibility APIs are removed or changed in SDK 58. Imports that remain supported are listed by the [`expo-router/react-navigation` entry point](https://github.com/expo/expo/blob/main/packages/expo-router/src/react-navigation/index.ts).
+As APIs de compatibilidade a seguir foram removidas ou alteradas no SDK 58. Os imports que continuam com suporte estão listados no [entry point `expo-router/react-navigation`](https://github.com/expo/expo/blob/main/packages/expo-router/src/react-navigation/index.ts).
 
-| Removed API                                                                        | Replacement                                                                                         | Change                                                                                               |
+| API removida                                                                       | Substituto                                                                                          | Alteração                                                                                            |
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `UNSTABLE_UnhandledLinkingContext`                                                 | No app-level replacement. Expo Router owns unhandled link processing.                               | [#49616](https://github.com/expo/expo/pull/49616)                                                    |
-| `BaseNavigationContainer`, `NavigationContainer`                                   | Let Expo Router or `ExpoRoot` own the navigation container.                                         | [#49587](https://github.com/expo/expo/pull/49587), [#48760](https://github.com/expo/expo/pull/48760) |
-| Root `options` event, `DocumentTitleOptions`, `documentTitle`                      | Use Expo Router `Head` or a `<title>` element for web metadata.                                     | [#49590](https://github.com/expo/expo/pull/49590)                                                    |
-| `onStateChange` on container props                                                 | Prefer Expo Router state hooks, or listen for the navigation ref's `state` event.                   | [#49588](https://github.com/expo/expo/pull/49588)                                                    |
-| `NavigationIndependentTree`, `useNavigationIndependentTree`                        | Use `NavigationContainer` from `@react-navigation/native` for an isolated embedded navigation tree. | [#49172](https://github.com/expo/expo/pull/49172)                                                    |
-| React Navigation `Link`, `LinkProps`, `useLinkProps`                               | Use `Link` and `LinkProps` from `expo-router` with an `href`.                                       | [#48895](https://github.com/expo/expo/pull/48895)                                                    |
-| `navigateDeprecated`, `navigationInChildEnabled`                                   | Navigate to a complete href with `useRouter`.                                                       | [#49102](https://github.com/expo/expo/pull/49102)                                                    |
-| `NavigatorScreenParams`, `getActionFromState`, `LinkingOptions.getActionFromState` | Use complete hrefs and let Expo Router resolve navigation state.                                    | [#49297](https://github.com/expo/expo/pull/49297)                                                    |
-| `resetRoot` on navigation container refs                                           | Use `router.replace` or dispatch `CommonActions.reset` with complete state.                         | [#49297](https://github.com/expo/expo/pull/49297)                                                    |
-| `beforeRemove`, `__unsafe_action__`                                                | Use `usePreventRemove`, `removePrevented`, and `removed`.                                           | [#49408](https://github.com/expo/expo/pull/49408)                                                    |
-| `PreventRemoveContext`, `usePreventRemoveContext`, `PreventRemoveProvider`         | Use `usePreventRemove`. Expo Router owns the provider.                                              | [#49408](https://github.com/expo/expo/pull/49408), [#48347](https://github.com/expo/expo/pull/48347) |
-| `Router.getInitialState`, `Router.getRehydratedState`                              | Let Expo Router build initial state and return complete state from custom routers.                  | [#48783](https://github.com/expo/expo/pull/48783), [#49297](https://github.com/expo/expo/pull/49297) |
-| `Router.getStateForRouteNamesChange`                                               | Handle `ROUTE_NAMES_CHANGED` in `getStateForAction`.                                                | [#48479](https://github.com/expo/expo/pull/48479)                                                    |
-| `RouterActionOptions`, `RouterConfigOptions.routeParamList`                        | Use `RouterConfigOptions` without `routeParamList`.                                                 | [#48783](https://github.com/expo/expo/pull/48783)                                                    |
-| `DrawerNavigationState.default`                                                    | Use `useDrawerStatus`, or pass a default status to the deprecated `getDrawerStatusFromState`.       | [#48750](https://github.com/expo/expo/pull/48750)                                                    |
-| Static navigation APIs and types                                                   | Use Expo Router file routes and layouts.                                                            | [#48071](https://github.com/expo/expo/pull/48071)                                                    |
-| `LinkingOptions.enabled`                                                           | Remove the option. Expo Router owns linking.                                                        | [#49103](https://github.com/expo/expo/pull/49103)                                                    |
-| `UNSTABLE_routeNamesChangeBehavior`                                                | Use protected route redirects and explicit href navigation.                                         | [#47985](https://github.com/expo/expo/pull/47985)                                                    |
-| `useOnlyUserDefinedScreens`                                                        | Remove the option. All filesystem routes remain registered.                                         | [#47983](https://github.com/expo/expo/pull/47983)                                                    |
+| `UNSTABLE_UnhandledLinkingContext`                                                 | Não há substituto no app. O Expo Router cuida do processamento de links não tratados.                               | [#49616](https://github.com/expo/expo/pull/49616)                                                    |
+| `BaseNavigationContainer`, `NavigationContainer`                                   | Deixe o Expo Router ou o `ExpoRoot` cuidarem do navigation container.                                         | [#49587](https://github.com/expo/expo/pull/49587), [#48760](https://github.com/expo/expo/pull/48760) |
+| Root `options` event, `DocumentTitleOptions`, `documentTitle`                      | Use o `Head` do Expo Router ou um elemento `<title>` para os metadados da web.                                     | [#49590](https://github.com/expo/expo/pull/49590)                                                    |
+| `onStateChange` on container props                                                 | Prefira os hooks de estado do Expo Router ou escute o evento `state` da ref de navegação.                   | [#49588](https://github.com/expo/expo/pull/49588)                                                    |
+| `NavigationIndependentTree`, `useNavigationIndependentTree`                        | Use `NavigationContainer` de `@react-navigation/native` para uma árvore de navegação embutida e isolada. | [#49172](https://github.com/expo/expo/pull/49172)                                                    |
+| React Navigation `Link`, `LinkProps`, `useLinkProps`                               | Use `Link` e `LinkProps` do `expo-router` com um `href`.                                       | [#48895](https://github.com/expo/expo/pull/48895)                                                    |
+| `navigateDeprecated`, `navigationInChildEnabled`                                   | Navegue para um href completo com `useRouter`.                                                       | [#49102](https://github.com/expo/expo/pull/49102)                                                    |
+| `NavigatorScreenParams`, `getActionFromState`, `LinkingOptions.getActionFromState` | Use hrefs completos e deixe o Expo Router resolver o estado de navegação.                                    | [#49297](https://github.com/expo/expo/pull/49297)                                                    |
+| `resetRoot` on navigation container refs                                           | Use `router.replace` ou despache `CommonActions.reset` com estado completo.                         | [#49297](https://github.com/expo/expo/pull/49297)                                                    |
+| `beforeRemove`, `__unsafe_action__`                                                | Use `usePreventRemove`, `removePrevented` e `removed`.                                           | [#49408](https://github.com/expo/expo/pull/49408)                                                    |
+| `PreventRemoveContext`, `usePreventRemoveContext`, `PreventRemoveProvider`         | Use `usePreventRemove`. O Expo Router cuida do provider.                                              | [#49408](https://github.com/expo/expo/pull/49408), [#48347](https://github.com/expo/expo/pull/48347) |
+| `Router.getInitialState`, `Router.getRehydratedState`                              | Deixe o Expo Router montar o estado inicial e retorne estado completo dos routers personalizados.                  | [#48783](https://github.com/expo/expo/pull/48783), [#49297](https://github.com/expo/expo/pull/49297) |
+| `Router.getStateForRouteNamesChange`                                               | Trate `ROUTE_NAMES_CHANGED` em `getStateForAction`.                                                | [#48479](https://github.com/expo/expo/pull/48479)                                                    |
+| `RouterActionOptions`, `RouterConfigOptions.routeParamList`                        | Use `RouterConfigOptions` sem `routeParamList`.                                                 | [#48783](https://github.com/expo/expo/pull/48783)                                                    |
+| `DrawerNavigationState.default`                                                    | Use `useDrawerStatus` ou passe um status padrão para o `getDrawerStatusFromState`, que está obsoleto.       | [#48750](https://github.com/expo/expo/pull/48750)                                                    |
+| APIs e tipos de navegação estática                                                 | Use as rotas e os layouts de arquivo do Expo Router.                                                | [#48071](https://github.com/expo/expo/pull/48071)                                                    |
+| `LinkingOptions.enabled`                                                           | Remova a opção. O Expo Router cuida dos links.                                                        | [#49103](https://github.com/expo/expo/pull/49103)                                                    |
+| `UNSTABLE_routeNamesChangeBehavior`                                                | Use redirecionamentos de rotas protegidas e navegação explícita por href.                                         | [#47985](https://github.com/expo/expo/pull/47985)                                                    |
+| `useOnlyUserDefinedScreens`                                                        | Remova a opção. Todas as rotas de arquivo continuam registradas.                                         | [#47983](https://github.com/expo/expo/pull/47983)                                                    |

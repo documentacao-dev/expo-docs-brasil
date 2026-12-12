@@ -33,7 +33,7 @@ export default function Layout() {
 
 Agora, quando o usuário mudar de rota, o provedor de analytics será notificado.
 
-## Rastrear telas em foco
+## Rastrear telas em foco \{#tracking-focused-screens}
 
 > **info** Disponível no **SDK 58 e versões posteriores**.
 
@@ -78,7 +78,7 @@ Substitua `analytics.track` pelo método de evento do seu provedor. A opção `b
 
 O Expo Router também registra as marcas `expo-router:page-preloaded`, `expo-router:page-blurred`, `expo-router:page-removed`, `expo-router:action-enqueued` e `expo-router:action-dispatched`. Observe esses nomes se a sua solução precisar de mais eventos de navegação. Esta API é experimental e os nomes podem mudar.
 
-## Migrando do React Navigation
+## Migrando do React Navigation \{#migrating-from-react-navigation}
 
 O [guia de rastreamento de telas](https://reactnavigation.org/docs/screen-tracking/) do React Navigation não pode fazer as mesmas suposições sobre o estado de navegação que o Expo Router pode. Por isso, a implementação exige o uso dos callbacks `onReady` e `onStateChange`. Evite usar esses métodos se possível, já que o `<NavigationContainer />` raiz não é exposto diretamente e permite efeitos em cascata no Expo Router.
 

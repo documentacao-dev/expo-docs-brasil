@@ -7,7 +7,7 @@ import { FileTree } from '~/ui/components/FileTree';
 
 Se você criar uma rota ou colocar arquivos estáticos em certos caminhos de URL, o Metro ou o Expo Router vai interceptar a requisição em vez de servir o seu conteúdo. Dependendo do caminho, isso pode resultar em um erro "404 Asset not found" ou em a sua página ser substituída silenciosamente por uma resposta interna do servidor de desenvolvimento.
 
-## `/assets/*`
+## `/assets/*` \{#assets}
 
 O Metro serve todos os assets empacotados (imagens, fontes e outros arquivos) nesse caminho. Se você criar uma rota em **app/assets.tsx** ou um diretório em **public/assets/**, o Metro intercepta a requisição e o seu conteúdo nunca é alcançado.
 
@@ -30,35 +30,35 @@ Renomeie sua rota ou diretório para evitar o conflito:
   ]}
 />
 
-## `/_expo/*`
+## `/_expo/*` \{#_expo}
 
 O Expo Router usa esse caminho para vários middlewares internos, incluindo ferramentas de desenvolvimento e manifestos. Não crie rotas nem arquivos estáticos sob esse caminho.
 
-## `/_flight/*`
+## `/_flight/*` \{#_flight}
 
 Os React Server Components usam esse caminho internamente. Não crie rotas nem arquivos estáticos sob esse caminho.
 
-## `/inspector`
+## `/inspector` \{#inspector}
 
 O React Native usa `/inspector/debug` e `/inspector/network` para o debugger. Evite criar rotas que correspondam a `/inspector` ou aos seus subcaminhos.
 
-## `/expo-dev-plugins/*`
+## `/expo-dev-plugins/*` \{#expo-dev-plugins}
 
 Os plugins de ferramentas de desenvolvimento do Expo usam esse caminho. Não crie rotas nem arquivos estáticos sob esse caminho.
 
-## `/manifest`
+## `/manifest` \{#manifest}
 
 O servidor de desenvolvimento serve o manifesto do app nativo nesse caminho. Se você criar uma rota em **app/manifest.tsx**, o servidor de desenvolvimento responde com o JSON do manifesto em vez da sua página. Sua rota vai parecer não carregar, sem nenhum erro, durante o desenvolvimento.
 
-## `/_sitemap`
+## `/_sitemap` \{#_sitemap}
 
 O Expo Router gera automaticamente uma rota de sitemap nesse caminho para depuração. Se você criar uma rota em **app/\_sitemap.tsx**, ela vai substituir o sitemap integrado. Veja [Sitemap](/router/reference/sitemap/) para mais detalhes sobre esse recurso.
 
-## `/public/*`
+## `/public/*` \{#public}
 
 Se o seu projeto tiver um diretório **public**, o caminho de URL `/public` pode entrar em conflito com a veiculação de arquivos estáticos. Evite criar uma rota em **app/public.tsx** ou **app/public/index.tsx**, já que o caminho fica reservado implicitamente quando o diretório **public** existe.
 
-## `/favicon.ico`
+## `/favicon.ico` \{#faviconico}
 
 Diferente dos caminhos acima, `/favicon.ico` pode ser substituído sem problemas. O Expo CLI serve um favicon padrão quando nenhum é fornecido. Você pode substituí-lo colocando um arquivo **favicon.ico** no seu diretório **public** ou criando uma [rota de API](/router/web/api-routes/).
 

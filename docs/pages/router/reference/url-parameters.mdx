@@ -18,7 +18,7 @@ Parâmetros de busca (também conhecidos como query params) são campos serializ
 
 ## Parâmetros de URL locais versus globais \{#local-versus-global-url-parameters}
 
-Em apps com navegadores aninhados, você frequentemente terá **várias páginas montadas** ao mesmo tempo. Por exemplo, uma stack mantém na memória a página anterior e a página atual quando uma nova rota é empilhada. Por isso, o Expo Router oferece dois hooks diferentes para acessar parâmetros de URL:
+Em apps com navigators aninhados, você frequentemente terá **várias páginas montadas** ao mesmo tempo. Por exemplo, uma stack mantém na memória a página anterior e a página atual quando uma nova rota é empilhada. Por isso, o Expo Router oferece dois hooks diferentes para acessar parâmetros de URL:
 
 - **useLocalSearchParams**: Retorna os parâmetros de URL do componente atual. Ele só é atualizado quando a URL global corresponde à rota.
 - **useGlobalSearchParams**: Retorna a URL global, independentemente do componente. Ele é atualizado a cada mudança de parâmetro de URL e pode fazer componentes atualizarem de forma desnecessária em segundo plano.
@@ -33,7 +33,7 @@ O exemplo abaixo demonstra a diferença entre `useLocalSearchParams` e `useGloba
 
 <Step label="1">
 
-    O Root Layout é um navegador do tipo stack:
+    O Root Layout é um stack navigator:
 
     ```tsx src/app/_layout.tsx
     import { Stack } from 'expo-router';
@@ -202,7 +202,7 @@ export default function Route() {
 // The following is returned: { everything: ["evanbacon", "123"], query: "hello", query2: "world" }
 ```
 
-## Atualizando parâmetros de URL \{#updating-url-parameters}
+## Atualizar parâmetros de URL \{#updating-url-parameters}
 
 Os parâmetros de URL podem ser atualizados usando a função **router.setParams** da API imperativa. Atualizar um parâmetro de URL não adiciona nada novo à pilha de histórico.
 

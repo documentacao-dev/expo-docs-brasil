@@ -11,7 +11,7 @@ Projetos criados com o [template padrão](/get-started/create-a-project/) na SDK
 
 Se você estiver usando um [template personalizado](/more/create-expo/#--template) ou um projeto existente que não tenha um diretório **src**, siga os passos abaixo para configurá-lo.
 
-## Usando um diretório src no nível superior \{#using-a-top-level-src-directory}
+## Como usar um diretório src no nível superior \{#using-a-top-level-src-directory}
 
 <Step label="1">
 
@@ -89,7 +89,7 @@ Reinicie seu servidor de desenvolvimento.
 
 > **warning** Alterar o diretório raiz padrão é altamente desencorajado. Não aceitaremos relatórios de bugs de projetos com diretórios raiz personalizados.
 
-Você pode, por sua conta e risco, personalizar o diretório raiz usando o plugin de configuração do Expo Router. O exemplo a seguir muda o diretório raiz para **src/routes**, relativo à raiz do projeto.
+Você pode, por sua conta e risco, personalizar o diretório raiz usando o config plugin do Expo Router. O exemplo a seguir muda o diretório raiz para **src/routes**, relativo à raiz do projeto.
 
 ```json app.json
 {
@@ -104,6 +104,6 @@ Você pode, por sua conta e risco, personalizar o diretório raiz usando o plugi
 }
 ```
 
-Isso pode levar a comportamentos inesperados. Muitas ferramentas assumem que o diretório raiz é **app** ou **src/app**. Apenas as ferramentas da versão exata da Expo CLI respeitam o plugin de configuração.
+Isso pode levar a comportamentos inesperados. Muitas ferramentas assumem que o diretório raiz é **app** ou **src/app**. Apenas as ferramentas da versão exata da Expo CLI respeitam o config plugin.
 
 {/* ia-translate: true */}

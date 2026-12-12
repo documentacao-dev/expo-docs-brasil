@@ -5,9 +5,9 @@ description: Saiba como redirecionar e reescrever URLs no Expo Router, no app e 
 
 Você pode redirecionar ou reescrever uma requisição recebida para uma URL diferente. O Expo Router oferece suporte a isso tanto para a navegação dentro do app quanto para requisições ao servidor.
 
-## Redirecionamentos dentro do app
+## Redirecionamentos dentro do app \{#in-app-redirects}
 
-### Usando `<Redirect>`
+### Usando `<Redirect>` \{#using-redirect}
 
 Você pode redirecionar imediatamente a partir de uma tela específica usando o [`<Redirect>`](/versions/latest/sdk/router/link/#redirect):
 
@@ -36,7 +36,7 @@ export default function Page() {
 }
 ```
 
-### Usando `useRouter`
+### Usando `useRouter` \{#using-userouter}
 
 Você também pode redirecionar de forma imperativa com o hook [`useRouter`](/versions/latest/sdk/router/#userouter):
 
@@ -58,7 +58,7 @@ function MyScreen() {
 }
 ```
 
-## Redirecionamentos no servidor
+## Redirecionamentos no servidor \{#server-redirects}
 
 Use a opção `redirects` do plugin de configuração `expo-router` na sua [app config](/workflow/configuration/) para redirecionar rotas que não existem mais no seu diretório **app**. O servidor compara cada regra com a URL da requisição, não com o nome da tela, e responde com um código de status de redirecionamento e um cabeçalho `Location`.
 
@@ -88,11 +88,11 @@ Use a opção `redirects` do plugin de configuração `expo-router` na sua [app 
 
 Consulte o [`RedirectConfig`](/versions/latest/sdk/router/#redirectconfig-1) na referência da API para as propriedades de uma regra de redirecionamento.
 
-### Regras
+### Regras \{#rules}
 
 `source` e `destination` são caminhos de URL, não os arquivos de rota no disco. Não adicione o sufixo `/index` para uma rota de diretório nem `+api` para uma rota de API.
 
-### Redirecionamentos permanentes
+### Redirecionamentos permanentes \{#permanent-redirects}
 
 Defina `permanent` como `true` quando o recurso tiver uma nova URL permanente. Os clientes devem então usar `destination` em todas as requisições futuras e podem armazenar o redirecionamento em cache. O padrão é `false`, que significa que o recurso está temporariamente em outra URL.
 
@@ -122,7 +122,7 @@ O código de status depende de `permanent` e do método da requisição:
 | `GET`, `HEAD`        | 302                         | 301               |
 | Outros métodos       | 307                         | 308               |
 
-### Segmentos dinâmicos
+### Segmentos dinâmicos \{#dynamic-segments}
 
 `source` e `destination` podem usar a [sintaxe de rota dinâmica](/router/basics/notation/#square-brackets). Um nome de segmento que aparece em `source` e em `destination` mantém o seu valor.
 
@@ -188,7 +188,7 @@ Um segmento catch-all corresponde ao restante do caminho.
 
 Com a regra acima, o servidor redireciona `/redirect/docs/router/intro` para `/guides/router/intro`.
 
-### Métodos HTTP
+### Métodos HTTP \{#http-methods}
 
 Para redirecionar apenas alguns métodos HTTP, liste-os em `methods`. Requisições de telas usam o método `GET`. Os valores suportados são `GET`, `POST`, `PUT`, `DELETE`, `PATCH`, `OPTIONS` e `HEAD`.
 
@@ -211,7 +211,7 @@ Para redirecionar apenas alguns métodos HTTP, liste-os em `methods`. Requisiç�
 }
 ```
 
-## Reescritas no servidor
+## Reescritas no servidor \{#server-rewrites}
 
 > **warning** As reescritas só funcionam com `web.output: "server"`. A saída estática não oferece suporte a elas. Veja [Regras do servidor dentro do app](#server-rules-in-the-app) para o comportamento dentro do app.
 
@@ -239,7 +239,7 @@ Consulte o [`RewriteConfig`](/versions/latest/sdk/router/#rewriteconfig) na refe
 
 Os segmentos dinâmicos funcionam da mesma forma que em [redirecionamentos](#dynamic-segments).
 
-## Regras do servidor dentro do app
+## Regras do servidor dentro do app \{#server-rules-in-the-app}
 
 O app lê as regras `redirects` e `rewrites` da app config em tempo de execução no Android, iOS e web. Ele as aplica à URL inicial, aos deep links recebidos e a cada chamada de navegação, como `router.push()` ou um toque em `Link`. Isso mantém o comportamento consistente entre uma requisição ao servidor e a navegação dentro do app. O comportamento dentro do app difere do servidor nos seguintes pontos:
 

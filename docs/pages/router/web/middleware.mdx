@@ -13,11 +13,11 @@ No SDK 58 e posteriores, `unstable_useServerMiddleware` está obsoleto e não te
 
 O server middleware no Expo Router permite executar código antes que as requisições cheguem às suas rotas, habilitando recursos poderosos no servidor, como autenticação e logging para cada requisição. Diferente das [API routes](/router/web/api-routes), que tratam endpoints específicos, o middleware roda para **toda** requisição do seu app, então deve ser o mais rápido possível para não prejudicar o desempenho do app. A navegação no cliente, como em apps nativos ou em um app web ao usar [`<Link />`](/versions/latest/sdk/router/link/#link), não passa pelo server middleware.
 
-## Configuração
+## Configuração \{#setup}
 
 <Step label="1">
 
-### Habilite o server middleware na configuração do app
+### Habilite o server middleware na configuração do app \{#enable-server-middleware-in-your-app-configuration}
 
 Primeiro, configure seu app para usar a saída de servidor adicionando a configuração de servidor na sua [app config](/versions/latest/config/app/):
 
@@ -42,7 +42,7 @@ No SDK 58 e posteriores, você pode usar middleware com `web.output: "static"` q
 
 <Step label="2">
 
-### Crie o seu arquivo de middleware
+### Crie o seu arquivo de middleware \{#create-your-middleware-file}
 
 Crie um arquivo **+middleware.ts** no diretório **src/app** para definir a função de server middleware:
 
@@ -59,7 +59,7 @@ A função de middleware deve ser o export padrão do arquivo. Ela recebe uma [r
 
 <Step label="3">
 
-### Inicie o servidor de desenvolvimento
+### Inicie o servidor de desenvolvimento \{#start-your-development-server}
 
 Execute o servidor de desenvolvimento para testar o middleware:
 
@@ -78,7 +78,7 @@ Seu middleware agora vai rodar para todas as requisições do seu app.
 
 <Step label="4">
 
-### Teste o funcionamento do middleware
+### Teste o funcionamento do middleware \{#test-middleware-functionality}
 
 Acesse seu app em um navegador ou faça requisições para testar se o middleware está funcionando. Verifique o console para ver as mensagens de log da função de middleware.
 
@@ -86,7 +86,7 @@ Acesse seu app em um navegador ou faça requisições para testar se o middlewar
 
 <Step label="5">
 
-### Configure os matchers do middleware (opcional)
+### Configure os matchers do middleware (opcional) \{#configure-middleware-matchers-optional}
 
 Por padrão, o middleware roda em todas as requisições do servidor. Você pode adicionar um matcher para controlar quando o seu middleware é executado com `unstable_settings`:
 
@@ -112,11 +112,11 @@ A configuração do matcher permite:
 
 </Step>
 
-## Como funciona
+## Como funciona \{#how-it-works}
 
 Funções de middleware são executadas antes de qualquer handler de rota, permitindo realizar ações como logging, autenticação ou modificação de respostas. Ele roda exclusivamente no servidor e apenas para requisições HTTP reais.
 
-### Fluxo de requisição e resposta
+### Fluxo de requisição e resposta \{#requestresponse-flow}
 
 Quando uma requisição chega ao seu app, o Expo Router a processa nesta ordem:
 
@@ -125,7 +125,7 @@ Quando uma requisição chega ao seu app, o Expo Router a processa nesta ordem:
 3. Se o middleware não retornar nada, a requisição continua para a rota correspondente.
 4. O handler da rota processa a requisição e retorna a sua resposta.
 
-### Correspondência de padrões
+### Correspondência de padrões \{#pattern-matching}
 
 Os matchers aceitam diferentes tipos de padrão para controlar quando o middleware roda:
 
@@ -149,11 +149,11 @@ export const unstable_settings = {
 
 O middleware roda se **qualquer** padrão corresponder à URL da requisição. Quando `methods` e `patterns` são especificados juntos, as duas condições precisam ser atendidas para que o middleware rode.
 
-### Ordem de execução do middleware
+### Ordem de execução do middleware \{#middleware-execution-order}
 
 O Expo Router aceita um único arquivo de middleware chamado **+middleware.ts** que roda para todas as requisições do servidor. Ao usar matchers, o middleware é executado apenas para as requisições que correspondem aos padrões e métodos especificados, antes de qualquer correspondência de rota ou renderização.
 
-### Quando o middleware roda
+### Quando o middleware roda \{#when-middleware-runs}
 
 O middleware é executado apenas para requisições HTTP reais ao seu servidor. Isso significa que ele é executado para:
 
@@ -170,7 +170,7 @@ O middleware não roda para:
 - Rotas pré-carregadas
 - Requisições de arquivos estáticos, como imagens e fontes
 
-## Exemplos
+## Exemplos \{#examples}
 
 <Collapsible summary="Autenticação">
 
@@ -290,9 +290,9 @@ export default function middleware(request) {
 
 </Collapsible>
 
-## Notas adicionais
+## Notas adicionais \{#additional-notes}
 
-### Boas práticas
+### Boas práticas \{#best-practices}
 
 - Mantenha o middleware leve, porque ele roda de forma síncrona em cada requisição ao servidor e afeta diretamente os tempos de resposta.
 - Use matchers para otimizar o desempenho, evitando execuções desnecessárias do middleware em rotas que não precisam dele, especialmente em aplicações de alto tráfego.
@@ -300,7 +300,7 @@ export default function middleware(request) {
 - Combine filtros de método e de padrão para controlar com precisão quando o middleware é executado.
 - Para apps nativos, use API routes para buscar dados de forma segura. Quando apps nativos chamam API routes, essas requisições passam antes pelo middleware.
 
-### Middleware tipado
+### Middleware tipado \{#typed-middleware}
 
 ```ts src/app/+middleware.ts
 import { MiddlewareFunction } from 'expo-router/server';
@@ -314,14 +314,14 @@ const middleware: MiddlewareFunction = request => {
 export default middleware;
 ```
 
-### Limitações
+### Limitações \{#limitations}
 
 - O middleware roda exclusivamente no servidor e apenas para requisições HTTP. Ele não é executado durante a navegação no cliente, por exemplo, com [`<Link />`](/versions/latest/sdk/router/link/#link), ou em transições de tela de apps nativos.
 - O objeto de requisição passado ao middleware é [imutável](#request-immutability) para evitar efeitos colaterais. Você não pode modificar cabeçalhos nem consumir o corpo da requisição, garantindo que ele continue disponível para os handlers de rota.
 - Você só pode ter um **+middleware.ts** na raiz do app.
 - As mesmas limitações que [se aplicam às API routes](/router/web/api-routes/#known-limitations) também se aplicam ao middleware.
 
-### Imutabilidade da requisição
+### Imutabilidade da requisição \{#request-immutability}
 
 Para evitar efeitos colaterais indesejados e garantir que o corpo da requisição continue disponível para os handlers de rota, a [`Request`](https://developer.mozilla.org/en-US/docs/Web/API/Request) passada ao middleware é imutável. Isso significa que você pode:
 

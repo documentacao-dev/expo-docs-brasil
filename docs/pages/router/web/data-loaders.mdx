@@ -13,7 +13,7 @@ import { Step } from '~/ui/components/Step';
 
 Data loaders habilitam a busca de dados no servidor para as suas rotas. Ao exportar uma função `loader` de um arquivo de rota, você pode buscar dados no servidor e acessá-los no seu componente usando o hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata). Isso permite manter dados sensíveis e chaves de API no servidor e, ao mesmo tempo, fornecer aos seus componentes os dados de que precisam.
 
-## Configuração
+## Configuração \{#setup}
 
 <Step label="1">
 
@@ -52,13 +52,13 @@ Inicie o servidor de desenvolvimento:
 
 </Step>
 
-## Expo Skills para agentes de IA
+## Expo Skills para agentes de IA \{#expo-skills-for-ai-agents}
 
 Se você usa um agente de IA, instale o [Expo Skills](/skills/) para ensiná-lo padrões de busca de dados, incluindo data loaders:
 
 <RelatedSkills names={['expo-data-fetching']} />
 
-## Exemplo básico
+## Exemplo básico \{#basic-example}
 
 Exporte uma função `loader` do seu arquivo de rota e use o hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) para acessar os dados no seu componente:
 
@@ -87,7 +87,7 @@ A função `loader` é executada no servidor, e o seu valor de retorno é serial
 
 > **info** O hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) não precisa ser chamado no próprio componente da rota. Ele pode ser chamado em qualquer componente filho na árvore de componentes da rota.
 
-### Usando Suspense
+### Usando Suspense \{#using-suspense}
 
 Quando um componente chama o hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) enquanto os dados ainda estão carregando, o React suspende esse componente. O estado de carregamento sobe pela árvore de componentes até encontrar o limite [`<Suspense>`](https://react.dev/reference/react/Suspense) mais próximo, que então renderiza o seu fallback.
 
@@ -122,7 +122,7 @@ function DataSection() {
 
 No exemplo acima, [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) está em um componente filho de `<Home>` e foi envolvido com [`<Suspense>`](https://react.dev/reference/react/Suspense) para mostrar um estado de carregamento.
 
-### Tratamento de erros
+### Tratamento de erros \{#error-handling}
 
 Quando um loader lança um erro, ele se propaga até o [error boundary](https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary) mais próximo. Você pode exportar um componente [`ErrorBoundary`](/versions/latest/sdk/router/#errorboundary) do mesmo arquivo de rota para tratar os erros do loader:
 
@@ -159,7 +159,7 @@ export default function DataPage() {
 
 Quando nenhum `ErrorBoundary` é exportado, o erro se propaga até o error boundary da rota pai mais próxima. Você também pode usar componentes de error boundary personalizados dentro da sua rota para capturar erros em pontos específicos da árvore de componentes.
 
-## Rotas dinâmicas
+## Rotas dinâmicas \{#dynamic-routes}
 
 Loaders recebem os parâmetros da rota como segundo argumento:
 
@@ -184,7 +184,7 @@ export default function Post() {
 }
 ```
 
-## Acessando a requisição
+## Acessando a requisição \{#accessing-the-request}
 
 > **warning** O parâmetro `request` é `undefined` ao usar renderização estática, porque não existe requisição HTTP em tempo de build.
 
@@ -225,7 +225,7 @@ export default function Profile() {
 }
 ```
 
-## Retornando dados
+## Retornando dados \{#returning-data}
 
 Loaders podem retornar dados como JSON simples, que é facilmente desserializado usando [`JSON.parse`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse). Isso inclui objetos, arrays ou qualquer outro primitivo que possa ser serializado com [`JSON.stringify`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify).
 
@@ -253,7 +253,7 @@ export async function loader() {
 
 Use `public` apenas para dados que podem ser compartilhados entre usuários. Para dados personalizados, use `private` ou `no-store`, conforme apropriado. Veja [Cache e revalidação](#caching-and-revalidation) para entender como esses cabeçalhos afetam a navegação e as exportações estáticas.
 
-## API de runtime
+## API de runtime \{#runtime-api}
 
 Data loaders têm acesso completo à [Runtime API](/router/web/api-routes/#runtime-api) do [`expo-server`](/versions/latest/sdk/server/). Isso inclui utilitários para definir cabeçalhos de resposta, lançar erros HTTP e executar tarefas em segundo plano:
 
@@ -275,7 +275,7 @@ export async function loader(request) {
 
 Veja a [documentação da Runtime API](/router/web/api-routes/#runtime-api) para a lista completa de funções disponíveis.
 
-## Cache e revalidação
+## Cache e revalidação \{#caching-and-revalidation}
 
 > **info** Esta seção descreve o SDK 58 e posteriores. No SDK 55–57, o Expo Router armazena em cache os dados do loader no cliente durante a navegação.
 
@@ -283,7 +283,7 @@ O Expo Router usa os dados do loader da resposta HTML inicial para a hidrataçã
 
 Uma nova visita pode exibir um fallback de Suspense enquanto a busca é concluída, mesmo quando a plataforma serve uma resposta em cache. Tentar novamente um erro do loader pelo `ErrorBoundary` da rota também faz uma nova busca.
 
-### Padrões de cache
+### Padrões de cache \{#cache-defaults}
 
 Quando um loader não declara `Cache-Control`, estes padrões se aplicam:
 
@@ -295,13 +295,13 @@ Quando um loader não declara `Cache-Control`, estes padrões se aplicam:
 
 Se o loader retornar um cabeçalho `Cache-Control`, ele tem precedência sobre esses padrões.
 
-### Exportações estáticas
+### Exportações estáticas \{#static-exports}
 
 Em uma exportação estática, o cabeçalho `Cache-Control` do loader se aplica tanto ao arquivo de dados quanto à página HTML que incorpora os dados. Exportações estáticas mantêm apenas o cabeçalho `Cache-Control` das respostas do loader.
 
 O pacote `expo-server`, o Expo Hosting e o `npx expo serve` aplicam essas regras ao servir a sua exportação. Outros hosts estáticos precisam de configuração própria de cabeçalhos. O cache HTTP não executa novamente um loader estático. Os dados dele só mudam quando você exporta e faz o deploy do app novamente.
 
-## Variáveis de ambiente
+## Variáveis de ambiente \{#environment-variables}
 
 Loaders rodam no servidor e têm acesso a `process.env`. Variáveis de ambiente usadas em loaders nunca são expostas ao bundle do cliente. Isso é útil para acessar chaves de API e outros segredos:
 
@@ -332,7 +332,7 @@ export default function ApiData() {
 }
 ```
 
-## Diferença entre renderização estática e no servidor
+## Diferença entre renderização estática e no servidor \{#difference-between-static-and-server-rendering}
 
 Data loaders se comportam de forma diferente dependendo da configuração [`web.output`](/versions/latest/config/app/#output):
 
@@ -342,7 +342,7 @@ Data loaders se comportam de forma diferente dependendo da configuração [`web.
 | Parâmetro `request` | `undefined`                           | [`ImmutableRequest`](/versions/latest/sdk/server/#immutablerequest) |
 | Ideal para          | Blogs, páginas de marketing, documentação | Conteúdo personalizado, páginas que dependem de autenticação    |
 
-### Renderização estática
+### Renderização estática \{#static-rendering}
 
 Com a renderização estática, os loaders são executados durante a exportação do seu app com `npx expo export`. Os dados são incorporados nos arquivos HTML e JSON gerados. Isso significa que:
 
@@ -350,14 +350,14 @@ Com a renderização estática, os loaders são executados durante a exportaçã
 - O parâmetro `request` é `undefined`, porque não há requisição HTTP durante o build
 - Ideal para conteúdo que não muda com frequência
 
-### Renderização no servidor
+### Renderização no servidor \{#server-rendering}
 
 Com a renderização no servidor, os loaders são executados a cada requisição. Isso significa que:
 
 - O parâmetro `request` contém uma versão imutável da requisição HTTP recebida
 - Exige o [`expo-server`](/versions/latest/sdk/server/) para o deploy em produção
 
-## Apps nativos
+## Apps nativos \{#native-apps}
 
 Em nativo, um loader ainda roda no servidor. O app busca os seus dados nesse servidor, como em uma requisição a uma [API route](/router/web/api-routes/).
 
@@ -366,11 +366,11 @@ Em nativo, um loader ainda roda no servidor. O app busca os seus dados nesse ser
 
 Diferente da web, apps nativos não usam renderização no servidor, então os dados do loader não estão disponíveis na primeira renderização. Na primeira vez que uma rota é renderizada, [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata) busca os seus dados e suspende. Adicione um limite [`<Suspense>`](#using-suspense) ou um [`SuspenseFallback`](/router/error-handling/#loading-states-with-suspense-fallback) de layout para mostrar um estado de carregamento enquanto os dados são carregados.
 
-## Funções de loader tipadas
+## Funções de loader tipadas \{#typed-loader-functions}
 
 `expo-server` fornece duas funções auxiliares que criam loaders com segurança de tipos aprimorada. Elas restringem a assinatura do callback para que você receba apenas os parâmetros relevantes ao seu modo de renderização.
 
-### `createStaticLoader`
+### `createStaticLoader` \{#createstaticloader}
 
 Use [`createStaticLoader`](/versions/latest/sdk/server/#createstaticloaderfn) para rotas que precisam apenas de parâmetros de rota. O callback recebe somente os parâmetros da rota e é seguro de usar tanto com renderização estática quanto com renderização no servidor:
 
@@ -395,7 +395,7 @@ export default function Post() {
 }
 ```
 
-### `createServerLoader`
+### `createServerLoader` \{#createserverloader}
 
 Use [`createServerLoader`](/versions/latest/sdk/server/#createserverloaderfn) para rotas que precisam acessar a requisição HTTP recebida. O callback recebe um [`ImmutableRequest`](/versions/latest/sdk/server/#immutablerequest) e os parâmetros da rota como argumentos:
 
@@ -435,7 +435,7 @@ export default function Profile() {
 
 > **warning** `createServerLoader` lança um erro se for chamado durante a geração estática de sites (SSG), porque não existe requisição HTTP em tempo de build. Use `createStaticLoader` ao usar renderização estática.
 
-### Usando `LoaderFunction` diretamente
+### Usando `LoaderFunction` diretamente \{#using-loaderfunction-directly}
 
 Você também pode tipar loaders diretamente usando o tipo [`LoaderFunction`](/versions/latest/sdk/server/#loaderfunctionrequest-params) de `expo-router/server`. Isso dá controle total sobre a assinatura da função, incluindo `request` e `params`:
 
@@ -466,13 +466,13 @@ export default function Post() {
 }
 ```
 
-## Limitações conhecidas
+## Limitações conhecidas \{#known-limitations}
 
 - Loaders **devem** retornar dados serializáveis em JSON ou um `Response` com corpo JSON. Dados de loader em streaming não são suportados.
 - Não existe API pública para invalidar os dados do loader de uma rota que continua montada. Use `Cache-Control` para controlar o cache HTTP quando a rota buscar os dados novamente.
 - Uma exportação `loader` em um arquivo de rota somente para nativo, como **index.ios.tsx**, não é executada. Coloque o `loader` em **index.web.tsx**, se esse arquivo existir, ou em **index.tsx**, se não existir.
 
-## Perguntas frequentes
+## Perguntas frequentes \{#common-questions}
 
 <FAQ>
 

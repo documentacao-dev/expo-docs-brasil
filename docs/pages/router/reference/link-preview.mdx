@@ -30,11 +30,11 @@ export default function Page() {
 }
 ```
 
-## Personalizando a pré-visualização de link
+## Personalizando a pré-visualização de link \{#customizing-the-link-preview}
 
 Por padrão, a pré-visualização do link é renderizada como um snapshot da página em tamanho completo. Existem várias formas de personalizar esse comportamento.
 
-### Tamanho personalizado
+### Tamanho personalizado \{#custom-size}
 
 Você pode usar `width` e `height` para sugerir um tamanho de pré-visualização preferido. O sistema considera essas preferências, mas pode sobrescrevê-las de acordo com o espaço disponível ou o comportamento da plataforma.
 
@@ -53,7 +53,7 @@ O exemplo a seguir mostra um tamanho de pré-visualização personalizado no iOS
   className="max-h-[400px]"
 />
 
-### Pré-visualização personalizada
+### Pré-visualização personalizada \{#custom-preview}
 
 Se você não quiser mostrar a pré-visualização padrão, pode passar um conteúdo personalizado para o componente `Link.Preview` por meio de `children`. Esse conteúdo vai substituir a pré-visualização padrão do destino do link.
 
@@ -86,7 +86,7 @@ O exemplo a seguir mostra uma pré-visualização de link personalizada no iOS:
   className="max-h-[400px]"
 />
 
-## Menu
+## Menu \{#menu}
 
 Para renderizar um menu de contexto ao lado da pré-visualização, adicione um [`Link.Menu`](/versions/latest/sdk/router/link/#linkmenu) com filhos [`Link.MenuAction`](/versions/latest/sdk/router/link/#linkmenuaction).
 
@@ -108,7 +108,7 @@ O exemplo a seguir mostra uma pré-visualização de link personalizada no iOS:
   className="max-h-[400px]"
 />
 
-### Ícones
+### Ícones \{#icons}
 
 Você pode especificar um ícone para cada ação do menu usando [SF Symbols](https://developer.apple.com/sf-symbols/).
 
@@ -136,7 +136,7 @@ O exemplo a seguir mostra um menu de contexto com quatro elementos, cada um usan
   className="max-h-[400px]"
 />
 
-### Menus aninhados
+### Menus aninhados \{#nested-menus}
 
 Você pode aninhar menus colocando um [`Link.Menu`](/versions/latest/sdk/router/link/#linkmenu) dentro de outro menu:
 
@@ -161,11 +161,11 @@ O exemplo a seguir mostra um menu de contexto aninhado no iOS:
   className="max-h-[400px]"
 />
 
-### Mais opções de personalização
+### Mais opções de personalização \{#more-customization-options}
 
 Para explorar todas as opções de personalização disponíveis, consulte a documentação da API de [`Link.MenuAction`](/versions/latest/sdk/router/link/#linkmenuaction).
 
-## Raio dos cantos do trigger
+## Raio dos cantos do trigger \{#corner-radius-of-the-trigger}
 
 Quando você pressiona e segura um link que usa `asChild`, o iOS eleva o filho direto de `Link.Trigger` e aplica cantos arredondados. Para preservar o raio original dos cantos, defina `borderRadius` nesse filho. Um filho com `borderRadius: 0` ainda recebe cantos arredondados.
 
@@ -213,7 +213,7 @@ Se uma view aninhada tiver um `borderRadius`, defina o mesmo valor no `Pressable
   src="/static/images/expo-router/link-preview-corner-radius-3.webp"
 />
 
-## Detectando se o componente está na pré-visualização
+## Detectando se o componente está na pré-visualização \{#detecting-if-component-is-in-preview}
 
 Se você estiver criando um componente que pode ser renderizado dentro de uma pré-visualização, pode usar o hook [`useIsPreview()`](/versions/latest/sdk/router/link/#useispreview) para ajustar o comportamento dele de acordo:
 
@@ -226,25 +226,25 @@ function MyComponent() {
 }
 ```
 
-## Limitações conhecidas
+## Limitações conhecidas \{#known-limitations}
 
-### `replace` não suportado
+### `replace` não suportado \{#replace-not-supported}
 
 Usar pré-visualizações de link com o modo [`replace`](/versions/latest/sdk/router/link/#replace) atualmente **não é suportado**. As pré-visualizações só podem ser usadas com o modo de navegação padrão [`push`](/versions/latest/sdk/router/link/#push).
 
-### Abas e slots em JavaScript
+### Abas e slots em JavaScript \{#javascript-tabs-and-slots}
 
 Ao navegar dentro de abas em JavaScript (em vez de abas nativas) ou de um [`Slot`](/versions/latest/sdk/router/#slot), as animações de transição da pré-visualização podem parecer travadas. Isso acontece porque a renderização atrasada do React ocorre enquanto a animação nativa da pré-visualização começa imediatamente. Para evitar esse problema, use abas nativas e navegadores de pilha.
 
-### `Link.Trigger` ausente
+### `Link.Trigger` ausente \{#missing-linktrigger}
 
 Se você renderizar um `Link` com pré-visualização ou menu de contexto, mas sem um `Link.Trigger`, uma exceção será lançada. O mesmo vale se você colocar diretamente dentro de `Link` qualquer componente que não seja `Link.*` ao usar o modo de pré-visualização.
 
-### Múltiplos filhos `Link.Trigger` com a prop `asChild`
+### Múltiplos filhos `Link.Trigger` com a prop `asChild` \{#multiple-linktrigger-children-with-aschild-prop}
 
 Ao usar `Link` com `asChild`, você só pode especificar **um** filho para `Link.Trigger`. O evento `onPress` será encaminhado apenas para esse filho.
 
-### Alterar o `href` enquanto a pré-visualização está aberta
+### Alterar o `href` enquanto a pré-visualização está aberta \{#changing-href-while-preview-is-open}
 
 Alterar dinamicamente o caminho da prop `href` enquanto a pré-visualização está aberta **não é suportado**. Você só pode modificar os parâmetros de query dinamicamente.
 

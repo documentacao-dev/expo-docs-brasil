@@ -13,7 +13,7 @@ O Expo Router oferece três formas de responder quando uma tela ganha ou perde o
 | Atualizar a interface quando o foco mudar            | `useIsFocused`                |
 | Escutar um evento específico de foco ou de blur      | `useNavigation().addListener` |
 
-## Executar um efeito quando a tela estiver focada
+## Executar um efeito quando a tela estiver focada \{#run-an-effect-when-a-screen-is-focused}
 
 Use `useFocusEffect` para trabalho que deve rodar apenas enquanto a tela está focada, como uma assinatura. Envolva o callback em `useCallback` para que o efeito não rode a cada renderização.
 
@@ -40,7 +40,7 @@ O callback roda quando a tela entra em foco. Enquanto a tela continuar focada, e
 
 Retorne uma função de limpeza para interromper o trabalho quando a tela perder o foco, quando as dependências mudarem ou quando o componente for desmontado.
 
-### Passar dependências para `useFocusEffect`
+### Passar dependências para `useFocusEffect` \{#pass-dependencies-to-usefocuseffect}
 
 `useFocusEffect` aceita apenas um argumento. Coloque as dependências no array de dependências do `useCallback`:
 
@@ -53,7 +53,7 @@ useFocusEffect(
 );
 ```
 
-## Renderizar de acordo com o foco
+## Renderizar de acordo com o foco \{#render-based-on-focus}
 
 Use `useIsFocused` quando a interface renderizada depender de a tela estar focada ou não. Ele retorna um booleano e faz o componente renderizar de novo quando o foco muda.
 
@@ -67,7 +67,7 @@ export default function Profile() {
 }
 ```
 
-## Escutar eventos de foco e de blur
+## Escutar eventos de foco e de blur \{#listen-for-focus-and-blur-events}
 
 > **info** Prefira `useFocusEffect` sempre que possível. Use `useNavigation().addListener` apenas quando não conseguir expressar o trabalho como um efeito ligado ao foco da tela.
 

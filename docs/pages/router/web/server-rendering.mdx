@@ -16,7 +16,7 @@ A renderização no servidor (SSR) gera HTML dinamicamente a cada requisição, 
 
 > **info** Com a renderização no servidor, os [data loaders](/router/web/data-loaders) são executados no servidor a cada requisição e o resultado é incorporado na resposta HTML.
 
-## Configuração
+## Configuração \{#setup}
 
 Para manter o comportamento de `web.output: "server"` do SDK 57 e anteriores, use `web.output: "static"` com `apiRoutes: true` no plugin de configuração `expo-router`. Isso combina [HTML pré-renderizado com API routes](/router/web/api-routes/#create-an-api-route).
 
@@ -54,7 +54,7 @@ Inicie o servidor de desenvolvimento:
 
 </Step>
 
-## Produção
+## Produção \{#production}
 
 Para exportar seu app para produção, execute o comando de exportação:
 
@@ -96,7 +96,7 @@ Você pode testar o build de produção localmente executando o comando a seguir
 
 O comando acima inicia um servidor local que renderiza as páginas a cada requisição, simulando um ambiente de produção.
 
-## Rotas dinâmicas
+## Rotas dinâmicas \{#dynamic-routes}
 
 Com a renderização no servidor, as rotas dinâmicas são renderizadas na hora, e a exportação [`generateStaticParams`](/router/web/static-rendering/#generatestaticparams) não é necessária e deve ser removida. Se o seu arquivo de rota exportar `generateStaticParams`, essas rotas serão tratadas dinamicamente. A rota é renderizada no momento da requisição com os parâmetros reais da URL.
 
@@ -115,7 +115,7 @@ export default function Page() {
 
 No exemplo acima, quando o usuário do app acessa `/blog/my-post`, a página é renderizada no servidor com `id` definido como `"my-post"`.
 
-## HTML raiz
+## HTML raiz \{#root-html}
 
 Você pode personalizar o documento HTML raiz criando um arquivo **src/app/+html.tsx**. Este componente envolve todas as rotas e roda somente no servidor.
 
@@ -175,7 +175,7 @@ O arquivo **+html.tsx** é usado somente pelo renderizador do servidor e nunca p
 
 Todos os componentes `+html.tsx` devem renderizar a prop `children` que recebem no seu JSX.
 
-## Metadados
+## Metadados \{#metadata}
 
 As rotas podem exportar uma função [`generateMetadata`](/versions/latest/sdk/server/#generatemetadatafunctionrequest-params) para definir metadados por página, como título, descrição e tags [Open Graph](https://ogp.me/). Essa função roda no servidor antes de a renderização começar, e o resultado é injetado no `<head>` do documento HTML por meio dos `headNodes` fornecidos por [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) no seu componente [HTML raiz](#root-html).
 
@@ -209,15 +209,15 @@ export default function BlogPost() {
 
 A função `generateMetadata` é executada no servidor e é removida do bundle do cliente, de forma semelhante aos [data loaders](/router/web/data-loaders). Para ver a lista completa de campos de metadados suportados, consulte o tipo [`Metadata`](/versions/latest/sdk/server/#metadata) na referência da API do `expo-server`.
 
-### Usando `<Head>` com renderização no servidor
+### Usando `<Head>` com renderização no servidor \{#using-head-with-server-rendering}
 
 Você também pode usar o componente `<Head>` de `expo-router/head` para adicionar tags `<meta>`. As duas abordagens podem coexistir na mesma rota. No entanto, `generateMetadata` é a abordagem recomendada para a renderização no servidor, porque resolve os metadados antes de o stream de HTML começar, garantindo que as tags `<meta>` estejam nos primeiros bytes da resposta. O `<Head>` pode ser usado para atualizar as tags `<meta>` dinamicamente depois que o app for hidratado.
 
-## Deploy
+## Deploy \{#deployment}
 
 A renderização no servidor exige um servidor de runtime para renderizar as páginas a cada requisição. Apps do Expo renderizados no servidor **não podem** ser publicados em serviços de hospedagem estática, como o GitHub Pages.
 
-### Plataformas suportadas
+### Plataformas suportadas \{#supported-platforms}
 
 | Plataforma                                 | Adaptador                     |
 | ------------------------------------------ | ----------------------------- |
@@ -243,7 +243,7 @@ O Expo Hosting oferece suporte à renderização no servidor nativamente. Export
 
 </Collapsible>
 
-## Comparação com a renderização estática
+## Comparação com a renderização estática \{#comparison-with-static-rendering}
 
 | Recurso            |     | Renderização estática                                                                 | Renderização no servidor        |
 | ------------------ | :-- | ------------------------------------------------------------------------------------- | ------------------------------- |
@@ -256,7 +256,7 @@ O Expo Hosting oferece suporte à renderização no servidor nativamente. Export
 | Time to First Byte |     | Mais rápido (em cache)                                                                | Mais lento (renderizado a cada requisição) |
 | Hospedagem         |     | Qualquer host estático                                                                | Exige servidor de runtime       |
 
-## Perguntas frequentes
+## Perguntas frequentes \{#common-questions}
 
 <FAQ>
 
