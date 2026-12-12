@@ -48,7 +48,7 @@ export default function Layout() {
 
 A partir do SDK 55, você pode configurar as opções da tela e o cabeçalho usando a API baseada em options ou a nova API de componentes de composição. As duas APIs podem ser usadas de forma intercambiável no seu projeto.
 
-### Configure as rotas estaticamente \{#statically-configure-route-options}
+### Configure as opções da rota estaticamente \{#statically-configure-route-options}
 
 Você pode usar o componente `<Stack.Screen name={routeName} />` no componente de layout da rota para configurar as opções de uma rota de forma estática.
 
@@ -353,7 +353,7 @@ Descarta a última tela do `Stack` mais próximo. Se a tela atual for a única r
 
 Você pode, opcionalmente, passar um número positivo para descartar até a quantidade de telas especificada.
 
-Dismiss é diferente de `back`, pois ele tem como alvo a pilha mais próxima, e não o navegador atual. Se você tiver navegadores aninhados, chamar `dismiss` vai voltar várias telas.
+`dismiss` é diferente de `back`, pois ele tem como alvo a pilha mais próxima, e não o navegador atual. Se você tiver navegadores aninhados, chamar `dismiss` vai voltar várias telas.
 
 {/* prettier-ignore */}
 ```tsx src/app/settings.tsx
@@ -511,7 +511,7 @@ Crie um [development build](/develop/development-builds/introduction/#how-would-
 
 ### Método 2: use uma pilha de navegação em JavaScript \{#method-2-use-javascript-based-navigation-stack}
 
-Troque a pilha nativa pela pilha controlada por JavaScript disponível em `expo-router/js-stack`. Isso dá controle total sobre a interface do cabeçalho, ao custo dos benefícios de desempenho das visualizações e dos controladores de navegação altamente otimizados do iOS:
+Troque a pilha nativa pela pilha controlada por JavaScript disponível em `expo-router/js-stack`. Isso dá controle total sobre a interface do cabeçalho, ao custo dos benefícios de desempenho das views e dos controladores de navegação altamente otimizados do iOS:
 
 ```tsx src/app/_layout.tsx
 import { Stack as JsStack } from 'expo-router/js-stack';

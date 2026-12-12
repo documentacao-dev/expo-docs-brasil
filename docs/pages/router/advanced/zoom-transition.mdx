@@ -14,7 +14,7 @@ import { CODE } from '~/ui/components/Text';
   file="expo-router/zoom-transition.mp4"
 />
 
-As transições de zoom proporcionam um efeito de animação fluido ao navegar entre telas, ampliando a partir de um elemento de origem até a tela de destino. Este recurso usa a API nativa de transição de zoom do iOS 18+ para criar transições compartilhadas e interativas, que transmitem uma sensação de percepção espacial entre as rotas. Por exemplo, a miniatura de um card pode se transformar em um banner de largura total na próxima rota.
+As transições de zoom proporcionam um efeito de animação fluido ao navegar entre telas, ampliando a partir de um elemento de origem até a tela de destino. Este recurso usa a API nativa de transição de zoom do iOS 18+ para criar transições compartilhadas e interativas, que transmitem uma noção de espaço entre as rotas. Por exemplo, a miniatura de um card pode se transformar em um banner de largura total na próxima rota.
 
 ## Primeiros passos \{#get-started}
 
@@ -103,7 +103,7 @@ Se precisar de mais controle sobre o retângulo de alinhamento, você pode passa
 
 ## Exemplo completo \{#complete-example}
 
-Aqui está um exemplo mais complexo, mostrando uma grade de galeria com transições de zoom para as visualizações de detalhe. O componente da tela de origem (**src/app/index.tsx**) usa `Link.AppleZoom` para envolver um componente `Image`:
+Aqui está um exemplo mais complexo, mostrando uma grade de galeria com transições de zoom para as telas de detalhes. O componente da tela de origem (**src/app/index.tsx**) usa `Link.AppleZoom` para envolver um componente `Image`:
 
 ```tsx src/app/index.tsx
 import { Image } from 'expo-image';
@@ -352,13 +352,13 @@ Tanto o `Link.AppleZoom` quanto o `Link.AppleZoomTarget` aceitam apenas um únic
 
 Você pode notar um atraso perceptível (cerca de 1 segundo) ao navegar até telas que usam transições de zoom ou ao fechá-las, especialmente ao fazer gestos rápidos de abrir, fechar e abrir de novo. Essa latência é maior do que a que você veria em apps nativos do iOS usando a mesma API de transição de zoom.
 
-Isso é um problema na própria biblioteca `react-native-screens`, relacionado à forma como ela trata transições no iOS. A equipe da Expo está trabalhando ativamente com a equipe do `react-native-screens` para melhorar isso. Veja esta [issue no GitHub](https://github.com/expo/expo/issues/42797) para acompanhar atualizações e mais detalhes.
+Isso é um problema da biblioteca `react-native-screens` (upstream), relacionado à forma como ela trata transições no iOS. A equipe da Expo está trabalhando ativamente com a equipe do `react-native-screens` para melhorar isso. Veja esta [issue no GitHub](https://github.com/expo/expo/issues/42797) para acompanhar atualizações e mais detalhes.
 
 </Collapsible>
 
-<Collapsible summary="Suportado apenas dentro do Stack navigator do router">
+<Collapsible summary="Compatível apenas dentro do Stack navigator do router">
 
-O recurso de transição de zoom é suportado apenas ao usar o Stack navigator integrado do router.
+O recurso de transição de zoom é compatível apenas ao usar o Stack navigator integrado do router.
 Se você tentar usar o Link com transição de zoom para uma tela que não faz parte de um Stack navigator, a transição de zoom não funcionará como esperado.
 
 </Collapsible>

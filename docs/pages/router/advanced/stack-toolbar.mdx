@@ -136,13 +136,13 @@ import MoreVert from '@expo/material-symbols/more_vert.xml';
 <Stack.Toolbar.Menu icon={MoreVert}>{/* ... */}</Stack.Toolbar.Menu>
 ```
 
-Os vector drawables são tingidos com a cor de tint da barra de ferramentas por padrão. Passe `iconRenderingMode="original"` para preservar as cores originais.
+Os vector drawables são coloridos com a cor de tint da barra de ferramentas por padrão. Passe `iconRenderingMode="original"` para preservar as cores originais.
 
 > **info** Os drawables XML do Material Symbols são um recurso exclusivo do Android. No iOS, use SF Symbols.
 
 #### Usando o mesmo ícone no Android e no iOS \{#using-the-same-icon-on-android-and-ios}
 
-A prop `icon` de `Stack.Toolbar.Button` aceita tanto um `ImageSourcePropType` (Android) quanto o nome de um SF Symbol (iOS). Para usar um único componente nas duas plataformas, faça uma ramificação com `process.env.EXPO_OS` e passe o valor adequado para cada plataforma. O Metro substitui `process.env.EXPO_OS` por um literal de string durante o build e, em seguida, remove por tree-shaking o ramo que não corresponde à plataforma atual. Assim, o drawable XML do Material Symbols nunca entra no bundle do iOS, e o nome do SF Symbol nunca entra no bundle do Android:
+A prop `icon` de `Stack.Toolbar.Button` aceita tanto um `ImageSourcePropType` (Android) quanto o nome de um SF Symbol (iOS). Para usar um único componente nas duas plataformas, use uma condição em `process.env.EXPO_OS` e passe o valor adequado para cada plataforma. O Metro substitui `process.env.EXPO_OS` por um literal de string durante o build e, em seguida, remove por tree-shaking o ramo que não corresponde à plataforma atual. Assim, o drawable XML do Material Symbols nunca entra no bundle do iOS, e o nome do SF Symbol nunca entra no bundle do Android:
 
 ```tsx
 import Star from '@expo/material-symbols/star.xml';
@@ -178,7 +178,7 @@ export default function Page() {
 }
 ```
 
-Ícones com fonte de imagem são tingidos com a cor de tint da barra de ferramentas por padrão (`iconRenderingMode` tem como padrão `'template'`). Passe `iconRenderingMode="original"` para manter as cores originais da fonte, útil para ícones multicoloridos:
+Ícones definidos por uma fonte de imagem são coloridos com a cor de tint da barra de ferramentas por padrão (`iconRenderingMode` tem como padrão `'template'`). Passe `iconRenderingMode="original"` para manter as cores originais da fonte, útil para ícones multicoloridos:
 
 ```tsx
 import { Stack } from 'expo-router';

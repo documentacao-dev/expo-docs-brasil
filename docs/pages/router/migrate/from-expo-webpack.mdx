@@ -9,13 +9,13 @@ import { Terminal } from '~/ui/components/Snippet';
 
 A versão original do **Expo for web** era baseada no Webpack 4 e focava principalmente na criação de single-page applications (SPAs). Essa abordagem era baseada no [Create React App](https://create-react-app.dev/) e permitia criar apps web simples com o Expo SDK e o React Native for web.
 
-O Expo Router é a nova abordagem para criar apps universais poderosos, que rodam na web e no nativo. Este guia vai ajudar você a migrar o seu site existente para o Expo Router.
+O Expo Router é a nova abordagem para criar apps universais poderosos, que rodam na web e no nativo. Este guia vai ajudar você a migrar seu site existente para o Expo Router.
 
 ## Argumentos a favor \{#pitch}
 
-> **warning** O `@expo/webpack-config` está [descontinuado](/more/release-statuses/#deprecated) e não recebe mais novas funcionalidades.
+> **warning** O `@expo/webpack-config` está [descontinuado](/more/release-statuses/#deprecated) e não recebe novas funcionalidades.
 
-O Expo Router oferece [renderização estática na web](/router/web/static-rendering), que habilita otimização para mecanismos de busca (SEO), prévias em redes sociais e tempos de carregamento mais rápidos, diferentemente do Expo Webpack. Junto com os benefícios do React Navigation, ele habilita deep linking automático, [segurança de tipos](/router/reference/typed-routes), [bundling adiado](/router/web/async-routes), [templates HTML modulares](/router/web/static-rendering#root-html), [renderização estática na web](/router/web/static-rendering) e mais.
+O Expo Router oferece [renderização estática na web](/router/web/static-rendering), que oferece otimização para mecanismos de busca (SEO), prévias em redes sociais e tempos de carregamento mais rápidos, diferentemente do Expo Webpack. Junto com os benefícios do React Navigation, ele oferece deep linking automático, [segurança de tipos](/router/reference/typed-routes), [bundling adiado](/router/web/async-routes), [templates HTML modulares](/router/web/static-rendering#root-html), [renderização estática na web](/router/web/static-rendering) e mais.
 
 O Expo Router também foi projetado para resolver o principal problema multiplataforma do Expo Webpack, compartilhando a navegação entre web e nativo sem comprometer a funcionalidade ou o desempenho.
 
@@ -64,13 +64,13 @@ No Expo Router, há dois padrões de renderização diferentes:
 
 No `@expo/webpack-config`, você podia hospedar arquivos estáticos no diretório `web`, que eram servidos a partir da raiz do site. Por exemplo, `web/favicon.ico` era servido em `https://example.com/favicon.ico`.
 
-No Expo Router, você pode usar o diretório **public** para hospedar arquivos estáticos. Por exemplo, **public/favicon.ico** é servido em `https://example.com/favicon.ico`. Diferentemente do Webpack, a hospedagem do Expo Router também funciona no nativo. Garanta que os arquivos sejam hospedados em um servidor antes de usá-los em produção.
+No Expo Router, você pode usar o diretório **public** para hospedar arquivos estáticos. Por exemplo, **public/favicon.ico** é servido em `https://example.com/favicon.ico`. Diferentemente do Webpack, a hospedagem do Expo Router também funciona no nativo. Hospede os arquivos em um servidor antes de usá-los em produção.
 
 ## Gerando o bundle para produção \{#bundling-for-production}
 
 No `@expo/webpack-config`, você podia gerar o bundle do seu site para produção usando `npx expo export:web`. Isso gerava um bundle no diretório **web-build**.
 
-No Expo Router, use o comando `npx expo export --platform web` para exportar para o diretório **dist**. Você pode gerar sourcemaps com a flag `--dump-sourcemap`. Na build, o conteúdo do diretório **public** é copiado para o diretório **dist**.
+No Expo Router, use o comando `npx expo export --platform web` para exportar para o diretório **dist**. Você pode gerar sourcemaps com a flag `--dump-sourcemap`. No build, o conteúdo do diretório **public** é copiado para o diretório **dist**.
 
 ## Configuração do Babel \{#babel-configuration}
 
@@ -95,7 +95,7 @@ module.exports = api => {
 
 No Expo Router, todas as plataformas são hospedadas no mesmo dev server, na mesma porta. Isso é prático para emular o comportamento de produção do app. Todos os logs e o hot module reloading também passam pela mesma porta.
 
-Devido a limitações no nativo, hospedar com HTTPS falso não é suportado no momento. Esse recurso é menos importante hoje do que era em 2018, pois você pode testar recursos seguros, como câmera e localização, em localhost usando um navegador como o Chrome.
+Devido a limitações no nativo, hospedar com HTTPS falso não tem suporte no momento. Esse recurso é menos importante hoje do que era em 2018, pois você pode testar recursos seguros, como câmera e localização, em localhost usando um navegador como o Chrome.
 
 ## Constantes do Expo \{#expo-constants}
 
@@ -161,7 +161,7 @@ Assim como no `@expo/webpack-config`, o Expo Router permite gerar o arquivo **fa
 
 > **warning** Tenha cuidado ao adicionar service workers, pois eles são conhecidos por causar comportamentos inesperados na web. Se você enviar acidentalmente um service worker que faça cache agressivo do seu site, os usuários não conseguem solicitar atualizações facilmente. Para a melhor experiência offline no celular, crie um app nativo com o Expo. Diferentemente de sites com service workers, apps nativos podem ser atualizados pela store para limpar a experiência em cache. Isso é semelhante a redefinir o navegador nativo do usuário (o que ele pode precisar fazer se o service worker for agressivo o suficiente). Veja [por que service workers são subótimos](https://github.com/facebook/create-react-app/issues/2398) para mais informações.
 
-O Expo Webpack não tinha suporte nativo a service workers. No entanto, você podia adicioná-lo manualmente usando o `workbox-webpack-plugin` e incluindo-o no **webpack.config.js**.
+O Expo Webpack não tinha suporte integrado a service workers. No entanto, você podia adicioná-los manualmente usando o `workbox-webpack-plugin` e incluindo-o no **webpack.config.js**.
 
 O Workbox não tem integração com o Metro, mas, como ele não exige uma das funções centrais de um bundler (transformação, resolução e serialização), pode ser facilmente usado como uma etapa pós-build. Siga o guia para [usar a CLI do Workbox](https://developer.chrome.com/docs/workbox/modules/workbox-cli/) e, sempre que ele mencionar um "build script", use `npx expo export -p web`.
 
@@ -229,7 +229,7 @@ if ('serviceWorker' in navigator) {
 `;
 ```
 
-Agora, faça a build do app antes de executar o assistente:
+Agora, faça o build do app antes de executar o assistente:
 
 <Terminal
   cmd={{

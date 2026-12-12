@@ -6,11 +6,11 @@ description: Aprenda a migrar o Expo Router do SDK 55 para o 56 usando um codemo
 
 import { Terminal } from '~/ui/components/Snippet';
 
-No **SDK 56 e versões posteriores**, o Expo Router não oferece mais suporte a imports de pacotes externos `@react-navigation/*` no código da aplicação. Atualize esses imports para os entry points correspondentes do `expo-router`. A API em tempo de execução não muda: apenas os especificadores de módulo mudam.
+No **SDK 56 e versões posteriores**, o Expo Router não oferece mais suporte a imports de pacotes externos `@react-navigation/*` no código do app. Atualize esses imports para os entry points correspondentes do `expo-router`. A API em tempo de execução não muda: apenas os especificadores de módulo mudam.
 
 ## Migração automatizada \{#automated-migration}
 
-Execute o codemod na raiz do projeto. Ele reescreve os imports de `@react-navigation/*` no código da aplicação para os entry points correspondentes do `expo-router`.
+Execute o codemod na raiz do projeto. Ele reescreve os imports de `@react-navigation/*` no código do app para os entry points correspondentes do `expo-router`.
 
 <Terminal
   cmd={{
@@ -21,7 +21,7 @@ Execute o codemod na raiz do projeto. Ele reescreve os imports de `@react-naviga
   }}
 />
 
-Substitua `src` pelo diretório ou glob que contém o código da sua aplicação.
+Substitua `src` pelo diretório ou glob que contém o código do seu app.
 
 ## Migração manual \{#manual-migration}
 

@@ -8,24 +8,24 @@ import { Collapsible } from '~/ui/components/Collapsible';
 import { FileTree } from '~/ui/components/FileTree';
 import { DiffBlock } from '~/ui/components/Snippet';
 
-> **info** Este guia se aplica ao **SDK 56 e versões posteriores**. No SDK 56, o Expo Router deixou de aceitar imports de código da aplicação a partir de `@react-navigation/*`. Eles agora vêm dos entry points `expo-router/*`. Se você estiver atualizando um app existente do Expo Router a partir do SDK 55 ou anterior, siga o [guia de migração do SDK 55 para o 56](/router/migrate/sdk-55-to-56). Os exemplos abaixo já usam os caminhos de import do SDK 56 e posteriores.
+> **info** Este guia se aplica ao **SDK 56 e versões posteriores**. No SDK 56, o Expo Router deixou de aceitar imports do código do app a partir de `@react-navigation/*`. Eles agora vêm dos entry points `expo-router/*`. Se você estiver atualizando um app existente do Expo Router a partir do SDK 55 ou anterior, siga o [guia de migração do SDK 55 para o 56](/router/migrate/sdk-55-to-56). Os exemplos abaixo já usam os caminhos de import do SDK 56 e posteriores.
 
 ## Argumentos a favor \{#pitch}
 
-Junto com todos os benefícios do React Navigation, o Expo Router habilita deep linking automático, [segurança de tipos](/router/reference/typed-routes), [bundling adiado](/router/web/async-routes), [renderização estática na web](/router/web/static-rendering) e mais.
+Junto com todos os benefícios do React Navigation, o Expo Router oferece deep linking automático, [segurança de tipos](/router/reference/typed-routes), [bundling adiado](/router/web/async-routes), [renderização estática na web](/router/web/static-rendering) e mais.
 
 ## Argumentos contra \{#anti-pitch}
 
-Se o seu app usa um `getPathFromState` ou `getStateFromPath` personalizado, ele pode não ser uma boa opção para o Expo Router. Se você usa essas funções para oferecer suporte a [rotas compartilhadas](/router/advanced/shared-routes), tudo bem, pois o Expo Router tem suporte nativo para isso.
+Se o seu app usa um `getPathFromState` ou `getStateFromPath` personalizado, ele pode não ser uma boa opção para o Expo Router. Se você usa essas funções para oferecer suporte a [rotas compartilhadas](/router/advanced/shared-routes), tudo bem, pois o Expo Router tem suporte integrado para isso.
 
 ## Recomendações \{#recommendations}
 
 Recomendamos fazer as seguintes modificações na sua base de código antes de começar a migração:
 
-- Separe os componentes de tela do React Navigation em arquivos individuais. Por exemplo, se você tem `<Stack.Screen component={HomeScreen} />`, garanta que o componente `HomeScreen` esteja no próprio arquivo.
+- Separe os componentes de tela do React Navigation em arquivos individuais. Por exemplo, se você tem `<Stack.Screen component={HomeScreen} />`, verifique se o componente `HomeScreen` está no próprio arquivo.
 - Converta o projeto para [TypeScript](/guides/typescript/#migrating-existing-javascript-project). Isso facilita identificar erros que possam surgir durante a migração.
 - Converta imports relativos para [aliases tipados](/guides/typescript/#path-aliases-optional). Por exemplo, troque `../../components/button.tsx` por `@/components/button` antes de começar a migração. Isso facilita mover telas pela estrutura de arquivos sem precisar atualizar os caminhos relativos.
-- Migre para longe do `resetRoot`. Ele é usado para "reiniciar" o app durante a execução. Isso geralmente é considerado uma má prática, e você deve reestruturar a navegação do app para que isso nunca precise acontecer.
+- Deixe de usar o `resetRoot`. Ele é usado para "reiniciar" o app durante a execução. Isso geralmente é considerado uma má prática, e você deve reestruturar a navegação do app para que isso nunca precise acontecer.
 - Renomeie a rota inicial para `index`. O Expo Router considera a rota aberta na inicialização como equivalente a `/`. Usuários do React Navigation geralmente usam algo como "Home" para a rota inicial.
 
 ### Refatore os parâmetros de busca \{#refactor-search-parameters}
@@ -52,9 +52,9 @@ Considere reestruturar para que a função possa ser acessada a partir da tela "
 
 ### Carregue a UI antecipadamente \{#eagerly-load-ui}
 
-É comum em apps React Native fazer `return null` no componente raiz enquanto assets e fontes estão carregando. Isso é uma má prática e geralmente não é suportado no Expo Router. Se você realmente precisar adiar a renderização, garanta que não tente navegar para nenhuma tela.
+É comum em apps React Native fazer `return null` no componente raiz enquanto assets e fontes estão carregando. Isso é uma má prática e geralmente não tem suporte no Expo Router. Se você realmente precisar adiar a renderização, verifique se não tenta navegar para nenhuma tela.
 
-Historicamente, esse padrão existe porque o React Native lança erros se você usar fontes personalizadas que ainda não foram carregadas. Mudamos isso no React Native 0.72 (SDK 49), então o comportamento padrão agora é trocar a fonte padrão quando a fonte personalizada carregar. Se você quiser ocultar elementos de texto individuais até que uma fonte termine de carregar, escreva um wrapper de `<Text>` que retorne null até que a fonte esteja carregada.
+Historicamente, esse padrão existe porque o React Native lança erros se você usar fontes personalizadas que ainda não foram carregadas. Mudamos isso no próprio React Native 0.72, na origem (SDK 49), então o comportamento padrão agora é trocar a fonte padrão quando a fonte personalizada carregar. Se você quiser ocultar elementos de texto individuais até que uma fonte termine de carregar, escreva um wrapper de `<Text>` que retorne null até que a fonte esteja carregada.
 
 Na web, retornar `null` a partir da raiz fará com que a [renderização estática](/router/web/static-rendering) ignore todos os filhos, resultando em nenhum conteúdo pesquisável. Isso pode ser testado usando "View Page Source" no Chrome, ou desativando o JavaScript e recarregando a página.
 
@@ -72,7 +72,7 @@ O Expo Router **não** adiciona o `react-native-gesture-handler` (a partir da v3
 
 Crie um diretório **app** dentro de um diretório raiz **src**. O Expo Router detecta automaticamente o **src/app** como raiz das rotas.
 
-Garanta que o **tsconfig.json** e o **app.json** estejam configurados corretamente:
+Confira se o **tsconfig.json** e o **app.json** estão configurados corretamente:
 
 ```json tsconfig.json
 {
@@ -88,7 +88,7 @@ Garanta que o **tsconfig.json** e o **app.json** estejam configurados corretamen
 }
 ```
 
-Também garanta que o **app.json** tenha o plugin `expo-router` configurado:
+Também verifique se o **app.json** tem o plugin `expo-router` configurado:
 
 ```json app.json
 {
@@ -251,7 +251,7 @@ A ref do `NavigationContainer` não deve ser acessada diretamente. Use os métod
 
 #### `resetRoot​` \{#resetroot}
 
-Navega para a rota inicial da aplicação. Por exemplo, se o seu app começa em `/` (recomendado), você pode substituir a rota atual por `/` usando este método.
+Navega para a rota inicial do app. Por exemplo, se o seu app começa em `/` (recomendado), você pode substituir a rota atual por `/` usando este método.
 
 ```jsx
 import { useRouter } from 'expo-router';
@@ -301,7 +301,7 @@ Migre as seguintes props do `<NavigationContainer />`:
 
 #### `initialState` \{#initialstate}
 
-No Expo Router, você pode reidratar o estado do seu aplicativo a partir de uma string de rota (por exemplo, `/user/evanbacon`). Use [redirecionamentos](/router/reference/redirects/) para tratar estados iniciais. Veja [rotas compartilhadas](/router/advanced/shared-routes/) para redirecionamentos avançados.
+No Expo Router, você pode reidratar o estado do app a partir de uma string de rota (por exemplo, `/user/evanbacon`). Use [redirecionamentos](/router/reference/redirects/) para tratar estados iniciais. Veja [rotas compartilhadas](/router/advanced/shared-routes/) para redirecionamentos avançados.
 
 Evite esse padrão e prefira deep linking (por exemplo, um usuário abre o seu app em `/profile` em vez de pela tela inicial), pois ele é o mais análogo à web. Se um app travar por causa de uma tela específica, é melhor evitar navegar automaticamente de volta para essa tela exata ao iniciar o app, pois pode ser necessário reinstalar o app para corrigir o problema.
 
