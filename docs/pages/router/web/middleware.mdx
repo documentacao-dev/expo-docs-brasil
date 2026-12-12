@@ -7,7 +7,7 @@ import { Collapsible } from '~/ui/components/Collapsible';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **important** Server middleware é estável no SDK 58 e posteriores. Para o SDK 54–57, habilite `unstable_useServerMiddleware` no plugin de configuração `expo-router`. Server middleware exige um [servidor no ar](/router/web/api-routes/#deployment) para uso em produção.
+> **important** Server middleware é estável no SDK 58 e posteriores. Para o SDK 54–57, habilite `unstable_useServerMiddleware` no config plugin `expo-router`. Server middleware exige um [servidor no ar](/router/web/api-routes/#deployment) para uso em produção.
 
 No SDK 58 e posteriores, `unstable_useServerMiddleware` está obsoleto e não tem efeito. Remova-o da sua configuração para evitar o aviso de depreciação.
 
@@ -36,7 +36,7 @@ Primeiro, configure seu app para usar a saída de servidor adicionando a configu
 }
 ```
 
-No SDK 58 e posteriores, você pode usar middleware com `web.output: "static"` quando `apiRoutes: true` estiver definido no plugin de configuração `expo-router`. Isso permite que o middleware rode antes do [HTML pré-renderizado e das API routes](/router/web/api-routes/#create-an-api-route).
+No SDK 58 e posteriores, você pode usar middleware com `web.output: "static"` quando `apiRoutes: true` estiver definido no config plugin `expo-router`. Isso permite que o middleware rode antes do [HTML pré-renderizado e das API routes](/router/web/api-routes/#create-an-api-route).
 
 </Step>
 
@@ -114,7 +114,7 @@ A configuração do matcher permite:
 
 ## Como funciona \{#how-it-works}
 
-Funções de middleware são executadas antes de qualquer handler de rota, permitindo realizar ações como logging, autenticação ou modificação de respostas. Ele roda exclusivamente no servidor e apenas para requisições HTTP reais.
+Funções de middleware são executadas antes de qualquer handler de rota, permitindo realizar ações como logging, autenticação ou modificação de respostas. Elas rodam exclusivamente no servidor e apenas para requisições HTTP reais.
 
 ### Fluxo de requisição e resposta \{#requestresponse-flow}
 
@@ -191,9 +191,9 @@ export default function middleware(request) {
 
 </Collapsible>
 
-<Collapsible summary="Registro de logs">
+<Collapsible summary="Logging">
 
-Você pode usar o middleware para registrar requisições para depuração ou análise. Isso ajuda a acompanhar a atividade dos usuários ou a diagnosticar problemas no seu app:
+Você pode usar o middleware para registrar requisições para debug ou análise. Isso ajuda a acompanhar a atividade dos usuários ou a diagnosticar problemas no seu app:
 
 ```ts src/app/+middleware.ts
 export default function middleware(request) {
@@ -295,7 +295,7 @@ export default function middleware(request) {
 ### Boas práticas \{#best-practices}
 
 - Mantenha o middleware leve, porque ele roda de forma síncrona em cada requisição ao servidor e afeta diretamente os tempos de resposta.
-- Use matchers para otimizar o desempenho, evitando execuções desnecessárias do middleware em rotas que não precisam dele, especialmente em aplicações de alto tráfego.
+- Use matchers para otimizar o desempenho, evitando execuções desnecessárias do middleware em rotas que não precisam dele, especialmente em apps de alto tráfego.
 - Prefira caminhos exatos e parâmetros nomeados a expressões regulares, já que padrões simples são avaliados mais rapidamente e são mais fáceis de manter do que expressões regulares complexas.
 - Combine filtros de método e de padrão para controlar com precisão quando o middleware é executado.
 - Para apps nativos, use API routes para buscar dados de forma segura. Quando apps nativos chamam API routes, essas requisições passam antes pelo middleware.

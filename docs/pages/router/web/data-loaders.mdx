@@ -9,7 +9,7 @@ import { RelatedSkills } from '~/ui/components/RelatedSkills';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **important** Data loaders são estáveis no SDK 58 e posteriores. Para o SDK 55–57, habilite `unstable_useServerDataLoaders` no plugin de configuração `expo-router`. Eles exigem [renderização estática](/router/web/static-rendering) ou [renderização no servidor](/router/web/server-rendering).
+> **important** Data loaders são estáveis no SDK 58 e posteriores. Para o SDK 55–57, habilite `unstable_useServerDataLoaders` no config plugin `expo-router`. Eles exigem [renderização estática](/router/web/static-rendering) ou [renderização no servidor](/router/web/server-rendering).
 
 Data loaders habilitam a busca de dados no servidor para as suas rotas. Ao exportar uma função `loader` de um arquivo de rota, você pode buscar dados no servidor e acessá-los no seu componente usando o hook [`useLoaderData`](/versions/latest/sdk/router/#useloaderdata). Isso permite manter dados sensíveis e chaves de API no servidor e, ao mesmo tempo, fornecer aos seus componentes os dados de que precisam.
 
@@ -54,7 +54,7 @@ Inicie o servidor de desenvolvimento:
 
 ## Expo Skills para agentes de IA \{#expo-skills-for-ai-agents}
 
-Se você usa um agente de IA, instale o [Expo Skills](/skills/) para ensiná-lo padrões de busca de dados, incluindo data loaders:
+Se você usa um agente de IA, instale o [Expo Skills](/skills/) para ensinar a ele padrões de busca de dados, incluindo data loaders:
 
 <RelatedSkills names={['expo-data-fetching']} />
 
@@ -290,7 +290,7 @@ Quando um loader não declara `Cache-Control`, estes padrões se aplicam:
 | Modo               | `Cache-Control` padrão                | Aplica-se a                                                      |
 | ------------------ | ------------------------------------- | ---------------------------------------------------------------- |
 | Desenvolvimento    | `no-store`                            | Respostas do loader                                              |
-| Exportação servidor | `no-store`                           | Respostas do loader                                              |
+| Exportação de servidor | `no-store`                           | Respostas do loader                                              |
 | Exportação estática | `private, must-revalidate, max-age=0` | Arquivos de dados do loader e as páginas HTML que incorporam esses dados |
 
 Se o loader retornar um cabeçalho `Cache-Control`, ele tem precedência sobre esses padrões.

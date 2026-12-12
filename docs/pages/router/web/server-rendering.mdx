@@ -10,7 +10,7 @@ import { FileTree } from '~/ui/components/FileTree';
 import { Terminal } from '~/ui/components/Snippet';
 import { Step } from '~/ui/components/Step';
 
-> **important** A renderização no servidor é estável no SDK 58 e posteriores. Para o SDK 55–57, habilite `unstable_useServerRendering` no plugin de configuração `expo-router`. Ela exige um [servidor no ar](/router/web/api-routes/#deployment) para uso em produção.
+> **important** A renderização no servidor é estável no SDK 58 e posteriores. Para o SDK 55–57, habilite `unstable_useServerRendering` no config plugin `expo-router`. Ela exige um [servidor no ar](/router/web/api-routes/#deployment) para uso em produção.
 
 A renderização no servidor (SSR) gera HTML dinamicamente a cada requisição, diferente da [renderização estática](/router/web/static-rendering), que pré-renderiza o HTML em tempo de build. Este guia mostra como habilitar a renderização no servidor no seu app do Expo Router.
 
@@ -18,7 +18,7 @@ A renderização no servidor (SSR) gera HTML dinamicamente a cada requisição, 
 
 ## Configuração \{#setup}
 
-Para manter o comportamento de `web.output: "server"` do SDK 57 e anteriores, use `web.output: "static"` com `apiRoutes: true` no plugin de configuração `expo-router`. Isso combina [HTML pré-renderizado com API routes](/router/web/api-routes/#create-an-api-route).
+Para manter o comportamento de `web.output: "server"` do SDK 57 e anteriores, use `web.output: "static"` com `apiRoutes: true` no config plugin `expo-router`. Isso combina [HTML pré-renderizado com API routes](/router/web/api-routes/#create-an-api-route).
 
 <Step label="1">
 
@@ -119,7 +119,7 @@ No exemplo acima, quando o usuário do app acessa `/blog/my-post`, a página é 
 
 Você pode personalizar o documento HTML raiz criando um arquivo **src/app/+html.tsx**. Este componente envolve todas as rotas e roda somente no servidor.
 
-O hook [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) de `expo-router/html` fornece os nós de metadados e de assets que o renderizador do servidor injeta no documento. Você deve espalhar esses valores no seu HTML para garantir que metadados, fontes, CSS e bundles de JavaScript sejam incluídos na resposta:
+O hook [`useServerDocumentContext`](/versions/latest/sdk/router/#useserverdocumentcontext) de `expo-router/html` fornece os nós de metadados e de assets que o renderizador do servidor injeta no documento. Você deve incluir (com spread) esses valores no seu HTML para garantir que metadados, fontes, CSS e bundles de JavaScript sejam incluídos na resposta:
 
 - `htmlAttributes`: atributos a adicionar ao elemento `<html>`
 - `bodyAttributes`: atributos a adicionar ao elemento `<body>`

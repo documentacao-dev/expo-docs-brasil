@@ -49,9 +49,9 @@ Inicie o servidor de desenvolvimento:
 
 ## Produção \{#production}
 
-No SDK 58 e posteriores, você pode combinar a renderização estática com [API routes](/router/web/api-routes/#create-an-api-route) definindo `apiRoutes: true` no plugin de configuração `expo-router`. Isso exporta o HTML pré-renderizado e as API routes para **dist/server**, com os assets do cliente em **dist/client**, e exige um servidor no ar.
+No SDK 58 e posteriores, você pode combinar a renderização estática com [API routes](/router/web/api-routes/#create-an-api-route) definindo `apiRoutes: true` no config plugin `expo-router`. Isso exporta o HTML pré-renderizado e as API routes para **dist/server**, com os assets do cliente em **dist/client**, e exige um servidor no ar.
 
-Para gerar o pacote do seu site estático para produção, execute o comando de exportação:
+Para fazer o bundle do seu site estático para produção, execute o comando de exportação:
 
 <Terminal
   cmd={{
@@ -74,7 +74,7 @@ Quando as API routes estiverem habilitadas, use `npx expo serve` para testar o b
   }}
 />
 
-Com as API routes desabilitadas, este projeto pode ser publicado em quase qualquer serviço de hospedagem. Observe que este não é uma aplicação de página única, nem contém uma API de servidor personalizada. Isso significa que rotas dinâmicas (por exemplo, **src/app/[id].tsx**) não funcionarão automaticamente. Talvez seja preciso criar uma função serverless para tratar as rotas dinâmicas.
+Com as API routes desabilitadas, este projeto pode ser publicado em quase qualquer serviço de hospedagem. Observe que este projeto não é um app de página única (SPA), nem contém uma API de servidor personalizada. Isso significa que rotas dinâmicas (por exemplo, **src/app/[id].tsx**) não funcionarão automaticamente. Talvez seja preciso criar uma função serverless para tratar as rotas dinâmicas.
 
 ## Rotas dinâmicas \{#dynamic-routes}
 
@@ -339,7 +339,7 @@ Isso gera o seguinte HTML estático:
 
 Não existe uma forma prescritiva de adicionar um servidor personalizado. Você pode usar qualquer servidor que quiser. No entanto, precisará tratar as rotas dinâmicas por conta própria. Você pode usar a função `generateStaticParams` para gerar arquivos HTML estáticos para as rotas conhecidas.
 
-No SDK 58 e posteriores, defina `apiRoutes: true` no plugin de configuração `expo-router` para [adicionar API routes](/router/web/api-routes/#create-an-api-route) junto com o seu HTML estático. Para renderizar páginas no momento da requisição, use a [renderização no servidor](/router/web/server-rendering).
+No SDK 58 e posteriores, defina `apiRoutes: true` no config plugin `expo-router` para [adicionar API routes](/router/web/api-routes/#create-an-api-route) junto com o seu HTML estático. Para renderizar páginas no momento da requisição, use a [renderização no servidor](/router/web/server-rendering).
 
 ## Renderização no servidor \{#server-side-rendering}
 
@@ -358,6 +358,6 @@ Você pode publicar seu site renderizado estaticamente em qualquer serviço de h
 - [Render](https://render.com/)
 - [Surge](https://surge.sh/)
 
-> **Note:** Você não precisa adicionar redirecionamentos no estilo aplicação de página única ao seu serviço de hospedagem estática. O site estático não é uma aplicação de página única. Ele é uma coleção de arquivos HTML estáticos.
+> **Note:** Você não precisa adicionar redirecionamentos no estilo app de página única (SPA) ao seu serviço de hospedagem estática. O site estático não é um app de página única (SPA). Ele é uma coleção de arquivos HTML estáticos.
 
 {/* ia-translate: true */}
