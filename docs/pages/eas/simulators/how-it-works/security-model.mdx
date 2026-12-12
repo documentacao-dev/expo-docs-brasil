@@ -11,7 +11,7 @@ Access to an Expo Simulators session comes from two sources: your Expo account r
 
 This page explains the model. For the exact values and limits, see [Expo Simulators security, permissions, and data retention](/eas/simulators/reference/security-and-data/).
 
-## Trust boundaries \{#trust-boundaries}
+## Trust boundaries
 
 | Boundary                 | What controls access                        | Who has access                                          |
 | ------------------------ | ------------------------------------------- | ------------------------------------------------------- |
@@ -24,7 +24,7 @@ This page explains the model. For the exact values and limits, see [Expo Simulat
 | Reach your Metro server  | Public tunnel URL                           | Anyone who has the URL while the tunnel runs            |
 | Reach your local network | `--egress-allow` list                       | Only the destinations that you list                     |
 
-## Account permissions \{#account-permissions}
+## Account permissions
 
 Expo Simulators checks your role on the account that owns the project:
 
@@ -35,13 +35,13 @@ A read of a session in progress returns its connection details. Because of this,
 
 For services and CI systems other than Expo Workflows, use a [robot user](/accounts/programmatic-access/#robot-users-and-access-tokens) with the Runner role or higher. Store its token in a secret store. Expo Workflows jobs already have an `EXPO_TOKEN`. See [Set up authentication](/eas/simulators/how-to/run-in-ci/#set-up-authentication).
 
-## Controller tokens \{#controller-tokens}
+## Controller tokens
 
 When a session starts, the controller creates a URL and a token. Expo Simulators stores them encrypted. The REST API returns them only while the session is in progress. The output of `eas simulator:get --json` can still include the stored values after the session stops. After the session stops, the remote device and its controller endpoints no longer exist.
 
 EAS CLI writes the URL and token to **.env.eas-simulator**. Keep the file out of Git and out of CI logs and artifacts. While the session runs, the expo.dev session page shows the connection details. It masks the token by default, but anyone who can view the session page can show or copy it.
 
-## The browser preview \{#the-browser-preview}
+## The browser preview
 
 A browser preview link can be private or public:
 
@@ -58,23 +58,23 @@ If a session starts with `--frame-ancestor` or `--cors-origin`, EAS CLI prints t
 
 When a public link opens, the page moves the token out of the address bar. Share a public link only with people who should control the device.
 
-## Artifact download URLs \{#artifact-download-urls}
+## Artifact download URLs
 
 Each artifact has a download URL that contains a random key. The URL does not require an Expo login, so anyone who has the URL can download the file. The URL redirects to a signed storage URL that expires after one hour. If the account is disabled, Expo Simulators blocks the download.
 
-## Metro tunnels \{#metro-tunnels}
+## Metro tunnels
 
 For live edits, you start Metro with a public tunnel. The tunnel URL is random, which makes it hard to guess, but the URL does not require authentication. Anyone who has the URL can fetch your JavaScript bundle while the tunnel runs. Stop Metro when the session ends.
 
-## Network traffic \{#network-traffic}
+## Network traffic
 
 By default, all network traffic from the remote device exits from Expo infrastructure. With local egress, device traffic exits from your computer instead: all TCP traffic on Android, and traffic that honors the system proxy on iOS. The local egress client refuses connections to local, private, link-local, and multicast addresses on your network. To let the simulator reach a server on your computer or your network, list each destination as an exact `host:port` with `--egress-allow`. See [Network traffic and local egress in Expo Simulators](/eas/simulators/how-it-works/network-inspection/).
 
-## What Expo Simulators does when a user is deleted \{#what-expo-simulators-does-when-a-user-is-deleted}
+## What Expo Simulators does when a user is deleted
 
 If the user who started a session is deleted, Expo Simulators stops the session.
 
-## Common questions \{#common-questions}
+## Common questions
 
 <FAQ>
 

@@ -34,7 +34,7 @@ Expo MCP Server is a remote MCP server hosted by Expo that integrates with popul
   description="Watch an AI agent use MCP servers while building a mobile app with Expo."
 />
 
-## What does Expo MCP Server do? \{#what-does-expo-mcp-server-do}
+## What does Expo MCP Server do?
 
 Expo MCP Server teaches your AI-assisted tools about the Expo SDK and lets them interact with mobile simulators and the React Native DevTools. These are some examples of the tasks Expo MCP Server enhances:
 
@@ -92,11 +92,11 @@ The complete table of [MCP capabilities](#available-mcp-capabilities) documents 
   </Requirement>
 </Prerequisites>
 
-## Installation and setup \{#installation-and-setup}
+## Installation and setup
 
 <Step label="1">
 
-### Install Expo MCP Server \{#install-expo-mcp-server}
+### Install Expo MCP Server
 
 Expo MCP Server supports integration with various AI-assisted tools. Use the general settings below or expand your specific tool for detailed instructions:
 
@@ -195,7 +195,7 @@ Grok Build opens the Expo sign-in page in your browser the first time it uses th
 
 <Step label="2">
 
-### Authenticate with Expo \{#authenticate-with-expo}
+### Authenticate with Expo
 
 After installing the MCP server, you'll need to authenticate.
 
@@ -205,7 +205,7 @@ Sign in with your Expo account in the browser when prompted. The server will gen
 
 <Step label="3">
 
-### Set up local capabilities (Recommended) \{#set-up-local-capabilities-recommended}
+### Set up local capabilities (Recommended)
 
 > **info** Local capabilities are only available in **SDK 54 and later**.
 
@@ -272,15 +272,15 @@ For the full MCP experience with advanced features like taking screenshots from 
 
 </Step>
 
-## Server capabilities versus local capabilities \{#server-capabilities-versus-local-capabilities}
+## Server capabilities versus local capabilities
 
 Expo MCP Server provides two types of capabilities depending on your setup:
 
-### Server capabilities \{#server-capabilities}
+### Server capabilities
 
 Server capabilities are available with just the remote MCP server connection, without needing to set up a local development server.
 
-### Local capabilities \{#local-capabilities}
+### Local capabilities
 
 Local capabilities require a local Expo development server to be running and provide advanced features that interact with your local development environment:
 
@@ -290,21 +290,21 @@ Local capabilities require a local Expo development server to be running and pro
 
 These capabilities enable more sophisticated workflows like automated testing, visual verification, and deeper project introspection. To use local capabilities, you will need to follow the [Set up local capabilities](#set-up-local-capabilities-recommended) section above.
 
-## Available MCP capabilities \{#available-mcp-capabilities}
+## Available MCP capabilities
 
 > **info** The MCP capabilities are subject to change from the `expo-mcp` package updates or MCP server changes. The following list is a reference and may not be up to date.
 
-### Tools \{#tools}
+### Tools
 
 <ExpoMCPToolsTable />
 
-### Prompts \{#prompts}
+### Prompts
 
 If your AI-assisted tool supports [MCP prompts](https://modelcontextprotocol.io/specification/2025-06-18/server/prompts), you may see additional menu options, such as [slash commands in Claude Code](https://code.claude.com/docs/en/mcp):
 
 <ExpoMCPPromptsTable />
 
-## Limitations \{#limitations}
+## Limitations
 
 The current implementation has the following limitations:
 
@@ -312,7 +312,7 @@ The current implementation has the following limitations:
 - iOS support for local capabilities is limited to simulators only (physical devices not yet supported)
 - iOS support for local capabilities is only available on macOS hosts.
 
-## Data privacy \{#data-privacy}
+## Data privacy
 
 Expo does not use data sent to Expo MCP Server to train AI models. Expo MCP Server does not run an AI model itself. It provides MCP tools and prompts to the AI-assisted tool you connect, such as Claude, Claude Code, Cursor, or VS Code.
 
@@ -326,7 +326,7 @@ For local capabilities, data from your development machine is proxied through Ex
 
 Expo MCP Server returns data to the MCP client you connect, such as Claude, Claude Code, Cursor, VS Code, or Codex. From there, the client and its model provider may apply their own retention, zero data retention (ZDR), and training policies. Review those policies before enabling MCP access for projects that handle sensitive data, including HIPAA, SOC 2, or other regulated workloads.
 
-## Additional resources \{#additional-resources}
+## Additional resources
 
 <BoxLink
   title="Model Context Protocol Documentation"

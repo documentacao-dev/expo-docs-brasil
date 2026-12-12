@@ -13,7 +13,7 @@ For how long Expo Simulators keeps job logs and artifacts, see [Retention and de
 
 For how the parts connect, see [Expo Simulators security model](/eas/simulators/how-it-works/security-model/).
 
-## Permissions \{#permissions}
+## Permissions
 
 | Action                          | Required role                                           |
 | ------------------------------- | ------------------------------------------------------- |
@@ -28,7 +28,7 @@ For automation, create a [robot user](/accounts/programmatic-access/#robot-users
 
 If the user who started a session is deleted, Expo Simulators stops the session.
 
-## Session tokens \{#session-tokens}
+## Session tokens
 
 The connection details of a session include tokens for the controller. Expo Simulators stores the connection details encrypted.
 
@@ -43,7 +43,7 @@ The REST API returns `remoteConfig` only while the session is `in-progress`. Aft
 
 The session page on expo.dev masks the token values by default. Anyone who can view the session page can reveal or copy them.
 
-## Browser preview links \{#browser-preview-links}
+## Browser preview links
 
 | Link              | Who can open it                                                    | How to get it                                                                                                                                                |
 | ----------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -62,7 +62,7 @@ A session with private links still has a preview token. The REST API returns it 
 
 If a session starts with `--frame-ancestor` or `--cors-origin`, EAS CLI prints the preview host URL with the preview token. For a session that you create with `frameAncestors` or `corsOrigins`, the REST API returns the URL as `previewApiUrl` and the token as `webPreviewToken`. Web pages on the allowed origins use the token to show the session. Anyone who can read such a page can get the token and control the device. See [Show an Expo Simulators session on your own web page](/eas/simulators/how-to/embed-a-session/).
 
-## Network access \{#network-access}
+## Network access
 
 - **Metro tunnel:** a Metro URL from `npx expo start --tunnel` is public while the tunnel runs. It does not require authentication. Stop Metro when you finish.
 - **Default egress:** without local egress, all traffic from the simulator exits from Expo infrastructure.
@@ -70,7 +70,7 @@ If a session starts with `--frame-ancestor` or `--cors-origin`, EAS CLI prints t
 
 See [Network traffic and local egress in Expo Simulators](/eas/simulators/how-it-works/network-inspection/).
 
-## Data that Expo Simulators stores \{#data-that-expo-simulators-stores}
+## Data that Expo Simulators stores
 
 | Data                                                         | Where it appears                                    |
 | ------------------------------------------------------------ | --------------------------------------------------- |
@@ -88,13 +88,13 @@ One artifact can be up to about 5 GiB.
 
 Expo Simulators records the request origin and agent identifiers that a client sends when it creates a session. Expo Simulators uses these values for analytics only, not for authorization.
 
-## Artifact downloads \{#artifact-downloads}
+## Artifact downloads
 
 `eas simulator:get --json` returns a `downloadUrl` for each artifact. The download URL contains a long random key and does not require authentication. Treat it as a secret.
 
 The `downloadUrl` does not change. Each request to it redirects to a new signed storage URL, which expires after one hour. To download the artifact again later, request the same `downloadUrl` again.
 
-## Retention and deletion \{#retention-and-deletion}
+## Retention and deletion
 
 - Job logs on the session page are available for 30 days after the session is created.
 - Expo Simulators keeps session artifacts, such as screenshots and recordings, for 30 days after they upload. Download the files that you want to keep.
@@ -102,7 +102,7 @@ The `downloadUrl` does not change. Each request to it redirects to a new signed 
 - When you delete a session, Expo Simulators also deletes its recordings and screenshots. You cannot undo this.
 - When you delete the project, Expo Simulators also deletes its sessions and their artifacts.
 
-## Common questions \{#common-questions}
+## Common questions
 
 <FAQ>
 

@@ -9,7 +9,7 @@ import { FAQ } from '~/ui/components/FAQ';
 
 The **session type** sets which controller Expo Simulators starts next to the remote device. There are four session types: `agent-device`, `argent`, `appium`, and `web-preview-only`. Set the type with `--type` in EAS CLI or `type` in the REST API. The default type is `agent-device`.
 
-## Compare the session types \{#compare-the-session-types}
+## Compare the session types
 
 | Session type       | Controller                                   | Use it for                                                           |
 | ------------------ | -------------------------------------------- | -------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ Each session type includes a browser preview. Each session type also provisions 
 
 On iOS, [`eas simulator:control`](/eas/simulators/how-to/control-with-eas-cli/) sends direct actions through the preview server. It works independently of the selected controller, including in a `web-preview-only` session.
 
-## Connection details \{#connection-details}
+## Connection details
 
 When a session is ready, Expo Simulators returns its connection details. EAS CLI writes them to **.env.eas-simulator**. The REST API returns them in `remoteConfig`.
 
@@ -37,7 +37,7 @@ The `remoteConfig` fields above are the REST API fields. In the REST API, `webPr
 
 The tokens in these values give access to the remote device. Keep them secret. See [Expo Simulators security, permissions, and data retention](/eas/simulators/reference/security-and-data/).
 
-## Behavior by session type \{#behavior-by-session-type}
+## Behavior by session type
 
 | Behavior                                   | `agent-device` | `argent` | `appium` | `web-preview-only` |
 | ------------------------------------------ | -------------- | -------- | -------- | ------------------ |
@@ -51,7 +51,7 @@ Notes:
 - The start flags are `--build-id`, `--build-fingerprint`, `--application-archive-url`, `--expo-go`, `--launch-arg`, and `--open-url`. To connect an Appium client, see [Run Appium tests on a remote Android Emulator or iOS Simulator](/eas/simulators/works-with/appium/).
 - Controller activity from agent-device, Argent, or Appium resets the idle timer. Browser input in the preview also resets it. Watching the preview does not count as activity. For a session that a person only watches, for example while the app plays a video or an animation, set `--max-duration-minutes` instead of `--max-idle-time-minutes`. See [How long an Expo Simulators session runs](/eas/simulators/how-it-works/session-lifetime/).
 
-## Choose a session type \{#choose-a-session-type}
+## Choose a session type
 
 - Use `agent-device` for most work, and for coding agents. The Expo Simulators skill uses it.
 - Use `argent` when your agent already uses Argent tools or its MCP server.
@@ -60,13 +60,13 @@ Notes:
 
 The **Create new simulator** dialog on expo.dev offers the **Agent Device**, **Argent**, and **Appium** controllers. **Agent Device** is the default.
 
-## The removed `serve-sim` type \{#the-removed-serve-sim-type}
+## The removed `serve-sim` type
 
 The preview-only type is now `web-preview-only`. Its old name was `serve-sim`. Expo Simulators rejects new sessions with `"type": "serve-sim"`. Update EAS CLI and use `web-preview-only`.
 
 Sessions created before the rename still return `"type": "serve-sim"` from the REST API. In `--json` output, EAS CLI shows them as `web-preview-only`.
 
-## Common questions \{#common-questions}
+## Common questions
 
 <FAQ>
 

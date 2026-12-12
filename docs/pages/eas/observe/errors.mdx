@@ -18,11 +18,11 @@ The `expo-observe` library records JavaScript errors and native crashes from you
   darkSrc="/static/images/expo-observe/observe-errors-dark.webp"
 />
 
-## JavaScript errors \{#javascript-errors}
+## JavaScript errors
 
 JavaScript errors are captured through three paths: unhandled errors are recorded automatically, render errors are caught by `ObserveErrorBoundary`, and handled errors can be reported with `Observe.reportError`.
 
-### Unhandled errors \{#unhandled-errors}
+### Unhandled errors
 
 Unhandled JavaScript errors are recorded automatically. The library installs a global error handler when it is first imported, so no setup is required. React Native's own behavior is unchanged: the red box still appears in development, and fatal errors still terminate the app in production.
 
@@ -38,7 +38,7 @@ Observe.configure({
 
 This only affects unhandled JavaScript errors. Errors caught by `ObserveErrorBoundary`, errors reported with `Observe.reportError`, and native crashes are still recorded.
 
-### Render errors \{#render-errors}
+### Render errors
 
 Without an error boundary, an error thrown while rendering is recorded by the global error handler as an unhandled error. Wrap a subtree with `ObserveErrorBoundary` to record it together with the React component stack and show a fallback UI in place of the subtree that threw:
 
@@ -73,7 +73,7 @@ export default function RootLayout() {
 
 Render errors that no boundary catches are still recorded by the global error handler.
 
-### Handled errors \{#handled-errors}
+### Handled errors
 
 Errors your code catches and recovers from reach neither the global handler nor an error boundary. Report them with `Observe.reportError`:
 
@@ -101,7 +101,7 @@ Observe.reportError(error, {
 
 Avoid Personally Identifiable Information (PII) in error messages. Everything you report is visible in the dashboard and is dispatched off-device.
 
-## Native crashes \{#native-crashes}
+## Native crashes
 
 A native crash terminates the app before your JavaScript can react to it, so the report is written on the device and dispatched the next time the app launches. Native crashes are recorded automatically on Android and iOS with `expo-observe` 57.0.21 or later, and no setup is required. They appear with the **Native** source in the dashboard.
 
@@ -111,7 +111,7 @@ On iOS, Expo Observe uses MetricKit to collect the crash reports the system prod
 
 > **Note:** Native crashes are not recorded on tvOS or on the iOS Simulator. Application Not Responding (ANR) events and out-of-memory terminations are not recorded on either platform.
 
-## Investigate an error \{#investigate-an-error}
+## Investigate an error
 
 Click an error in the list to open its details. The page shows how often the error occurs, how many users it affects, when it was first and last seen, and how it splits across platforms.
 
@@ -125,19 +125,19 @@ Below the summary, **Occurrence** steps through the individual reports one at a 
 
 The **Occurrences** tab lists every report in the group, so you can scan the versions and devices an error appears on.
 
-### Hand off to AI \{#hand-off-to-ai}
+### Hand off to AI
 
 Select **Hand off to AI** on the error details page to start investigating the error with a coding agent. It prepares a prompt that describes the error, its stack trace, the filters currently applied, and the breakdown by version, OS, device, and country. Send the prompt straight to Claude Code or Codex, or copy it and paste it into another assistant.
 
 The agent uses the prompt to map the stack trace onto your source and to pull more context with the `eas observe:` commands, such as the session the crash came from.
 
-## Symbolicated stack traces \{#symbolicated-stack-traces}
+## Symbolicated stack traces
 
 In a production app, your JavaScript is bundled and minified. Stack traces point at line and column positions in the generated bundle, not in your source files. A source map translates those positions back. When a source map is stored for a build or an update, the dashboard shows the original file, line, and column for each frame, and links the build or the update the error came from next to the stack trace.
 
 If no source map is stored for the build or the update, the dashboard shows the reported stack trace as-is. Frames then reference positions in the minified bundle, such as `index.android.bundle:1:481231`, and are difficult to map back to your code.
 
-### Upload source maps with Expo Build \{#upload-source-maps-with-expo-build}
+### Upload source maps with Expo Build
 
 To store a source map for each build, set `uploadSourceMaps` to `true` in the build profile in **eas.json**:
 
@@ -157,7 +157,7 @@ With this setting, Expo Build uploads the source map produced when your app's Ja
 
 The source code embedded in the source map (`sourcesContent`) is removed before upload. Only file names and position mappings are stored. If the upload fails, the build still completes and shows a warning in the build logs.
 
-### Upload source maps with Expo Update \{#upload-source-maps-with-expo-update}
+### Upload source maps with Expo Update
 
 > **info** Source map upload for updates requires EAS CLI version 24.9.0 or later.
 
@@ -167,7 +167,7 @@ To store source maps for an update, pass `--upload-source-maps` to `eas update` 
 
 With this flag, EAS CLI uploads the Android and iOS source maps produced when your update's JavaScript is bundled, so JavaScript stack traces from that update are symbolicated.
 
-### Native stack traces \{#native-stack-traces}
+### Native stack traces
 
 Source maps only apply to JavaScript. Native frames need the debug symbols of the native binary instead.
 
@@ -177,7 +177,7 @@ On iOS, the device resolves frames in system libraries to symbol names. The dash
 
 > **info** Native crash symbolication on iOS requires `expo-observe` 57.0.25 or later for SDK 57, and 58.0.5 or later for SDK 58. Crash reports from earlier versions do not include the universally unique identifiers (UUIDs) of the binaries, which Expo Observe needs to find the debug symbols.
 
-#### Upload debug symbols with Expo Build \{#upload-debug-symbols-with-expo-build}
+#### Upload debug symbols with Expo Build
 
 To store the debug symbols of each build, set `uploadDebugSymbols` to `true` in the `android` and `ios` objects of the build profile in **eas.json**:
 
@@ -202,7 +202,7 @@ With this setting, Expo Build uploads the R8 mapping file of an Android build, o
 
 If the upload fails, the build still completes and shows a warning in the build logs. On Android, the build also shows a warning and skips the upload when R8 is off and there is no mapping file, when the build writes more than one mapping file, or when the mapping file is larger than 256 MiB. Development builds are not minified, so they skip the upload. For a local build, an Android Studio build, or an Xcode archive, find and upload the debug symbols yourself, as the following sections describe.
 
-#### About debug symbols \{#about-debug-symbols}
+#### About debug symbols
 
 On Android, R8 writes a mapping file, **mapping.txt**, that maps the renamed classes and methods back to the original ones. The header of the file has an ID, `pg_map_id`, and R8 writes the same ID into each renamed frame as `r8-map-id-<ID>`. Expo Observe uses this ID to find the matching mapping file. The ID changes when the code changes, so upload the mapping file of each build you release.
 
@@ -212,11 +212,11 @@ Every build produces new UUIDs, so upload the dSYM files of each build you relea
 
 On both platforms, symbolication happens when you view a crash, so an upload also applies to earlier crashes.
 
-#### Find the debug symbols \{#find-the-debug-symbols}
+#### Find the debug symbols
 
 To upload the debug symbols yourself, first find them.
 
-##### Android \{#android}
+##### Android
 
 Gradle writes the mapping file to **android/app/build/outputs/mapping/release/mapping.txt**. For a build with a product flavor, the folder has the name of the variant, such as **productionRelease**. With [`uploadDebugSymbols`](#upload-debug-symbols-with-expo-build), Expo Build uploads this file for you. To upload it yourself instead, add it to `buildArtifactPaths` in the build profile in **eas.json**:
 
@@ -236,7 +236,7 @@ With `eas build --local`, the same `buildArtifactPaths` setting applies. EAS CLI
 
 For a build in Android Studio or with Gradle on your computer, the file is at the same path in your project.
 
-##### iOS \{#ios}
+##### iOS
 
 The location of the dSYM files depends on where you built the app.
 
@@ -282,7 +282,7 @@ Compress the **dSYMs** folder into a **.zip** file.
 
 </Step>
 
-#### Upload the debug symbols \{#upload-the-debug-symbols}
+#### Upload the debug symbols
 
 <Step label="1">
 
@@ -306,13 +306,13 @@ A mapping file can be at most 256 MiB uncompressed, and its header must have a `
 
 To upload debug symbols before a crash, or to see and delete earlier uploads, navigate to [**Project settings** > **Observe debug symbols**](https://expo.dev/accounts/[account]/projects/[project]/settings/debug-symbols).
 
-#### Limits on Android \{#limits-on-android}
+#### Limits on Android
 
 - If your R8 rules include `-renamesourcefileattribute`, R8 does not write the mapping ID into the frames, and Expo Observe cannot match a mapping file to the crash. Remove the rule to deobfuscate the frames.
 - R8 can merge an exception class into another class. The deobfuscated stack trace then shows the other class as the exception type, and the frames are still correct. To keep the class, add a `-keep,allowobfuscation class` rule for it.
 - The error title and the grouping use the exception class name as reported, so they show the renamed class. The same crash from two builds can appear as two errors.
 
-## View errors \{#view-errors}
+## View errors
 
 Open your project and navigate to [**Observe** > **Errors**](https://expo.dev/accounts/[account]/projects/[project]/observe/errors).
 
@@ -328,7 +328,7 @@ The **Crash-free sessions** card shows the share of sessions in the selected tim
 
 Filter the list by source, by severity (**Fatal** or **Non-fatal**), by platform, by environment, and by release. Fatal errors are reported on the app's next launch, so a recent crash can take time to appear.
 
-## Trigger a workflow for a new error \{#trigger-a-workflow-for-a-new-error}
+## Trigger a workflow for a new error
 
 Use [`on.observe.new_error`](/eas/workflows/syntax/#onobservenew_error) to start a workflow run in [Expo Workflows](/eas/workflows/introduction/) when Expo Observe detects a new error group. For example, you can notify your team or start an investigation.
 

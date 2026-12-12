@@ -6,14 +6,14 @@ description: Known limits of Expo Simulators, including Android support, browser
 
 The Expo Simulators commands are experimental. Their flags and behavior can change. This page lists the known limits. For each limit, it also gives the alternative to use.
 
-## Access and versions \{#access-and-versions}
+## Access and versions
 
 | Limit                                              | Alternative                                                                                                                        |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Only accounts on a paid plan can start sessions.   | Check access with `eas simulator:availability`. See [Expo Simulators access](/eas/simulators/reference/usage-and-billing/#access). |
 | The `simulator:*` commands and flags change often. | Use the latest EAS CLI, and read `eas simulator:start --help`.                                                                     |
 
-## Platforms and devices \{#platforms-and-devices}
+## Platforms and devices
 
 | Limit                                                                                                                                                                | Alternative                                                                                                                                            |
 | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -21,7 +21,7 @@ The Expo Simulators commands are experimental. Their flags and behavior can chan
 | A session can run only an APK on Android and a simulator build on iOS. An iOS application archive must be a **.tar.gz** or **.tgz** file that contains the **.app**. | Create an APK or an iOS Simulator build. See [Install an app on a remote Android Emulator or iOS Simulator](/eas/simulators/how-to/install-your-app/). |
 | Local egress is an experimental feature that must be enabled for your account.                                                                                       | Contact Expo to enable it. See [Network traffic and local egress in Expo Simulators](/eas/simulators/how-it-works/network-inspection/).                |
 
-## Session lifetime \{#session-lifetime}
+## Session lifetime
 
 | Limit                                                                                                                                                                     | Alternative                                                        |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
@@ -31,7 +31,7 @@ The Expo Simulators commands are experimental. Their flags and behavior can chan
 
 See [How long an Expo Simulators session runs](/eas/simulators/how-it-works/session-lifetime/).
 
-## Controllers and tools \{#controllers-and-tools}
+## Controllers and tools
 
 | Limit                                                                                 | Alternative                                                                                                                                                                                                                |
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ See [How long an Expo Simulators session runs](/eas/simulators/how-it-works/sess
 | Fast Refresh and React features do not apply to apps that are not React Native apps.  | Use device-level commands. See [Which apps and frameworks work with Expo Simulators](/eas/simulators/works-with/overview/).                                                                                                |
 | Argent recordings include a watermark on Expo Simulators.                             | Check the recording before you share it publicly.                                                                                                                                                                          |
 
-## Performance \{#performance}
+## Performance
 
 | Limit                                                                                        | Alternative                                                        |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
@@ -50,7 +50,7 @@ See [How long an Expo Simulators session runs](/eas/simulators/how-it-works/sess
 | The first JavaScript bundle over a Metro tunnel is slow.                                     | Wait for the first bundle. Later Fast Refresh updates are fast.    |
 | Recordings may not capture every frame, so they cannot prove or disprove a short frame drop. | Use a profiler for frame timing that a recording cannot show.      |
 
-## Data \{#data}
+## Data
 
 | Limit                                                                                               | Alternative                                              |
 | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |

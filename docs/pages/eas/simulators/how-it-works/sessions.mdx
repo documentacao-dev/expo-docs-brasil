@@ -9,7 +9,7 @@ import { FAQ } from '~/ui/components/FAQ';
 
 An Expo Simulators **session** is one remote device that runs for a limited time on Expo infrastructure. Each session belongs to an Expo Services project. It starts one Android Emulator or iOS Simulator, the controller that you selected, and a browser preview.
 
-## What a session contains \{#what-a-session-contains}
+## What a session contains
 
 | Part            | What it does                                                                                                     |
 | --------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -22,7 +22,7 @@ Select **Open preview** on the session page on expo.dev to open the browser prev
 
 For a list of the session types, see [Expo Simulators session types](/eas/simulators/reference/session-types/).
 
-## Session states \{#session-states}
+## Session states
 
 A session moves through these states:
 
@@ -39,7 +39,7 @@ A session goes from starting to in progress when the device and the controller a
 
 The REST API returns connection details, such as controller tokens, only while the session is in progress.
 
-## What happens when a session starts \{#what-happens-when-a-session-starts}
+## What happens when a session starts
 
 1. Expo Simulators creates the session in the new state and returns its ID and session page URL.
 2. The session waits in the queue. EAS CLI shows a queue message during this step.
@@ -50,7 +50,7 @@ The REST API returns connection details, such as controller tokens, only while t
 
 EAS CLI waits up to 15 minutes for steps 3 to 5. Queue time does not count toward this limit. If the limit expires, EAS CLI stops the session. If the job fails before the session is ready, the session goes to errored, and EAS CLI exits with an error.
 
-## Ways to create a session \{#ways-to-create-a-session}
+## Ways to create a session
 
 | Method                                                                                        | Controller choice               | Platforms       |
 | --------------------------------------------------------------------------------------------- | ------------------------------- | --------------- |
@@ -72,7 +72,7 @@ The **Create new simulator** dialog on the **Simulator sessions** page has these
 
 The dialog sets an idle timeout, 15 minutes by default. It does not set a maximum duration or local egress. Use EAS CLI, the REST API, or a create session link to set the maximum duration. Use EAS CLI for local egress. To create a session, you need the Runner role or higher.
 
-## The session page \{#the-session-page}
+## The session page
 
 Each session has a page on expo.dev:
 
@@ -88,7 +88,7 @@ The page has these sections, from top to bottom:
 4. **Artifacts.** Files from the session, in groups: screenshots, screen recordings, traces, performance metrics, native profiles, React profiles, session events, and other files.
 5. **Logs.** The logs of the job that ran the session. This section starts collapsed.
 
-## Common questions \{#common-questions}
+## Common questions
 
 <FAQ>
 

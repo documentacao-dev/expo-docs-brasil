@@ -11,11 +11,11 @@ import { Step } from '~/ui/components/Step';
 
 A reviewer can test a pull request in the browser without a local build. Create a simulator-compatible build for the pull request, then add a **create session link** to the pull request. When the reviewer opens the link, Expo Simulators starts a session with the build and shows the browser preview. On iOS, use an iOS Simulator build. On Android, use an APK build.
 
-## Add a review link to a pull request \{#add-a-review-link-to-a-pull-request}
+## Add a review link to a pull request
 
 <Step label="1">
 
-### Create a simulator-compatible build for the pull request \{#create-a-simulator-compatible-build-for-the-pull-request}
+### Create a simulator-compatible build for the pull request
 
 For iOS, use a build profile with `ios.simulator: true`. For Android, use a build profile that creates an APK, because an AAB does not install. Create the build in CI or with Expo Workflows:
 
@@ -32,7 +32,7 @@ Record the build ID. For a profile example, see [Build a simulator-compatible ap
 
 <Step label="2">
 
-### Build the link \{#build-the-link}
+### Build the link
 
 Use the account name, the project slug, and the build ID. Add a name that includes the pull request number:
 
@@ -46,13 +46,13 @@ To use the most recent build that matches the native code of the pull request, u
 
 <Step label="3">
 
-### Post the link \{#post-the-link}
+### Post the link
 
 Add the link to the pull request description or to a comment from your CI system. Tell reviewers that each click starts a new session.
 
 </Step>
 
-## What the reviewer sees \{#what-the-reviewer-sees}
+## What the reviewer sees
 
 1. The reviewer opens the link and signs in to an Expo account that can access the project.
 2. expo.dev validates the build and starts the session. This can take about a minute.
@@ -61,11 +61,11 @@ Add the link to the pull request description or to a comment from your CI system
 
 To return to the same session, the reviewer opens it from the project's **Simulator sessions** page. Opening the link again starts a new session.
 
-## Let an agent review the change \{#let-an-agent-review-the-change}
+## Let an agent review the change
 
 An agent can also test the pull request and post evidence. Ask the agent to use the Expo Simulators skill and start a session with the pull request build. Then ask it to run the changed flow and attach screenshots or a recording. See [Let an AI coding agent verify a change on a remote simulator](/eas/simulators/how-to/verify-a-change-with-an-agent/). Callstack's [agent-device Expo Workflows template](https://github.com/callstackincubator/eas-agent-device/blob/main/.eas/workflows/agent-qa-mobile.yml) shows a similar flow in Expo Workflows, with its own emulator and simulator instead of Expo Simulators sessions.
 
-## Common questions \{#common-questions}
+## Common questions
 
 <FAQ>
 

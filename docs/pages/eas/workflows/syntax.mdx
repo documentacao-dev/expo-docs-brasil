@@ -17,7 +17,7 @@ A workflow is a configurable automated process made up of one or more jobs. You 
 
 To get started with workflows, see [Get Started with Expo Workflows](/eas/workflows/get-started) or see [Examples](/eas/workflows/examples/introduction) for complete workflow configurations.
 
-## Workflow files \{#workflow-files}
+## Workflow files
 
 Workflow files use YAML syntax, must have either a `.yml` or `.yaml` file extension, and must be 16 KiB or smaller. If you're new to YAML and want to learn more, see [Learn YAML in Y minutes](https://learnxinyminutes.com/docs/yaml/).
 
@@ -34,11 +34,11 @@ For example:
   ]}
 />
 
-## Configuration reference \{#configuration-reference}
+## Configuration reference
 
 Below is a reference for the syntax of the workflow configuration file.
 
-## `name` \{#name}
+## `name`
 
 The human-friendly name of the workflow. This is displayed on the Expo dashboard on the workflows list page and is the title of the workflow's detail page. To set a title for each individual run, use [`run_name`](#run_name).
 
@@ -48,7 +48,7 @@ name: My workflow
 # @end #
 ```
 
-## `run_name` \{#run_name}
+## `run_name`
 
 The title of an individual workflow run. This is separate from [`name`](#name), which labels the workflow itself.
 
@@ -77,7 +77,7 @@ Job-level contexts such as `needs`, `steps`, and `env` are not available. If the
 
 If the rendered text is longer than 255 characters, Expo Workflows truncates it to 254 characters and appends an ellipsis.
 
-## `on` \{#on}
+## `on`
 
 The `on` key defines the events that start a workflow run. A workflow can start on GitHub events, on a [schedule](#onschedulecron), on [App Store Connect events](#onapp_store_connect), on [new Sentry issues](#onsentryissue), or on [new errors in Expo Observe](#onobservenew_error). A workflow can also start when another workflow calls it with [`workflow_call`](#onworkflow_call). You can also start any workflow manually with `eas workflow:run` or the [REST API](/eas/workflows/rest-api/), regardless of the `on` key. To accept inputs for a manual run, use [`on.workflow_dispatch.inputs`](#onworkflow_dispatchinputs).
 
@@ -95,7 +95,7 @@ on:
 
 > **info** You can skip `push` and `pull_request` triggered workflow runs by including `[eas skip]`, `[skip eas]`, or `[no eas]` in the commit message.
 
-### `on.push` \{#onpush}
+### `on.push`
 
 Runs your workflow when you push a commit to matching branches and/or tags.
 
@@ -134,7 +134,7 @@ on:
 
 ```
 
-### `on.ref_delete` \{#onref_delete}
+### `on.ref_delete`
 
 Runs your workflow when a GitHub branch or tag is deleted. Requires a [linked GitHub repository](/eas/workflows/get-started/#automate-workflows-with-github-events) on your Expo Services project.
 
@@ -167,7 +167,7 @@ on:
 
 ```
 
-### `on.pull_request` \{#onpull_request}
+### `on.pull_request`
 
 Runs your workflow when you create or update a pull request that targets one of the matching branches.
 
@@ -218,7 +218,7 @@ on:
 
 ```
 
-### `on.pull_request_labeled` \{#onpull_request_labeled}
+### `on.pull_request_labeled`
 
 Runs your workflow when a pull request is labeled with a matching label.
 
@@ -251,7 +251,7 @@ on:
     # other labels
 ```
 
-### `on.pull_request_comment` \{#onpull_request_comment}
+### `on.pull_request_comment`
 
 Runs your workflow when someone creates, edits, or deletes a comment on a pull request.
 
@@ -278,7 +278,7 @@ on:
       # other event types
 ```
 
-### `on.issue_comment` \{#onissue_comment}
+### `on.issue_comment`
 
 Runs your workflow when someone creates, edits, or deletes a comment on an issue. The run uses the workflow files and the latest commit on the repository's default branch. In the [`github`](#github) context, `ref_name` is the name of the default branch and `sha` is its latest commit.
 
@@ -315,7 +315,7 @@ on:
     # @end #
 ```
 
-### `on.app_store_connect` \{#onapp_store_connect}
+### `on.app_store_connect`
 
 Runs your workflow when one of the selected App Store Connect events occurs.
 
@@ -325,7 +325,7 @@ When `on.app_store_connect` is present, you must specify at least one event doma
 
 Each event domain also accepts an [`if:`](#ontriggerif) condition, so you can decide whether a workflow run starts.
 
-#### `on.app_store_connect.app_version.states` \{#onapp_store_connectapp_versionstates}
+#### `on.app_store_connect.app_version.states`
 
 Filters app store app version state change events. Defaults to all supported app version states when not provided.
 
@@ -347,7 +347,7 @@ Supported values:
 - `waiting_for_export_compliance`
 - `waiting_for_review`
 
-#### `on.app_store_connect.build_upload.states` \{#onapp_store_connectbuild_uploadstates}
+#### `on.app_store_connect.build_upload.states`
 
 Filters build upload events by state. Defaults to all supported build upload states when not provided.
 
@@ -358,7 +358,7 @@ Supported values:
 - `processing`
 - `awaiting_upload`
 
-#### `on.app_store_connect.external_beta.states` \{#onapp_store_connectexternal_betastates}
+#### `on.app_store_connect.external_beta.states`
 
 Filters external beta events by state. Defaults to all supported external beta states when not provided.
 
@@ -377,7 +377,7 @@ Supported values:
 - `beta_rejected`
 - `beta_approved`
 
-#### `on.app_store_connect.beta_feedback.types` \{#onapp_store_connectbeta_feedbacktypes}
+#### `on.app_store_connect.beta_feedback.types`
 
 Filters beta feedback reported by testers by its type. Defaults to all supported beta feedback types when not provided.
 
@@ -423,7 +423,7 @@ on:
     build_upload: {}
 ```
 
-### `on.sentry.issue` \{#onsentryissue}
+### `on.sentry.issue`
 
 Runs your workflow when a new Sentry issue is created.
 
@@ -438,7 +438,7 @@ on:
     issue: {}
 ```
 
-### `on.observe.new_error` \{#onobservenew_error}
+### `on.observe.new_error`
 
 Runs your workflow when [Expo Observe](/eas/observe/errors/) detects a new error group in your project. Expo Observe identifies an error group by its fingerprint and environment. The same fingerprint first seen in staging and later in production can trigger a run in each environment. Repeated occurrences in the same environment do not trigger another run, even on a different platform.
 
@@ -463,7 +463,7 @@ The event must match all configured filters. Filters apply to the first occurren
 
 To match every new error group without filters, use `new_error: {}`. For a complete example, see [Trigger a workflow for a new error](/eas/observe/errors/#trigger-a-workflow-for-a-new-error).
 
-### `on.schedule.cron` \{#onschedulecron}
+### `on.schedule.cron`
 
 > **info** Scheduled workflows are available on paid plans. Learn more at [Expo pricing](https://expo.dev/pricing).
 
@@ -480,7 +480,7 @@ on:
     - cron: '0 0 * * *' # Runs at midnight GMT every day
 ```
 
-### `on.workflow_dispatch.inputs` \{#onworkflow_dispatchinputs}
+### `on.workflow_dispatch.inputs`
 
 Defines inputs that can be provided when manually triggering a workflow using the `eas workflow:run` command. This allows you to create parameterized workflows that can accept different values each time they run.
 
@@ -511,7 +511,7 @@ on:
 | `default`     | varies     | <NoIcon />                       | Default value for the input. Must match the input type.                     |
 | `options`     | `string[]` | <YesIcon /> (for `type: choice`) | Available options for choice inputs.                                        |
 
-#### Providing inputs \{#providing-inputs}
+#### Providing inputs
 
 When running a workflow with inputs, you can provide them in several ways:
 
@@ -536,7 +536,7 @@ When running a workflow with inputs, you can provide them in several ways:
 
    <Terminal cmd={['$ eas workflow:run .eas/workflows/deploy.yml']} />
 
-#### Usage \{#usage}
+#### Usage
 
 Input values are available in your workflow jobs through the `${{ inputs.<input_name> }}` syntax:
 
@@ -561,7 +561,7 @@ jobs:
           echo "Hello, ${{ inputs.name || 'World' }}!"
 ```
 
-### `on.workflow_call` \{#onworkflow_call}
+### `on.workflow_call`
 
 Lets other workflows in the same project call this one. A job calls it by setting [`uses`](#jobsjob_iduses) to the path of this file. To learn how called runs behave, see [Reusable workflows](/eas/workflows/reusable-workflows/).
 
@@ -587,17 +587,17 @@ jobs:
       profile: ${{ inputs.profile }}
 ```
 
-#### `on.workflow_call.inputs` \{#onworkflow_callinputs}
+#### `on.workflow_call.inputs`
 
 Defines the inputs that the reusable workflow accepts from a calling job. The calling job sets their values in [`with`](#jobsjob_idwith). Inputs use the same properties as [`on.workflow_dispatch.inputs`](#onworkflow_dispatchinputs). The reusable workflow reads them as `${{ inputs.<input_name> }}`.
 
-#### `on.workflow_call.outputs` \{#onworkflow_calloutputs}
+#### `on.workflow_call.outputs`
 
 Defines the values that the called run returns to the calling job. Set each output's `value` to an expression of at most 250 characters, for example `${{ jobs.<job_id>.outputs.<output_name> }}`. The calling run reads the output as `${{ needs.<job_id>.outputs.<output_name> }}`, where `<job_id>` is the ID of the calling job.
 
 EAS converts numbers and booleans to strings. A missing value, for example the output of a skipped job, becomes `null`. A list or an object fails the calling job, so wrap it in [`toJSON()`](#tojsonvalue).
 
-### `on.<trigger>.if` \{#ontriggerif}
+### `on.<trigger>.if`
 
 The `if` condition on a trigger decides whether a workflow run starts.
 
@@ -627,7 +627,7 @@ on:
     if: ${{ startsWith(github.event.comment.body, '/deploy') }}
 ```
 
-## `jobs` \{#jobs}
+## `jobs`
 
 A workflow run is made up of one or more jobs.
 
@@ -641,7 +641,7 @@ jobs:
   # @end #
 ```
 
-### `jobs.<job_id>` \{#jobsjob_id}
+### `jobs.<job_id>`
 
 Each job must have an ID. The ID should be unique within the workflow and can contain alphanumeric characters and underscores. For example, `my_job` in the following YAML:
 
@@ -653,7 +653,7 @@ jobs:
     # ...
 ```
 
-### `jobs.<job_id>.name` \{#jobsjob_idname}
+### `jobs.<job_id>.name`
 
 The human-friendly name of the job displayed on the workflow's detail page.
 
@@ -665,7 +665,7 @@ jobs:
     # @end #
 ```
 
-### `jobs.<job_id>.environment` \{#jobsjob_idenvironment}
+### `jobs.<job_id>.environment`
 
 Sets the [Expo Services environment variable](/eas/environment-variables/) environment for the job. There are three possible values:
 
@@ -683,7 +683,7 @@ jobs:
     # @end #
 ```
 
-### `jobs.<job_id>.env` \{#jobsjob_idenv}
+### `jobs.<job_id>.env`
 
 Sets environment variables for the job. The property is available on all jobs running a VM (all jobs except for the pre-packaged `apple-device-registration-request`, `branch-delete`, `doc`, `email`, `get-build`, `github-comment`, `github-pull-request`, `require-approval`, `slack`, and `update-rollout` jobs).
 
@@ -698,7 +698,7 @@ jobs:
     # @end #
 ```
 
-### `jobs.<job_id>.permissions` \{#jobsjob_idpermissions}
+### `jobs.<job_id>.permissions`
 
 Sets the [role](/accounts/account-types/#manage-access) that the job acts with. It overrides the workflow's [`permissions`](#permissions). See [`permissions`](#permissions) for the possible values and requirements.
 
@@ -720,7 +720,7 @@ jobs:
       channel: production
 ```
 
-### `jobs.<job_id>.hooks` \{#jobsjob_idhooks}
+### `jobs.<job_id>.hooks`
 
 The following pre-packaged jobs support hooks to run additional steps before or after the main job action: `build`, `deploy`, `fingerprint`, `maestro`, `maestro-cloud`, `repack`, `submit`, `testflight`, and `update`. Hook names are job-specific. See the job's documentation for the available hook keys. To set default hooks for all jobs in the workflow, use [`defaults.hooks`](#defaultshooks). Hook steps can call [custom functions](/eas/workflows/custom-functions/) just as job steps can.
 
@@ -739,7 +739,7 @@ jobs:
         - run: echo "After upload"
 ```
 
-### `jobs.<job_id>.defaults.run.working_directory` \{#jobsjob_iddefaultsrunworking_directory}
+### `jobs.<job_id>.defaults.run.working_directory`
 
 Sets the directory to run commands in for all steps in the job.
 
@@ -756,11 +756,11 @@ jobs:
         run: pwd # prints: /home/expo/workingdir/build/my-app
 ```
 
-## `defaults` \{#defaults}
+## `defaults`
 
 Parameters to use as defaults for all jobs defined in the workflow configuration.
 
-### `defaults.hooks` \{#defaultshooks}
+### `defaults.hooks`
 
 Default [hooks](#jobsjob_idhooks) for all jobs in the workflow. Each job runs the hook keys that apply to it and ignores the rest. A job-level hook key overrides the same key from `defaults.hooks`. To opt a single job out of a default hook, set the key to an empty array. Default hook steps can also call [custom functions](/eas/workflows/custom-functions/).
 
@@ -782,7 +782,7 @@ jobs:
       before_install_node_modules: [] # opt this job out of the default hook
 ```
 
-### `defaults.image` \{#defaultsimage}
+### `defaults.image`
 
 Default VM image to use for all jobs in the workflow. Using an `sdk-XX` image tag is recommended. See [Infrastructure](/build-reference/infrastructure/) for available images. Individual jobs can override this value with [`jobs.<job_id>.image`](#jobsjob_idimage).
 
@@ -791,11 +791,11 @@ defaults:
   image: sdk-57
 ```
 
-### `defaults.run.working_directory` \{#defaultsrunworking_directory}
+### `defaults.run.working_directory`
 
 Default working directory to run the scripts in. Relative paths like "./assets" or "assets" are resolved from the app's base directory.
 
-### `defaults.tools` \{#defaultstools}
+### `defaults.tools`
 
 Specific versions of tools that should be used for jobs defined in this workflow configuration. Follow each tool's documentation for available values.
 
@@ -838,7 +838,7 @@ jobs:
         run: yarn --version # should print a concrete version, like 2.4.3
 ```
 
-## `permissions` \{#permissions}
+## `permissions`
 
 Sets the [role](/accounts/account-types/#manage-access) that jobs in the workflow act with on the account that owns the project. A job can override it with [`jobs.<job_id>.permissions`](#jobsjob_idpermissions).
 
@@ -860,7 +860,7 @@ The person or robot that starts the run must have the requested role or a higher
 
 Without `permissions`, jobs act with the role of the person or robot that starts the run, up to Release Manager.
 
-## `concurrency` \{#concurrency}
+## `concurrency`
 
 Controls how workflow runs of the same concurrency group overlap. Runs whose `group` renders to the same key belong to one group. When a new run arrives while another run of its group is active, the new run either waits for that run to finish or cancels it.
 
@@ -880,7 +880,7 @@ With this configuration, a new run cancels the unfinished runs of the same workf
 | `cancel_in_progress` | `boolean` or expression | <NoIcon />  | Whether the new run cancels the runs of its group instead of waiting for them. Defaults to `false`. See [`concurrency.cancel_in_progress`](#concurrencycancel_in_progress). |
 | `queue`              | `single` or `max`       | <NoIcon />  | How many runs can wait for the group. Defaults to `single`. See [`concurrency.queue`](#concurrencyqueue).                                                                   |
 
-### `concurrency.group` \{#concurrencygroup}
+### `concurrency.group`
 
 A template for the concurrency group key. Write literal text, `${{ }}` expressions, or both. Expo Workflows renders the template into the key once, when it creates the run.
 
@@ -905,7 +905,7 @@ When Expo Workflows renders the key:
 
 If rendering fails, Expo Workflows creates the run, marks it as failed, and shows the error on the run's page. The run does not enter its group.
 
-### `concurrency.cancel_in_progress` \{#concurrencycancel_in_progress}
+### `concurrency.cancel_in_progress`
 
 Whether a new run cancels the runs of its group instead of waiting for them. The value is a boolean or a single `${{ }}` expression. Defaults to `false`.
 
@@ -931,7 +931,7 @@ concurrency:
 
 Expo Workflows evaluates the expression once, when it creates the run. The expression must be one `${{ }}` block of at most 250 characters. It can use the same contexts and functions as [`concurrency.group`](#concurrencygroup), and Expo Workflows validates it the same way when it validates the workflow file. If the expression fails to evaluate, Expo Workflows creates the run and marks it as failed. The run does not cancel anything and does not enter its group.
 
-### `concurrency.queue` \{#concurrencyqueue}
+### `concurrency.queue`
 
 How many runs can wait for the group. Defaults to `single`.
 
@@ -950,7 +950,7 @@ concurrency:
 
 You cannot combine `queue: max` with `cancel_in_progress: true`. Expo Workflows rejects the combination when it validates the workflow file. When `cancel_in_progress` is an expression, Expo Workflows checks each run when it creates it. If the expression evaluates to a truthy value while `queue` is `max`, Expo Workflows marks the new run as failed. The run does not cancel anything and does not enter its group.
 
-### Waiting and canceled runs \{#waiting-and-canceled-runs}
+### Waiting and canceled runs
 
 - A run that waits for its group shows as **Queued** in the Expo dashboard, with a link to the run it waits for. `eas workflow:run --wait` prints "Workflow run is queued" with the name of that run. For runs triggered from GitHub, the commit status reads "Workflow run is waiting for another run in its concurrency group."
 - A waiting run has no jobs. It does not use build minutes or a concurrency slot on your account until it starts.
@@ -961,11 +961,11 @@ You cannot combine `queue: max` with `cancel_in_progress: true`. Expo Workflows 
 - The GitHub commit status and `eas workflow:run --wait` show these runs as canceled without the reason. Open the run in the Expo dashboard to see it.
 - You can cancel a waiting run the same way as any other run.
 
-## Control flow \{#control-flow}
+## Control flow
 
 You can control when a job runs with the `needs` and `after` keywords. In addition, you can use the `if` keyword to control whether a job should run based on a condition.
 
-### `jobs.<job_id>.needs` \{#jobsjob_idneeds}
+### `jobs.<job_id>.needs`
 
 A list of job IDs whose jobs must complete successfully before this job will run.
 
@@ -987,7 +987,7 @@ jobs:
       platform: ios
 ```
 
-### `jobs.<job_id>.after` \{#jobsjob_idafter}
+### `jobs.<job_id>.after`
 
 A list of job IDs that must complete (successfully or not) before this job will run.
 
@@ -1003,7 +1003,7 @@ jobs:
     # @end #
 ```
 
-### `jobs.<job_id>.if` \{#jobsjob_idif}
+### `jobs.<job_id>.if`
 
 The `if` conditional determines if a job should run. When an `if` condition is met, the job will run. When the condition is not met, the job will be skipped. A skipped job won't have completed successfully and any downstream jobs will not run that have this job in their `needs` list.
 
@@ -1015,13 +1015,13 @@ jobs:
     # @end #
 ```
 
-## Interpolation \{#interpolation}
+## Interpolation
 
 You can customize the behavior of a workflow — commands to execute, control flow, environment variables, build profile, app version, and more — based on the workflow run's context.
 
 Use the `${{ expression }}` syntax to access context properties and functions. For example: `${{ github.ref_name }}` or `${{ needs.build_ios.outputs.build_id }}`.
 
-### Operators \{#operators}
+### Operators
 
 An expression can use these operators:
 
@@ -1044,7 +1044,7 @@ The colon (`:`) in a ternary is also YAML syntax. Put a value that has a ternary
 
 Expo Workflows evaluates every part of an expression. `&&` and `||` do not skip the right side. `? :` evaluates both values. If one part fails, the expression fails. For example, `${{ inputs.data && fromJSON(inputs.data) }}` fails when `inputs.data` is empty, because `fromJSON('')` fails. Give `fromJSON()` a fallback instead: `${{ fromJSON(inputs.data || '{}') }}`.
 
-### Context availability \{#context-availability}
+### Context availability
 
 Expo Workflows evaluates `${{ }}` expressions at four points. Each point has its own set of contexts and functions.
 
@@ -1089,11 +1089,11 @@ A condition in [`jobs.<job_id>.if`](#jobsjob_idif) that references `env` fails t
 
 For `on.<trigger>.if` and `concurrency`, Expo Workflows rejects a reference to an unavailable context or function when it validates the workflow file. Expo Workflows does not check `run_name` at that time. A `run_name` template that references an unavailable context or function fails the run when Expo Workflows renders the title.
 
-### Context properties \{#context-properties}
+### Context properties
 
 The following properties are available in interpolation contexts:
 
-#### `after` \{#after}
+#### `after`
 
 A record of all upstream jobs specified in the current job's `after` list. Each job provides:
 
@@ -1120,7 +1120,7 @@ jobs:
       - run: echo "Build status: ${{ after.build.status }}"
 ```
 
-#### `needs` \{#needs}
+#### `needs`
 
 A record of all upstream jobs specified in the current job's `needs` list. Each job provides:
 
@@ -1160,7 +1160,7 @@ jobs:
       profile: development
 ```
 
-#### `steps` \{#steps}
+#### `steps`
 
 A record of all steps in the current job. Each step provides its outputs set using the [`set-output`](#set-output) function.
 
@@ -1184,7 +1184,7 @@ jobs:
       - run: echo "Value: ${{ needs.my_job.outputs.value }}"
 ```
 
-#### `inputs` \{#inputs}
+#### `inputs`
 
 A record of inputs provided when manually triggering a workflow with [`workflow_dispatch`](#onworkflow_dispatchinputs), or by the calling job when another workflow calls it with [`workflow_call`](#onworkflow_callinputs). Available when the workflow is triggered via `eas workflow:run` command with input parameters, or when the calling job sets them in [`with`](#jobsjob_idwith).
 
@@ -1204,7 +1204,7 @@ jobs:
       - run: echo "Hello, ${{ inputs.name }}!"
 ```
 
-#### `github` \{#github}
+#### `github`
 
 To ease the migration from GitHub Actions to Expo Workflows we expose some context fields you may find useful.
 
@@ -1293,7 +1293,7 @@ jobs:
   href="https://github.com/expo/eas-cli/blob/main/packages/eas-build-job/src/common.ts"
 />
 
-#### `workflow` \{#workflow}
+#### `workflow`
 
 Information about the current workflow.
 
@@ -1319,7 +1319,7 @@ jobs:
         View details: ${{ workflow.url }}
 ```
 
-#### `app` \{#app}
+#### `app`
 
 Information about the project the workflow run belongs to.
 
@@ -1343,7 +1343,7 @@ jobs:
 
 The example reads the webhook URL from a `SLACK_WEBHOOK_URL` [environment variable](/eas/environment-variables/manage/#manage-environment-variables). Create it in the `production` environment before running the workflow.
 
-#### `account` \{#account}
+#### `account`
 
 Information about the account that owns the project.
 
@@ -1356,7 +1356,7 @@ type AccountContext = {
 
 See the [`app`](#app) example, which uses both contexts in one Slack message.
 
-#### `app_store_connect` \{#app_store_connect}
+#### `app_store_connect`
 
 Information about App Store Connect entities associated with the workflow run. This context is available only for workflows triggered by an App Store Connect event. See [`on.app_store_connect`](#onapp_store_connect).
 
@@ -1442,7 +1442,7 @@ jobs:
       submit_beta_review: true
 ```
 
-#### `observe` \{#observe}
+#### `observe`
 
 Information about the error that triggered an [`on.observe.new_error`](#onobservenew_error) workflow. Read these fields through `observe.event` in trigger conditions and jobs. The context is not available when you start the workflow manually.
 
@@ -1463,7 +1463,7 @@ Information about the error that triggered an [`on.observe.new_error`](#onobserv
 
 The event does not include a stack trace. Open the error in the [Expo Observe dashboard](/eas/observe/errors/#investigate-an-error) to inspect its stack trace and occurrences.
 
-#### `sentry` \{#sentry}
+#### `sentry`
 
 Information about the Sentry issue that triggered an [`on.sentry.issue`](#onsentryissue) workflow. The context is not available when you start the workflow manually.
 
@@ -1508,7 +1508,7 @@ jobs:
       message: 'New Sentry issue: ${{ sentry.issue.title }} (${{ sentry.issue.permalink }})'
 ```
 
-#### `env` \{#env}
+#### `env`
 
 A record of environment variables available in the current job context.
 
@@ -1523,11 +1523,11 @@ jobs:
       - run: echo "API URL: ${{ env.API_URL }}"
 ```
 
-### Context functions \{#context-functions}
+### Context functions
 
 The following functions are available in interpolation contexts:
 
-#### `success()` \{#success}
+#### `success()`
 
 Returns whether all previous jobs have succeeded.
 
@@ -1539,7 +1539,7 @@ jobs:
       - run: echo "All jobs succeeded"
 ```
 
-#### `failure()` \{#failure}
+#### `failure()`
 
 Returns whether any previous job has failed.
 
@@ -1551,7 +1551,7 @@ jobs:
       - run: echo "A job failed"
 ```
 
-#### `always()` \{#always}
+#### `always()`
 
 Always returns `true`. Use it in a step's `if` to run the step even when an earlier step failed. In a job's `if`, `always()` does not override `needs`: Expo Workflows skips the job when a job in its `needs` list did not succeed. Use [`after`](#jobsjob_idafter) instead of `needs` to run a job regardless of another job's result.
 
@@ -1571,7 +1571,7 @@ jobs:
           path: results/**/*
 ```
 
-#### `never()` \{#never}
+#### `never()`
 
 Always returns `false`. Use it to keep a job or step in the file without running it.
 
@@ -1583,7 +1583,7 @@ jobs:
       - run: echo "Never runs"
 ```
 
-#### `fromJSON(value)` \{#fromjsonvalue}
+#### `fromJSON(value)`
 
 Parses a JSON string. Equivalent to `JSON.parse()`.
 
@@ -1602,7 +1602,7 @@ jobs:
           echo "Second update group: ${{ fromJSON(needs.publish_update.outputs.updates_json || '[]')[1].group }}"
 ```
 
-#### `toJSON(value)` \{#tojsonvalue}
+#### `toJSON(value)`
 
 Converts a value to a JSON string. Equivalent to `JSON.stringify()`.
 
@@ -1615,7 +1615,7 @@ jobs:
       - run: echo '${{ toJSON(github.event) }}'
 ```
 
-#### `contains(value, substring)` \{#containsvalue-substring}
+#### `contains(value, substring)`
 
 Checks whether `value` contains `substring`. If `value` is an array, checks whether one of its elements is equal to `substring`.
 
@@ -1634,7 +1634,7 @@ jobs:
       - run: echo "main or develop branch"
 ```
 
-#### `startsWith(value, prefix)` \{#startswithvalue-prefix}
+#### `startsWith(value, prefix)`
 
 Checks whether `value` starts with `prefix`.
 
@@ -1648,7 +1648,7 @@ jobs:
       - run: echo "Release branch"
 ```
 
-#### `endsWith(value, suffix)` \{#endswithvalue-suffix}
+#### `endsWith(value, suffix)`
 
 Checks whether `value` ends with `suffix`.
 
@@ -1662,7 +1662,7 @@ jobs:
       - run: echo "Production branch"
 ```
 
-#### `hashFiles(...globs)` \{#hashfilesglobs}
+#### `hashFiles(...globs)`
 
 Returns a hash of files matching the provided glob patterns. Useful for cache keys.
 
@@ -1677,7 +1677,7 @@ jobs:
       - run: echo "Dependencies hash: ${{ hashFiles('package-lock.json', 'yarn.lock') }}"
 ```
 
-#### `replaceAll(input, stringToReplace, replacementString)` \{#replaceallinput-stringtoreplace-replacementstring}
+#### `replaceAll(input, stringToReplace, replacementString)`
 
 Replaces all occurrences of `stringToReplace` in `input` with `replacementString`.
 
@@ -1690,7 +1690,7 @@ jobs:
       - run: echo "${{ replaceAll(github.ref_name, '/', '-') }}"
 ```
 
-#### `substring(input, start, end)` \{#substringinput-start-end}
+#### `substring(input, start, end)`
 
 Extracts a substring from `input` starting at `start` and ending at `end`. If `end` is not provided, the substring is extracted from `start` to the end of `input`. Uses [`String#substring`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/substring) under the hood.
 
@@ -1703,9 +1703,9 @@ jobs:
       - run: echo "${{ substring(github.ref_name, 0, 50) }}"
 ```
 
-## Pre-packaged jobs \{#pre-packaged-jobs}
+## Pre-packaged jobs
 
-### `jobs.<job_id>.type` \{#jobsjob_idtype}
+### `jobs.<job_id>.type`
 
 Specifies the type of pre-packaged job to run. Pre-packaged jobs produce specialized UI according to the type of job on the workflow's detail page.
 
@@ -1719,7 +1719,7 @@ jobs:
 
 Learn about the different pre-packaged jobs below.
 
-#### `build` \{#build}
+#### `build`
 
 Creates an Android or iOS build of your project using [Expo Build](/build/introduction/). See [Build job documentation](/eas/workflows/pre-packaged-jobs#build) for detailed information and examples.
 
@@ -1759,7 +1759,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `deploy` \{#deploy}
+#### `deploy`
 
 Deploys your application using [Expo Hosting](/eas/hosting/introduction/). See [Deploy job documentation](/eas/workflows/pre-packaged-jobs#deploy) for detailed information and examples.
 
@@ -1795,7 +1795,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `fingerprint` \{#fingerprint}
+#### `fingerprint`
 
 Calculates a fingerprint of your project. See [Fingerprint job documentation](/eas/workflows/pre-packaged-jobs#fingerprint) for detailed information and examples.
 
@@ -1823,7 +1823,7 @@ This job outputs the following properties:
 
 > **Note:** For accurate fingerprint matching, ensure the fingerprint job's `environment` matches your build profile. Consider using [Expo Services environment variables](/eas/environment-variables/) instead of `env` for better consistency across jobs.
 
-#### `get-build` \{#get-build}
+#### `get-build`
 
 Retrieves an existing build from Expo Build that matches the provided parameters. See [Get Build job documentation](/eas/workflows/pre-packaged-jobs#get-build) for detailed information and examples.
 
@@ -1869,7 +1869,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `submit` \{#submit}
+#### `submit`
 
 Submits an Android or iOS build to the app store using [Expo Submit](/deploy/submit-to-app-stores/). See [Submit job documentation](/eas/workflows/pre-packaged-jobs#submit) for detailed information and examples.
 
@@ -1901,7 +1901,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `testflight` \{#testflight}
+#### `testflight`
 
 Distributes iOS builds to TestFlight internal and external testing groups. Provide exactly one of `build_id` (upload a build and submit to TestFlight) or `asc_build_id` (submit an already uploaded build). See [TestFlight job documentation](/eas/workflows/pre-packaged-jobs#testflight) for detailed information and examples.
 
@@ -1936,7 +1936,7 @@ This job outputs the following properties, where `asc_build_id` is only set when
 }
 ```
 
-#### `appdrop` \{#appdrop}
+#### `appdrop`
 
 Publishes an Android or iOS build to [AppDrop](https://appdrop.app/) and outputs its share link. See [AppDrop job documentation](/eas/workflows/pre-packaged-jobs#appdrop) for detailed information and examples.
 
@@ -1959,7 +1959,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `update` \{#update}
+#### `update`
 
 Publishes an update using [Expo Update](/eas-update/introduction/). See [Update job documentation](/eas/workflows/pre-packaged-jobs#update) for detailed information and examples.
 
@@ -1994,7 +1994,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `update-rollout` \{#update-rollout}
+#### `update-rollout`
 
 Increases the rollout percentage of an in-progress Expo Update rollout. See [Update rollout job documentation](/eas/workflows/pre-packaged-jobs#update-rollout) for detailed information and examples.
 
@@ -2019,7 +2019,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `branch-delete` \{#branch-delete}
+#### `branch-delete`
 
 Deletes an Expo Update branch and all of its updates. See [Branch delete job documentation](/eas/workflows/pre-packaged-jobs#branch-delete) for detailed information and examples.
 
@@ -2043,7 +2043,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `maestro` \{#maestro}
+#### `maestro`
 
 Runs [Maestro](https://maestro.dev/) tests on a build. See [Maestro job documentation](/eas/workflows/pre-packaged-jobs#maestro) for detailed information and examples.
 
@@ -2078,7 +2078,7 @@ jobs:
       after_maestro_tests: step[] # optional
 ```
 
-#### `maestro-cloud` \{#maestro-cloud}
+#### `maestro-cloud`
 
 Runs [Maestro](https://maestro.dev/) tests on a build in [Maestro Cloud](https://docs.maestro.dev/maestro-cloud/run-tests-on-maestro-cloud). See [Maestro Cloud job documentation](/eas/workflows/pre-packaged-jobs#maestro-cloud) for detailed information and examples.
 
@@ -2114,7 +2114,7 @@ jobs:
       after_maestro_cloud: step[] # optional. Steps to run after the Maestro Cloud upload.
 ```
 
-#### `slack` \{#slack}
+#### `slack`
 
 Sends a message to a Slack channel using a webhook URL. See [Slack job documentation](/eas/workflows/pre-packaged-jobs#slack) for detailed information and examples.
 
@@ -2130,7 +2130,7 @@ jobs:
       payload: object # required if message is not provided
 ```
 
-#### `email` \{#email}
+#### `email`
 
 Sends an email to members of the account that owns the project. See [Email job documentation](/eas/workflows/pre-packaged-jobs#email) for detailed information and examples.
 
@@ -2147,7 +2147,7 @@ jobs:
       body: string # required
 ```
 
-#### `github-comment` \{#github-comment}
+#### `github-comment`
 
 Automatically posts comprehensive reports of your workflow's completed builds, updates, and deployments to GitHub pull requests or content provided by you. See [GitHub Comment job documentation](/eas/workflows/pre-packaged-jobs#github-comment) for detailed information and examples.
 
@@ -2178,7 +2178,7 @@ This job outputs the following properties:
 }
 ```
 
-#### `github-pull-request` \{#github-pull-request}
+#### `github-pull-request`
 
 Opens a pull request in the GitHub repository linked to your project. On later runs, the job updates its own open pull request or reuses an existing one without editing it. See [GitHub pull request job documentation](/eas/workflows/pre-packaged-jobs/#github-pull-request) for detailed information and examples.
 
@@ -2196,7 +2196,7 @@ jobs:
       draft: boolean # optional - defaults to false
 ```
 
-#### `apple-device-registration-request` \{#apple-device-registration-request}
+#### `apple-device-registration-request`
 
 Pauses the workflow until an iOS device enrolls for an Apple team and a team member approves the enrollment. See [Apple device registration request job documentation](/eas/workflows/pre-packaged-jobs#apple-device-registration-request) for detailed information and examples.
 
@@ -2210,7 +2210,7 @@ jobs:
     # @end #
 ```
 
-#### `require-approval` \{#require-approval}
+#### `require-approval`
 
 Requires approval from a user before continuing with the workflow. A user can approve or reject which translates to success or failure of the job. See [Require Approval job documentation](/eas/workflows/pre-packaged-jobs#require-approval) for detailed information and examples.
 
@@ -2222,7 +2222,7 @@ jobs:
     # @end #
 ```
 
-#### `doc` \{#doc}
+#### `doc`
 
 Displays a Markdown section in the workflow logs. See [Doc job documentation](/eas/workflows/pre-packaged-jobs#doc) for detailed information and examples.
 
@@ -2236,7 +2236,7 @@ jobs:
     # @end #
 ```
 
-#### `repack` \{#repack}
+#### `repack`
 
 Repackages an app from an existing build. This job repackages the app's metadata and JavaScript bundle without performing a full native rebuild, which is useful for creating a faster build compatible with a specific fingerprint. See [Repack job documentation](/eas/workflows/pre-packaged-jobs#repack) for detailed information and examples.
 
@@ -2262,7 +2262,7 @@ jobs:
     # @end #
 ```
 
-## Custom jobs \{#custom-jobs}
+## Custom jobs
 
 Runs custom code and can use built-in `eas/` functions. Does not require a `type` field.
 
@@ -2273,7 +2273,7 @@ jobs:
       # ...
 ```
 
-### `jobs.<job_id>.steps` \{#jobsjob_idsteps}
+### `jobs.<job_id>.steps`
 
 A job contains a sequence of tasks called `steps`. Steps can run commands. `steps` may only be provided in custom jobs and `build` jobs.
 
@@ -2289,7 +2289,7 @@ jobs:
     # @end #
 ```
 
-### `jobs.<job_id>.outputs` \{#jobsjob_idoutputs}
+### `jobs.<job_id>.outputs`
 
 A list of outputs defined by the job. These outputs are accessible to all downstream jobs that depend on this job. To set outputs, use the [`set-output`](#set-output) function within a job step.
 
@@ -2323,7 +2323,7 @@ jobs:
       # @end #
 ```
 
-### `jobs.<job_id>.image` \{#jobsjob_idimage}
+### `jobs.<job_id>.image`
 
 Specifies the VM image to use for the job. See [Infrastructure](/build-reference/infrastructure/) for available images.
 
@@ -2335,7 +2335,7 @@ jobs:
     # @end #
 ```
 
-### `jobs.<job_id>.runs_on` \{#jobsjob_idruns_on}
+### `jobs.<job_id>.runs_on`
 
 Specifies the worker that will execute the job. Available on custom jobs and on the `build`, `maestro`, `maestro-cloud`, and `repack` pre-packaged jobs.
 
@@ -2368,7 +2368,7 @@ jobs:
 
 > **Note:** For Android Emulator jobs, you must use a `linux-*-nested-virtualization` worker. For iOS builds and iOS Simulator jobs, you must use a `macos-*` worker.
 
-### `jobs.<job_id>.steps.<step>.id` \{#jobsjob_idstepsstepid}
+### `jobs.<job_id>.steps.<step>.id`
 
 The `id` property is used to reference the step in the job. Useful for using the step's output in a downstream job.
 
@@ -2384,7 +2384,7 @@ jobs:
         run: set-output test "hello world"
 ```
 
-### `jobs.<job_id>.steps.<step>.name` \{#jobsjob_idstepsstepname}
+### `jobs.<job_id>.steps.<step>.name`
 
 The human-friendly name of the step, which is displayed in the job's logs. When a step's name is not provided, the `run` command is used as the step name.
 
@@ -2398,7 +2398,7 @@ jobs:
         run: echo "Hello World"
 ```
 
-### `jobs.<job_id>.steps.<step>.run` \{#jobsjob_idstepssteprun}
+### `jobs.<job_id>.steps.<step>.run`
 
 The shell command to run in the step.
 
@@ -2411,7 +2411,7 @@ jobs:
         # @end #
 ```
 
-### `jobs.<job_id>.steps.<step>.shell` \{#jobsjob_idstepsstepshell}
+### `jobs.<job_id>.steps.<step>.shell`
 
 The shell to use for running the command. Defaults to `bash`.
 
@@ -2425,7 +2425,7 @@ jobs:
         # @end #
 ```
 
-### `jobs.<job_id>.steps.<step>.working_directory` \{#jobsjob_idstepsstepworking_directory}
+### `jobs.<job_id>.steps.<step>.working_directory`
 
 The directory to run the command in. When defined at the step level, it overrides the `jobs.<job_id>.defaults.run.working_directory` setting on the job if it is also defined.
 
@@ -2440,7 +2440,7 @@ jobs:
         # @end #
 ```
 
-### `jobs.<job_id>.steps.<step>.uses` \{#jobsjob_idstepsstepuses}
+### `jobs.<job_id>.steps.<step>.uses`
 
 Expo Workflows provides a set of built-in reusable functions that you can use in workflow steps. The `uses` keyword is used to specify the function to use. All built-in functions start with the `eas/` prefix.
 
@@ -2461,7 +2461,7 @@ You can define reusable step sequences in your project and call them with a path
 
 Below is a list of built-in functions you can use in your workflow steps.
 
-#### `eas/checkout` \{#eascheckout}
+#### `eas/checkout`
 
 Checks out your project source files into the job's working directory. In a custom job, the working directory is empty until this step runs. A step that runs before `eas/checkout` cannot find files such as **package.json**.
 
@@ -2499,7 +2499,7 @@ The step runs a shallow fetch (`--depth 1`) from the source repository's `origin
 
 <EASFunctionDescription name="checkout" />
 
-#### `eas/install_node_modules` \{#easinstall_node_modules}
+#### `eas/install_node_modules`
 
 Installs node_modules using the package manager (bun, npm, pnpm, or Yarn) detected based on your project. Works with monorepos.
 
@@ -2515,7 +2515,7 @@ jobs:
 
 <EASFunctionDescription name="install_node_modules" />
 
-#### `eas/download_build` \{#easdownload_build}
+#### `eas/download_build`
 
 Downloads application archive of a given build. By default, the downloaded artifact can be an **.apk**, **.aab**, **.ipa**, or **.app** file, or a **.tar.gz** archive containing one or more of these files. If the artifact is a **.tar.gz** archive, it will be extracted and the first file matching the specified extensions will be returned. If the build produced no application archive, the step will fail.
 
@@ -2553,7 +2553,7 @@ jobs:
           echo "Artifact path: ${{ steps.download_build.outputs.artifact_path }}"
 ```
 
-#### `eas/prebuild` \{#easprebuild}
+#### `eas/prebuild`
 
 Runs the `expo prebuild` command using the package manager (bun, npm, pnpm, or Yarn) detected based on your project with the command best suited for your build type and build environment.
 
@@ -2586,7 +2586,7 @@ jobs:
 
 <EASFunctionDescription name="prebuild" />
 
-#### `eas/restore_cache` \{#easrestore_cache}
+#### `eas/restore_cache`
 
 Restores a previously saved cache from a specified key. This is useful for speeding up builds by reusing cached artifacts like compiled dependencies, build tools, or other intermediate build outputs.
 
@@ -2623,7 +2623,7 @@ jobs:
 
 <EASFunctionDescription name="restore_cache" />
 
-#### `eas/save_cache` \{#eassave_cache}
+#### `eas/save_cache`
 
 Saves a cache to a specified key. This allows you to persist build artifacts, compiled dependencies, or other intermediate outputs that can be reused in subsequent builds to speed up the build process.
 
@@ -2650,7 +2650,7 @@ jobs:
 
 <EASFunctionDescription name="save_cache" />
 
-#### `eas/send_slack_message` \{#eassend_slack_message}
+#### `eas/send_slack_message`
 
 Sends a specified message to a configured [Slack webhook URL](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks), which then posts it in the related Slack channel. The message can be specified as plaintext or as a [Slack Block Kit](https://docs.slack.dev/block-kit) message.
 
@@ -2672,7 +2672,7 @@ jobs:
 
 <EASFunctionDescription name="send_slack_message" />
 
-#### `eas/use_npm_token` \{#easuse_npm_token}
+#### `eas/use_npm_token`
 
 Configures Node package managers (bun, npm, pnpm, or Yarn) for use with private packages, published either to npm or a private registry.
 
@@ -2693,7 +2693,7 @@ jobs:
 
 <EASFunctionDescription name="use_npm_token" />
 
-#### `eas/upload_artifact` \{#easupload_artifact}
+#### `eas/upload_artifact`
 
 Uploads files from the job's workspace as an artifact attached to the workflow run. Uploaded artifacts appear in the run's **Artifacts** section and can be retrieved in a later job with [`eas/download_artifact`](#easdownload_artifact).
 
@@ -2717,11 +2717,11 @@ jobs:
             results/**/*
 ```
 
-##### Properties \{#properties}
+##### Properties
 
 <EASFunctionDescription name="upload_artifact" />
 
-#### `eas/download_artifact` \{#easdownload_artifact}
+#### `eas/download_artifact`
 
 Downloads an artifact from Expo servers given an artifact's ID or name. Useful for sending artifacts from previous jobs to other services.
 
@@ -2735,11 +2735,11 @@ jobs:
           artifact_id: string # Required if artifact_name is not provided. ID of the artifact to download.
 ```
 
-##### Properties \{#properties-1}
+##### Properties
 
 <EASFunctionDescription name="download_artifact" />
 
-##### Example \{#example}
+##### Example
 
 ```yaml
 jobs:
@@ -2761,7 +2761,7 @@ jobs:
 
 The following functions connect your workflow to [PostHog](/guides/using-posthog/). Run `eas integrations:posthog:connect` to link a PostHog project and set the environment variables these functions read. `eas/posthog_capture_event` uses your public project API key, while the other functions use a PostHog personal API key with the scopes noted for each one. For setup, see [Using PostHog](/guides/using-posthog/), and for complete workflows, see [PostHog recipes for Expo Workflows](/guides/using-posthog/recipes).
 
-#### `eas/posthog_capture_event` \{#easposthog_capture_event}
+#### `eas/posthog_capture_event`
 
 Sends an analytics event to [PostHog](https://posthog.com/). Use it to mark builds, releases, and other milestones on your PostHog timeline.
 
@@ -2780,11 +2780,11 @@ jobs:
             branch: main
 ```
 
-##### Properties \{#properties-2}
+##### Properties
 
 <EASFunctionDescription name="posthog_capture_event" />
 
-#### `eas/posthog_flag_rollout` \{#easposthog_flag_rollout}
+#### `eas/posthog_flag_rollout`
 
 Enables, disables, or rolls out a [PostHog feature flag](https://posthog.com/docs/feature-flags). The function looks up the flag by key and then updates it. Provide at least one of `active`, `rollout_percentage`, or `payload`.
 
@@ -2800,11 +2800,11 @@ jobs:
           rollout_percentage: 25
 ```
 
-##### Properties \{#properties-3}
+##### Properties
 
 <EASFunctionDescription name="posthog_flag_rollout" />
 
-#### `eas/posthog_wait_for_metric` \{#easposthog_wait_for_metric}
+#### `eas/posthog_wait_for_metric`
 
 Pauses the workflow until a [HogQL](https://posthog.com/docs/hogql) query returns a number that satisfies a comparison. Use it to gate a rollout on a metric, such as holding until the error count over the last few minutes stays low.
 
@@ -2825,11 +2825,11 @@ jobs:
           threshold: 10
 ```
 
-##### Properties \{#properties-4}
+##### Properties
 
 <EASFunctionDescription name="posthog_wait_for_metric" />
 
-#### `eas/posthog_wait_for_query` \{#easposthog_wait_for_query}
+#### `eas/posthog_wait_for_query`
 
 Pauses the workflow until a [HogQL](https://posthog.com/docs/hogql) query returns true. Use it when the condition is easier to express in the query itself. For a numeric comparison with an explicit threshold, use [`eas/posthog_wait_for_metric`](#easposthog_wait_for_metric) instead.
 
@@ -2848,11 +2848,11 @@ jobs:
           query: SELECT count() > 0 FROM events WHERE event = 'smoke_test_passed' AND timestamp > now() - INTERVAL 30 MINUTE
 ```
 
-##### Properties \{#properties-5}
+##### Properties
 
 <EASFunctionDescription name="posthog_wait_for_query" />
 
-#### `eas/posthog_annotation` \{#easposthog_annotation}
+#### `eas/posthog_annotation`
 
 Creates a [PostHog annotation](https://posthog.com/docs/data/annotations) on the project timeline. Annotations show up on your PostHog charts, which makes them useful for marking builds, releases, and other milestones next to the metrics they affect.
 
@@ -2867,11 +2867,11 @@ jobs:
           content: Published update to production
 ```
 
-##### Properties \{#properties-6}
+##### Properties
 
 <EASFunctionDescription name="posthog_annotation" />
 
-#### `eas/posthog_upload_sourcemaps` \{#easposthog_upload_sourcemaps}
+#### `eas/posthog_upload_sourcemaps`
 
 Uploads JavaScript source maps to PostHog so that PostHog symbolicates stack traces in [error tracking](/guides/using-posthog/#error-tracking). Run it after the step that produces your bundle, in the same job, so the bundle and source maps are available on disk. Export with `npx expo export --source-maps`, and configure the PostHog Metro config from the [Source maps guide](/guides/using-posthog/#source-maps) so bundles carry the chunk IDs that match them to their source maps.
 
@@ -2891,21 +2891,21 @@ jobs:
           directory: dist
 ```
 
-##### Properties \{#properties-7}
+##### Properties
 
 <EASFunctionDescription name="posthog_upload_sourcemaps" />
 
-## Workflow call jobs \{#workflow-call-jobs}
+## Workflow call jobs
 
 A job with `uses` runs another workflow file of the same project as a separate workflow run. The [reusable workflow](/eas/workflows/reusable-workflows/) must declare [`on.workflow_call`](#onworkflow_call).
 
-### `jobs.<job_id>.uses` \{#jobsjob_iduses}
+### `jobs.<job_id>.uses`
 
 The path of the workflow file to call. The value must be a literal path in the format `./.eas/workflows/<name>.yml` or `./.eas/workflows/<name>.yaml`. You cannot use a subdirectory or a `${{ }}` expression in the path.
 
 A job with `uses` accepts only [`name`](#jobsjob_idname), [`needs`](#jobsjob_idneeds), [`after`](#jobsjob_idafter), [`if`](#jobsjob_idif), `uses`, and [`with`](#jobsjob_idwith). The reusable workflow defines its own jobs and their settings.
 
-### `jobs.<job_id>.with` \{#jobsjob_idwith}
+### `jobs.<job_id>.with`
 
 The input values for the reusable workflow. Use the input names declared in [`on.workflow_call.inputs`](#onworkflow_callinputs) of the reusable workflow. If a required input has no value, or a value does not match the input type, the calling job fails.
 
@@ -2928,13 +2928,13 @@ jobs:
     # @end #
 ```
 
-## Custom functions \{#custom-functions}
+## Custom functions
 
 Define reusable step sequences in your project and call them with a relative path through [`uses`](#jobsjob_idstepsstepuses). The path must be a static, literal string. It cannot contain `${{ }}` interpolation or backslashes. Custom function calls accept the same fields as built-in function calls: `id`, `name`, `with`, `if`, and `env`. Do not set `working_directory` on the call step. Set it on the function's inner steps instead. Store each custom function in a directory that contains a **function.yml** or **function.yaml** file. Steps inside a custom function use the same format as [custom job steps](#jobsjob_idsteps). For details about organizing files, nesting functions, and calling functions from jobs or hooks, see [Custom functions in Expo Workflows](/eas/workflows/custom-functions/).
 
 Your **function.yml** file supports the following top-level properties: `name`, `description`, `inputs`, `outputs`, and `runs`. Expo Workflows rejects unknown top-level properties.
 
-### Function `name` \{#function-name}
+### Function `name`
 
 An optional display name for the custom function that appears in job logs.
 
@@ -2942,7 +2942,7 @@ An optional display name for the custom function that appears in job logs.
 name: Greet
 ```
 
-### Function `description` \{#function-description}
+### Function `description`
 
 An optional description of what the custom function does.
 
@@ -2950,7 +2950,7 @@ An optional description of what the custom function does.
 description: Prints a greeting for the given name.
 ```
 
-### Function `inputs` \{#function-inputs}
+### Function `inputs`
 
 Input values a caller can pass to the custom function with `with:`. You can declare inputs two ways.
 
@@ -2984,7 +2984,7 @@ inputs:
 
 Inside the custom function's steps, read an input with `${{ inputs.<name> }}`.
 
-### Function `outputs` \{#function-outputs}
+### Function `outputs`
 
 Declare the output values that the custom function exposes to its caller as a map keyed by output name:
 
@@ -3002,7 +3002,7 @@ outputs:
 
 Expo Workflows exposes each output as a string. Read the output as `${{ steps.<call_id>.outputs.<name> }}`. Use the `id` from the call step. The caller cannot reference the function's internal step identifiers.
 
-### Function `runs.steps` \{#function-runssteps}
+### Function `runs.steps`
 
 `runs.steps` is required and must contain at least one step. Steps use the same format as [custom job steps](#jobsjob_idsteps), including `id`, `run`, `uses`, `if`, and `working_directory`. Currently, custom functions cannot call `eas/build` or `eas/maestro_test`.
 
@@ -3013,11 +3013,11 @@ runs:
       run: set-output message "Hello, ${{ inputs.who }}!"
 ```
 
-## Built-in shell functions \{#built-in-shell-functions}
+## Built-in shell functions
 
 Expo Workflows provides the following shell function that you can use in your workflow steps to set variable outputs.
 
-### `set-output` \{#set-output}
+### `set-output`
 
 Sets an output variable that can be accessed by other steps or other jobs in the workflow.
 
@@ -3057,7 +3057,7 @@ jobs:
       - run: echo ${{ needs.job_1.outputs.variable_1 }} # prints: Variable 1
 ```
 
-### `set-env` \{#set-env}
+### `set-env`
 
 Sets an environment variable that is available to subsequent steps within the same job. Environment variables exported using `export` in one step's command are not automatically exposed to other steps. To share an environment variable with other steps, use the `set-env` executable.
 
@@ -3096,7 +3096,7 @@ jobs:
           # @end #
 ```
 
-#### Sharing environment variables between jobs \{#sharing-environment-variables-between-jobs}
+#### Sharing environment variables between jobs
 
 The `set-env` function only shares environment variables with other steps **within the same job**. To share values between different jobs, use the job's [`outputs`](#jobsjob_idoutputs) with `set-output` and pass them via the [`env`](#jobsjob_idenv) property on the receiving job:
 

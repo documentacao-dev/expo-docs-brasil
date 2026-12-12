@@ -15,7 +15,7 @@ import { QaSwarmDiagram } from '~/scenes/eas/agentic-workflows/AgenticWorkflowDi
 
 QA Swarm is an automated workflow in which several coding agents test your app at the same time. Each agent gets its own cloud simulator and one short test flow. So a full pass takes as long as the slowest flow, not as long as all the flows in a row. Each verdict comes with screenshots and an evidence site.
 
-## How QA Swarm works \{#how-qa-swarm-works}
+## How QA Swarm works
 
 The highlighted steps run on Expo Workflows, Expo Simulators, and Expo Hosting:
 
@@ -46,15 +46,15 @@ Add the QA Swarm workflow to my Expo project. Use https://docs.expo.dev/agentic-
 
 </AgentPrompt>
 
-## Set up your project \{#set-up-your-project}
+## Set up your project
 
 Follow [Set up a project for agentic workflows](/agentic-workflows/setup/) one time for your project. QA Swarm needs the GitHub token step only to post its report on a PR. See [What the agent can do](/agentic-workflows/setup/#what-the-agent-can-do) to learn which limits apply to the agent.
 
-## Add the QA Swarm workflow \{#add-the-qa-swarm-workflow}
+## Add the QA Swarm workflow
 
 <Step label="1">
 
-### Add the flows \{#add-the-flows}
+### Add the flows
 
 Each lane runs one flow. Add a flow as a Markdown file in **.eas/qa-flows**. These two example flows work for most apps:
 
@@ -93,7 +93,7 @@ A file with the name **&lt;flow&gt;.android.md** or **&lt;flow&gt;.ios.md** repl
 
 <Step label="2">
 
-### Add the lane prompt \{#add-the-lane-prompt}
+### Add the lane prompt
 
 Each lane adds its flow and **agent-output/device.md** to the end of this prompt:
 
@@ -112,7 +112,7 @@ Write FAIL when a step fails or when you are not sure. Do not change the files o
 
 <Step label="3">
 
-### Add the lane script \{#add-the-lane-script}
+### Add the lane script
 
 Each lane runs this script:
 
@@ -172,7 +172,7 @@ The script does these tasks in this order:
 
 <Step label="4">
 
-### Add the workflow \{#add-the-workflow}
+### Add the workflow
 
 The workflow has one job for each lane, because Expo Workflows does not support matrix jobs. This example runs four lanes: the two example flows on Android and iOS.
 
@@ -364,7 +364,7 @@ To add a lane, add a flow file, and copy a `lane_*` job with a new name and a ne
 
 <Step label="5">
 
-### Push the workflow \{#push-the-workflow}
+### Push the workflow
 
 <Terminal
   cmd={[
@@ -376,7 +376,7 @@ To add a lane, add a flow file, and copy a `lane_*` job with a new name and a ne
 
 </Step>
 
-## Run QA Swarm \{#run-qa-swarm}
+## Run QA Swarm
 
 Start the workflow on your default branch:
 
@@ -390,7 +390,7 @@ To test the code of a PR, run the workflow on the branch of the PR:
 
 Each run uses a build or a repack for each platform, one Expo Simulators session of up to 30 minutes for each lane, and model tokens of your agent for each lane.
 
-## Read the result \{#read-the-result}
+## Read the result
 
 When all the lanes finish, the page of the workflow run on expo.dev shows the **QA Swarm report**:
 
@@ -401,7 +401,7 @@ The job of a lane fails when its verdict is not `PASS`, so the workflow run show
 
 > **warning** The verdict of the agent can be wrong. A `FAIL` can come from what the flow tells the agent, or does not tell it, and not from the app. Read the evidence site before you report a bug. To fix a false `FAIL`, add the missing facts to the flow, or to **.eas/agents/app-facts.md** for all the flows.
 
-## Post the report on a pull request \{#post-the-report-on-a-pull-request}
+## Post the report on a pull request
 
 To post the report on a PR, add the `GITHUB_TOKEN` and `GITHUB_REPOSITORY` variables from [Add a GitHub token to Expo Services](/agentic-workflows/setup/#add-a-github-token-to-expo-services) to the **preview** environment. Then add this job to **.eas/workflows/qa-swarm.yml**:
 
@@ -438,7 +438,7 @@ pr_comment:
 
 Put the job under `jobs`, at the same level as `report`.
 
-## Next steps \{#next-steps}
+## Next steps
 
 <BoxLink
   title="Test pull requests with an AI agent"

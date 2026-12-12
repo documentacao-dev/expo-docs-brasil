@@ -17,7 +17,7 @@ The start command is also available as `eas simulator`, `eas sim:start`, and the
 
 To manage sessions without EAS CLI, use the [Expo Simulators REST API](/eas/simulators/reference/rest-api/).
 
-## Commands \{#commands}
+## Commands
 
 | Command                                                             | Purpose                                                                         |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -37,19 +37,19 @@ To manage sessions without EAS CLI, use the [Expo Simulators REST API](/eas/simu
 | [`simulator:list`](#simulatorlist)                                  | List and filter sessions for the current project                                |
 | [`simulator:stop`](#simulatorstop)                                  | Stop a session                                                                  |
 
-## `simulator:availability` \{#simulatoravailability}
+## `simulator:availability`
 
 <Terminal cmd={['$ eas simulator:availability --json']} />
 
 The `--json` flag is optional. It prints a stable, machine-readable result for agents and automation; omit it for human-readable output. The JSON object contains `available` and `accountName`. When the account does not have access, it also contains `billingUrl`, the URL of the account's billing page. This command does not create a session or consume simulator usage.
 
-## `simulator:devices` \{#simulatordevices}
+## `simulator:devices`
 
 <Terminal cmd={['$ eas simulator:devices --platform android']} />
 
 List the devices Expo suggests for a session. For each device, the output shows its name and the value to pass to `simulator:start --device`. It marks the default device for each platform. Omit `--platform` to list both platforms. With `--json`, the output is an object keyed by platform, where each platform is an array of devices with `identifier`, `displayName`, and `isDefault`. This command does not require a project or create a session. See [Expo Simulators devices](/eas/simulators/reference/devices/).
 
-## `simulator:start` \{#simulatorstart}
+## `simulator:start`
 
 The session type determines which interface Expo Simulators provisions with the remote device. Every type includes a browser preview. Choose agent-device, Argent, or Appium to add programmatic control, or choose `web-preview-only` for the browser preview and direct iOS controls:
 
@@ -160,7 +160,7 @@ Common JSON output fields have this shape. The fields inside `remoteConfig` depe
 
 Treat `remoteConfig` as secret because it includes controller credentials. The browser preview link is `remoteConfig.webPreviewUrl`, or `remoteConfig.previewUrl` for a `web-preview-only` session.
 
-### Start from a saved file \{#start-from-a-saved-file}
+### Start from a saved file
 
 Save start options and control actions in a JSON file, then pass the file to `--import`:
 
@@ -178,7 +178,7 @@ Each key in `start` is the name of a `simulator:start` flag without the dashes, 
 
 After the session is ready, EAS CLI runs the `actions` in order. If an action fails, EAS CLI skips the remaining actions and stops the session. Actions use [`simulator:control`](#simulatorcontrol), so they work only on iOS. On Android, `simulator:start` rejects a file that contains actions. Start options in the file work on both platforms.
 
-### Browser preview links \{#browser-preview-links}
+### Browser preview links
 
 EAS CLI prints private browser preview links by default. A private link opens only for a person who signs in to an Expo account that can view the project:
 
@@ -197,13 +197,13 @@ With `--frame-ancestor` or `--cors-origin`, `remoteConfig.previewApiUrl` contain
 
 Expo Simulators saves the `--public-link` setting with the session, and `simulator:get` prints the kind of link that the saved setting selects. `simulator:get` does not include `previewApiUrl` for a session with private links, even when the session started with `--frame-ancestor` or `--cors-origin`. See [Expo Simulators security model](/eas/simulators/how-it-works/security-model/#the-browser-preview).
 
-### Interactive and non-interactive behavior \{#interactive-and-non-interactive-behavior}
+### Interactive and non-interactive behavior
 
 Without `--non-interactive` or `--json`, the start command stays attached in an interactive terminal and polls the session. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> once to stop it. EAS CLI resets **.env.eas-simulator** after it confirms the session ended. When `CI` is set or standard input is not a terminal, such as in an agent shell, the command runs non-interactively even without the flag.
 
 With `--non-interactive` or `--json`, the command returns after the controller is ready. You must stop the session separately.
 
-## `simulator:control` \{#simulatorcontrol}
+## `simulator:control`
 
 Discover direct actions on a running iOS session, then run an action from its catalog:
 
@@ -225,7 +225,7 @@ To run several actions from a file, pass `--import` with the same JSON format as
 
 For session selection and action discovery, see [Control a remote iOS Simulator with EAS CLI](/eas/simulators/how-to/control-with-eas-cli/).
 
-### Keep the control connection open \{#keep-the-control-connection-open}
+### Keep the control connection open
 
 Each `simulator:control` command opens a connection to the session. To reuse one connection across commands, add `--keep-alive` on macOS or Linux. The connection closes after 120 seconds without a command. Use `--idle-timeout` to set this time in seconds, up to 86,400.
 
@@ -241,7 +241,7 @@ You can also manage the connection with `simulator:control:connection`. Pass `op
   ]}
 />
 
-## `simulator:exec` \{#simulatorexec}
+## `simulator:exec`
 
 `simulator:exec` is controller-agnostic. It loads the connection variables for the active session from **.env.eas-simulator**, then spawns the command and arguments that follow.
 
@@ -271,7 +271,7 @@ Use the command pattern for the controller selected when the session started:
 
 `simulator:exec` does not implement device actions. It only supplies the active session's connection environment and runs the command that follows. The available actions and argument syntax come from [agent-device](/agents/agent-device/), [Argent](/agents/argent/), or your Appium client. For Appium, `simulator:exec` sets `APPIUM_URL` and `APPIUM_CAPS` for your client.
 
-## `simulator:events` \{#simulatorevents}
+## `simulator:events`
 
 Show a snapshot of the activity recorded for the session referenced by **.env.eas-simulator**:
 
@@ -295,7 +295,7 @@ For agents and automation, request the raw event records as JSON:
 
 The JSON object contains `deviceRunSessionId` and an `events` array. Common event fields include `eventId`, `ts`, `producer`, `type`, and `summary`, with operation ID, outcome, duration, and controller-specific data when available. `--json` cannot be combined with `--follow`.
 
-## `simulator:logs` \{#simulatorlogs}
+## `simulator:logs`
 
 Show the latest app logs from the running iOS session referenced by **.env.eas-simulator**:
 
@@ -323,7 +323,7 @@ An iOS session saves its app logs as an **app-logs.ndjson** artifact. The artifa
 
 Live logs are available for iOS sessions. After any session stops, `--output` downloads the logs that the session recorded. By default, an Android session records `emulator-output`, the output of the emulator process. To record logs from apps on the device, start the session with `--log-source device-logcat`. Expo Simulators keeps the newest 20 MiB of each Android log source, so the start of a long session can be missing.
 
-## `simulator:network-requests` \{#simulatornetwork-requests}
+## `simulator:network-requests`
 
 Requires EAS CLI 28.1.0 or later.
 
@@ -344,7 +344,7 @@ You cannot combine `--follow` with `--request-id`, `--output`, `--limit`, or `--
 
 Use `--output <path>` to save an HTTP Archive (HAR) file while the session runs or to download a saved capture after it stops. To save a capture after stop, [enable recording at startup](/eas/simulators/how-it-works/network-inspection/#record-network-traffic). If a stopped session has multiple capture parts, use `--artifact <index>` to choose one. See [Download the capture](/eas/simulators/how-it-works/network-inspection/#download-the-capture).
 
-## `simulator:crashes` \{#simulatorcrashes}
+## `simulator:crashes`
 
 Requires EAS CLI 28.1.0 or later.
 
@@ -358,7 +358,7 @@ Use `--report-id` with an ID from the list to show the latest occurrence, its na
 
 After the session stops, use `--output <path>` to download one saved **.ips** report. Use `--artifact <index>` to choose a report when there are several. See [Investigate an iOS crash](/eas/simulators/how-to/capture-evidence/#investigate-an-ios-crash).
 
-## `simulator:egress` \{#simulatoregress}
+## `simulator:egress`
 
 Run the local egress client for the session in **.env.eas-simulator**:
 
@@ -368,7 +368,7 @@ The session must have started with `--egress local`. In interactive mode, `simul
 
 Use `--config-type env` to read the session credentials from the shell environment instead of **.env.eas-simulator**. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop the egress client. The session keeps running, and proxied requests fail until the client connects again.
 
-## `simulator:get` \{#simulatorget}
+## `simulator:get`
 
 Get the session referenced by **.env.eas-simulator**:
 
@@ -386,7 +386,7 @@ The response includes:
 - Controller connection configuration
 - Session artifacts, when present, with each artifact's `id`, `name`, `filename`, `fileSizeBytes`, `metadata`, and `downloadUrl`. `fileSizeBytes` appears only after the session stops
 
-## `simulator:list` \{#simulatorlist}
+## `simulator:list`
 
 <Terminal
   cmd={['$ eas simulator:list --platform ios --status in-progress --json --non-interactive']}
@@ -404,7 +404,7 @@ Filters can be repeated:
 
 Use `--limit` to control page size (10 by default, 100 at most) and `--after` with the previous response's `endCursor` for pagination.
 
-## `simulator:stop` \{#simulatorstop}
+## `simulator:stop`
 
 Stop the session referenced by **.env.eas-simulator**:
 
@@ -418,7 +418,7 @@ Running `simulator:stop` on a session that already stopped succeeds.
 
 Use `--json` for a machine-readable object containing the session `id` and final `status`.
 
-## **.env.eas-simulator** \{#enveas-simulator}
+## **.env.eas-simulator**
 
 While a session is active, the managed file contains its session ID:
 

@@ -23,7 +23,7 @@ Bug triage is an automated workflow in which a coding agent tries to reproduce a
   description="Watch a TestFlight screenshot start Bug triage, and an agent reproduce the bug on a simulator and open a PR with the fix."
 />
 
-## How Bug triage works \{#how-bug-triage-works}
+## How Bug triage works
 
 The highlighted steps run on Expo Workflows and Expo Simulators:
 
@@ -52,17 +52,17 @@ Add the Bug triage workflow to my Expo project. Use https://docs.expo.dev/agenti
 
 </AgentPrompt>
 
-## Set up your project \{#set-up-your-project}
+## Set up your project
 
 Follow [Set up a project for agentic workflows](/agentic-workflows/setup/) one time for your project, including [Add a GitHub token to Expo Services](/agentic-workflows/setup/#add-a-github-token-to-expo-services). See [What the agent can do](/agentic-workflows/setup/#what-the-agent-can-do) to learn which limits apply to the agent.
 
 Bug triage needs [Agentic CI](/agentic-workflows/agentic-ci/) and [Issue to PR](/agentic-workflows/issue-to-pr/), because they fix a replicated bug and test the fix. Add them first.
 
-## Add the Bug triage workflow \{#add-the-bug-triage-workflow}
+## Add the Bug triage workflow
 
 <Step label="1">
 
-### Update the GitHub helper \{#update-the-github-helper}
+### Update the GitHub helper
 
 This version of **.eas/agents/github.mjs** adds the `create-issue` command to the version from Issue to PR. Replace the file:
 
@@ -173,7 +173,7 @@ switch (command) {
 
 <Step label="2">
 
-### Add the job script \{#add-the-job-script}
+### Add the job script
 
 ```sh .eas/agents/reproduce.sh
 #!/usr/bin/env bash
@@ -228,7 +228,7 @@ The script does these tasks in this order:
 
 <Step label="3">
 
-### Add the prompt \{#add-the-prompt}
+### Add the prompt
 
 The job script adds the issue, its comments, and **agent-output/device.md** to the end of this prompt:
 
@@ -247,7 +247,7 @@ Write REPLICATED only when you saw the bug yourself. Do not change the files of 
 
 <Step label="4">
 
-### Add the TestFlight report formatter \{#add-the-testflight-report-formatter}
+### Add the TestFlight report formatter
 
 TestFlight is iOS only, so skip this step for Android. For TestFlight feedback, the iOS workflow uses this script to change the feedback into the text of an issue. The issue does not include the name or the email address of the tester.
 
@@ -303,7 +303,7 @@ Apple signs the links to the screenshots for a limited time, so the links in the
 
 <Step label="5">
 
-### Add the workflow \{#add-the-workflow}
+### Add the workflow
 
 Use the file for the platform that you test. Only the iOS workflow starts on TestFlight feedback.
 
@@ -488,7 +488,7 @@ The jobs do these tasks:
 
 <Step label="6">
 
-### Push the workflow \{#push-the-workflow}
+### Push the workflow
 
 <Terminal
   cmd={[
@@ -502,7 +502,7 @@ For Android only, leave out **.eas/agents/feedback-issue.mjs**.
 
 </Step>
 
-## Reproduce a bug from a GitHub issue \{#reproduce-a-bug-from-a-github-issue}
+## Reproduce a bug from a GitHub issue
 
 Create an issue with the `bug` label. Write the steps, the expected result, and the actual result:
 
@@ -520,7 +520,7 @@ The command prints the address of the issue. The address ends with the issue num
 
 If your default branch has a different name, change `--ref`.
 
-## Reproduce a bug from TestFlight feedback \{#reproduce-a-bug-from-testflight-feedback}
+## Reproduce a bug from TestFlight feedback
 
 This path is iOS only. You need a membership in the Apple Developer Program and an app with a build in TestFlight.
 
@@ -554,7 +554,7 @@ In the TestFlight app, take a screenshot of the bug, write a comment, and send t
 
 App Store Connect starts the iOS workflow. The `intake` job creates the issue, and then the `reproduce` job runs. Each TestFlight report creates a new issue. The workflow does not look for duplicates.
 
-## Read the result \{#read-the-result}
+## Read the result
 
 When the agent finishes, the issue gets a **Bug triage (Android)** or **Bug triage (iOS)** comment:
 
@@ -567,7 +567,7 @@ For a `REPLICATED` bug, read the report before you add the `agent` label. The re
 
 For `NOT-REPLICATED`, add the missing steps to the issue. Then run the workflow again.
 
-## Next steps \{#next-steps}
+## Next steps
 
 <BoxLink
   title="Build a feature from an issue with an AI agent"

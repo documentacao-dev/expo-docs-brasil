@@ -108,7 +108,7 @@ Agentic CI and QA Swarm need the steps from [Add a build profile for the remote 
 
 <Step label="1">
 
-## Add a build profile for the remote device \{#add-a-build-profile-for-the-remote-device}
+## Add a build profile for the remote device
 
 The workflows install a build from the `preview` profile on each session. Merge these keys into the `preview` profile in **eas.json**, or add the profile if it does not exist:
 
@@ -168,7 +168,7 @@ If your `preview` profile already makes builds for physical devices, `ios.simula
 
 <Step label="2">
 
-## Connect GitHub to the Expo Services project \{#connect-github-to-the-expo-services-project}
+## Connect GitHub to the Expo Services project
 
 The workflows start on GitHub events and post comments on PRs. Connect your GitHub repository to the Expo Services project. See [Automate workflows with GitHub events](/eas/workflows/get-started/#automate-workflows-with-github-events).
 
@@ -178,7 +178,7 @@ If the app is in a subdirectory of the repository, such as **apps/my-app**, set 
 
 <Step label="3">
 
-## Add the agent key to Expo Services \{#add-the-agent-key-to-expo-services}
+## Add the agent key to Expo Services
 
 In the project dashboard, open **Project settings** > [**Environment variables**](https://expo.dev/accounts/[account]/projects/[project]/environment-variables). Select **Add Variables**. Add the key of your agent with the **Secret** visibility:
 
@@ -202,7 +202,7 @@ Check that the list has the variable:
 
 <Step label="4">
 
-## Add the agent runner \{#add-the-agent-runner}
+## Add the agent runner
 
 This file runs your agent without a person. Use the version for your agent. The jobs run it as `bash .eas/agents/run-agent.sh <prompt-file> <mode>`. The mode is `device` when the agent tests the app, and `change` when the agent changes the code. For another agent, write a runner that takes the same two arguments and runs the agent without a person.
 
@@ -316,7 +316,7 @@ The `change` mode allows only `npx tsc --noEmit`, so the agent cannot run the te
 
 <Step label="5">
 
-## Add the device controller \{#add-the-device-controller}
+## Add the device controller
 
 The agent controls the remote device with a controller: [agent-device](/agents/agent-device/) or [Argent](/agents/argent/). This script starts an Expo Simulators session for the controller. Then it writes the device details and the commands of the controller to **agent-output/device.md**, and the job adds this file to the prompt of the agent. Use the version for your controller.
 
@@ -464,7 +464,7 @@ Each session starts on a new install of the app. If the agent needs facts about 
 
 <Step label="6">
 
-## Push the files \{#push-the-files}
+## Push the files
 
 The sessions and the jobs write files to your project directory. The **.env.eas-simulator** file has a token for the session. Add these lines to **.gitignore**:
 
@@ -489,7 +489,7 @@ If you changed **app.json**, also add it. If you use Cursor, also add **.cursor/
 
 <Step label="7">
 
-## Add a GitHub token to Expo Services \{#add-a-github-token-to-expo-services}
+## Add a GitHub token to Expo Services
 
 Issue to PR and Bug triage need this step. Issue to PR pushes a branch, opens a PR, and adds comments to the issue. Bug triage creates issues for TestFlight feedback and posts its verdict on the issue. QA Swarm needs this step only to post its report on a PR. These tasks need a GitHub token.
 
@@ -512,7 +512,7 @@ GitHub shows the owner of the token as the author of each PR that Issue to PR op
 
 </Step>
 
-## Test the setup by hand \{#test-the-setup-by-hand}
+## Test the setup by hand
 
 Before you add a workflow, you can test the build and the controller from your computer. This test uses agent-device on iOS.
 
@@ -533,7 +533,7 @@ Then run these commands in your project directory. The `simulator:start` command
 
 The `simulator:start` command writes the session details to **.env.eas-simulator**. The `simulator:exec` command reads this file, so it does not need an Expo login. The `snapshot -i` command lists the elements on the screen, such as buttons and text. If the list shows your app, the build and the controller work.
 
-## Use a monorepo \{#use-a-monorepo}
+## Use a monorepo
 
 The guides show each file at the root of the app. In a monorepo, the app is in a subdirectory of the repository, such as **apps/my-app**. The jobs run in that directory, so most files work without a change. Make these changes:
 
@@ -551,7 +551,7 @@ The guides show each file at the root of the app. In a monorepo, the app is in a
 
 The job script of Issue to PR finds the root of the repository and the app directory with Git, so it needs no change.
 
-## What the agent can do \{#what-the-agent-can-do}
+## What the agent can do
 
 The agent reads text from PRs, issues, and TestFlight feedback. Another person can write instructions for the agent in that text. These workflows limit what the agent can do:
 

@@ -10,7 +10,7 @@ import { Terminal } from '~/ui/components/Snippet';
 
 Each Expo Simulators command must know which session to use. By default, the commands read the session from **.env.eas-simulator** in the project directory. This file holds one session at a time. For one session, you do not need to pass an ID. For more than one session, select each session explicitly, because a second start command replaces the file.
 
-## How a command selects its session \{#how-a-command-selects-its-session}
+## How a command selects its session
 
 | Command                                                                 | How it selects the session                                                                                                   |
 | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -26,7 +26,7 @@ Each Expo Simulators command must know which session to use. By default, the com
 2. If **.env.eas-simulator** contains a session ID, the values in the file replace the same variables in your shell. `simulator:exec` also removes the connection variables that the file does not contain, so values from an older session do not mix with the current session.
 3. If the file does not contain a session ID, the variables that you exported in your shell apply.
 
-## Run parallel sessions \{#run-parallel-sessions}
+## Run parallel sessions
 
 **.env.eas-simulator** is one file, so it is not safe for concurrent sessions in one directory. When a second `simulator:start` runs, it replaces the file. The first session continues to run, but `simulator:exec` now reaches the second session.
 
@@ -43,7 +43,7 @@ To run parallel sessions, use one of these methods:
 
 The printed exports do not include `EAS_SIMULATOR_SESSION_ID`. Pass `--id <session-id>` for each session when you run a command that accepts it. See [How a command selects its session](#how-a-command-selects-its-session).
 
-## Confirm that the agent controls the remote device \{#confirm-that-the-agent-controls-the-remote-device}
+## Confirm that the agent controls the remote device
 
 If the environment has no remote connection details, agent-device uses a local simulator. It does not show an error. The screenshots look correct but come from the wrong device.
 
@@ -53,11 +53,11 @@ To confirm the remote device:
 2. Check that the status is `IN_PROGRESS`.
 3. Run `eas simulator:exec npx agent-device@latest open <app>`, and check that the **Session state** path starts with **/home/expo/** on Android or **/Users/expo/** on iOS. A path under your own home directory means that the agent controls a local device. The `agent-device session state-dir` command prints a local path, so do not use it for this check.
 
-## Agent identifiers \{#agent-identifiers}
+## Agent identifiers
 
 When an agent creates a session, Expo Simulators can record where the request came from and an agent ID. The request can come from the website, EAS CLI, or the Expo Model Context Protocol (MCP) server. Expo Simulators uses these values for analytics only. They do not grant access or select a session.
 
-## Common questions \{#common-questions}
+## Common questions
 
 <FAQ>
 
